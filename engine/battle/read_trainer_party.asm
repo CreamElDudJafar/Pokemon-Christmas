@@ -15,10 +15,10 @@ ReadTrainerParty:
 	call ByteFill
 
 	ld a, [wOtherTrainerClass]
-	cp CAL
+	cp HIRO
 	jr nz, .not_cal2
 	ld a, [wOtherTrainerID]
-	cp CAL2
+	cp HIRO2
 	jr z, .cal2
 	ld a, [wOtherTrainerClass]
 .not_cal2
@@ -325,7 +325,7 @@ Battle_GetTrainerName::
 
 GetTrainerName::
 	ld a, c
-	cp CAL
+	cp HIRO
 	jr nz, .not_cal2
 
 	ld a, BANK(sMysteryGiftTrainerHouseFlag)

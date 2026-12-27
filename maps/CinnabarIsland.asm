@@ -1,5 +1,5 @@
 	object_const_def
-	const CINNABARISLAND_BLUE
+	const CINNABARISLAND_LASS
 
 CinnabarIsland_MapScripts:
 	def_scene_scripts
@@ -11,16 +11,16 @@ CinnabarIslandFlypointCallback:
 	setflag ENGINE_FLYPOINT_CINNABAR
 	endcallback
 
-CinnabarIslandBlue:
-	faceplayer
-	opentext
-	writetext CinnabarIslandBlueText
+CinnabarIslandGiovanniScript:
+	jumptextfaceplayer CinnabarIslandGiovanniText
+
+	writetext CinnabarIslandGiovanniText
 	waitbutton
 	closetext
 	playsound SFX_WARP_TO
-	applymovement CINNABARISLAND_BLUE, CinnabarIslandBlueTeleport
-	disappear CINNABARISLAND_BLUE
-	clearevent EVENT_VIRIDIAN_GYM_BLUE
+	applymovement CINNABARISLAND_LASS, CinnabarIslandGiovanniTeleport
+	disappear CINNABARISLAND_LASS
+	clearevent EVENT_VIRIDIAN_GYM_GIOVANNI
 	end
 
 CinnabarIslandGymSign:
@@ -35,87 +35,31 @@ CinnabarIslandPokecenterSign:
 CinnabarIslandHiddenRareCandy:
 	hiddenitem RARE_CANDY, EVENT_CINNABAR_ISLAND_HIDDEN_RARE_CANDY
 
-CinnabarIslandBlueTeleport:
+CinnabarIslandGiovanniTeleport:
 	teleport_from
 	step_end
 
-CinnabarIslandBlueText:
-	text "Who are you?"
+CinnabarIslandGiovanniText:
+	text "There isn't much"
+	line "to do here these"
+	cont "days."
 
-	para "Well, it's plain"
-	line "to see that you're"
-	cont "a trainer…"
+	para "At least they've"
+	line "started clearing"
 
-	para "My name's BLUE."
-
-	para "I was once the"
-	line "CHAMPION, although"
-
-	para "it was for only a"
-	line "short time…"
-
-	para "That meddling RED"
-	line "did me in…"
-
-	para "Anyway, what do"
-	line "you want? You want"
-
-	para "to challenge me or"
-	line "something?"
-
-	para "…I hate to say"
-	line "it, but I'm not in"
-
-	para "the mood for a"
-	line "battle now."
-
-	para "Take a good look"
-	line "around you…"
-
-	para "A volcano erupts,"
-	line "and just like"
-
-	para "that, a whole town"
-	line "disappears."
-
-	para "We can go on win-"
-	line "ning and losing in"
-
-	para "#MON. But if"
-	line "nature so much as"
-
-	para "twitches, we can"
-	line "lose in a second."
-
-	para "…"
-
-	para "That's the way it"
-	line "is…"
-
-	para "But, anyway, I'm"
-	line "still a trainer."
-
-	para "If I see a strong"
-	line "opponent, it makes"
-	cont "me want to battle."
-
-	para "If you want to"
-	line "battle me, come to"
-	cont "the VIRIDIAN GYM."
-
-	para "I'll take you on"
-	line "then."
+	para "some of this"
+	line "rubble out of the"
+	cont "way, finally."
 	done
 
 CinnabarIslandGymSignText:
-	text "There's a notice"
-	line "here…"
+	text "CINNABAR ISLAND"
+	line "#MON GYM"
 
-	para "CINNABAR GYM has"
-	line "relocated to SEA-"
-	cont "FOAM ISLANDS."
+	para "LEADER: BLAINE"
 
-	para "BLAINE"
+	para "The Hotheaded"
+	line "quiz master."
 	done
 
 CinnabarIslandSignText:
@@ -125,19 +69,110 @@ CinnabarIslandSignText:
 	line "Burning Desire"
 	done
 
+SwimmermHaroldSeenText:
+	text "Have you ever gone"
+	line "swimming in the"
+	cont "sea at night?"
+	done
+
+SwimmermHaroldBeatenText:
+	text "Glub…"
+	done
+
+SwimmermHaroldAfterBattleText:
+	text "At night, the sea"
+	line "turns black. It"
+
+	para "feels like it will"
+	line "swallow you up."
+	done
+
+SwimmermTuckerSeenText:
+	text "Pant, pant…"
+	line "Just… a little…"
+
+	para "farther… to…"
+	line "FUCHSIA…"
+	done
+
+SwimmermTuckerBeatenText:
+	text "I'm drowning!"
+	done
+
+SwimmermTuckerAfterBattleText:
+	text "I… asked my girl-"
+	line "friend to swim to"
+	cont "FUCHSIA… Gasp…"
+	done
+
+SwimmerfDawnSeenText:
+	text "I'm disgusted by"
+	line "wimpy people!"
+	done
+
+SwimmerfDawnBeatenText:
+	text "I could beat you"
+	line "at swimming…"
+	done
+
+SwimmerfDawnAfterBattleText:
+	text "It's a quick swim"
+	line "between FUCHSIA"
+
+	para "and SEAFOAM IS-"
+	line "LANDS…"
+
+	para "Sheesh, some big"
+	line "man my boyfriend"
+
+	para "is! What a wimp!"
+	done
+
+SwimmermJeromeSeenText:
+	text "Swimming?"
+	line "I'm lousy at it."
+
+	para "I'm just splashing"
+	line "around in these"
+	cont "shallow waters."
+	done
+
+SwimmermJeromeBeatenText:
+	text "I thought I could"
+	line "win."
+	done
+
+SwimmermJeromeAfterBattleText:
+	text "I might be bad at"
+	line "swimming, but I"
+	cont "love the sea."
+	done
+
+Route19Fisher1Text_RocksCleared:
+	text "I'm all sweaty."
+	line "Time for a swim!"
+	done
+
+Route19Fisher2Text:
+	text "Who knows how long"
+	line "it would take to"
+	cont "move this boulder…"
+	done
+
 CinnabarIsland_MapEvents:
 	db 0, 0 ; filler
 
 	def_warp_events
 	warp_event 11, 11, CINNABAR_POKECENTER_1F, 1
+	warp_event 18, 4, SEAFOAM_GYM, 1
 
 	def_coord_events
 
 	def_bg_events
 	bg_event 12, 11, BGEVENT_READ, CinnabarIslandPokecenterSign
-	bg_event  9, 11, BGEVENT_READ, CinnabarIslandGymSign
-	bg_event  7,  7, BGEVENT_READ, CinnabarIslandSign
-	bg_event  9,  1, BGEVENT_ITEM, CinnabarIslandHiddenRareCandy
+	bg_event 16, 4, BGEVENT_READ, CinnabarIslandGymSign
+	bg_event 9, 9, BGEVENT_READ, CinnabarIslandSign
+	bg_event 10, 2, BGEVENT_ITEM, CinnabarIslandHiddenRareCandy
 
 	def_object_events
-	object_event  9,  6, SPRITE_BLUE, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CinnabarIslandBlue, EVENT_BLUE_IN_CINNABAR
+	object_event 6, 9, SPRITE_LASS, SPRITEMOVEDATA_SPINRANDOM_SLOW, 4, 2, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CinnabarIslandGiovanniScript, -1

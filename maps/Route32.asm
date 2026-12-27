@@ -34,11 +34,11 @@ Route32Noop3Scene:
 
 Route32FriedaCallback:
 	readvar VAR_WEEKDAY
-	ifequal FRIDAY, .FriedaAppears
+	ifequal FRIDAY, Route32FriedaCallback_FriedaAppears
 	disappear ROUTE32_FRIEDA
 	endcallback
 
-.FriedaAppears:
+Route32FriedaCallback_FriedaAppears:
 	appear ROUTE32_FRIEDA
 	endcallback
 
@@ -47,11 +47,11 @@ Route32CooltrainerMScript:
 Route32CooltrainerMContinueScene:
 	opentext
 	checkevent EVENT_GOT_MIRACLE_SEED_IN_ROUTE_32
-	iftrue .GotMiracleSeed
+	iftrue Route32CooltrainerMContinueScene_GotMiracleSeed
 	checkflag ENGINE_ZEPHYRBADGE
-	iffalse .DontHaveZephyrBadge
+	iffalse Route32CooltrainerMContinueScene_DontHaveZephyrBadge
 	checkevent EVENT_GOT_TOGEPI_EGG_FROM_ELMS_AIDE
-	iftrue .GiveMiracleSeed
+	iftrue Route32CooltrainerMContinueScene_GiveMiracleSeed
 	writetext Route32CooltrainerMText_AideIsWaiting
 	waitbutton
 	closetext
@@ -63,24 +63,25 @@ Route32CooltrainerMContinueScene:
 	closetext
 	end
 
-.GiveMiracleSeed:
+Route32CooltrainerMContinueScene_GiveMiracleSeed:
 	writetext Route32CooltrainerMText_HaveThisSeed
 	promptbutton
-	verbosegiveitem MIRACLE_SEED
-	iffalse .BagFull
+	verbosegiveitem MIRACLE_SEED, 1
+	iffalse Route32CooltrainerMContinueScene_BagFull
 	setevent EVENT_GOT_MIRACLE_SEED_IN_ROUTE_32
-	sjump .GotMiracleSeed
+	sjump Route32CooltrainerMContinueScene_GotMiracleSeed
 
-.DontHaveZephyrBadge:
+Route32CooltrainerMContinueScene_DontHaveZephyrBadge:
 	writetext Route32CooltrainerMText_VioletGym
 	waitbutton
 	closetext
 	end
 
-.GotMiracleSeed:
+Route32CooltrainerMContinueScene_GotMiracleSeed:
 	writetext Route32CooltrainerMText_ExperiencesShouldBeUseful
 	waitbutton
-.BagFull:
+
+Route32CooltrainerMContinueScene_BagFull:
 	closetext
 	end
 
@@ -104,47 +105,48 @@ Route32RoarTMGuyScript:
 	faceplayer
 	opentext
 	checkevent EVENT_GOT_TM05_ROAR
-	iftrue .AlreadyHaveRoar
+	iftrue Route32RoarTMGuyScript_AlreadyHaveRoar
 	writetext Text_RoarIntro
 	promptbutton
 	verbosegiveitem TM_ROAR
-	iffalse .Finish
+	iffalse Route32RoarTMGuyScript_Finish
 	setevent EVENT_GOT_TM05_ROAR
-.AlreadyHaveRoar:
+
+Route32RoarTMGuyScript_AlreadyHaveRoar:
 	writetext Text_RoarOutro
 	waitbutton
-.Finish:
+
+Route32RoarTMGuyScript_Finish:
 	closetext
 	end
 
 Route32WannaBuyASlowpokeTailScript:
 	turnobject ROUTE32_FISHER4, DOWN
 	turnobject PLAYER, UP
-	sjump _OfferToSellSlowpokeTail
+	sjump Route32FisherSlowpokeTailScript + 1
 
-SlowpokeTailSalesmanScript:
-	faceplayer
-_OfferToSellSlowpokeTail:
-	setscene SCENE_ROUTE32_NOOP
+Route32FisherSlowpokeTailScript:
+	jumptextfaceplayer Text_MillionDollarSlowpokeTail
+
 	opentext
 	writetext Text_MillionDollarSlowpokeTail
 	yesorno
-	iffalse .refused
+	iffalse _OfferToSellSlowpokeTail_refused
 	writetext Text_ThoughtKidsWereLoaded
 	waitbutton
 	closetext
 	end
 
-.refused
+_OfferToSellSlowpokeTail_refused:
 	writetext Text_RefusedToBuySlowpokeTail
 	waitbutton
 	closetext
 	end
 
 TrainerCamperRoland:
-	trainer CAMPER, ROLAND, EVENT_BEAT_CAMPER_ROLAND, CamperRolandSeenText, CamperRolandBeatenText, 0, .Script
+	trainer CAMPER, ROLAND, EVENT_BEAT_CAMPER_ROLAND, CamperRolandSeenText, CamperRolandBeatenText, 0, TrainerCamperRolandScript
 
-.Script:
+TrainerCamperRolandScript:
 	endifjustbattled
 	opentext
 	writetext CamperRolandAfterText
@@ -153,9 +155,9 @@ TrainerCamperRoland:
 	end
 
 TrainerFisherJustin:
-	trainer FISHER, JUSTIN, EVENT_BEAT_FISHER_JUSTIN, FisherJustinSeenText, FisherJustinBeatenText, 0, .Script
+	trainer FISHER, JUSTIN, EVENT_BEAT_FISHER_JUSTIN, FisherJustinSeenText, FisherJustinBeatenText, 0, TrainerFisherJustinScript
 
-.Script:
+TrainerFisherJustinScript:
 	endifjustbattled
 	opentext
 	writetext FisherJustinAfterText
@@ -164,92 +166,100 @@ TrainerFisherJustin:
 	end
 
 TrainerFisherRalph1:
-	trainer FISHER, RALPH1, EVENT_BEAT_FISHER_RALPH, FisherRalph1SeenText, FisherRalph1BeatenText, 0, .Script
+	trainer FISHER, RALPH1, EVENT_BEAT_FISHER_RALPH, FisherRalph1SeenText, FisherRalph1BeatenText, 0, TrainerFisherRalph1Script
 
-.Script:
+TrainerFisherRalph1Script:
 	endifjustbattled
 	opentext
 	checkevent EVENT_RALPH_READY_FOR_REMATCH
-	iftrue .Rematch
+	iftrue TrainerFisherRalph1_Rematch
 	checkcellnum PHONE_FISHER_RALPH
-	iftrue .NumberAccepted
+	iftrue TrainerFisherRalph1_NumberAccepted
 	checkevent EVENT_RALPH_ASKED_FOR_PHONE_NUMBER
-	iftrue .AskAgain
+	iftrue TrainerFisherRalph1_AskAgain
 	writetext FisherRalphAfterText
 	promptbutton
 	setevent EVENT_RALPH_ASKED_FOR_PHONE_NUMBER
-	scall .AskNumber1
-	sjump .AskForNumber
+	scall TrainerFisherRalph1_AskNumber1
+	sjump TrainerFisherRalph1_AskForNumber
 
-.AskAgain:
-	scall .AskNumber2
-.AskForNumber:
+TrainerFisherRalph1_AskAgain:
+	scall TrainerFisherRalph1_AskNumber2
+
+TrainerFisherRalph1_AskForNumber:
 	askforphonenumber PHONE_FISHER_RALPH
-	ifequal PHONE_CONTACTS_FULL, .PhoneFull
-	ifequal PHONE_CONTACT_REFUSED, .NumberDeclined
+	ifequal PHONE_CONTACTS_FULL, TrainerFisherRalph1_PhoneFull
+	ifequal PHONE_CONTACT_REFUSED, TrainerFisherRalph1_NumberDeclined
 	gettrainername STRING_BUFFER_3, FISHER, RALPH1
-	scall .RegisteredNumber
-	sjump .NumberAccepted
+	scall TrainerFisherRalph1_RegisteredNumber
+	sjump TrainerFisherRalph1_NumberAccepted
 
-.Rematch:
-	scall .RematchStd
+TrainerFisherRalph1_Rematch:
+	scall TrainerFisherRalph1_RematchStd
 	winlosstext FisherRalph1BeatenText, 0
 	checkflag ENGINE_FLYPOINT_LAKE_OF_RAGE
-	iftrue .LoadFight2
+	iftrue TrainerFisherRalph1_LoadFight2
 	checkflag ENGINE_FLYPOINT_ECRUTEAK
-	iftrue .LoadFight1
+	iftrue TrainerFisherRalph1_LoadFight1
 	loadtrainer FISHER, RALPH1
 	startbattle
 	reloadmapafterbattle
 	clearevent EVENT_RALPH_READY_FOR_REMATCH
 	end
 
-.LoadFight1:
+TrainerFisherRalph1_LoadFight1:
 	loadtrainer FISHER, RALPH2
 	startbattle
 	reloadmapafterbattle
 	clearevent EVENT_RALPH_READY_FOR_REMATCH
 	end
 
-.LoadFight2:
+TrainerFisherRalph1_LoadFight2:
 	loadtrainer FISHER, RALPH3
 	startbattle
 	reloadmapafterbattle
 	clearevent EVENT_RALPH_READY_FOR_REMATCH
 	end
 
-.AskNumber1:
+TrainerFisherRalph1_AskNumber1:
 	jumpstd AskNumber1MScript
+
 	end
 
-.AskNumber2:
+TrainerFisherRalph1_AskNumber2:
 	jumpstd AskNumber2MScript
+
 	end
 
-.RegisteredNumber:
+TrainerFisherRalph1_RegisteredNumber:
 	jumpstd RegisteredNumberMScript
+
 	end
 
-.NumberAccepted:
+TrainerFisherRalph1_NumberAccepted:
 	jumpstd NumberAcceptedMScript
+
 	end
 
-.NumberDeclined:
+TrainerFisherRalph1_NumberDeclined:
 	jumpstd NumberDeclinedMScript
+
 	end
 
-.PhoneFull:
+TrainerFisherRalph1_PhoneFull:
 	jumpstd PhoneFullMScript
+
 	end
 
-.RematchStd:
+TrainerFisherRalph1_RematchStd:
 	jumpstd RematchMScript
+
 	end
 
 TrainerFisherHenry:
-	trainer FISHER, HENRY, EVENT_BEAT_FISHER_HENRY, FisherHenrySeenText, FisherHenryBeatenText, 0, .Script
+	trainer FISHER, HENRY, EVENT_BEAT_FISHER_HENRY, FisherHenrySeenText, FisherHenryBeatenText, 0, TrainerFisherHenryScript
 
-.Script:
+TrainerFisherHenryScript:
 	endifjustbattled
 	opentext
 	writetext FisherHenryAfterText
@@ -258,92 +268,100 @@ TrainerFisherHenry:
 	end
 
 TrainerPicnickerLiz1:
-	trainer PICNICKER, LIZ1, EVENT_BEAT_PICNICKER_LIZ, PicnickerLiz1SeenText, PicnickerLiz1BeatenText, 0, .Script
+	trainer PICNICKER, LIZ1, EVENT_BEAT_PICNICKER_LIZ, PicnickerLiz1SeenText, PicnickerLiz1BeatenText, 0, TrainerPicnickerLiz1Script
 
-.Script:
+TrainerPicnickerLiz1Script:
 	endifjustbattled
 	opentext
 	checkevent EVENT_LIZ_READY_FOR_REMATCH
-	iftrue .Rematch
+	iftrue TrainerPicnickerLiz1_Rematch
 	checkcellnum PHONE_PICNICKER_LIZ
-	iftrue .NumberAccepted
+	iftrue TrainerPicnickerLiz1_NumberAccepted
 	checkevent EVENT_LIZ_ASKED_FOR_PHONE_NUMBER
-	iftrue .AskAgain
+	iftrue TrainerPicnickerLiz1_AskAgain
 	writetext PicnickerLiz1AfterText
 	promptbutton
 	setevent EVENT_LIZ_ASKED_FOR_PHONE_NUMBER
-	scall .AskNumber1
-	sjump .AskForNumber
+	scall TrainerPicnickerLiz1_AskNumber1
+	sjump TrainerPicnickerLiz1_AskForNumber
 
-.AskAgain:
-	scall .AskNumber2
-.AskForNumber:
+TrainerPicnickerLiz1_AskAgain:
+	scall TrainerPicnickerLiz1_AskNumber2
+
+TrainerPicnickerLiz1_AskForNumber:
 	askforphonenumber PHONE_PICNICKER_LIZ
-	ifequal PHONE_CONTACTS_FULL, .PhoneFull
-	ifequal PHONE_CONTACT_REFUSED, .NumberDeclined
+	ifequal PHONE_CONTACTS_FULL, TrainerPicnickerLiz1_PhoneFull
+	ifequal PHONE_CONTACT_REFUSED, TrainerPicnickerLiz1_NumberDeclined
 	gettrainername STRING_BUFFER_3, PICNICKER, LIZ1
-	scall .RegisteredNumber
-	sjump .NumberAccepted
+	scall TrainerPicnickerLiz1_RegisteredNumber
+	sjump TrainerPicnickerLiz1_NumberAccepted
 
-.Rematch:
-	scall .RematchStd
+TrainerPicnickerLiz1_Rematch:
+	scall TrainerPicnickerLiz1_RematchStd
 	winlosstext PicnickerLiz1BeatenText, 0
 	checkevent EVENT_CLEARED_ROCKET_HIDEOUT
-	iftrue .LoadFight2
+	iftrue TrainerPicnickerLiz1_LoadFight2
 	checkflag ENGINE_FLYPOINT_ECRUTEAK
-	iftrue .LoadFight1
+	iftrue TrainerPicnickerLiz1_LoadFight1
 	loadtrainer PICNICKER, LIZ1
 	startbattle
 	reloadmapafterbattle
 	clearevent EVENT_LIZ_READY_FOR_REMATCH
 	end
 
-.LoadFight1:
+TrainerPicnickerLiz1_LoadFight1:
 	loadtrainer PICNICKER, LIZ2
 	startbattle
 	reloadmapafterbattle
 	clearevent EVENT_LIZ_READY_FOR_REMATCH
 	end
 
-.LoadFight2:
+TrainerPicnickerLiz1_LoadFight2:
 	loadtrainer PICNICKER, LIZ3
 	startbattle
 	reloadmapafterbattle
 	clearevent EVENT_LIZ_READY_FOR_REMATCH
 	end
 
-.AskNumber1:
+TrainerPicnickerLiz1_AskNumber1:
 	jumpstd AskNumber1FScript
+
 	end
 
-.AskNumber2:
+TrainerPicnickerLiz1_AskNumber2:
 	jumpstd AskNumber2FScript
+
 	end
 
-.RegisteredNumber:
+TrainerPicnickerLiz1_RegisteredNumber:
 	jumpstd RegisteredNumberFScript
+
 	end
 
-.NumberAccepted:
+TrainerPicnickerLiz1_NumberAccepted:
 	jumpstd NumberAcceptedFScript
+
 	end
 
-.NumberDeclined:
+TrainerPicnickerLiz1_NumberDeclined:
 	jumpstd NumberDeclinedFScript
+
 	end
 
-.PhoneFull:
+TrainerPicnickerLiz1_PhoneFull:
 	jumpstd PhoneFullFScript
+
 	end
 
-.RematchStd:
+TrainerPicnickerLiz1_RematchStd:
 	jumpstd RematchFScript
+
 	end
 
 TrainerYoungsterAlbert:
-	trainer YOUNGSTER, ALBERT, EVENT_BEAT_YOUNGSTER_ALBERT, YoungsterAlbertSeenText, YoungsterAlbertBeatenText, 0, .Script
+	trainer YOUNGSTER, ALBERT, EVENT_BEAT_YOUNGSTER_ALBERT, YoungsterAlbertSeenText, YoungsterAlbertBeatenText, 0, TrainerYoungsterAlbertScript
 
-.Script:
+TrainerYoungsterAlbertScript:
 	endifjustbattled
 	opentext
 	writetext YoungsterAlbertAfterText
@@ -352,9 +370,9 @@ TrainerYoungsterAlbert:
 	end
 
 TrainerYoungsterGordon:
-	trainer YOUNGSTER, GORDON, EVENT_BEAT_YOUNGSTER_GORDON, YoungsterGordonSeenText, YoungsterGordonBeatenText, 0, .Script
+	trainer YOUNGSTER, GORDON, EVENT_BEAT_YOUNGSTER_GORDON, YoungsterGordonSeenText, YoungsterGordonBeatenText, 0, TrainerYoungsterGordonScript
 
-.Script:
+TrainerYoungsterGordonScript:
 	endifjustbattled
 	opentext
 	writetext YoungsterGordonAfterText
@@ -362,10 +380,10 @@ TrainerYoungsterGordon:
 	closetext
 	end
 
-TrainerBirdKeeperPeter:
-	trainer BIRD_KEEPER, PETER, EVENT_BEAT_BIRD_KEEPER_PETER, BirdKeeperPeterSeenText, BirdKeeperPeterBeatenText, 0, .Script
+TrainerGuitaristCC:
+	trainer GUITARIST, GUITARIST_C_C_, EVENT_BEAT_BIRD_KEEPER_PETER, BirdKeeperPeterSeenText, BirdKeeperPeterBeatenText, 0, TrainerGuitaristCCScript
 
-.Script:
+TrainerGuitaristCCScript:
 	endifjustbattled
 	opentext
 	writetext BirdKeeperPeterAfterText
@@ -377,33 +395,35 @@ FriedaScript:
 	faceplayer
 	opentext
 	checkevent EVENT_GOT_POISON_BARB_FROM_FRIEDA
-	iftrue .Friday
+	iftrue FriedaScript_Friday
 	readvar VAR_WEEKDAY
-	ifnotequal FRIDAY, .NotFriday
+	ifnotequal FRIDAY, FriedaScript_NotFriday
 	checkevent EVENT_MET_FRIEDA_OF_FRIDAY
-	iftrue .MetFrieda
+	iftrue FriedaScript_MetFrieda
 	writetext MeetFriedaText
 	promptbutton
 	setevent EVENT_MET_FRIEDA_OF_FRIDAY
-.MetFrieda:
+
+FriedaScript_MetFrieda:
 	writetext FriedaGivesGiftText
 	promptbutton
-	verbosegiveitem POISON_BARB
-	iffalse .Done
+	verbosegiveitem POISON_BARB, 1
+	iffalse FriedaScript_Done
 	setevent EVENT_GOT_POISON_BARB_FROM_FRIEDA
 	writetext FriedaGaveGiftText
 	waitbutton
 	closetext
 	end
 
-.Friday:
+FriedaScript_Friday:
 	writetext FriedaFridayText
 	waitbutton
-.Done:
+
+FriedaScript_Done:
 	closetext
 	end
 
-.NotFriday:
+FriedaScript_NotFriday:
 	writetext FriedaNotFridayText
 	waitbutton
 	closetext
@@ -527,16 +547,16 @@ Route32CooltrainerMText_ExperiencesShouldBeUseful:
 	done
 
 Text_MillionDollarSlowpokeTail:
-	text "How would you like"
-	line "to have this"
+	text "I hear that some"
+	line "#MON like to"
+	cont "hide in trees."
 
-	para "tasty, nutritious"
-	line "SLOWPOKETAIL?"
+	para "I don't have a TM"
+	line "for HEADBUTT, so"
+	cont "I can't try it out"
+	cont "yet though."
 
-	para "For you right now,"
-	line "just ¥1,000,000!"
-
-	para "You'll want this!"
+	para "So sad."
 	done
 
 Text_ThoughtKidsWereLoaded:
@@ -686,8 +706,8 @@ YoungsterGordonAfterText:
 	done
 
 CamperRolandSeenText:
-	text "That glance…"
-	line "It's intriguing."
+	text "What? A battle?"
+	line "Sounds cool."
 	done
 
 CamperRolandBeatenText:
@@ -723,21 +743,20 @@ PicnickerLiz1AfterText:
 	done
 
 BirdKeeperPeterSeenText:
-	text "That BADGE! It's"
-	line "from VIOLET CITY!"
-
-	para "You beat FALKNER?"
+	text "Ain't lookin' for"
+	line "nothin' but a good"
+	cont "time!"
 	done
 
 BirdKeeperPeterBeatenText:
-	text "I know what my"
-	line "weaknesses are."
+	text "It don't get"
+	line "better than this… "
 	done
 
 BirdKeeperPeterAfterText:
-	text "I should train"
-	line "again at the GYM"
-	cont "in VIOLET CITY."
+	text "Ha, I think I'", "d"
+	line "rather rock than"
+	cont "battle anyway."
 	done
 
 Route32UnusedText: ; unreferenced
@@ -766,13 +785,13 @@ Text_RoarOutro:
 	done
 
 MeetFriedaText:
-	text "FRIEDA: Yahoo!"
-	line "It's Friday!"
+	text "FRIEDA: It's"
+	line "Friday! Friday!"
 
 	para "I'm FRIEDA of"
 	line "Friday!"
 
-	para "Nice to meet you!"
+	para "Nice to meet ya!"
 	done
 
 FriedaGivesGiftText:
@@ -837,32 +856,32 @@ Route32_MapEvents:
 	warp_event 11, 73, ROUTE_32_POKECENTER_1F, 1
 	warp_event  4,  2, ROUTE_32_RUINS_OF_ALPH_GATE, 3
 	warp_event  4,  3, ROUTE_32_RUINS_OF_ALPH_GATE, 4
-	warp_event  6, 79, UNION_CAVE_1F, 4
+	warp_event 7, 79, UNION_CAVE_1F, 4
 
 	def_coord_events
 	coord_event 18,  8, SCENE_ROUTE32_COOLTRAINER_M_BLOCKS, Route32CooltrainerMStopsYouScene
-	coord_event  7, 71, SCENE_ROUTE32_OFFER_SLOWPOKETAIL, Route32WannaBuyASlowpokeTailScript
+	coord_event 5, 72, SCENE_ROUTE32_OFFER_SLOWPOKETAIL, Route32WannaBuyASlowpokeTailScript
 
 	def_bg_events
 	bg_event 13,  5, BGEVENT_READ, Route32Sign
 	bg_event  9,  1, BGEVENT_READ, Route32RuinsSign
-	bg_event 10, 84, BGEVENT_READ, Route32UnionCaveSign
+	bg_event 7, 83, BGEVENT_READ, Route32UnionCaveSign
 	bg_event 12, 73, BGEVENT_READ, Route32PokecenterSign
-	bg_event 12, 67, BGEVENT_ITEM, Route32HiddenGreatBall
+	bg_event 13, 66, BGEVENT_ITEM, Route32HiddenGreatBall
 	bg_event 11, 40, BGEVENT_ITEM, Route32HiddenSuperPotion
 
 	def_object_events
-	object_event  8, 49, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 1, TrainerFisherJustin, -1
-	object_event 12, 56, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 3, TrainerFisherRalph1, -1
-	object_event  6, 48, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 1, TrainerFisherHenry, -1
+	object_event 5, 41, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 1, TrainerFisherJustin, -1
+	object_event 13, 52, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 1, TrainerFisherRalph1, -1
+	object_event 8, 48, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 1, TrainerFisherHenry, -1
 	object_event 13, 23, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerYoungsterAlbert, -1
 	object_event  4, 65, SPRITE_YOUNGSTER, SPRITEMOVEDATA_SPINCLOCKWISE, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerYoungsterGordon, -1
 	object_event  1, 56, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 4, TrainerCamperRoland, -1
-	object_event 10, 30, SPRITE_LASS, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 1, TrainerPicnickerLiz1, -1
+	object_event 13, 82, SPRITE_LASS, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 1, TrainerPicnickerLiz1, -1
 	object_event 19,  8, SPRITE_COOLTRAINER_M, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route32CooltrainerMScript, -1
-	object_event 11, 82, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerBirdKeeperPeter, -1
-	object_event  7, 70, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, SlowpokeTailSalesmanScript, EVENT_SLOWPOKE_WELL_ROCKETS
-	object_event  6, 53, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Route32GreatBall, EVENT_ROUTE_32_GREAT_BALL
-	object_event 15, 13, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route32RoarTMGuyScript, -1
-	object_event 12, 67, SPRITE_LASS, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, FriedaScript, EVENT_ROUTE_32_FRIEDA_OF_FRIDAY
-	object_event  3, 30, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Route32Potion, EVENT_ROUTE_32_POTION
+	object_event 11, 33, SPRITE_YOUNGSTER, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 2, TrainerGuitaristCC, -1
+	object_event 5, 61, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route32FisherSlowpokeTailScript, -1
+	object_event 15, 85, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Route32GreatBall, EVENT_ROUTE_32_GREAT_BALL
+	object_event 11, 10, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route32RoarTMGuyScript, -1
+	object_event 13, 66, SPRITE_LASS, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, FriedaScript, EVENT_ROUTE_32_FRIEDA_OF_FRIDAY
+	object_event 4, 53, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Route32Potion, EVENT_CYNDAQUIL_POKEBALL_IN_ELMS_LAB

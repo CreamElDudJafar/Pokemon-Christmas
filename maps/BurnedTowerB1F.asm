@@ -1,6 +1,6 @@
 	object_const_def
 	const BURNEDTOWERB1F_BOULDER
-	const BURNEDTOWERB1F_RAIKOU1
+	const BURNEDTOWERB1F_TWIN
 	const BURNEDTOWERB1F_ENTEI1
 	const BURNEDTOWERB1F_SUICUNE1
 	const BURNEDTOWERB1F_RAIKOU2
@@ -22,16 +22,17 @@ BurnedTowerB1FNoop1Scene:
 BurnedTowerB1FNoop2Scene:
 	end
 
-ReleaseTheBeasts:
-	playmusic MUSIC_NONE
-	pause 30
-	appear BURNEDTOWERB1F_RAIKOU1
-	turnobject PLAYER, UP
-	pause 5
-	disappear BURNEDTOWERB1F_RAIKOU2
-	pause 15
-	cry RAIKOU
-	appear BURNEDTOWERB1F_ENTEI1
+BurnedTowerB1FRescueGirlScript:
+	showemote EMOTE_SHOCK, BURNEDTOWERB1F_BOULDER, 15
+	opentext
+	writetext BurnedTowerB1FFoundGirlText
+	waitbutton
+	closetext
+	setscene SCENE_BURNEDTOWERB1F_NOOP
+	setevent EVENT_RELEASED_THE_BEASTS
+	warp ECRUTEAK_LUGIA_SPEECH_HOUSE, 2, 4
+	end
+
 	turnobject PLAYER, UP
 	pause 5
 	disappear BURNEDTOWERB1F_ENTEI2
@@ -46,8 +47,8 @@ ReleaseTheBeasts:
 	pause 15
 	playsound SFX_WARP_FROM
 	turnobject PLAYER, RIGHT
-	applymovement BURNEDTOWERB1F_RAIKOU1, BurnedTowerRaikouMovement
-	disappear BURNEDTOWERB1F_RAIKOU1
+	applymovement BURNEDTOWERB1F_TWIN, BurnedTowerRaikouMovement
+	disappear BURNEDTOWERB1F_TWIN
 	waitsfx
 	playsound SFX_WARP_FROM
 	turnobject PLAYER, DOWN
@@ -73,11 +74,12 @@ UnusedEnteiScript: ; unreferenced
 	closetext
 	loadwildmon ENTEI, 40
 	startbattle
-	ifequal DRAW, .draw
+	ifequal DRAW, UnusedEnteiScript_draw
 	disappear BURNEDTOWERB1F_ENTEI1
 	reloadmapafterbattle
 	end
-.draw
+
+UnusedEnteiScript_draw:
 	reloadmapafterbattle
 	disappear BURNEDTOWERB1F_ENTEI1
 	end
@@ -140,7 +142,7 @@ BurnedTowerB1F_MapEvents:
 	warp_event  7, 15, BURNED_TOWER_1F, 14
 
 	def_coord_events
-	coord_event  9,  5, SCENE_BURNEDTOWERB1F_RELEASE_THE_BEASTS, ReleaseTheBeasts
+	coord_event 9, 5, SCENE_BURNEDTOWERB1F_RELEASE_THE_BEASTS, BurnedTowerB1FRescueGirlScript
 
 	def_bg_events
 	bg_event  2, 13, BGEVENT_ITEM, BurnedTowerB1FHiddenUltraBall
@@ -148,12 +150,22 @@ BurnedTowerB1F_MapEvents:
 	bg_event  8,  3, BGEVENT_ITEM, BurnedTowerB1FHiddenNugget
 
 	def_object_events
-	object_event 17,  4, SPRITE_BOULDER, SPRITEMOVEDATA_STRENGTH_BOULDER, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, BurnedTowerB1FBoulder, -1
-	object_event 10,  3, SPRITE_GROWLITHE, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_BURNED_TOWER_B1F_BEASTS_1
-	object_event  8,  4, SPRITE_GROWLITHE, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_BURNED_TOWER_B1F_BEASTS_1
-	object_event  7,  2, SPRITE_GROWLITHE, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_BURNED_TOWER_B1F_BEASTS_1
-	object_event 10,  3, SPRITE_GROWLITHE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_EMOTE, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_BURNED_TOWER_B1F_BEASTS_2
-	object_event  8,  4, SPRITE_GROWLITHE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_EMOTE, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_BURNED_TOWER_B1F_BEASTS_2
-	object_event  7,  2, SPRITE_GROWLITHE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_EMOTE, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_BURNED_TOWER_B1F_BEASTS_2
+	object_event 17, 4, SPRITE_BOULDER, SPRITEMOVEDATA_STRENGTH_BOULDER, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, BurnedTowerB1FBoulder, -1
+	object_event 9, 3, SPRITE_TWIN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_RELEASED_THE_BEASTS
+	object_event 25, 5, SPRITE_GROWLITHE, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_BURNED_TOWER_B1F_BEASTS_1
+	object_event 25, 2, SPRITE_GROWLITHE, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_BURNED_TOWER_B1F_BEASTS_1
+	object_event 25, 3, SPRITE_GROWLITHE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_EMOTE, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_BURNED_TOWER_B1F_BEASTS_2
+	object_event 25, 6, SPRITE_GROWLITHE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_EMOTE, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_BURNED_TOWER_B1F_BEASTS_2
+	object_event 25, 4, SPRITE_GROWLITHE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_EMOTE, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_BURNED_TOWER_B1F_BEASTS_2
 	object_event  4,  3, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, BurnedTowerB1FHPUp, EVENT_BURNED_TOWER_B1F_HP_UP
 	object_event 15,  3, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, BurnedTowerB1FTMEndure, EVENT_BURNED_TOWER_B1F_TM_ENDURE
+
+BurnedTowerB1FFoundGirlText:
+	text "Haha! You found"
+	line "me!"
+
+	para "Oh… My daddy is"
+	line "looking for me… "
+
+	para "OK, let's go back."
+	done

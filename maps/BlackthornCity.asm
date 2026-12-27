@@ -22,11 +22,11 @@ BlackthornCityFlypointCallback:
 
 BlackthornCitySantosCallback:
 	readvar VAR_WEEKDAY
-	ifequal SATURDAY, .SantosAppears
+	ifequal SATURDAY, BlackthornCitySantosCallback_SantosAppears
 	disappear BLACKTHORNCITY_SANTOS
 	endcallback
 
-.SantosAppears:
+BlackthornCitySantosCallback_SantosAppears:
 	appear BLACKTHORNCITY_SANTOS
 	endcallback
 
@@ -34,21 +34,21 @@ BlackthornSuperNerdScript:
 	faceplayer
 	opentext
 	checkevent EVENT_BEAT_CLAIR
-	iftrue .BeatClair
-	checkevent EVENT_CLEARED_RADIO_TOWER
-	iftrue .ClearedRadioTower
+	iftrue BlackthornSuperNerdScript_BeatClair
+	checkevent EVENT_CLEARED_DRAGONS_DEN_ROCKETS
+	iftrue BlackthornSuperNerdScript_ClearedRadioTower
 	writetext Text_ClairIsOut
 	waitbutton
 	closetext
 	end
 
-.ClearedRadioTower:
+BlackthornSuperNerdScript_ClearedRadioTower:
 	writetext Text_ClairIsIn
 	waitbutton
 	closetext
 	end
 
-.BeatClair:
+BlackthornSuperNerdScript_BeatClair:
 	writetext Text_ClairIsBeaten
 	waitbutton
 	closetext
@@ -64,13 +64,13 @@ BlackthornBlackBeltScript:
 	faceplayer
 	opentext
 	checkevent EVENT_CLEARED_RADIO_TOWER
-	iftrue .ClearedRadioTower
+	iftrue BlackthornBlackBeltScript_ClearedRadioTower
 	writetext BlackBeltText_WeirdRadio
 	waitbutton
 	closetext
 	end
 
-.ClearedRadioTower:
+BlackthornBlackBeltScript_ClearedRadioTower:
 	writetext BlackBeltText_VoicesInMyHead
 	waitbutton
 	closetext
@@ -89,33 +89,35 @@ SantosScript:
 	faceplayer
 	opentext
 	checkevent EVENT_GOT_SPELL_TAG_FROM_SANTOS
-	iftrue .Saturday
+	iftrue SantosScript_Saturday
 	readvar VAR_WEEKDAY
-	ifnotequal SATURDAY, .NotSaturday
+	ifnotequal SATURDAY, SantosScript_NotSaturday
 	checkevent EVENT_MET_SANTOS_OF_SATURDAY
-	iftrue .MetSantos
+	iftrue SantosScript_MetSantos
 	writetext MeetSantosText
 	promptbutton
 	setevent EVENT_MET_SANTOS_OF_SATURDAY
-.MetSantos:
+
+SantosScript_MetSantos:
 	writetext SantosGivesGiftText
 	promptbutton
-	verbosegiveitem SPELL_TAG
-	iffalse .Done
+	verbosegiveitem SPELL_TAG, 1
+	iffalse SantosScript_Done
 	setevent EVENT_GOT_SPELL_TAG_FROM_SANTOS
 	writetext SantosGaveGiftText
 	waitbutton
 	closetext
 	end
 
-.Saturday:
+SantosScript_Saturday:
 	writetext SantosSaturdayText
 	waitbutton
-.Done:
+
+SantosScript_Done:
 	closetext
 	end
 
-.NotSaturday:
+SantosScript_NotSaturday:
 	writetext SantosNotSaturdayText
 	waitbutton
 	closetext
@@ -178,19 +180,20 @@ Text_ClairIsBeaten:
 	done
 
 BlackthornGrampsRefusesEntryText:
-	text "Only dragon users"
-	line "are permitted to"
+	text "Training dragons"
+	line "is a way of life"
+	cont "for us. "
 
-	para "train here."
-	line "Please leave."
+	para "It's no easy task!"
 	done
 
 BlackthornGrampsGrantsEntryText:
-	text "Since CLAIR, the"
-	line "dragon master, has"
+	text "This area is"
+	line "sacred ground."
 
-	para "allowed it, you"
-	line "may enter."
+	para "Please show"
+	line "respect while"
+	cont "inside. "
 	done
 
 BlackBeltText_WeirdRadio:
@@ -200,17 +203,19 @@ BlackBeltText_WeirdRadio:
 	done
 
 BlackBeltText_VoicesInMyHead:
-	text "Arooo! Voices in"
-	line "my head!"
+	text "I've always got my"
+	line "radio on. "
 
-	para "Huh? I'm listening"
-	line "to my radio!"
+	para "I listen to pass"
+	line "the time. "
 	done
 
 BlackthornCooltrainerF1Text:
-	text "Are you going to"
-	line "make your #MON"
-	cont "forget some moves?"
+	text "Everyone here"
+	line "knows how to train"
+	cont "a dragon."
+
+	para "Do you?"
 	done
 
 BlackthornYoungsterText:
@@ -295,47 +300,50 @@ DragonDensSignText:
 	done
 
 BlackthornCityTrainerTipsText:
-	text "TRAINER TIPS"
+	text "TRAINER TIPS "
 
 	para "A #MON holding"
-	line "a MIRACLEBERRY"
+	line "a LUM BERRY "
 
 	para "will cure itself"
 	line "of any status"
-	cont "problem."
+	cont "problem. "
 	done
 
 BlackthornCity_MapEvents:
 	db 0, 0 ; filler
 
 	def_warp_events
-	warp_event 18, 11, BLACKTHORN_GYM_1F, 1
-	warp_event 13, 21, BLACKTHORN_DRAGON_SPEECH_HOUSE, 1
-	warp_event 29, 23, BLACKTHORN_EMYS_HOUSE, 1
-	warp_event 15, 29, BLACKTHORN_MART, 2
-	warp_event 21, 29, BLACKTHORN_POKECENTER_1F, 1
-	warp_event  9, 31, MOVE_DELETERS_HOUSE, 1
-	warp_event 36,  9, ICE_PATH_1F, 2
-	warp_event 20,  1, DRAGONS_DEN_1F, 1
+	warp_event 18, 12, BLACKTHORN_GYM_1F, 1
+	warp_event 13, 19, BLACKTHORN_DRAGON_SPEECH_HOUSE, 1
+	warp_event 29, 20, BLACKTHORN_EMYS_HOUSE, 1
+	warp_event 15, 27, BLACKTHORN_MART, 2
+	warp_event 21, 27, BLACKTHORN_POKECENTER_1F, 1
+	warp_event 7, 26, MOVE_DELETERS_HOUSE, 1
+	warp_event 37, 9, ICE_PATH_1F, 2
+	warp_event 21, 1, DRAGONS_DEN_1F, 1
 
 	def_coord_events
 
 	def_bg_events
-	bg_event 34, 24, BGEVENT_READ, BlackthornCitySign
-	bg_event 17, 13, BGEVENT_READ, BlackthornGymSign
-	bg_event  7, 31, BGEVENT_READ, MoveDeletersHouseSign
-	bg_event 21,  3, BGEVENT_READ, DragonDensSign
-	bg_event  5, 25, BGEVENT_READ, BlackthornCityTrainerTips
-	bg_event 16, 29, BGEVENT_READ, BlackthornCityMartSign
-	bg_event 22, 29, BGEVENT_READ, BlackthornCityPokecenterSign
+	bg_event 34, 22, BGEVENT_READ, BlackthornCitySign
+	bg_event 16, 12, BGEVENT_READ, BlackthornGymSign
+	bg_event 21, 15, BGEVENT_READ, MoveDeletersHouseSign
+	bg_event 23, 3, BGEVENT_READ, DragonDensSign
+	bg_event 5, 29, BGEVENT_READ, BlackthornCityTrainerTips
+	bg_event 16, 27, BGEVENT_READ, BlackthornCityMartSign
+	bg_event 22, 27, BGEVENT_READ, BlackthornCityPokecenterSign
 
 	def_object_events
-	object_event 18, 12, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, BlackthornSuperNerdScript, EVENT_BLACKTHORN_CITY_SUPER_NERD_BLOCKS_GYM
-	object_event 19, 12, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, BlackthornSuperNerdScript, EVENT_BLACKTHORN_CITY_SUPER_NERD_DOES_NOT_BLOCK_GYM
-	object_event 20,  2, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, BlackthornGramps1Script, EVENT_BLACKTHORN_CITY_GRAMPS_BLOCKS_DRAGONS_DEN
-	object_event 21,  2, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, BlackthornGramps2Script, EVENT_BLACKTHORN_CITY_GRAMPS_NOT_BLOCKING_DRAGONS_DEN
-	object_event 24, 31, SPRITE_BLACK_BELT, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, BlackthornBlackBeltScript, -1
-	object_event  9, 25, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 2, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, BlackthornCooltrainerF1Script, -1
-	object_event 13, 15, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, BlackthornYoungsterScript, -1
-	object_event 22, 20, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, SantosScript, EVENT_BLACKTHORN_CITY_SANTOS_OF_SATURDAY
-	object_event 35, 19, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, BlackthornCooltrainerF2Script, -1
+	object_event 18, 13, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, BlackthornSuperNerdScript, EVENT_BLACKTHORN_CITY_SUPER_NERD_BLOCKS_GYM
+	object_event 20, 12, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, BlackthornSuperNerdScript, EVENT_BLACKTHORN_CITY_SUPER_NERD_DOES_NOT_BLOCK_GYM
+	object_event 25, 25, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, BlackthornGramps1Script, -1
+	object_event 20, 2, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, BlackthornGramps2Script, -1
+	object_event 24, 29, SPRITE_BLACK_BELT, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, BlackthornBlackBeltScript, -1
+	object_event 11, 23, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 2, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, BlackthornCooltrainerF1Script, -1
+	object_event 13, 13, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, BlackthornYoungsterScript, -1
+	object_event 22, 18, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, SantosScript, EVENT_BLACKTHORN_CITY_SANTOS_OF_SATURDAY
+	object_event 32, 23, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, BlackthornCooltrainerF2Script, -1
+
+	setflag ENGINE_FLYPOINT_SILVER_CAVE
+	endcallback

@@ -6,9 +6,9 @@ ItemDescriptions:
 	dw BrightpowderDesc
 	dw GreatBallDesc
 	dw PokeBallDesc
-	dw TeruSama1Desc
+	dw DawnStoneDesc
 	dw BicycleDesc
-	dw MoonStoneDesc
+	dw DawnStoneDesc
 	dw AntidoteDesc
 	dw BurnHealDesc
 	dw IceHealDesc
@@ -25,7 +25,7 @@ ItemDescriptions:
 	dw FireStoneDesc
 	dw ThunderStoneDesc
 	dw WaterStoneDesc
-	dw TeruSama2Desc
+	dw IncenseDesc
 	dw HPUpDesc
 	dw ProteinDesc
 	dw IronDesc
@@ -45,10 +45,10 @@ ItemDescriptions:
 	dw SuperRepelDesc
 	dw MaxRepelDesc
 	dw DireHitDesc
-	dw TeruSama3Desc
-	dw FreshWaterDesc
-	dw SodaPopDesc
-	dw LemonadeDesc
+	dw OldAmberDesc
+	dw HotCocoaDesc
+	dw CoffeeDesc
+	dw EspressoDesc
 	dw XAttackDesc
 	dw TeruSama4Desc
 	dw XDefendDesc
@@ -67,24 +67,24 @@ ItemDescriptions:
 	dw MaxEtherDesc
 	dw ElixerDesc
 	dw RedScaleDesc
-	dw SecretPotionDesc
+	dw BattleCardDesc
 	dw SSTicketDesc
-	dw MysteryEggDesc
+	dw SmallGiftDesc
 	dw TeruSama6Desc
-	dw SilverWingDesc
+	dw RainbowWingDesc
 	dw MoomooMilkDesc
 	dw QuickClawDesc
-	dw PsnCureBerryDesc
+	dw PechaBerryDesc
 	dw GoldLeafDesc
 	dw SoftSandDesc
 	dw SharpBeakDesc
-	dw PrzCureBerryDesc
-	dw BurntBerryDesc
-	dw IceBerryDesc
+	dw CheriBerryDesc
+	dw AspearBerryDesc
+	dw RawstBerryDesc
 	dw PoisonBarbDesc
 	dw KingsRockDesc
-	dw BitterBerryDesc
-	dw MintBerryDesc
+	dw PersimBerryDesc
+	dw ChestoBerryDesc
 	dw RedApricornDesc
 	dw TinyMushroomDesc
 	dw BigMushroomDesc
@@ -109,14 +109,14 @@ ItemDescriptions:
 	dw SmokeBallDesc
 	dw NeverMeltIceDesc
 	dw MagnetDesc
-	dw MiracleBerryDesc
+	dw LumBerryDesc
 	dw PearlDesc
 	dw BigPearlDesc
 	dw EverStoneDesc
 	dw SpellTagDesc
 	dw RageCandyBarDesc
 	dw TeruSama9Desc
-	dw TeruSama10Desc
+	dw HeartScaleDesc
 	dw MiracleSeedDesc
 	dw ThickClubDesc
 	dw FocusBandDesc
@@ -128,9 +128,9 @@ ItemDescriptions:
 	dw HardStoneDesc
 	dw LuckyEggDesc
 	dw CardKeyDesc
-	dw MachinePartDesc
+	dw BoxOfFusesDesc
 	dw TeruSama12Desc
-	dw LostItemDesc
+	dw PalPadDesc
 	dw StardustDesc
 	dw StarPieceDesc
 	dw BasementKeyDesc
@@ -150,12 +150,12 @@ ItemDescriptions:
 	dw TeruSama19Desc
 	dw TeruSama20Desc
 	dw TeruSama21Desc
-	dw MysteryBerryDesc
+	dw LeppaBerryDesc
 	dw DragonScaleDesc
 	dw BerserkGeneDesc
-	dw TeruSama22Desc
-	dw TeruSama23Desc
-	dw TeruSama24Desc
+	dw BlueOrbDesc
+	dw YellowOrbDesc
+	dw RedOrbDesc
 	dw SacredAshDesc
 	dw HeavyBallDesc
 	dw FlowerMailDesc
@@ -173,12 +173,12 @@ ItemDescriptions:
 	dw PolkadotBowDesc
 	dw TeruSama26Desc
 	dw UpGradeDesc
-	dw BerryDesc
-	dw GoldBerryDesc
+	dw OranBerryDesc
+	dw SitrusBerryDesc
 	dw SquirtBottleDesc
 	dw TeruSama27Desc
 	dw ParkBallDesc
-	dw RainbowWingDesc
+	dw GsBallDesc
 	dw TeruSama28Desc
 	dw BrickPieceDesc
 	dw SurfMailDesc
@@ -191,7 +191,6 @@ ItemDescriptions:
 	dw MusicMailDesc
 	dw MirageMailDesc
 	dw TeruSama29Desc
-	assert_table_length NUM_ITEMS
 	dw TeruSama30Desc
 	dw TeruSama30Desc
 	dw TeruSama30Desc
@@ -280,14 +279,11 @@ PokeBallDesc:
 	db   "An item for catch-"
 	next "ing #MON.@"
 
-TeruSama1Desc:
-	db   "?@"
-
 BicycleDesc:
 	db   "A collapsible bike"
 	next "for fast movement.@"
 
-MoonStoneDesc:
+DawnStoneDesc:
 	db   "Evolves certain"
 	next "kinds of #MON.@"
 
@@ -354,9 +350,6 @@ ThunderStoneDesc:
 WaterStoneDesc:
 	db   "Evolves certain"
 	next "kinds of #MON.@"
-
-TeruSama2Desc:
-	db   "?@"
 
 HPUpDesc:
 	db   "Raises the HP of"
@@ -434,18 +427,15 @@ DireHitDesc:
 	db   "Ups critical hit"
 	next "ratio. (1 BTL)@"
 
-TeruSama3Desc:
-	db   "?@"
-
-FreshWaterDesc:
+HotCocoaDesc:
 	db   "Restores #MON"
 	next "HP by 50.@"
 
-SodaPopDesc:
+CoffeeDesc:
 	db   "Restores #MON"
 	next "HP by 60.@"
 
-LemonadeDesc:
+EspressoDesc:
 	db   "Restores #MON"
 	next "HP by 80.@"
 
@@ -519,23 +509,22 @@ RedScaleDesc:
 	db   "A scale from the"
 	next "red GYARADOS.@"
 
-SecretPotionDesc:
-	db   "Fully heals any"
-	next "#MON.@"
+BattleCardDesc:
+	db   "Holds up to 200BP.@"
 
 SSTicketDesc:
 	db   "A ticket for the"
 	next "S.S.AQUA.@"
 
-MysteryEggDesc:
-	db   "An EGG obtained"
+SmallGiftDesc:
+	db   "A GIFT obtained"
 	next "from MR.#MON.@"
 
 TeruSama6Desc:
 	db   "?@"
 
-SilverWingDesc:
-	db   "A strange, silver-"
+RainbowWingDesc:
+	db   "A strange, rainbow"
 	next "colored feather.@"
 
 MoomooMilkDesc:
@@ -546,7 +535,7 @@ QuickClawDesc:
 	db   "Raises 1st strike"
 	next "ratio. (HOLD)@"
 
-PsnCureBerryDesc:
+PechaBerryDesc:
 	db   "A self-cure for"
 	next "poison. (HOLD)@"
 
@@ -562,15 +551,15 @@ SharpBeakDesc:
 	db   "Powers up flying-"
 	next "type moves. (HOLD)@"
 
-PrzCureBerryDesc:
+CheriBerryDesc:
 	db   "A self-cure for"
 	next "paralysis. (HOLD)@"
 
-BurntBerryDesc:
+AspearBerryDesc:
 	db   "A self-cure for"
 	next "freezing. (HOLD)@"
 
-IceBerryDesc:
+RawstBerryDesc:
 	db   "A self-heal for a"
 	next "burn. (HOLD)@"
 
@@ -582,11 +571,11 @@ KingsRockDesc:
 	db   "May make the foe"
 	next "flinch. (HOLD)@"
 
-BitterBerryDesc:
+PersimBerryDesc:
 	db   "A self-cure for"
 	next "confusion. (HOLD)@"
 
-MintBerryDesc:
+ChestoBerryDesc:
 	db   "A self-awakening"
 	next "for sleep. (HOLD)@"
 
@@ -679,7 +668,7 @@ MagnetDesc:
 	db   "Boosts electric-"
 	next "type moves. (HOLD)@"
 
-MiracleBerryDesc:
+LumBerryDesc:
 	db   "Cures all status"
 	next "problems. (HOLD)@"
 
@@ -704,9 +693,6 @@ RageCandyBarDesc:
 	next "HP by 20.@"
 
 TeruSama9Desc:
-	db   "?@"
-
-TeruSama10Desc:
 	db   "?@"
 
 MiracleSeedDesc:
@@ -750,16 +736,16 @@ LuckyEggDesc:
 
 CardKeyDesc:
 	db   "Opens shutters in"
-	next "the RADIO TOWER.@"
+	next "BATTLE TOWER.@"
 
-MachinePartDesc:
+BoxOfFusesDesc:
 	db   "A machine part for"
 	next "the POWER PLANT.@"
 
 TeruSama12Desc:
 	db   "?@"
 
-LostItemDesc:
+PalPadDesc:
 	db   "The # DOLL lost"
 	next "by the COPYCAT.@"
 
@@ -829,7 +815,7 @@ TeruSama20Desc:
 TeruSama21Desc:
 	db   "?@"
 
-MysteryBerryDesc:
+LeppaBerryDesc:
 	db   "A self-restore"
 	next "for PP. (HOLD)@"
 
@@ -841,13 +827,13 @@ BerserkGeneDesc:
 	db   "Boosts ATTACK but"
 	next "causes confusion.@"
 
-TeruSama22Desc:
+BlueOrbDesc:
 	db   "?@"
 
-TeruSama23Desc:
+YellowOrbDesc:
 	db   "?@"
 
-TeruSama24Desc:
+RedOrbDesc:
 	db   "?@"
 
 SacredAshDesc:
@@ -916,11 +902,11 @@ UpGradeDesc:
 	db   "A mysterious box"
 	next "made by SILPH CO.@"
 
-BerryDesc:
+OranBerryDesc:
 	db   "A self-restore"
 	next "item. (10HP, HOLD)@"
 
-GoldBerryDesc:
+SitrusBerryDesc:
 	db   "A self-restore"
 	next "item. (30HP, HOLD)@"
 
@@ -935,9 +921,9 @@ ParkBallDesc:
 	db   "The Bug-Catching"
 	next "Contest BALL.@"
 
-RainbowWingDesc:
-	db   "A mystical feather"
-	next "of rainbow colors.@"
+GsBallDesc:
+	db   "The mysterious"
+	next "BALL.@"
 
 TeruSama28Desc:
 	db   "?@"
@@ -1008,3 +994,15 @@ TeruSama36Desc:
 
 TeruSama37Desc:
 	db   "?@"
+
+IncenseDesc:
+	db   "Ceremonial incense"
+	next "from a shrine.@"
+
+OldAmberDesc:
+	db   "A fossilized chunk"
+	next "of amber.@"
+
+HeartScaleDesc:
+	db   "A pretty, heart-"
+	next "shaped scale.@"

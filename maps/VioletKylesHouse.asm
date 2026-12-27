@@ -13,21 +13,20 @@ VioletKylesHousePokefanMScript:
 Kyle:
 	faceplayer
 	opentext
-	trade NPC_TRADE_KYLE
+	trade NPC_TRADE_RICHIE
 	waitbutton
 	closetext
 	end
 
 VioletKylesHousePokefanMText:
-	text "A #MON you get"
-	line "in a trade grows"
-	cont "quickly."
+	text "My kid doesn't"
+	line "like his PIKACHU"
+	cont "because it is a"
+	cont "weird colour."
 
-	para "But if you don't"
-	line "have the right GYM"
-
-	para "BADGE, they may"
-	line "disobey you."
+	para "I told him it's"
+	line "special, but he"
+	cont "won't listen."
 	done
 
 VioletKylesHouse_MapEvents:

@@ -17,9 +17,9 @@ Route35_MapScripts:
 	def_callbacks
 
 TrainerBirdKeeperBryan:
-	trainer BIRD_KEEPER, BRYAN, EVENT_BEAT_BIRD_KEEPER_BRYAN, BirdKeeperBryanSeenText, BirdKeeperBryanBeatenText, 0, .Script
+	trainer BIRD_KEEPER, BRYAN, EVENT_BEAT_BIRD_KEEPER_BRYAN, BirdKeeperBryanSeenText, BirdKeeperBryanBeatenText, 0, TrainerBirdKeeperBryanScript
 
-.Script:
+TrainerBirdKeeperBryanScript:
 	endifjustbattled
 	opentext
 	writetext BirdKeeperBryanAfterBattleText
@@ -27,27 +27,28 @@ TrainerBirdKeeperBryan:
 	closetext
 	end
 
-TrainerJugglerIrwin:
-	trainer JUGGLER, IRWIN1, EVENT_BEAT_JUGGLER_IRWIN, JugglerIrwin1SeenText, JugglerIrwin1BeatenText, 0, .Script
+TrainerJugglerIrwin1:
+	trainer JUGGLER, IRWIN1, EVENT_BEAT_JUGGLER_IRWIN, JugglerIrwin1SeenText, JugglerIrwin1BeatenText, 0, TrainerJugglerIrwin1Script
 
-.Script:
+TrainerJugglerIrwin1Script:
 	endifjustbattled
 	opentext
 	checkevent EVENT_IRWIN_READY_FOR_REMATCH
-	iftrue .WantsBattle
+	iftrue Route35IrwinRematchScript
 	checkcellnum PHONE_JUGGLER_IRWIN
 	iftrue Route35NumberAcceptedM
 	checkevent EVENT_IRWIN_ASKED_FOR_PHONE_NUMBER
-	iftrue .AskedAlready
+	iftrue Route35IrwinAskAgainScript
 	writetext JugglerIrwinAfterBattleText
 	promptbutton
 	setevent EVENT_IRWIN_ASKED_FOR_PHONE_NUMBER
 	scall Route35AskNumber1M
-	sjump .AskForNumber
+	sjump Route35IrwinRequestNumberScript
 
-.AskedAlready:
+Route35IrwinAskAgainScript:
 	scall Route35AskNumber2M
-.AskForNumber:
+
+Route35IrwinRequestNumberScript:
 	askforphonenumber PHONE_JUGGLER_IRWIN
 	ifequal PHONE_CONTACTS_FULL, Route35PhoneFullM
 	ifequal PHONE_CONTACT_REFUSED, Route35NumberDeclinedM
@@ -55,27 +56,27 @@ TrainerJugglerIrwin:
 	scall Route35RegisteredNumberM
 	sjump Route35NumberAcceptedM
 
-.WantsBattle:
+Route35IrwinRematchScript:
 	scall Route35RematchM
 	winlosstext JugglerIrwin1BeatenText, 0
 	checkevent EVENT_CLEARED_RADIO_TOWER
-	iftrue .LoadFight2
+	iftrue Route35IrwinSecondRematchScript
 	checkflag ENGINE_FLYPOINT_CIANWOOD
-	iftrue .LoadFight1
+	iftrue Route35IrwinFirstRematchScript
 	loadtrainer JUGGLER, IRWIN1
 	startbattle
 	reloadmapafterbattle
 	clearevent EVENT_IRWIN_READY_FOR_REMATCH
 	end
 
-.LoadFight1:
+Route35IrwinFirstRematchScript:
 	loadtrainer JUGGLER, IRWIN2
 	startbattle
 	reloadmapafterbattle
 	clearevent EVENT_IRWIN_READY_FOR_REMATCH
 	end
 
-.LoadFight2:
+Route35IrwinSecondRematchScript:
 	loadtrainer JUGGLER, IRWIN3
 	startbattle
 	reloadmapafterbattle
@@ -111,9 +112,9 @@ Route35RematchM:
 	end
 
 TrainerCamperIvan:
-	trainer CAMPER, IVAN, EVENT_BEAT_CAMPER_IVAN, CamperIvanSeenText, CamperIvanBeatenText, 0, .Script
+	trainer CAMPER, IVAN, EVENT_BEAT_CAMPER_IVAN, CamperIvanSeenText, CamperIvanBeatenText, 0, TrainerCamperIvanScript
 
-.Script:
+TrainerCamperIvanScript:
 	endifjustbattled
 	opentext
 	writetext CamperIvanAfterBattleText
@@ -121,10 +122,10 @@ TrainerCamperIvan:
 	closetext
 	end
 
-TrainerCamperElliot:
-	trainer CAMPER, ELLIOT, EVENT_BEAT_CAMPER_ELLIOT, CamperElliotSeenText, CamperElliotBeatenText, 0, .Script
+TrainerTwinsJoandzoe1:
+	trainer COUPLE, JOANDZOE1, EVENT_BEAT_PICNICKER_BROOKE, CamperElliotSeenText, CamperElliotBeatenText, 0, TrainerTwinsJoandzoe1Script
 
-.Script:
+TrainerTwinsJoandzoe1Script:
 	endifjustbattled
 	opentext
 	writetext CamperElliotAfterBattleText
@@ -132,10 +133,10 @@ TrainerCamperElliot:
 	closetext
 	end
 
-TrainerPicnickerBrooke:
-	trainer PICNICKER, BROOKE, EVENT_BEAT_PICNICKER_BROOKE, PicnickerBrookeSeenText, PicnickerBrookeBeatenText, 0, .Script
+TrainerCoupleJoAndZoe1:
+	trainer COUPLE, JOANDZOE1, EVENT_BEAT_PICNICKER_BROOKE, PicnickerBrookeSeenText, PicnickerBrookeBeatenText, 0, TrainerCoupleJoAndZoe1Script
 
-.Script:
+TrainerCoupleJoAndZoe1Script:
 	endifjustbattled
 	opentext
 	writetext PicnickerBrookeAfterBattleText
@@ -144,9 +145,9 @@ TrainerPicnickerBrooke:
 	end
 
 TrainerPicnickerKim:
-	trainer PICNICKER, KIM, EVENT_BEAT_PICNICKER_KIM, PicnickerKimSeenText, PicnickerKimBeatenText, 0, .Script
+	trainer PICNICKER, KIM, EVENT_BEAT_PICNICKER_KIM, PicnickerKimSeenText, PicnickerKimBeatenText, 0, TrainerPicnickerKimScript
 
-.Script:
+TrainerPicnickerKimScript:
 	endifjustbattled
 	opentext
 	writetext PicnickerKimAfterBattleText
@@ -154,27 +155,28 @@ TrainerPicnickerKim:
 	closetext
 	end
 
-TrainerBugCatcherArnie:
-	trainer BUG_CATCHER, ARNIE1, EVENT_BEAT_BUG_CATCHER_ARNIE, BugCatcherArnieSeenText, BugCatcherArnieBeatenText, 0, .Script
+TrainerBugCatcherArnie1:
+	trainer BUG_CATCHER, ARNIE1, EVENT_BEAT_BUG_CATCHER_ARNIE, BugCatcherArnieSeenText, BugCatcherArnieBeatenText, 0, TrainerBugCatcherArnie1Script
 
-.Script:
+TrainerBugCatcherArnie1Script:
 	endifjustbattled
 	opentext
 	checkevent EVENT_ARNIE_READY_FOR_REMATCH
-	iftrue .WantsBattle
+	iftrue Route35ArnieRematchScript
 	checkcellnum PHONE_BUG_CATCHER_ARNIE
 	iftrue Route35NumberAcceptedM
 	checkevent EVENT_ARNIE_ASKED_FOR_PHONE_NUMBER
-	iftrue .AskedAlready
+	iftrue Route35ArnieAskAgainScript
 	writetext BugCatcherArnieAfterBattleText
 	promptbutton
 	setevent EVENT_ARNIE_ASKED_FOR_PHONE_NUMBER
 	scall Route35AskNumber1M
-	sjump .AskForNumber
+	sjump Route35ArnieRequestNumberScript
 
-.AskedAlready:
+Route35ArnieAskAgainScript:
 	scall Route35AskNumber2M
-.AskForNumber:
+
+Route35ArnieRequestNumberScript:
 	askforphonenumber PHONE_BUG_CATCHER_ARNIE
 	ifequal PHONE_CONTACTS_FULL, Route35PhoneFullM
 	ifequal PHONE_CONTACT_REFUSED, Route35NumberDeclinedM
@@ -182,27 +184,27 @@ TrainerBugCatcherArnie:
 	scall Route35RegisteredNumberM
 	sjump Route35NumberAcceptedM
 
-.WantsBattle:
+Route35ArnieRematchScript:
 	scall Route35RematchM
 	winlosstext BugCatcherArnieBeatenText, 0
 	checkflag ENGINE_FLYPOINT_BLACKTHORN
-	iftrue .LoadFight2
+	iftrue Route35ArnieSecondRematchScript
 	checkflag ENGINE_FLYPOINT_LAKE_OF_RAGE
-	iftrue .LoadFight1
+	iftrue Route35ArnieFirstRematchScript
 	loadtrainer BUG_CATCHER, ARNIE1
 	startbattle
 	reloadmapafterbattle
 	clearevent EVENT_ARNIE_READY_FOR_REMATCH
 	end
 
-.LoadFight1:
+Route35ArnieFirstRematchScript:
 	loadtrainer BUG_CATCHER, ARNIE2
 	startbattle
 	reloadmapafterbattle
 	clearevent EVENT_ARNIE_READY_FOR_REMATCH
 	end
 
-.LoadFight2:
+Route35ArnieSecondRematchScript:
 	loadtrainer BUG_CATCHER, ARNIE3
 	startbattle
 	reloadmapafterbattle
@@ -210,9 +212,9 @@ TrainerBugCatcherArnie:
 	end
 
 TrainerFirebreatherWalt:
-	trainer FIREBREATHER, WALT, EVENT_BEAT_FIREBREATHER_WALT, FirebreatherWaltSeenText, FirebreatherWaltBeatenText, 0, .Script
+	trainer CUE_BALL, WALT, EVENT_BEAT_FIREBREATHER_WALT, FirebreatherWaltSeenText, FirebreatherWaltBeatenText, 0, TrainerFirebreatherWaltScript
 
-.Script:
+TrainerFirebreatherWaltScript:
 	endifjustbattled
 	opentext
 	writetext FirebreatherWaltAfterBattleText
@@ -220,32 +222,33 @@ TrainerFirebreatherWalt:
 	closetext
 	end
 
-TrainerOfficerDirk:
+Route35FlanneryGreetingScript:
 	faceplayer
 	opentext
-	checktime NITE
-	iffalse .NotNight
-	checkevent EVENT_BEAT_OFFICER_DIRK
-	iftrue .AfterBattle
+	writetext OfficerDirkPrettyToughText
+	waitbutton
+	closetext
+	end
+
+	checkevent EVENT_BEAT_FLANNERY2
+	iftrue TrainerOfficerDirk_AfterBattle
 	playmusic MUSIC_OFFICER_ENCOUNTER
 	writetext OfficerDirkSeenText
 	waitbutton
 	closetext
 	winlosstext OfficerDirkBeatenText, 0
-	loadtrainer OFFICER, DIRK
+	loadtrainer FLANNERY, FLANNERY2
 	startbattle
 	reloadmapafterbattle
-	setevent EVENT_BEAT_OFFICER_DIRK
+	setevent EVENT_BEAT_FLANNERY2
 	closetext
 	end
 
-.AfterBattle:
+TrainerOfficerDirk_AfterBattle:
 	writetext OfficerDirkAfterBattleText
 	waitbutton
 	closetext
 	end
-
-.NotNight:
 	writetext OfficerDirkPrettyToughText
 	waitbutton
 	closetext
@@ -258,7 +261,7 @@ Route35TMRollout:
 	itemball TM_ROLLOUT
 
 Route35FruitTree:
-	fruittree FRUITTREE_ROUTE_35
+	fruittree 11
 
 CamperIvanSeenText:
 	text "I've been getting"
@@ -393,13 +396,13 @@ BugCatcherArnieAfterBattleText:
 	done
 
 FirebreatherWaltSeenText:
-	text "I'm practicing my"
-	line "fire breathing."
+	text "Did I say you "
+	line "could walk here? "
 	done
 
 FirebreatherWaltBeatenText:
-	text "Ow! I scorched the"
-	line "tip of my nose!"
+	text "Ok, you can go "
+	line "through here then."
 	done
 
 FirebreatherWaltAfterBattleText:
@@ -454,13 +457,13 @@ Route35_MapEvents:
 
 	def_object_events
 	object_event  3, 19, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 4, TrainerCamperIvan, -1
-	object_event  8, 20, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 3, TrainerCamperElliot, -1
-	object_event  7, 20, SPRITE_LASS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 3, TrainerPicnickerBrooke, -1
+	object_event 8, 20, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 1, TrainerTwinsJoandzoe1, -1
+	object_event 7, 20, SPRITE_LASS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 1, TrainerCoupleJoAndZoe1, -1
 	object_event 11, 24, SPRITE_LASS, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 3, TrainerPicnickerKim, -1
 	object_event 14, 28, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 0, TrainerBirdKeeperBryan, -1
 	object_event  2, 10, SPRITE_FISHER, SPRITEMOVEDATA_SPINCOUNTERCLOCKWISE, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 2, TrainerFirebreatherWalt, -1
-	object_event 16,  7, SPRITE_BUG_CATCHER, SPRITEMOVEDATA_STANDING_DOWN, 2, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 3, TrainerBugCatcherArnie, -1
-	object_event  5, 10, SPRITE_SUPER_NERD, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 2, TrainerJugglerIrwin, -1
-	object_event  5,  6, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, TrainerOfficerDirk, -1
+	object_event 16, 7, SPRITE_BUG_CATCHER, SPRITEMOVEDATA_STANDING_DOWN, 2, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 3, TrainerBugCatcherArnie1, -1
+	object_event 5, 10, SPRITE_SUPER_NERD, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 2, TrainerJugglerIrwin1, -1
+	object_event 5, 6, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, Route35FlanneryGreetingScript, -1
 	object_event  2, 25, SPRITE_FRUIT_TREE, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route35FruitTree, -1
 	object_event 13, 16, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Route35TMRollout, EVENT_ROUTE_35_TM_ROLLOUT

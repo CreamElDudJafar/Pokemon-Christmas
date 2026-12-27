@@ -1,8 +1,8 @@
 	object_const_def
-	const ECRUTEAKTINTOWERENTRANCE_SAGE1
+	const ECRUTEAKTINTOWERENTRANCE_SABRINA
 	const ECRUTEAKTINTOWERENTRANCE_SAGE2
-	const ECRUTEAKTINTOWERENTRANCE_SAGE3
 	const ECRUTEAKTINTOWERENTRANCE_GRAMPS
+	const ECRUTEAKTINTOWERENTRANCE_GROWLITHE
 
 EcruteakTinTowerEntrance_MapScripts:
 	def_scene_scripts
@@ -17,62 +17,53 @@ EcruteakTinTowerEntranceNoop1Scene:
 EcruteakTinTowerEntranceNoop2Scene:
 	end
 
-EcruteakTinTowerEntranceSageBlocksLeft:
 	checkevent EVENT_ECRUTEAK_TIN_TOWER_ENTRANCE_SAGE_RIGHT
 	iftrue EcruteakTinTowerEntranceAlreadyBlocked
 	applymovement ECRUTEAKTINTOWERENTRANCE_SAGE2, EcruteakTinTowerEntranceSageBlocksLeftMovement
-	moveobject ECRUTEAKTINTOWERENTRANCE_SAGE1, 4, 6
-	appear ECRUTEAKTINTOWERENTRANCE_SAGE1
+	moveobject ECRUTEAKTINTOWERENTRANCE_SABRINA, 4, 6
+	appear ECRUTEAKTINTOWERENTRANCE_SABRINA
 	pause 5
 	disappear ECRUTEAKTINTOWERENTRANCE_SAGE2
 	end
-
-EcruteakTinTowerEntranceSageBlocksRight:
 	checkevent EVENT_ECRUTEAK_TIN_TOWER_ENTRANCE_SAGE_LEFT
 	iftrue EcruteakTinTowerEntranceAlreadyBlocked
-	applymovement ECRUTEAKTINTOWERENTRANCE_SAGE1, EcruteakTinTowerEntranceSageBlocksRightMovement
+	applymovement ECRUTEAKTINTOWERENTRANCE_SABRINA, EcruteakTinTowerEntranceSageBlocksRightMovement
 	moveobject ECRUTEAKTINTOWERENTRANCE_SAGE2, 5, 6
 	appear ECRUTEAKTINTOWERENTRANCE_SAGE2
 	pause 5
-	disappear ECRUTEAKTINTOWERENTRANCE_SAGE1
+	disappear ECRUTEAKTINTOWERENTRANCE_SABRINA
 	end
 
 EcruteakTinTowerEntranceAlreadyBlocked:
 	end
-
-EcruteakTinTowerEntranceSageScript:
 	faceplayer
 	opentext
 	checkflag ENGINE_FOGBADGE
-	iftrue .BlockPassage_GotFogBadge
+	iftrue EcruteakTinTowerEntranceSageScript_BlockPassage_GotFogBadge
 	writetext EcruteakTinTowerEntranceSageText
 	waitbutton
 	closetext
 	end
 
-.BlockPassage_GotFogBadge:
+EcruteakTinTowerEntranceSageScript_BlockPassage_GotFogBadge:
 	writetext EcruteakTinTowerEntranceSageText_GotFogBadge
 	waitbutton
 	closetext
 	end
-
-EcruteakTinTowerEntranceWanderingSageScript:
 	faceplayer
 	opentext
 	checkevent EVENT_GOT_RAINBOW_WING
-	iftrue .GotRainbowWing
+	iftrue EcruteakTinTowerEntranceWanderingSageScript_GotRainbowWing
 	writetext EcruteakTinTowerEntranceWanderingSageText
 	waitbutton
 	closetext
 	end
 
-.GotRainbowWing:
+EcruteakTinTowerEntranceWanderingSageScript_GotRainbowWing:
 	writetext EcruteakTinTowerEntranceWanderingSageText_GotRainbowWing
 	waitbutton
 	closetext
 	end
-
-EcruteakTinTowerEntranceGrampsScript:
 	jumptextfaceplayer EcruteakTinTowerEntranceGrampsText
 
 EcruteakTinTowerEntranceSageBlocksLeftMovement:
@@ -145,20 +136,140 @@ EcruteakTinTowerEntrance_MapEvents:
 	db 0, 0 ; filler
 
 	def_warp_events
-	warp_event  4, 17, ECRUTEAK_CITY, 3
-	warp_event  5, 17, ECRUTEAK_CITY, 3
-	warp_event  5,  3, ECRUTEAK_TIN_TOWER_ENTRANCE, 4
-	warp_event 17, 15, ECRUTEAK_TIN_TOWER_ENTRANCE, 3
-	warp_event 17,  3, ECRUTEAK_TIN_TOWER_BACK_ENTRANCE, 3
+	warp_event 9, 17, TIN_TOWER_APPROACH, 3
+	warp_event 10, 17, TIN_TOWER_APPROACH, 3
 
 	def_coord_events
-	coord_event  4,  7, SCENE_ECRUTEAKTINTOWERENTRANCE_SAGE_BLOCKS, EcruteakTinTowerEntranceSageBlocksLeft
-	coord_event  5,  7, SCENE_ECRUTEAKTINTOWERENTRANCE_SAGE_BLOCKS, EcruteakTinTowerEntranceSageBlocksRight
 
 	def_bg_events
+	bg_event 9, 12, BGEVENT_READ, EcruteakTinTowerEntranceShowRespectScript
+	bg_event 10, 12, BGEVENT_READ, EcruteakTinTowerEntranceShowRespectScript
 
 	def_object_events
-	object_event  4,  6, SPRITE_SAGE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, EcruteakTinTowerEntranceSageScript, EVENT_ECRUTEAK_TIN_TOWER_ENTRANCE_SAGE_LEFT
-	object_event  5,  6, SPRITE_SAGE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, EcruteakTinTowerEntranceSageScript, EVENT_ECRUTEAK_TIN_TOWER_ENTRANCE_SAGE_RIGHT
-	object_event  6,  9, SPRITE_SAGE, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, EcruteakTinTowerEntranceWanderingSageScript, -1
-	object_event  3, 11, SPRITE_GRAMPS, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, EcruteakTinTowerEntranceGrampsScript, -1
+	object_event 11, 13, SPRITE_SABRINA, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, EcruteakTinTowerEntranceReiScript, -1
+	object_event 13, 11, SPRITE_SAGE, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, EcruteakTinTowerEntranceShrineTraditionScript, -1
+	object_event 6, 14, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_DOWN, 2, 2, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, EcruteakTinTowerEntranceShrineMaidenScript, -1
+	object_event 13, 8, SPRITE_GROWLITHE, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_OW_BROWN, OBJECTTYPE_SCRIPT, 0, ObjectEvent, -1
+
+EcruteakTinTowerEntranceReiScript:
+	faceplayer
+	opentext
+	checkflag ENGINE_KURT_MAKING_BALLS
+	iftrue EcruteakTinTowerEntranceReiExplainsBlessingScript
+	writetext EcruteakTinTowerEntranceReiWelcomeText
+	yesorno
+	iffalse EcruteakTinTowerEntranceReiDeclinedScript
+	writetext EcruteakTinTowerEntranceReiChoosePokemonText
+	waitbutton
+	special DaisysGrooming
+	iffalse EcruteakTinTowerEntranceReiCloseConversationScript
+	ifequal 1, EcruteakTinTowerEntranceReiNoPokemonScript
+	setflag ENGINE_KURT_MAKING_BALLS
+	writetext EcruteakTinTowerEntranceReiBlessingText
+	waitbutton
+	closetext
+	end
+
+EcruteakTinTowerEntranceReiExplainsBlessingScript:
+	writetext EcruteakTinTowerEntranceReiExplainsBlessingText
+	waitbutton
+	closetext
+	end
+
+EcruteakTinTowerEntranceReiDeclinedScript:
+	writetext EcruteakTinTowerEntranceReiDeclinedText
+	waitbutton
+	closetext
+	end
+
+EcruteakTinTowerEntranceReiCloseConversationScript:
+	closetext
+	end
+
+EcruteakTinTowerEntranceReiNoPokemonScript:
+	writetext EcruteakTinTowerEntranceReiNoPokemonText
+	waitbutton
+	closetext
+	end
+
+EcruteakTinTowerEntranceReiWelcomeText:
+	text "REI: Oh, hello."
+	line "Welcome to our"
+	cont "shrine."
+
+	para "Have you come to"
+	line "have me bless one"
+	cont "of your #MON?"
+	done
+
+EcruteakTinTowerEntranceReiChoosePokemonText:
+	text "REI: Okay, which"
+	line "#MON should I"
+	cont "bless?"
+	done
+
+EcruteakTinTowerEntranceReiNoPokemonText:
+	text "REI: I'm sorry,"
+	line "there isn't much I"
+	cont "can do for an EGG."
+	done
+
+EcruteakTinTowerEntranceReiBlessingText:
+	text "REI: May you be"
+	line "peaceful, and at"
+	cont "ease."
+
+	para "Please come to see"
+	line "us again!"
+	done
+
+EcruteakTinTowerEntranceReiExplainsBlessingText:
+	text "REI: We perform a"
+	line "blessing ceremony"
+	cont "every day."
+
+	para "You should come by"
+	line "regularly to bless"
+	cont "your #MON."
+	done
+
+EcruteakTinTowerEntranceReiDeclinedText:
+	text "REI: If you change"
+	line "your mind, please"
+	cont "come back."
+	done
+
+EcruteakTinTowerEntranceShrineMaidenScript:
+	jumptextfaceplayer EcruteakTinTowerEntranceShrineMaidenText
+
+EcruteakTinTowerEntranceShrineMaidenText:
+	text "The shrine maiden"
+	line "here is my grand-"
+	cont "daughter."
+	done
+
+EcruteakTinTowerEntranceShrineTraditionScript:
+	jumptextfaceplayer EcruteakTinTowerEntranceShrineTraditionText
+
+EcruteakTinTowerEntranceShrineTraditionText:
+	text "Most of us here at"
+	line "the shrine train"
+
+	para "ZIGZAGOONs to help"
+	line "us battle ghosts."
+
+	para "REI is unique, she"
+	line "specializes in"
+
+	para "fire and psychic"
+	line "types."
+	done
+
+EcruteakTinTowerEntranceShowRespectScript:
+	jumptext EcruteakTinTowerEntranceShowRespectText
+
+EcruteakTinTowerEntranceShowRespectText:
+	text "Please show honor"
+	line "and respect while"
+	cont "visiting."
+	done

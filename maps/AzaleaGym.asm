@@ -1,12 +1,3 @@
-	object_const_def
-	const AZALEAGYM_BUGSY
-	const AZALEAGYM_BUG_CATCHER1
-	const AZALEAGYM_BUG_CATCHER2
-	const AZALEAGYM_BUG_CATCHER3
-	const AZALEAGYM_TWIN1
-	const AZALEAGYM_TWIN2
-	const AZALEAGYM_GYM_GUIDE
-
 AzaleaGym_MapScripts:
 	def_scene_scripts
 
@@ -16,7 +7,7 @@ AzaleaGymBugsyScript:
 	faceplayer
 	opentext
 	checkevent EVENT_BEAT_BUGSY
-	iftrue .FightDone
+	iftrue AzaleaGymBugsyScript_FightDone
 	writetext BugsyText_INeverLose
 	waitbutton
 	closetext
@@ -32,9 +23,10 @@ AzaleaGymBugsyScript:
 	setflag ENGINE_HIVEBADGE
 	readvar VAR_BADGES
 	scall AzaleaGymActivateRockets
-.FightDone:
+
+AzaleaGymBugsyScript_FightDone:
 	checkevent EVENT_GOT_TM49_FURY_CUTTER
-	iftrue .GotFuryCutter
+	iftrue AzaleaGymBugsyScript_GotFuryCutter
 	setevent EVENT_BEAT_TWINS_AMY_AND_MAY
 	setevent EVENT_BEAT_BUG_CATCHER_BENNY
 	setevent EVENT_BEAT_BUG_CATCHER_AL
@@ -42,35 +34,36 @@ AzaleaGymBugsyScript:
 	writetext BugsyText_HiveBadgeSpeech
 	promptbutton
 	verbosegiveitem TM_FURY_CUTTER
-	iffalse .NoRoomForFuryCutter
+	iffalse AzaleaGymBugsyScript_NoRoomForFuryCutter
 	setevent EVENT_GOT_TM49_FURY_CUTTER
 	writetext BugsyText_FuryCutterSpeech
 	waitbutton
 	closetext
 	end
 
-.GotFuryCutter:
+AzaleaGymBugsyScript_GotFuryCutter:
 	writetext BugsyText_BugMonsAreDeep
 	waitbutton
-.NoRoomForFuryCutter:
+
+AzaleaGymBugsyScript_NoRoomForFuryCutter:
 	closetext
 	end
 
 AzaleaGymActivateRockets:
-	ifequal 7, .RadioTowerRockets
-	ifequal 6, .GoldenrodRockets
+	ifequal 7, AzaleaGymActivateRockets_RadioTowerRockets
+	ifequal 6, AzaleaGymActivateRockets_GoldenrodRockets
 	end
 
-.GoldenrodRockets:
+AzaleaGymActivateRockets_GoldenrodRockets:
 	jumpstd GoldenrodRocketsScript
 
-.RadioTowerRockets:
+AzaleaGymActivateRockets_RadioTowerRockets:
 	jumpstd RadioTowerRocketsScript
 
 TrainerTwinsAmyandmay1:
-	trainer TWINS, AMYANDMAY1, EVENT_BEAT_TWINS_AMY_AND_MAY, TwinsAmyandmay1SeenText, TwinsAmyandmay1BeatenText, 0, .AfterScript
+	trainer COUPLE, AMYANDMAY1, EVENT_BEAT_TWINS_AMY_AND_MAY, TwinsAmyandmay1SeenText, TwinsAmyandmay1BeatenText, 0, TrainerTwinsAmyandmay1_AfterScript
 
-.AfterScript:
+TrainerTwinsAmyandmay1_AfterScript:
 	endifjustbattled
 	opentext
 	writetext TwinsAmyandmay1AfterBattleText
@@ -79,9 +72,9 @@ TrainerTwinsAmyandmay1:
 	end
 
 TrainerTwinsAmyandmay2:
-	trainer TWINS, AMYANDMAY2, EVENT_BEAT_TWINS_AMY_AND_MAY, TwinsAmyandmay2SeenText, TwinsAmyandmay2BeatenText, 0, .AfterScript
+	trainer COUPLE, AMYANDMAY2, EVENT_BEAT_TWINS_AMY_AND_MAY, TwinsAmyandmay2SeenText, TwinsAmyandmay2BeatenText, 0, TrainerTwinsAmyandmay2_AfterScript
 
-.AfterScript:
+TrainerTwinsAmyandmay2_AfterScript:
 	endifjustbattled
 	opentext
 	writetext TwinsAmyandmay2AfterBattleText
@@ -90,9 +83,9 @@ TrainerTwinsAmyandmay2:
 	end
 
 TrainerBugCatcherBenny:
-	trainer BUG_CATCHER, BENNY, EVENT_BEAT_BUG_CATCHER_BENNY, BugCatcherBennySeenText, BugCatcherBennyBeatenText, 0, .AfterScript
+	trainer BUG_CATCHER, BENNY, EVENT_BEAT_BUG_CATCHER_BENNY, BugCatcherBennySeenText, BugCatcherBennyBeatenText, 0, TrainerBugCatcherBenny_AfterScript
 
-.AfterScript:
+TrainerBugCatcherBenny_AfterScript:
 	endifjustbattled
 	opentext
 	writetext BugCatcherBennyAfterBattleText
@@ -101,9 +94,9 @@ TrainerBugCatcherBenny:
 	end
 
 TrainerBugCatcherAl:
-	trainer BUG_CATCHER, AL, EVENT_BEAT_BUG_CATCHER_AL, BugCatcherAlSeenText, BugCatcherAlBeatenText, 0, .AfterScript
+	trainer BUG_CATCHER, AL, EVENT_BEAT_BUG_CATCHER_AL, BugCatcherAlSeenText, BugCatcherAlBeatenText, 0, TrainerBugCatcherAl_AfterScript
 
-.AfterScript:
+TrainerBugCatcherAl_AfterScript:
 	endifjustbattled
 	opentext
 	writetext BugCatcherAlAfterBattleText
@@ -112,9 +105,9 @@ TrainerBugCatcherAl:
 	end
 
 TrainerBugCatcherJosh:
-	trainer BUG_CATCHER, JOSH, EVENT_BEAT_BUG_CATCHER_JOSH, BugCatcherJoshSeenText, BugCatcherJoshBeatenText, 0, .AfterScript
+	trainer BUG_CATCHER, JOSH, EVENT_BEAT_BUG_CATCHER_JOSH, BugCatcherJoshSeenText, BugCatcherJoshBeatenText, 0, TrainerBugCatcherJosh_AfterScript
 
-.AfterScript:
+TrainerBugCatcherJosh_AfterScript:
 	endifjustbattled
 	opentext
 	writetext BugCatcherJoshAfterBattleText
@@ -125,14 +118,14 @@ TrainerBugCatcherJosh:
 AzaleaGymGuideScript:
 	faceplayer
 	checkevent EVENT_BEAT_BUGSY
-	iftrue .AzaleaGymGuideWinScript
+	iftrue AzaleaGymGuideScript_AzaleaGymGuideWinScript
 	opentext
 	writetext AzaleaGymGuideText
 	waitbutton
 	closetext
 	end
 
-.AzaleaGymGuideWinScript:
+AzaleaGymGuideScript_AzaleaGymGuideWinScript:
 	opentext
 	writetext AzaleaGymGuideWinText
 	waitbutton
@@ -141,9 +134,10 @@ AzaleaGymGuideScript:
 
 AzaleaGymStatue:
 	checkflag ENGINE_HIVEBADGE
-	iftrue .Beaten
+	iftrue AzaleaGymStatue_Beaten
 	jumpstd GymStatue1Script
-.Beaten:
+
+AzaleaGymStatue_Beaten:
 	gettrainername STRING_BUFFER_4, BUGSY, BUGSY1
 	jumpstd GymStatue2Script
 
@@ -188,14 +182,11 @@ BugsyText_HiveBadgeSpeech:
 	cont "BADGE?"
 
 	para "If you have it,"
-	line "#MON up to L30"
-	cont "will obey you."
-
-	para "#MON that know"
-	line "CUT will be able"
+	line "#MON that know"
+	cont "CUT will be able"
 
 	para "to use it outside"
-	line "of battle too."
+	line "of battle."
 
 	para "Here, I also want"
 	line "you to have this."
@@ -272,7 +263,7 @@ BugCatcherAlAfterBattleText:
 
 BugCatcherJoshSeenText:
 	text "You saved all the"
-	line "SLOWPOKE? Whew,"
+	line "DELIBIRD? Whew,"
 	cont "you're mighty!"
 
 	para "But my grown-up"
@@ -291,34 +282,34 @@ BugCatcherJoshAfterBattleText:
 	done
 
 TwinsAmyandmay1SeenText:
-	text "AMY: Hi! Are you"
+	text "KIO: Yo! Are you"
 	line "challenging the"
 	cont "LEADER? No way!"
 	done
 
 TwinsAmyandmay1BeatenText:
-	text "AMY & MAY: Oh,"
-	line "double goodness!"
+	text "KIO & ERIS: Done "
+	line "like dinner! "
 	done
 
 TwinsAmyandmay1AfterBattleText:
-	text "AMY: You're"
+	text "KIO: You're"
 	line "really strong!"
 	done
 
 TwinsAmyandmay2SeenText:
-	text "MAY: You want to"
-	line "see the LEADER?"
-	cont "We come first!"
+	text "ERIS: You want to"
+	line "battle BUGSY?"
+	cont "We come first! "
 	done
 
 TwinsAmyandmay2BeatenText:
-	text "AMY & MAY: Oh,"
-	line "double goodness!"
+	text "KIO & ERIS: Done "
+	line "like dinner! "
 	done
 
 TwinsAmyandmay2AfterBattleText:
-	text "MAY: Our bug #-"
+	text "ERIS: Our bug #"
 	line "MON lost! Oh, what"
 	cont "a shame."
 	done
@@ -371,10 +362,10 @@ AzaleaGym_MapEvents:
 	bg_event  6, 13, BGEVENT_READ, AzaleaGymStatue
 
 	def_object_events
-	object_event  5,  7, SPRITE_BUGSY, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, AzaleaGymBugsyScript, -1
+	object_event 5, 8, SPRITE_BUGSY, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, AzaleaGymBugsyScript, -1
 	object_event  5,  3, SPRITE_BUG_CATCHER, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 2, TrainerBugCatcherBenny, -1
 	object_event  8,  8, SPRITE_BUG_CATCHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 3, TrainerBugCatcherAl, -1
 	object_event  0,  2, SPRITE_BUG_CATCHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 3, TrainerBugCatcherJosh, -1
-	object_event  4, 10, SPRITE_TWIN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 1, TrainerTwinsAmyandmay1, -1
-	object_event  5, 10, SPRITE_TWIN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 1, TrainerTwinsAmyandmay2, -1
+	object_event 4, 10, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 1, TrainerTwinsAmyandmay1, -1
+	object_event 5, 10, SPRITE_LASS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 1, TrainerTwinsAmyandmay2, -1
 	object_event  7, 13, SPRITE_GYM_GUIDE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, AzaleaGymGuideScript, -1

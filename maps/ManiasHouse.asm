@@ -6,78 +6,58 @@ ManiasHouse_MapScripts:
 
 	def_callbacks
 
-ManiaScript:
+ManiasHouseManiaTakeCareScript:
 	faceplayer
 	opentext
-	checkevent EVENT_MANIA_TOOK_SHUCKIE_OR_LET_YOU_KEEP_HIM
-	iftrue .default_postevent
-	checkevent EVENT_GOT_SHUCKIE
-	iftrue .alreadyhaveshuckie
-	writetext ManiaText_AskLookAfterShuckle
-	yesorno
-	iffalse .refusetotakeshuckie
-	special GiveShuckle
-	iffalse .partyfull
-	writetext ManiaText_TakeCareOfShuckle
-	promptbutton
-	waitsfx
-	writetext ManiaText_GotShuckle
-	playsound SFX_KEY_ITEM
-	waitsfx
-	closetext
-	setevent EVENT_GOT_SHUCKIE
-	end
-
-.alreadyhaveshuckie
-	checkflag ENGINE_GOT_SHUCKIE_TODAY
-	iffalse .returnshuckie
-	writetext ManiaText_TakeCareOfShuckle
+	trade NPC_TRADE_SOUPY_LEAFEON
 	waitbutton
 	closetext
 	end
 
-.partyfull
+	checkflag ENGINE_GOT_SHUCKIE_TODAY
+	iffalse ManiaScript_returnshuckie
+	writetext ManiaText_TakeCareOfShuckle
+	waitbutton
+	closetext
+	end
 	writetext ManiaText_PartyFull
 	waitbutton
 	closetext
 	end
-
-.refusetotakeshuckie
 	writetext ManiaText_IfHeComesBack
 	waitbutton
 	closetext
 	end
 
-.returnshuckie
+ManiaScript_returnshuckie:
 	writetext ManiaText_CanIHaveMyMonBack
 	yesorno
-	iffalse .refused
+	iffalse ManiaScript_refused
 	special ReturnShuckie
-	ifequal SHUCKIE_WRONG_MON, .wrong
-	ifequal SHUCKIE_REFUSED, .refused
-	ifequal SHUCKIE_HAPPY, .superhappy
-	ifequal SHUCKIE_FAINTED, .default_postevent
-	; SHUCKIE_RETURNED
+	ifequal SHUCKIE_WRONG_MON, ManiaScript_wrong
+	ifequal SHUCKIE_REFUSED, ManiaScript_refused
+	ifequal SHUCKIE_HAPPY, ManiaScript_superhappy
+	ifequal SHUCKIE_FAINTED, ManiaScript_default_postevent
 	writetext ManiaText_ThankYou
 	waitbutton
 	closetext
 	setevent EVENT_MANIA_TOOK_SHUCKIE_OR_LET_YOU_KEEP_HIM
 	end
 
-.wrong
+ManiaScript_wrong:
 	writetext ManiaText_ShuckleNotThere
 	waitbutton
 	closetext
 	end
 
-.superhappy
+ManiaScript_superhappy:
 	writetext ManiaText_ShuckleLikesYou
 	waitbutton
 	closetext
 	setevent EVENT_MANIA_TOOK_SHUCKIE_OR_LET_YOU_KEEP_HIM
 	end
 
-.refused
+ManiaScript_refused:
 	writetext ManiaText_SameAsBeingRobbed
 	waitbutton
 	closetext
@@ -89,7 +69,7 @@ ManiaScript:
 	closetext
 	end
 
-.default_postevent
+ManiaScript_default_postevent:
 	writetext ManiaText_HappinessSpeech
 	waitbutton
 	closetext
@@ -99,27 +79,26 @@ ManiasHouseUnusedBookshelf: ; unreferenced
 	jumpstd PictureBookshelfScript
 
 ManiaText_AskLookAfterShuckle:
-	text "I, I'm in shock!"
+	text "Hey, do you think"
+	line "you could do me a"
+	cont "favor? "
 
-	para "A guy about your"
-	line "age with piercing"
+	para "I've been raising"
+	line "#MON, but with"
 
-	para "eyes and long hair"
-	line "came in."
+	para "all this work I "
+	line "don't have a lot "
 
-	para "He scared me into"
-	line "giving him my"
-	cont "prized #MON!"
+	para "of time for them "
+	line "right now. "
 
-	para "I still have one"
-	line "left, but what if"
-	cont "he comes back?"
+	para "Think you could "
+	line "possibly take this"
+	cont "SHUCKLE off me for"
+	cont "a while?  "
 
-	para "You look strong."
-	line "Could you look"
-
-	para "after my #MON"
-	line "for a while?"
+	para "It would be a huge"
+	line "help.  "
 	done
 
 ManiaText_TakeCareOfShuckle:
@@ -140,16 +119,17 @@ ManiaText_PartyFull:
 	done
 
 ManiaText_IfHeComesBack:
-	text "Oh, no… What'll"
-	line "I do if he comes"
-	cont "back?"
+	text "Aww man. "
+
+	para "You sure you don't"
+	line "want to? "
 	done
 
 ManiaText_CanIHaveMyMonBack:
 	text "Hi! How's my #-"
 	line "MON?"
 
-	para "I think I'm safe"
+	para "I think I'm good"
 	line "now, so may I have"
 	cont "it back?"
 	done
@@ -209,4 +189,4 @@ ManiasHouse_MapEvents:
 	def_bg_events
 
 	def_object_events
-	object_event  2,  4, SPRITE_ROCKER, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ManiaScript, -1
+	object_event 2, 4, SPRITE_ROCKER, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ManiasHouseManiaTakeCareScript, -1

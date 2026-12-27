@@ -138,10 +138,9 @@ Now you're ready to [build **pokegold**](#build-pokegold).
 
 ## Build pokegold
 
-To download the **pokegold** source files:
+Open the extracted repository in your terminal:
 
 ```bash
-git clone https://github.com/pret/pokegold
 cd pokegold
 ```
 
@@ -151,10 +150,10 @@ To build **pokegold.gbc**:
 make gold
 ```
 
-To build **pokesilver.gbc**:
+To build **pokegold_debug.gbc**:
 
 ```bash
-make silver
+make gold_debug
 ```
 
 To build both ROMs:
@@ -172,5 +171,5 @@ make RGBDS=rgbds-1.0.4/ gold
 ```
 
 ```bash
-make RGBDS=rgbds-1.0.4/ silver
+make RGBDS=rgbds-1.0.4/ gold_debug
 ```

@@ -13,26 +13,28 @@ BlackthornGym1F_MapScripts:
 
 BlackthornGym1FBouldersCallback:
 	checkevent EVENT_BOULDER_IN_BLACKTHORN_GYM_1
-	iffalse .skip1
-	changeblock 8, 2, $3b ; fallen boulder 2
-.skip1
+	iffalse BlackthornGym1FBouldersCallback_skip1
+	changeblock 8, 2, 59
+
+BlackthornGym1FBouldersCallback_skip1:
 	checkevent EVENT_BOULDER_IN_BLACKTHORN_GYM_2
-	iffalse .skip2
-	changeblock 2, 4, $3a ; fallen boulder 1
-.skip2
+	iffalse BlackthornGym1FBouldersCallback_skip2
+	changeblock 2, 4, 58
+
+BlackthornGym1FBouldersCallback_skip2:
 	checkevent EVENT_BOULDER_IN_BLACKTHORN_GYM_3
-	iffalse .skip3
-	changeblock 8, 6, $3b ; fallen boulder 2
-.skip3
+	iffalse BlackthornGym1FBouldersCallback_skip3
+	changeblock 8, 6, 59
+
+BlackthornGym1FBouldersCallback_skip3:
 	endcallback
 
-BlackthornGymClairScript:
 	faceplayer
 	opentext
 	checkflag ENGINE_RISINGBADGE
-	iftrue .AlreadyGotBadge
+	iftrue BlackthornGymClairScript_AlreadyGotBadge
 	checkevent EVENT_BEAT_CLAIR
-	iftrue .FightDone
+	iftrue BlackthornGymClairScript_FightDone
 	writetext ClairIntroText
 	waitbutton
 	closetext
@@ -55,45 +57,45 @@ BlackthornGymClairScript:
 	clearevent EVENT_BLACKTHORN_CITY_GRAMPS_NOT_BLOCKING_DRAGONS_DEN
 	end
 
-.FightDone:
+BlackthornGymClairScript_FightDone:
 	checkitem DRAGON_FANG
-	iftrue .HasDragonFang
+	iftrue BlackthornGymClairScript_HasDragonFang
 	writetext ClairText_WhatsTheMatter
 	waitbutton
 	closetext
 	end
 
-.HasDragonFang:
+BlackthornGymClairScript_HasDragonFang:
 	writetext BlackthornGymClairText_Cheat
 	waitbutton
 	closetext
 	end
 
-.AlreadyGotBadge:
+BlackthornGymClairScript_AlreadyGotBadge:
 	checkevent EVENT_GOT_TM24_DRAGONBREATH
-	iftrue .GotTM24
+	iftrue BlackthornGym1FClairAfterBadgeScript
 	writetext BlackthornGymClairText_YouKeptMeWaiting
 	promptbutton
 	verbosegiveitem TM_DRAGONBREATH
-	iffalse .BagFull
+	iffalse BlackthornGymClairScript_BagFull
 	setevent EVENT_GOT_TM24_DRAGONBREATH
 	writetext BlackthornGymClairText_DescribeTM24
 	waitbutton
 	closetext
 	end
 
-.GotTM24:
+BlackthornGym1FClairAfterBadgeScript:
 	writetext BlackthornGymClairText_League
 	waitbutton
 
-.BagFull:
+BlackthornGymClairScript_BagFull:
 	closetext
 	end
 
 TrainerCooltrainermPaul:
-	trainer COOLTRAINERM, PAUL, EVENT_BEAT_COOLTRAINERM_PAUL, CooltrainermPaulSeenText, CooltrainermPaulBeatenText, 0, .Script
+	trainer COOLTRAINERM, PAUL, EVENT_BEAT_COOLTRAINERM_PAUL, CooltrainermPaulSeenText, CooltrainermPaulBeatenText, 0, TrainerCooltrainermPaulScript
 
-.Script:
+TrainerCooltrainermPaulScript:
 	endifjustbattled
 	opentext
 	writetext CooltrainermPaulAfterBattleText
@@ -102,9 +104,9 @@ TrainerCooltrainermPaul:
 	end
 
 TrainerCooltrainermMike:
-	trainer COOLTRAINERM, MIKE, EVENT_BEAT_COOLTRAINERM_MIKE, CooltrainermMikeSeenText, CooltrainermMikeBeatenText, 0, .Script
+	trainer COOLTRAINERM, MIKE, EVENT_BEAT_COOLTRAINERM_MIKE, CooltrainermMikeSeenText, CooltrainermMikeBeatenText, 0, TrainerCooltrainermMikeScript
 
-.Script:
+TrainerCooltrainermMikeScript:
 	endifjustbattled
 	opentext
 	writetext CooltrainermMikeAfterBattleText
@@ -113,9 +115,9 @@ TrainerCooltrainermMike:
 	end
 
 TrainerCooltrainerfLola:
-	trainer COOLTRAINERF, LOLA, EVENT_BEAT_COOLTRAINERF_LOLA, CooltrainerfLolaSeenText, CooltrainerfLolaBeatenText, 0, .Script
+	trainer COOLTRAINERF, LOLA, EVENT_BEAT_COOLTRAINERF_LOLA, CooltrainerfLolaSeenText, CooltrainerfLolaBeatenText, 0, TrainerCooltrainerfLolaScript
 
-.Script:
+TrainerCooltrainerfLolaScript:
 	endifjustbattled
 	opentext
 	writetext CooltrainerfLolaAfterBattleText
@@ -127,13 +129,13 @@ BlackthornGymGuideScript:
 	faceplayer
 	opentext
 	checkevent EVENT_BEAT_CLAIR
-	iftrue .BlackthornGymGuideWinScript
+	iftrue BlackthornGymGuideScript_BlackthornGymGuideWinScript
 	writetext BlackthornGymGuideText
 	waitbutton
 	closetext
 	end
 
-.BlackthornGymGuideWinScript:
+BlackthornGymGuideScript_BlackthornGymGuideWinScript:
 	writetext BlackthornGymGuideWinText
 	waitbutton
 	closetext
@@ -141,9 +143,10 @@ BlackthornGymGuideScript:
 
 BlackthornGymStatue:
 	checkflag ENGINE_RISINGBADGE
-	iftrue .Beaten
+	iftrue BlackthornGymStatue_Beaten
 	jumpstd GymStatue1Script
-.Beaten:
+
+BlackthornGymStatue_Beaten:
 	gettrainername STRING_BUFFER_4, CLAIR, CLAIR1
 	jumpstd GymStatue2Script
 
@@ -231,15 +234,13 @@ ClairText_WhatsTheMatter:
 	done
 
 BlackthornGymClairText_Cheat:
-	text "CLAIR: You did"
-	line "not get that at"
-	cont "DRAGON'S DEN."
+	text "CLAIR: I don't"
+	line "know how you did"
+	cont "it, but you won."
 
-	para "Trying to cheat"
-	line "like that…"
-
-	para "I'm disappointed"
-	line "in you."
+	para "Well, rules are"
+	line "rules. Here is the"
+	cont "RISINGBADGE."
 	done
 
 BlackthornGymClairText_YouKeptMeWaiting:
@@ -314,11 +315,11 @@ CooltrainermPaulBeatenText:
 	done
 
 CooltrainermPaulAfterBattleText:
-	text "You've met LANCE,"
-	line "the dragon master?"
+	text "I've heard that"
+	line "LANCE, the dragon"
 
-	para "That just can't be"
-	line "true."
+	para "master, once"
+	line "trained here."
 	done
 
 CooltrainermMikeSeenText:
@@ -420,8 +421,39 @@ BlackthornGym1F_MapEvents:
 	bg_event  6, 15, BGEVENT_READ, BlackthornGymStatue
 
 	def_object_events
-	object_event  5,  3, SPRITE_CLAIR, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, BlackthornGymClairScript, -1
+	object_event 5, 3, SPRITE_CLAIR, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, BlackthornGym1FClairChallengeScript, -1
 	object_event  6,  6, SPRITE_COOLTRAINER_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerCooltrainermMike, -1
 	object_event  1, 14, SPRITE_COOLTRAINER_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerCooltrainermPaul, -1
 	object_event  9,  2, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 1, TrainerCooltrainerfLola, -1
 	object_event  7, 15, SPRITE_GYM_GUIDE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, BlackthornGymGuideScript, -1
+
+BlackthornGym1FClairChallengeScript:
+	faceplayer
+	opentext
+	checkflag ENGINE_RISINGBADGE
+	iftrue BlackthornGym1FClairAfterBadgeScript
+	writetext ClairIntroText
+	waitbutton
+	closetext
+	winlosstext ClairWinText, 0
+	loadtrainer CLAIR, CLAIR1
+	startbattle
+	reloadmapafterbattle
+	setevent EVENT_BEAT_CLAIR
+	setevent EVENT_BEAT_COOLTRAINERM_PAUL
+	setevent EVENT_BEAT_COOLTRAINERM_CODY
+	setevent EVENT_BEAT_COOLTRAINERM_MIKE
+	setevent EVENT_BEAT_COOLTRAINERF_FRAN
+	setevent EVENT_BEAT_COOLTRAINERF_LOLA
+	opentext
+	writetext BlackthornGymClairText_Cheat
+	playsound SFX_GET_BADGE
+	waitsfx
+	setflag ENGINE_RISINGBADGE
+	writetext BlackthornGymClairText_YouKeptMeWaiting
+	promptbutton
+	verbosegiveitem TM_DRAGONBREATH
+	writetext BlackthornGymClairText_DescribeTM24
+	waitbutton
+	closetext
+	end

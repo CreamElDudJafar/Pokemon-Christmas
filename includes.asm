@@ -68,8 +68,5 @@ INCLUDE "constants/type_constants.asm"
 IF DEF(_GOLD_VC)
 INCLUDE "vc/pokegold.constants.asm"
 ENDC
-IF DEF(_SILVER_VC)
-INCLUDE "vc/pokesilver.constants.asm"
-ENDC
 
 INCLUDE "macros/legacy.asm"

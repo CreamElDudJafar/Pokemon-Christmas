@@ -21,26 +21,24 @@ AzaleaMartBugCatcherScript:
 	jumptextfaceplayer AzaleaMartBugCatcherText
 
 AzaleaMartCooltrainerMText:
-	text "There's no GREAT"
-	line "BALL here. #"
+	text "KURT sells his"
+	line "custom BALL types"
+	cont "in winter. "
 
-	para "BALLS will have"
-	line "to do."
-
-	para "I wish KURT would"
-	line "make me some of"
-	cont "his custom BALLS."
+	para "Since APRICORNS "
+	line "are seasonal, I'm"
+	cont "glad he keeps a"
+	cont "supply! "
 	done
 
 AzaleaMartBugCatcherText:
-	text "A GREAT BALL is"
-	line "better for catch-"
-	cont "ing #MON than a"
-	cont "# BALL."
+	text "I thought this"
+	line "town was known for"
+	cont "SLOWPOKE. "
 
-	para "But KURT's might"
-	line "be better some-"
-	cont "times."
+	para "Why is everyone on"
+	line "about DELIBIRD all"
+	cont "of a sudden? "
 	done
 
 AzaleaMart_MapEvents:

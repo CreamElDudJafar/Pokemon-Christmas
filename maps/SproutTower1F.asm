@@ -1,11 +1,3 @@
-	object_const_def
-	const SPROUTTOWER1F_SAGE1
-	const SPROUTTOWER1F_SAGE2
-	const SPROUTTOWER1F_GRANNY
-	const SPROUTTOWER1F_TEACHER
-	const SPROUTTOWER1F_SAGE3
-	const SPROUTTOWER1F_POKE_BALL
-
 SproutTower1F_MapScripts:
 	def_scene_scripts
 
@@ -23,6 +15,9 @@ SproutTower1FGrannyScript:
 SproutTower1FTeacherScript:
 	jumptextfaceplayer SproutTower1FTeacherText
 
+SageChowSeenScript:
+	jumptextfaceplayer SageChowSeenText
+
 TrainerSageChow:
 	trainer SAGE, CHOW, EVENT_BEAT_SAGE_CHOW, SageChowSeenText, SageChowBeatenText, 0, .Script
 
@@ -34,19 +29,20 @@ TrainerSageChow:
 	closetext
 	end
 
-SproutTower1FParlyzHeal:
-	itemball PARLYZ_HEAL
+SproutTower1FAwakening:
+	itemball AWAKENING
 
 SproutTower1FStatue:
 	jumptext SproutTower1FStatueText
 
 SageChowSeenText:
-	text "We stand guard in"
-	line "this tower."
+	text "We have dedicated"
+	line "our lives to "
 
-	para "Here, we express"
-	line "our gratitude to"
-	cont "honor all #MON."
+	para "studying the way "
+	line "of the BELLSPROUT."
+
+	para "It's fine. "
 	done
 
 SageChowBeatenText:
@@ -63,9 +59,10 @@ SageChowAfterBattleText:
 	done
 
 SproutTower1FSage1Text:
-	text "Only if you reach"
-	line "the top will you"
-	cont "obtain an HM."
+	text "Only skilled"
+	line "trainers may"
+	cont "challenge the "
+	cont "ELDER. "
 	done
 
 SproutTower1FSage2Text:
@@ -86,11 +83,12 @@ SproutTower1FGrannyText:
 	done
 
 SproutTower1FTeacherText:
-	text "See the pillar"
-	line "shaking?"
+	text "I'm waiting here"
+	line "to warm up before"
 
-	para "People are train-"
-	line "ing upstairs."
+	para "I go back outside!"
+	done
+	text "."
 	done
 
 SproutTower1FStatueText:
@@ -117,9 +115,9 @@ SproutTower1F_MapEvents:
 	bg_event 12, 15, BGEVENT_READ, SproutTower1FStatue
 
 	def_object_events
-	object_event  7,  4, SPRITE_SAGE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, SproutTower1FSage1Script, -1
+	object_event 6, 4, SPRITE_SAGE, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, SproutTower1FSage1Script, EVENT_GOT_TM31_MUD_SLAP
 	object_event  6,  7, SPRITE_SAGE, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, SproutTower1FSage2Script, -1
 	object_event 11, 12, SPRITE_GRANNY, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, SproutTower1FGrannyScript, -1
-	object_event  9,  9, SPRITE_TEACHER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, SproutTower1FTeacherScript, -1
-	object_event  2,  1, SPRITE_SAGE, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 1, TrainerSageChow, -1
-	object_event 16,  7, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, SproutTower1FParlyzHeal, EVENT_SPROUT_TOWER_1F_PARLYZ_HEAL
+	object_event 9, 9, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_OW_PINK, OBJECTTYPE_SCRIPT, 0, SproutTower1FTeacherScript, -1
+	object_event 12, 3, SPRITE_SAGE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, SageChowSeenScript, -1
+	object_event 3, 7, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, SproutTower1FAwakening, EVENT_SPROUT_TOWER_1F_PARLYZ_HEAL

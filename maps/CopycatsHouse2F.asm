@@ -1,7 +1,7 @@
 	object_const_def
-	const COPYCATSHOUSE2F_COPYCAT
+	const COPYCATSHOUSE2F_LASS
 	const COPYCATSHOUSE2F_DODRIO
-	const COPYCATSHOUSE2F_FAIRYDOLL ; lost item
+	const COPYCATSHOUSE2F_FAIRYDOLL
 	const COPYCATSHOUSE2F_MONSTERDOLL
 	const COPYCATSHOUSE2F_BIRDDOLL
 
@@ -10,25 +10,26 @@ CopycatsHouse2F_MapScripts:
 
 	def_callbacks
 
-Copycat:
-	faceplayer
+CopycatsHouse2FCopycatMaleScript:
+	jumptextfaceplayer CopycatText_Male_2
+
 	checkevent EVENT_GOT_PASS_FROM_COPYCAT
-	iftrue .GotPass
+	iftrue Copycat_GotPass
 	checkevent EVENT_RETURNED_LOST_ITEM_TO_COPYCAT
-	iftrue .TryGivePassAgain
-	checkitem LOST_ITEM
-	iftrue .ReturnLostItem
-	applymovement COPYCATSHOUSE2F_COPYCAT, CopycatSpinAroundMovementData
+	iftrue Copycat_TryGivePassAgain
+	checkitem PAL_PAD
+	iftrue Copycat_ReturnLostItem
+	applymovement COPYCATSHOUSE2F_LASS, CopycatSpinAroundMovementData
 	faceplayer
 	variablesprite SPRITE_COPYCAT, SPRITE_CHRIS
 	special LoadUsedSpritesGFX
 	checkevent EVENT_RETURNED_MACHINE_PART
-	iftrue .TalkAboutLostItem
+	iftrue Copycat_TalkAboutLostItem
 	opentext
 	writetext CopycatText_Male_1
 	waitbutton
 	closetext
-	applymovement COPYCATSHOUSE2F_COPYCAT, CopycatSpinAroundMovementData
+	applymovement COPYCATSHOUSE2F_LASS, CopycatSpinAroundMovementData
 	faceplayer
 	variablesprite SPRITE_COPYCAT, SPRITE_LASS
 	special LoadUsedSpritesGFX
@@ -38,12 +39,12 @@ Copycat:
 	closetext
 	end
 
-.TalkAboutLostItem:
+Copycat_TalkAboutLostItem:
 	opentext
 	writetext CopycatText_Male_2
 	waitbutton
 	closetext
-	applymovement COPYCATSHOUSE2F_COPYCAT, CopycatSpinAroundMovementData
+	applymovement COPYCATSHOUSE2F_LASS, CopycatSpinAroundMovementData
 	faceplayer
 	variablesprite SPRITE_COPYCAT, SPRITE_LASS
 	special LoadUsedSpritesGFX
@@ -54,30 +55,31 @@ Copycat:
 	setevent EVENT_MET_COPYCAT_FOUND_OUT_ABOUT_LOST_ITEM
 	end
 
-.ReturnLostItem:
+Copycat_ReturnLostItem:
 	opentext
 	writetext CopycatText_GiveDoll
 	promptbutton
-	takeitem LOST_ITEM
+	takeitem PAL_PAD
 	setevent EVENT_RETURNED_LOST_ITEM_TO_COPYCAT
 	clearevent EVENT_COPYCATS_HOUSE_2F_DOLL
-	sjump .GivePass
+	sjump Copycat_GivePass
 
-.TryGivePassAgain:
+Copycat_TryGivePassAgain:
 	opentext
-.GivePass:
+
+Copycat_GivePass:
 	writetext CopycatText_GivePass
 	promptbutton
 	verbosegiveitem PASS
-	iffalse .Cancel
+	iffalse Copycat_Cancel
 	setevent EVENT_GOT_PASS_FROM_COPYCAT
 	writetext CopycatText_ExplainPass
 	waitbutton
 	closetext
 	end
 
-.GotPass:
-	applymovement COPYCATSHOUSE2F_COPYCAT, CopycatSpinAroundMovementData
+Copycat_GotPass:
+	applymovement COPYCATSHOUSE2F_LASS, CopycatSpinAroundMovementData
 	faceplayer
 	variablesprite SPRITE_COPYCAT, SPRITE_CHRIS
 	special LoadUsedSpritesGFX
@@ -85,14 +87,15 @@ Copycat:
 	writetext CopycatText_Male_3
 	waitbutton
 	closetext
-	applymovement COPYCATSHOUSE2F_COPYCAT, CopycatSpinAroundMovementData
+	applymovement COPYCATSHOUSE2F_LASS, CopycatSpinAroundMovementData
 	faceplayer
 	variablesprite SPRITE_COPYCAT, SPRITE_LASS
 	special LoadUsedSpritesGFX
 	opentext
 	writetext CopycatText_ItsAScream
 	waitbutton
-.Cancel:
+
+Copycat_Cancel:
 	closetext
 	end
 
@@ -144,22 +147,20 @@ CopycatText_QuickMimicking:
 	done
 
 CopycatText_Male_2:
-	text "<PLAYER>: Hi!"
-	line "I heard that you"
+	text "COPYCAT: Hi there!"
+	line "You aren't from"
 
-	para "lost your favorite"
-	line "# DOLL."
+	para "around here, are"
+	line "you?"
 
-	para "<PLAYER>: If I find"
-	line "it, you'll give me"
-	cont "a rail PASS?"
+	para "Oh, you're from"
+	line "JOHTO!?"
 
-	para "<PLAYER>: I'll go"
-	line "find it for you."
+	para "That's so cool!"
 
-	para "You think you lost"
-	line "it when you went"
-	cont "to VERMILION CITY?"
+	para "You must have come"
+	line "here on the MAGNET"
+	cont "TRAIN."
 	done
 
 CopycatText_Worried:
@@ -254,8 +255,8 @@ CopycatsHouse2F_MapEvents:
 	bg_event  1,  1, BGEVENT_READ, CopycatsHouse2FBookshelf
 
 	def_object_events
-	object_event  4,  3, SPRITE_COPYCAT, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, Copycat, -1
+	object_event 4, 3, SPRITE_LASS, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CopycatsHouse2FCopycatMaleScript, -1
 	object_event  6,  4, SPRITE_MOLTRES, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, CopycatsDodrio, -1
-	object_event  6,  1, SPRITE_FAIRY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CopycatsHouse2FDoll, EVENT_COPYCATS_HOUSE_2F_DOLL
+	object_event 6, 1, SPRITE_FAIRY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CopycatsHouse2FDoll, -1
 	object_event  2,  1, SPRITE_MONSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, CopycatsHouse2FDoll, -1
 	object_event  7,  1, SPRITE_BIRD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, CopycatsHouse2FDoll, -1

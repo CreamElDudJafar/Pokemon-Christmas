@@ -5,26 +5,35 @@ INCLUDE "engine/gfx/load_push_oam.asm"
 INCLUDE "engine/overworld/map_objects.asm"
 INCLUDE "engine/menus/main_menu.asm"
 INCLUDE "engine/menus/intro_menu.asm"
+
+SECTION "Init Map", ROMX
+
 INCLUDE "engine/overworld/init_map.asm"
 INCLUDE "engine/pokemon/learn.asm"
 INCLUDE "engine/pokemon/correct_nick_errors.asm"
 INCLUDE "engine/math/math.asm"
-INCLUDE "data/items/attributes.asm"
+
+SECTION "NPC Movement", ROMX
+
 INCLUDE "engine/overworld/npc_movement.asm"
 INCLUDE "engine/events/happiness_egg.asm"
 INCLUDE "engine/events/shuckle.asm"
 INCLUDE "engine/events/haircut.asm"
 
+SECTION "Color Layouts", ROMX
 
-SECTION "bank2", ROMX
-
-INCLUDE "engine/tilesets/map_palettes.asm"
-INCLUDE "gfx/tileset_palette_maps.asm"
-INCLUDE "engine/overworld/player_object.asm"
-INCLUDE "engine/math/sine.asm"
 INCLUDE "engine/predef.asm"
 INCLUDE "engine/gfx/color.asm"
 
+SECTION "Overworld Attributes", ROMX
+
+UnusedOverworldTilePalettes:
+INCLUDE "engine/tilesets/map_palettes.asm"
+
+SECTION "Player Object", ROMX
+
+INCLUDE "engine/overworld/player_object.asm"
+INCLUDE "engine/math/sine.asm"
 
 SECTION "bank3", ROMX
 
@@ -47,6 +56,19 @@ INCLUDE "engine/items/item_effects.asm"
 INCLUDE "engine/battle_anims/pokeball_wobble.asm"
 INCLUDE "engine/pokemon/knows_move.asm"
 
+
+SECTION "Mart Inventories", ROMX
+
+INCLUDE "data/items/marts.asm"
+
+SECTION "Save Menu", ROMX
+
+INCLUDE "engine/menus/save.asm"
+INCLUDE "data/maps/spawn_points.asm"
+
+SECTION "Overworld Sprite Functions", ROMX
+
+INCLUDE "engine/overworld/overworld.asm"
 
 SECTION "bank4", ROMX
 
@@ -72,23 +94,29 @@ INCLUDE "engine/events/bug_contest/judging.asm"
 INCLUDE "engine/events/pokerus/apply_pokerus_tick.asm"
 INCLUDE "engine/events/bug_contest/contest_2.asm"
 
-
 SECTION "bank5", ROMX
 
 INCLUDE "engine/rtc/rtc.asm"
-INCLUDE "engine/overworld/overworld.asm"
+
+SECTION "Tile Events", ROMX
+
 INCLUDE "engine/overworld/tile_events.asm"
 INCLUDE "engine/menus/empty_sram.asm"
-INCLUDE "engine/menus/save.asm"
-INCLUDE "data/maps/spawn_points.asm"
+
+SECTION "Load Map Part", ROMX
+
 INCLUDE "engine/overworld/load_map_part.asm"
 INCLUDE "engine/overworld/spawn_points.asm"
 INCLUDE "engine/overworld/map_setup.asm"
-INCLUDE "data/tilesets.asm"
+
+SECTION "Pokecenter PC", ROMX
+
 INCLUDE "engine/events/pokecenter_pc.asm"
 INCLUDE "engine/items/mart.asm"
 INCLUDE "engine/events/money.asm"
-INCLUDE "data/items/marts.asm"
+
+SECTION "Mom", ROMX
+
 INCLUDE "engine/events/mom.asm"
 INCLUDE "engine/events/daycare.asm"
 INCLUDE "engine/events/print_unown.asm"
@@ -96,21 +124,33 @@ INCLUDE "engine/events/print_photo.asm"
 INCLUDE "engine/link/mystery_gift_gfx.asm"
 INCLUDE "engine/pokemon/breeding.asm"
 
-
 SECTION "Roofs", ROMX
 
 INCLUDE "engine/tilesets/mapgroup_roofs.asm"
-
 
 SECTION "Clock Reset", ROMX
 
 INCLUDE "engine/rtc/restart_clock.asm"
 
+SECTION "Menu Items", ROMX
+
+INCLUDE "engine/menus/menu_2.asm"
+INCLUDE "engine/pokemon/mon_submenu.asm"
+
+SECTION "Trainer Card Menu", ROMX
+
+INCLUDE "engine/menus/trainer_card.asm"
+
+SECTION "Room Decorations", ROMX
+
+INCLUDE "engine/overworld/decorations.asm"
+INCLUDE "engine/battle/read_trainer_dvs.asm"
 
 SECTION "Catch Tutorial", ROMX
 
 INCLUDE "engine/events/catch_tutorial.asm"
 
+INCLUDE "data/pokemon/egg_moves.asm"
 
 SECTION "bank9", ROMX
 
@@ -121,25 +161,27 @@ INCLUDE "engine/events/pokepic.asm"
 INCLUDE "engine/overworld/map_objects_2.asm"
 INCLUDE "engine/menus/scrolling_menu.asm"
 INCLUDE "engine/items/switch_items.asm"
-INCLUDE "engine/menus/menu_2.asm"
-INCLUDE "engine/pokemon/mon_submenu.asm"
+
+SECTION "Menu", ROMX
+
 INCLUDE "engine/battle/menu.asm"
 INCLUDE "engine/items/buy_sell_toss.asm"
-INCLUDE "engine/menus/trainer_card.asm"
+
+SECTION "Prof Oaks PC", ROMX
+
 INCLUDE "engine/events/prof_oaks_pc.asm"
-INCLUDE "engine/overworld/decorations.asm"
-INCLUDE "engine/battle/read_trainer_dvs.asm"
+
+SECTION "Return to Battle After Ball", ROMX
+
 INCLUDE "engine/battle/returntobattle_useball.asm"
 INCLUDE "engine/battle/consume_held_item.asm"
 INCLUDE "data/moves/effects.asm"
-
 
 SECTION "bankA", ROMX
 
 INCLUDE "engine/link/link.asm"
 INCLUDE "engine/link/mystery_gift.asm"
 INCLUDE "engine/overworld/wildmons.asm"
-
 
 SECTION "bankB", ROMX
 
@@ -152,12 +194,6 @@ INCLUDE "engine/items/tmhm.asm"
 INCLUDE "engine/pokemon/print_move_description.asm"
 INCLUDE "engine/events/pokerus/pokerus.asm"
 
-
-SECTION "Effect Commands", ROMX
-
-INCLUDE "engine/battle/effect_commands.asm"
-
-
 SECTION "Enemy Trainers", ROMX
 
 INCLUDE "engine/battle/ai/items.asm"
@@ -165,19 +201,11 @@ INCLUDE "engine/battle/ai/scoring.asm"
 INCLUDE "engine/battle/read_trainer_attributes.asm"
 INCLUDE "engine/battle/read_trainer_party.asm"
 
-
-SECTION "Battle Core", ROMX
-
-INCLUDE "engine/battle/core.asm"
-INCLUDE "data/battle/effect_command_pointers.asm"
-
-
 SECTION "bank10", ROMX
 
 INCLUDE "engine/pokedex/pokedex.asm"
 INCLUDE "data/moves/moves.asm"
 INCLUDE "engine/pokemon/evolve.asm"
-
 
 SECTION "bank11", ROMX
 
@@ -188,11 +216,22 @@ INCLUDE "engine/battle/start_battle.asm"
 INCLUDE "engine/gfx/place_graphic.asm"
 INCLUDE "engine/pokemon/mail.asm"
 
+UseRocketBattleMusic:
+	cp SCIENTIST
+	ret z
+	cp GRUNTM
+	ret z
+	cp EXECUTIVEM
+	ret z
+	cp EXECUTIVEF
+	ret z
+	cp GIOVANNI
+	ret z
+	cp GRUNTF
+	ret
 
-SECTION "bank14", ROMX
+SECTION "Poison Step", ROMX
 
-INCLUDE "engine/pokemon/party_menu.asm"
-INCLUDE "engine/events/fishing_gfx.asm"
 INCLUDE "engine/events/poisonstep.asm"
 INCLUDE "engine/events/sweet_scent.asm"
 INCLUDE "engine/events/squirtbottle.asm"
@@ -208,9 +247,6 @@ INCLUDE "engine/pokemon/experience.asm"
 INCLUDE "engine/pokemon/switchpartymons.asm"
 INCLUDE "engine/gfx/load_pics.asm"
 INCLUDE "engine/pokemon/move_mon_wo_mail.asm"
-INCLUDE "data/pokemon/base_stats.asm"
-INCLUDE "data/pokemon/unused_pic_banks.asm"
-
 
 SECTION "bank21", ROMX
 
@@ -219,6 +255,16 @@ INCLUDE "engine/printer/printer.asm"
 INCLUDE "gfx/battle_anims.asm"
 INCLUDE "engine/events/halloffame.asm"
 
+INCLUDE "engine/movie/credits.asm"
+
+SECTION "Slot Machine", ROMX
+
+INCLUDE "engine/games/slot_machine.asm"
+
+SECTION "Pokegear Menu", ROMX
+
+INCLUDE "engine/pokegear/pokegear.asm"
+INCLUDE "engine/overworld/landmarks.asm"
 
 SECTION "bank23", ROMX
 
@@ -234,31 +280,65 @@ INCLUDE "engine/sprite_anims/core.asm"
 INCLUDE "engine/gfx/mon_icons.asm"
 INCLUDE "engine/movie/init_hof_credits.asm"
 
+SetBattleTransitionPalette:
+	inc b
+	inc c
+	jr .check
+
+.loop:
+	ld a, [hl]
+	or PAL_BG_TEXT
+	ld [hli], a
+
+.check:
+	dec c
+	jr nz, .loop
+	dec b
+	jr nz, .loop
+	ret
+
+LoadBattleTransitionTiles:
+	push hl
+	push de
+	push bc
+	call Request2bpp
+	pop bc
+	pop de
+	pop hl
+	ldh a, [rVBK]
+	push af
+	ld a, 1
+	ldh [rVBK], a
+	call Request2bpp
+	pop af
+	ldh [rVBK], a
+	ret
 
 SECTION "bank24", ROMX
 
 INCLUDE "engine/phone/phone.asm"
 INCLUDE "engine/rtc/timeset.asm"
-INCLUDE "engine/pokegear/pokegear.asm"
-INCLUDE "engine/overworld/landmarks.asm"
+
+SECTION "Fish", ROMX
+
 INCLUDE "engine/events/fish.asm"
-INCLUDE "engine/games/slot_machine.asm"
 
-
-SECTION "bank2E", ROMX
+SECTION "Check for Hidden Items", ROMX
 
 INCLUDE "engine/events/checkforhiddenitems.asm"
 INCLUDE "engine/events/treemons.asm"
 INCLUDE "engine/pokegear/radio.asm"
 INCLUDE "engine/pokemon/mail_2.asm"
 
+SECTION "Pickup", ROMX
 
-SECTION "bank31", ROMX
+INCLUDE "engine/pokemon/pickup.asm"
+
+SECTION "Check Pokerus", ROMX
 
 INCLUDE "engine/events/pokerus/check_pokerus.asm"
 INCLUDE "engine/events/lucky_number.asm"
 INCLUDE "engine/pokemon/caught_nickname.asm"
-
 
 SECTION "bank32", ROMX
 
@@ -266,15 +346,13 @@ INCLUDE "engine/battle_anims/bg_effects.asm"
 INCLUDE "data/moves/animations.asm"
 INCLUDE "engine/events/poisonstep_pals.asm"
 
-
-SECTION "Move Animations", ROMX
+SECTION "bank33", ROMX
 
 INCLUDE "engine/events/bug_contest/display_stats.asm"
 INCLUDE "engine/battle_anims/anim_commands.asm"
 INCLUDE "engine/battle_anims/core.asm"
 INCLUDE "engine/battle_anims/functions.asm"
 INCLUDE "engine/battle_anims/helpers.asm"
-
 
 SECTION "bank38", ROMX
 
@@ -285,19 +363,11 @@ INCLUDE "engine/games/unown_puzzle.asm"
 INCLUDE "engine/games/memory_game.asm"
 INCLUDE "engine/pokemon/bills_pc.asm"
 
-
 SECTION "bank39", ROMX
 
 INCLUDE "engine/menus/options_menu.asm"
 INCLUDE "engine/movie/splash.asm"
 INCLUDE "engine/movie/intro.asm"
-
-
-SECTION "bank3E", ROMX
-
-INCLUDE "engine/gfx/load_font.asm"
-INCLUDE "data/collision/collision_permissions.asm"
-
 
 SECTION "bank3E_2", ROMX
 
@@ -311,7 +381,6 @@ INCLUDE "engine/events/magikarp.asm"
 INCLUDE "engine/battle/hidden_power.asm"
 INCLUDE "engine/battle/misc.asm"
 
-
 SECTION "bank3F", ROMX
 
 INCLUDE "engine/tilesets/tileset_anims.asm"
@@ -320,13 +389,96 @@ INCLUDE "engine/events/mom_phone.asm"
 INCLUDE "engine/link/mystery_gift_3.asm"
 INCLUDE "engine/debug/color_picker.asm"
 
+SECTION "Effect Commands", ROMX
+
+INCLUDE "engine/battle/effect_commands.asm"
+
+SECTION "Battle Core", ROMX
+
+INCLUDE "engine/battle/core.asm"
+INCLUDE "data/battle/effect_command_pointers.asm"
+INCLUDE "engine/events/move_tutor.asm"
+INCLUDE "engine/events/tutor_script.asm"
+INCLUDE "engine/overworld/load_tileset.asm"
+INCLUDE "engine/overworld/events.asm"
+
+SECTION "Overworld Tile Palettes", ROMX
+
+OverworldTilePalettes:
+INCLUDE "engine/tilesets/map_palettes.asm"
+INCLUDE "engine/player_graphics.asm"
+
+SECTION "Names", ROMX
+
+INCLUDE "data/items/names.asm"
+INCLUDE "data/trainers/class_names.asm"
+INCLUDE "data/pokemon/names.asm"
+INCLUDE "data/moves/names.asm"
+
+SECTION "Move Descriptions", ROMX
+
+INCLUDE "data/moves/descriptions.asm"
+
+SECTION "Item Descriptions", ROMX
+
+INCLUDE "data/items/descriptions.asm"
+
+SECTION "Item Attributes", ROMX
+
+INCLUDE "data/items/attributes.asm"
+
+SECTION "Move Categories", ROMX
+
+INCLUDE "data/moves/categories.asm"
+
+SECTION "Overworld Sprites", ROMX
+
+INCLUDE "data/sprites/sprites.asm"
+
+SECTION "Tilesets", ROMX
+
+INCLUDE "data/tilesets.asm"
+
+INCLUDE "data/pokemon/evos_attacks.asm"
+
+SECTION "Base Data", ROMX
+
+INCLUDE "data/pokemon/base_stats.asm"
+INCLUDE "data/pokemon/dex_entries_gold.asm"
+
+SECTION "Pokemon Palettes", ROMX
+
+INCLUDE "data/pokemon/palettes.asm"
+
+SECTION "Trainer Palettes", ROMX
+
+INCLUDE "data/trainers/palettes.asm"
+SECTION "Party Menu", ROMX
+
+INCLUDE "engine/pokemon/party_menu.asm"
+
+
+INCLUDE "gfx/pics_gold.asm"
+INCLUDE "gfx/tilesets.asm"
+INCLUDE "gfx/misc.asm"
+INCLUDE "gfx/sprites.asm"
+INCLUDE "gfx/player.asm"
+INCLUDE "gfx/tileset_palette_maps.asm"
+INCLUDE "data/maps/blocks.asm"
+
+SECTION "Maps", ROMX
+
+INCLUDE "data/maps/scenes.asm"
+
+INCLUDE "data/maps/maps.asm"
+INCLUDE "data/maps/attributes.asm"
 
 SECTION "Standard Scripts", ROMX
 
 INCLUDE "engine/events/std_scripts.asm"
 INCLUDE "data/text/battle.asm"
 
-
+INCLUDE "data/text/common.asm"
 SECTION "Phone Scripts", ROMX
 
 INCLUDE "engine/phone/scripts/unused.asm"
@@ -342,52 +494,49 @@ INCLUDE "data/phone/text/elm.asm"
 INCLUDE "data/phone/text/trainers.asm"
 INCLUDE "data/phone/text/bike_shop.asm"
 
+SECTION "Rock Climb", ROMX
 
-SECTION "Names", ROMX
+INCLUDE "engine/events/rock_climb.asm"
 
-INCLUDE "data/items/names.asm"
-INCLUDE "data/trainers/class_names.asm"
-INCLUDE "data/pokemon/names.asm"
-INCLUDE "data/moves/names.asm"
+SECTION "Link Closed Text", ROMX
 
+INCLUDE "data/text/link_closed.asm"
 
-SECTION "Move Descriptions", ROMX
+IF DEF(_DEBUG)
+INCLUDE "engine/debug/debug_room.asm"
+ENDC
+INCLUDE "data/maps/scripts.asm"
 
-INCLUDE "data/moves/descriptions.asm"
+SECTION "bank3E", ROMX
 
+INCLUDE "engine/gfx/load_font.asm"
+INCLUDE "data/collision/collision_permissions.asm"
 
-SECTION "Item Descriptions", ROMX
+Shrink1Pic::
+INCBIN "gfx/new_game/shrink1.2bpp.lz"
+Shrink2Pic::
+INCBIN "gfx/new_game/shrink2.2bpp.lz"
 
-INCLUDE "data/items/descriptions.asm"
-
+INCLUDE "audio.asm"
 
 SECTION "bank70", ROMX
 
 INCLUDE "engine/printer/print_party.asm"
-IF DEF(_DEBUG)
-INCLUDE "engine/debug/debug_room.asm"
-ENDC
-
 
 SECTION "bank70_2", ROMX
+
+	db -1, 0
 
 INCLUDE "engine/rtc/print_hours_mins.asm"
 INCLUDE "engine/pokedex/pokedex_3.asm"
 INCLUDE "engine/events/catch_tutorial_input.asm"
 INCLUDE "engine/pokegear/townmap_convertlinebreakcharacters.asm"
 
-
 SECTION "Credits Strings", ROMX
 
 INCLUDE "data/credits_strings.asm"
 
 
-SECTION "Stadium 2 Checksums", ROMX[$7DF8], BANK[$7F]
-
-; The end of the ROM is taken up by checksums of the content, apparently used
-; by Pokémon Stadium 2 due to the checksums' "N64PS3" header. (In Japan,
-; Pokémon Stadium Gold and Silver was the third Stadium release for N64.)
-; This SECTION reserves space for those checksums.
-; If it is removed, also remove the "tools/stadium" command in the Makefile.
+SECTION "Stadium 2 Checksums", ROMX
 
 	ds $208

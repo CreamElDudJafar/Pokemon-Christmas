@@ -1,5 +1,5 @@
 	object_const_def
-	const VIOLETCITY_EARL
+	const VIOLETCITY_ROCK
 	const VIOLETCITY_LASS
 	const VIOLETCITY_SUPER_NERD
 	const VIOLETCITY_GRAMPS
@@ -18,40 +18,39 @@ VioletCityFlypointCallback:
 	setflag ENGINE_FLYPOINT_VIOLET
 	endcallback
 
-VioletCityEarlScript:
-	applymovement VIOLETCITY_EARL, VioletCitySpinningEarl_MovementData
+	applymovement VIOLETCITY_ROCK, VioletCitySpinningEarl_MovementData
 	faceplayer
 	opentext
 	writetext Text_EarlAsksIfYouBeatFalkner
 	yesorno
-	iffalse .FollowEarl
-	sjump .PointlessJump
+	iffalse VioletCityEarlScript_FollowEarl
+	sjump VioletCityEarlScript_PointlessJump
 
-.PointlessJump:
+VioletCityEarlScript_PointlessJump:
 	writetext Text_VeryNiceIndeed
 	waitbutton
 	closetext
 	end
 
-.FollowEarl:
+VioletCityEarlScript_FollowEarl:
 	writetext Text_FollowEarl
 	waitbutton
 	closetext
 	playmusic MUSIC_SHOW_ME_AROUND
-	follow VIOLETCITY_EARL, PLAYER
-	applymovement VIOLETCITY_EARL, VioletCityFollowEarl_MovementData
+	follow VIOLETCITY_ROCK, PLAYER
+	applymovement VIOLETCITY_ROCK, VioletCityFollowEarl_MovementData
 	turnobject PLAYER, UP
-	applymovement VIOLETCITY_EARL, VioletCitySpinningEarl_MovementData
+	applymovement VIOLETCITY_ROCK, VioletCitySpinningEarl_MovementData
 	stopfollow
 	special RestartMapMusic
 	opentext
 	writetext Text_HereTeacherIAm
 	waitbutton
 	closetext
-	applymovement VIOLETCITY_EARL, VioletCitySpinningEarl_MovementData
-	applymovement VIOLETCITY_EARL, VioletCityFinishFollowEarl_MovementData
+	applymovement VIOLETCITY_ROCK, VioletCitySpinningEarl_MovementData
+	applymovement VIOLETCITY_ROCK, VioletCityFinishFollowEarl_MovementData
 	playsound SFX_ENTER_DOOR
-	disappear VIOLETCITY_EARL
+	disappear VIOLETCITY_ROCK
 	clearevent EVENT_EARLS_ACADEMY_EARL
 	waitsfx
 	end
@@ -93,7 +92,7 @@ VioletCityRareCandy:
 	itemball RARE_CANDY
 
 VioletCityFruitTree:
-	fruittree FRUITTREE_VIOLET_CITY
+	fruittree 9
 
 VioletCityHiddenHyperPotion:
 	hiddenitem HYPER_POTION, EVENT_VIOLET_CITY_HIDDEN_HYPER_POTION
@@ -203,49 +202,52 @@ Text_HereTeacherIAm:
 	done
 
 VioletCityLassText:
-	text "Ghosts are rumored"
-	line "to appear in"
-	cont "SPROUT TOWER."
+	text "I don't care what"
+	line "anyone else says,"
 
-	para "They said normal-"
-	line "type #MON moves"
+	para "I think that"
+	line "ZIGZAGOONs are"
+	cont "cute."
 
-	para "had no effect on"
-	line "ghosts."
+	para "But I can't say"
+	line "the same for"
+	cont "BIDOOF…"
 	done
 
 VioletCitySuperNerdText:
-	text "Hey, you're a"
-	line "#MON trainer?"
+	text "I love fishing!"
 
-	para "If you beat the"
-	line "GYM LEADER here,"
+	para "Some guy in the"
+	line "#MON CENTER"
+	cont "gave me a ROD. "
 
-	para "you'll be ready"
-	line "for prime time!"
+	para "I bet he'll give"
+	line "you one, too. "
 	done
 
 VioletCityGrampsText:
-	text "FALKNER, from the"
-	line "VIOLET #MON"
+	text "The SAGEs in the"
+	line "SPROUT TOWER got"
 
-	para "GYM, is a fine"
-	line "trainer!"
+	para "tired of being"
+	line "disturbed by"
+	cont "trainers."
 
-	para "He inherited his"
-	line "father's gym and"
-
-	para "has done a great"
-	line "job with it."
+	para "Now they only let"
+	line "serious trainers"
+	cont "upstairs."
 	done
 
 VioletCityYoungsterText:
-	text "I saw a wiggly"
-	line "tree up ahead!"
+	text "Hey! I just love"
+	line "<MOM>!"
 
-	para "If you touch it,"
-	line "it squirms and"
-	cont "dances! Cool!"
+	para "I just can't get"
+	line "enough!"
+
+	para "But that's ok,"
+	line "everyone loves"
+	cont "<MOM>!"
 	done
 
 VioletCitySignText:
@@ -272,20 +274,20 @@ SproutTowerSignText:
 	done
 
 EarlsPokemonAcademySignText:
-	text "EARL'S #MON"
-	line "ACADEMY"
+	text "CLOSED FOR"
+	line "HOLIDAYS"
 	done
 
 VioletCity_MapEvents:
 	db 0, 0 ; filler
 
 	def_warp_events
-	warp_event  9, 17, VIOLET_MART, 2
-	warp_event 18, 17, VIOLET_GYM, 1
-	warp_event 30, 17, EARLS_POKEMON_ACADEMY, 1
-	warp_event  3, 15, VIOLET_NICKNAME_SPEECH_HOUSE, 1
+	warp_event 11, 17, VIOLET_MART, 2
+	warp_event 18, 18, VIOLET_GYM, 1
+	warp_event 37, 4, BATTLE_TOWER_1F, 1
+	warp_event 3, 16, VIOLET_NICKNAME_SPEECH_HOUSE, 1
 	warp_event 31, 25, VIOLET_POKECENTER_1F, 1
-	warp_event 21, 29, VIOLET_KYLES_HOUSE, 1
+	warp_event 21, 28, VIOLET_KYLES_HOUSE, 1
 	warp_event 23,  5, SPROUT_TOWER_1F, 1
 	warp_event 39, 24, ROUTE_31_VIOLET_GATE, 1
 	warp_event 39, 25, ROUTE_31_VIOLET_GATE, 2
@@ -294,19 +296,42 @@ VioletCity_MapEvents:
 
 	def_bg_events
 	bg_event 24, 20, BGEVENT_READ, VioletCitySign
-	bg_event 15, 17, BGEVENT_READ, VioletGymSign
+	bg_event 16, 18, BGEVENT_READ, VioletGymSign
 	bg_event 24,  8, BGEVENT_READ, SproutTowerSign
 	bg_event 27, 17, BGEVENT_READ, EarlsPokemonAcademySign
 	bg_event 32, 25, BGEVENT_READ, VioletCityPokecenterSign
-	bg_event 10, 17, BGEVENT_READ, VioletCityMartSign
-	bg_event 37, 14, BGEVENT_ITEM, VioletCityHiddenHyperPotion
+	bg_event 12, 17, BGEVENT_READ, VioletCityMartSign
+	bg_event 36, 14, BGEVENT_ITEM, VioletCityHiddenHyperPotion
 
 	def_object_events
-	object_event 13, 16, SPRITE_FISHER, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, VioletCityEarlScript, EVENT_VIOLET_CITY_EARL
+	object_event 36, 21, SPRITE_ROCK, SPRITEMOVEDATA_SMASHABLE_ROCK, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CianwoodCityRock, -1
 	object_event 28, 28, SPRITE_LASS, SPRITEMOVEDATA_WANDER, 2, 2, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, VioletCityLassScript, -1
-	object_event 24, 14, SPRITE_SUPER_NERD, SPRITEMOVEDATA_WANDER, 1, 2, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, VioletCitySuperNerdScript, -1
+	object_event 27, 11, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, VioletCitySuperNerdScript, -1
 	object_event 17, 20, SPRITE_GRAMPS, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, VioletCityGrampsScript, -1
-	object_event  5, 18, SPRITE_YOUNGSTER, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, VioletCityYoungsterScript, -1
+	object_event 31, 19, SPRITE_YOUNGSTER, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, VioletCityYoungsterScript, -1
 	object_event 14, 29, SPRITE_FRUIT_TREE, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, VioletCityFruitTree, -1
-	object_event  4,  1, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, VioletCityPPUp, EVENT_VIOLET_CITY_PP_UP
-	object_event 35,  5, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, VioletCityRareCandy, EVENT_VIOLET_CITY_RARE_CANDY
+	object_event 8, 2, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, VioletCityPPUp, EVENT_VIOLET_CITY_PP_UP
+	object_event 35, 6, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, VioletCityRareCandy, EVENT_VIOLET_CITY_RARE_CANDY
+
+CianwoodCityRock:
+	jumpstd SmashRockScript
+
+CianwoodCityHiddenRevive:
+	hiddenitem REVIVE, EVENT_CIANWOOD_CITY_HIDDEN_REVIVE
+
+CianwoodCityHiddenMaxEther:
+	hiddenitem MAX_ETHER, EVENT_CIANWOOD_CITY_HIDDEN_MAX_ETHER
+
+ChucksWifeEasierToFlyText:
+	text "You crossed the"
+	line "sea to get here?"
+
+	para "That must have"
+	line "been hard."
+
+	para "It would be much"
+	line "easier if your"
+
+	para "#MON knew how"
+	line "to FLY…"
+	done

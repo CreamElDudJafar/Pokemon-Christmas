@@ -1,14 +1,3 @@
-DEF CELADONGAMECORNERPRIZEROOM_TM32_COINS    EQU 1500
-DEF CELADONGAMECORNERPRIZEROOM_TM29_COINS    EQU 3500
-DEF CELADONGAMECORNERPRIZEROOM_TM15_COINS    EQU 7500
-DEF CELADONGAMECORNERPRIZEROOM_MR_MIME_COINS EQU 3333
-DEF CELADONGAMECORNERPRIZEROOM_EEVEE_COINS   EQU 6666
-DEF CELADONGAMECORNERPRIZEROOM_PORYGON_COINS EQU 9999
-
-	object_const_def
-	const CELADONGAMECORNERPRIZEROOM_GENTLEMAN
-	const CELADONGAMECORNERPRIZEROOM_PHARMACIST
-
 CeladonGameCornerPrizeRoom_MapScripts:
 	def_scene_scripts
 
@@ -30,45 +19,45 @@ CeladonGameCornerPrizeRoomTMVendor:
 	writetext CeladonPrizeRoom_AskWhichPrizeText
 CeladonPrizeRoom_tmcounterloop:
 	special DisplayCoinCaseBalance
-	loadmenu CeladonPrizeRoom_TMMenuHeader
+	loadmenu CeladonGameCornerPrizeRoomTMMenuHeader
 	verticalmenu
 	closewindow
-	ifequal 1, .DoubleTeam
-	ifequal 2, .Psychic
-	ifequal 3, .HyperBeam
+	ifequal 1, CeladonPrizeRoom_tmcounterloop_DoubleTeam
+	ifequal 2, CeladonPrizeRoom_tmcounterloop_Psychic
+	ifequal 3, CeladonPrizeRoom_tmcounterloop_HyperBeam
 	sjump CeladonPrizeRoom_CancelPurchaseScript
 
-.DoubleTeam:
-	checkcoins CELADONGAMECORNERPRIZEROOM_TM32_COINS
+CeladonPrizeRoom_tmcounterloop_DoubleTeam:
+	checkcoins 1500
 	ifequal HAVE_LESS, CeladonPrizeRoom_notenoughcoins
 	getitemname STRING_BUFFER_3, TM_DOUBLE_TEAM
 	scall CeladonPrizeRoom_askbuy
 	iffalse CeladonPrizeRoom_CancelPurchaseScript
 	giveitem TM_DOUBLE_TEAM
 	iffalse CeladonPrizeRoom_notenoughroom
-	takecoins CELADONGAMECORNERPRIZEROOM_TM32_COINS
+	takecoins 1500
 	sjump CeladonPrizeRoom_purchased
 
-.Psychic:
-	checkcoins CELADONGAMECORNERPRIZEROOM_TM29_COINS
+CeladonPrizeRoom_tmcounterloop_Psychic:
+	checkcoins 3500
 	ifequal HAVE_LESS, CeladonPrizeRoom_notenoughcoins
 	getitemname STRING_BUFFER_3, TM_PSYCHIC_M
 	scall CeladonPrizeRoom_askbuy
 	iffalse CeladonPrizeRoom_CancelPurchaseScript
 	giveitem TM_PSYCHIC_M
 	iffalse CeladonPrizeRoom_notenoughroom
-	takecoins CELADONGAMECORNERPRIZEROOM_TM29_COINS
+	takecoins 3500
 	sjump CeladonPrizeRoom_purchased
 
-.HyperBeam:
-	checkcoins CELADONGAMECORNERPRIZEROOM_TM15_COINS
+CeladonPrizeRoom_tmcounterloop_HyperBeam:
+	checkcoins 7500
 	ifequal HAVE_LESS, CeladonPrizeRoom_notenoughcoins
 	getitemname STRING_BUFFER_3, TM_HYPER_BEAM
 	scall CeladonPrizeRoom_askbuy
 	iffalse CeladonPrizeRoom_CancelPurchaseScript
 	giveitem TM_HYPER_BEAM
 	iffalse CeladonPrizeRoom_notenoughroom
-	takecoins CELADONGAMECORNERPRIZEROOM_TM15_COINS
+	takecoins 7500
 	sjump CeladonPrizeRoom_purchased
 
 CeladonPrizeRoom_askbuy:
@@ -107,7 +96,7 @@ CeladonPrizeRoom_NoCoinCase:
 	closetext
 	end
 
-CeladonPrizeRoom_TMMenuHeader:
+CeladonGameCornerPrizeRoomTMMenuHeader:
 	db MENU_BACKUP_TILES ; flags
 	menu_coords 0, 2, 15, TEXTBOX_Y - 1
 	dw .MenuData
@@ -116,9 +105,9 @@ CeladonPrizeRoom_TMMenuHeader:
 .MenuData:
 	db STATICMENU_CURSOR ; flags
 	db 4 ; items
-	db "TM32    {d:CELADONGAMECORNERPRIZEROOM_TM32_COINS}@"
-	db "TM29    {d:CELADONGAMECORNERPRIZEROOM_TM29_COINS}@"
-	db "TM15    {d:CELADONGAMECORNERPRIZEROOM_TM15_COINS}@"
+	db "TM32    1500@"
+	db "TM29    3500@"
+	db "TM15    7500@"
 	db "CANCEL@"
 
 CeladonGameCornerPrizeRoomPokemonVendor:
@@ -128,72 +117,73 @@ CeladonGameCornerPrizeRoomPokemonVendor:
 	waitbutton
 	checkitem COIN_CASE
 	iffalse CeladonPrizeRoom_NoCoinCase
-.loop
+
+CeladonGameCornerPrizeRoomPokemonVendor_loop:
 	writetext CeladonPrizeRoom_AskWhichPrizeText
 	special DisplayCoinCaseBalance
-	loadmenu .MenuHeader
+	loadmenu CeladonGameCornerPrizeRoomPokemonMenuHeader
 	verticalmenu
 	closewindow
-	ifequal 1, .MrMime
-	ifequal 2, .Eevee
-	ifequal 3, .Porygon
+	ifequal 1, CeladonGameCornerPrizeRoomBuyBulbasaurScript
+	ifequal 2, CeladonGameCornerPrizeRoomBuyCharmanderScript
+	ifequal 3, CeladonGameCornerPrizeRoomBuySquirtleScript
 	sjump CeladonPrizeRoom_CancelPurchaseScript
 
-.MrMime:
-	checkcoins CELADONGAMECORNERPRIZEROOM_MR_MIME_COINS
+CeladonGameCornerPrizeRoomBuyBulbasaurScript:
+	checkcoins 2100
 	ifequal HAVE_LESS, CeladonPrizeRoom_notenoughcoins
 	readvar VAR_PARTYCOUNT
 	ifequal PARTY_LENGTH, CeladonPrizeRoom_notenoughroom
-	getmonname STRING_BUFFER_3, MR__MIME
+	getmonname STRING_BUFFER_3, BULBASAUR
 	scall CeladonPrizeRoom_askbuy
 	iffalse CeladonPrizeRoom_CancelPurchaseScript
 	waitsfx
 	playsound SFX_TRANSACTION
 	writetext CeladonPrizeRoom_HereYouGoText
 	waitbutton
-	setval MR__MIME
+	setval BULBASAUR
 	special GameCornerPrizeMonCheckDex
-	givepoke MR__MIME, 15
-	takecoins CELADONGAMECORNERPRIZEROOM_MR_MIME_COINS
-	sjump .loop
+	givepoke BULBASAUR, 10
+	takecoins 2100
+	sjump CeladonGameCornerPrizeRoomPokemonVendor_loop
 
-.Eevee:
-	checkcoins CELADONGAMECORNERPRIZEROOM_EEVEE_COINS
+CeladonGameCornerPrizeRoomBuyCharmanderScript:
+	checkcoins 2100
 	ifequal HAVE_LESS, CeladonPrizeRoom_notenoughcoins
 	readvar VAR_PARTYCOUNT
 	ifequal PARTY_LENGTH, CeladonPrizeRoom_notenoughroom
-	getmonname STRING_BUFFER_3, EEVEE
+	getmonname STRING_BUFFER_3, CHARMANDER
 	scall CeladonPrizeRoom_askbuy
 	iffalse CeladonPrizeRoom_CancelPurchaseScript
 	waitsfx
 	playsound SFX_TRANSACTION
 	writetext CeladonPrizeRoom_HereYouGoText
 	waitbutton
-	setval EEVEE
+	setval CHARMANDER
 	special GameCornerPrizeMonCheckDex
-	givepoke EEVEE, 15
-	takecoins CELADONGAMECORNERPRIZEROOM_EEVEE_COINS
-	sjump .loop
+	givepoke CHARMANDER, 10
+	takecoins 2100
+	sjump CeladonGameCornerPrizeRoomPokemonVendor_loop
 
-.Porygon:
-	checkcoins CELADONGAMECORNERPRIZEROOM_PORYGON_COINS
+CeladonGameCornerPrizeRoomBuySquirtleScript:
+	checkcoins 2100
 	ifequal HAVE_LESS, CeladonPrizeRoom_notenoughcoins
 	readvar VAR_PARTYCOUNT
 	ifequal PARTY_LENGTH, CeladonPrizeRoom_notenoughroom
-	getmonname STRING_BUFFER_3, PORYGON
+	getmonname STRING_BUFFER_3, SQUIRTLE
 	scall CeladonPrizeRoom_askbuy
 	iffalse CeladonPrizeRoom_CancelPurchaseScript
 	waitsfx
 	playsound SFX_TRANSACTION
 	writetext CeladonPrizeRoom_HereYouGoText
 	waitbutton
-	setval PORYGON
+	setval SQUIRTLE
 	special GameCornerPrizeMonCheckDex
-	givepoke PORYGON, 20
-	takecoins CELADONGAMECORNERPRIZEROOM_PORYGON_COINS
-	sjump .loop
+	givepoke SQUIRTLE, 10
+	takecoins 2100
+	sjump CeladonGameCornerPrizeRoomPokemonVendor_loop
 
-.MenuHeader:
+CeladonGameCornerPrizeRoomPokemonMenuHeader:
 	db MENU_BACKUP_TILES ; flags
 	menu_coords 0, 2, 17, TEXTBOX_Y - 1
 	dw .MenuData
@@ -202,15 +192,15 @@ CeladonGameCornerPrizeRoomPokemonVendor:
 .MenuData:
 	db STATICMENU_CURSOR ; flags
 	db 4 ; items
-	db "MR.MIME    {d:CELADONGAMECORNERPRIZEROOM_MR_MIME_COINS}@"
-	db "EEVEE      {d:CELADONGAMECORNERPRIZEROOM_EEVEE_COINS}@"
-	db "PORYGON    {d:CELADONGAMECORNERPRIZEROOM_PORYGON_COINS}@"
+	db "BULBASAUR  2100@"
+	db "CHARMANDER 2100@"
+	db "SQUIRTLE   2100@"
 	db "CANCEL@"
 
 CeladonGameCornerPrizeRoomGentlemanText:
-	text "I wanted MR.MIME,"
+	text "I wanted SQUIRTLE,"
 	line "but I was short by"
-	cont "100 coins…"
+	cont "50 coins…"
 	done
 
 CeladonGameCornerPrizeRoomPharmacistText:

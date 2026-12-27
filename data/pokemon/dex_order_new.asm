@@ -20,8 +20,8 @@ NewPokedexOrder:
 	db NOCTOWL
 	db RATTATA
 	db RATICATE
-	db SENTRET
-	db FURRET
+	db ZIGZAGOON
+	db LINOONE
 	db PICHU
 	db PIKACHU
 	db RAICHU
@@ -33,8 +33,8 @@ NewPokedexOrder:
 	db BEEDRILL
 	db LEDYBA
 	db LEDIAN
-	db SPINARAK
-	db ARIADOS
+	db MAMOSWINE
+	db WEAVILE
 	db GEODUDE
 	db GRAVELER
 	db GOLEM
@@ -53,7 +53,7 @@ NewPokedexOrder:
 	db SANDSLASH
 	db EKANS
 	db ARBOK
-	db DUNSPARCE
+	db LEAFEON
 	db MAREEP
 	db FLAAFFY
 	db AMPHAROS
@@ -68,9 +68,9 @@ NewPokedexOrder:
 	db BELLSPROUT
 	db WEEPINBELL
 	db VICTREEBEL
-	db HOPPIP
-	db SKIPLOOM
-	db JUMPLUFF
+	db SNOVER
+	db ABOMASNOW
+	db ROTOM
 	db PARAS
 	db PARASECT
 	db POLIWAG
@@ -84,10 +84,10 @@ NewPokedexOrder:
 	db SLOWPOKE
 	db SLOWBRO
 	db SLOWKING
-	db ODDISH
-	db GLOOM
-	db VILEPLUME
-	db BELLOSSOM
+	db RALTS
+	db KIRLIA
+	db GARDEVOIR
+	db GALLADE
 	db DROWZEE
 	db HYPNO
 	db ABRA
@@ -102,9 +102,9 @@ NewPokedexOrder:
 	db NIDORAN_M
 	db NIDORINO
 	db NIDOKING
-	db YANMA
-	db SUNKERN
-	db SUNFLORA
+	db FROSLASS
+	db SNORUNT
+	db GLALIE
 	db EXEGGCUTE
 	db EXEGGUTOR
 	db SUDOWOODO
@@ -173,14 +173,14 @@ NewPokedexOrder:
 	db SHELLDER
 	db CLOYSTER
 	db CORSOLA
-	db REMORAID
-	db OCTILLERY
+	db RELICANTH
+	db LUVDISC
 	db CHINCHOU
 	db LANTURN
 	db SEEL
 	db DEWGONG
 	db LICKITUNG
-	db TANGELA
+	db GLACEON
 	db EEVEE
 	db VAPOREON
 	db JOLTEON

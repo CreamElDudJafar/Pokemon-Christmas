@@ -1,7 +1,3 @@
-	object_const_def
-	const ROUTE31VIOLETGATE_OFFICER
-	const ROUTE31VIOLETGATE_COOLTRAINER_F
-
 Route31VioletGate_MapScripts:
 	def_scene_scripts
 
@@ -14,9 +10,10 @@ Route31VioletGateCooltrainerFScript:
 	jumptextfaceplayer Route31VioletGateCooltrainerFText
 
 Route31VioletGateOfficerText:
-	text "Hi, guy!"
-	line "Did you visit"
-	cont "SPROUT TOWER?"
+	text "Hey there! "
+
+	para "Welcome to VIOLET"
+	line "CITY! "
 	done
 
 Route31VioletGateCooltrainerFText:
@@ -35,9 +32,13 @@ Route31VioletGate_MapEvents:
 	warp_event  9,  5, ROUTE_31, 2
 
 	def_coord_events
+	coord_event 4, 3, 0, ObjectEvent
+	coord_event 4, 4, 0, ObjectEvent
+	coord_event 4, 5, 0, ObjectEvent
 
 	def_bg_events
 
 	def_object_events
-	object_event  5,  2, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, Route31VioletGateOfficerScript, -1
-	object_event  1,  2, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, Route31VioletGateCooltrainerFScript, -1
+	object_event 5, 1, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route31VioletGateOfficerScript, -1
+	object_event 1, 3, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, Route31VioletGateCooltrainerFScript, -1
+	object_event 9, 4, SPRITE_NEIGHBOR, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_BEAT_BUG_CATCHER_WADE

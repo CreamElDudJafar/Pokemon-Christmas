@@ -36,7 +36,7 @@ DoMysteryGift:
 	farcall StageDataForMysteryGift
 	call ClearMysteryGiftTrainer
 	vc_patch Infrared_stage_party_data
-if DEF(_GOLD_VC) || DEF(_SILVER_VC)
+if DEF(_GOLD_VC)
 	farcall StagePartyDataForMysteryGift
 	call ClearMysteryGiftTrainer
 	nop
@@ -267,7 +267,7 @@ ExchangeMysteryGiftData:
 	farcall ClearChannels
 	vc_hook Infrared_ExchangeMysteryGiftData_start
 	vc_patch Infrared_ExchangeMysteryGiftData_function
-if DEF(_GOLD_VC) || DEF(_SILVER_VC)
+if DEF(_GOLD_VC)
 	nop
 	vc_hook Infrared_ExchangeMysteryGiftData_unknown_Mode100
 	nop

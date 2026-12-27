@@ -17,41 +17,40 @@ CianwoodLugiaSpeechHouseLassScript:
 CianwoodLugiaSpeechHouseTwinScript:
 	jumptextfaceplayer CianwoodLugiaSpeechHouseTwinText
 
-CianwoodLugiaSpeechHouseBookshelf:
+CianwoodLugiaSpeechHousePictureBookshelfScript:
 	jumpstd PictureBookshelfScript
 
 CianwoodLugiaSpeechHouseTeacherText:
-	text "You came from"
-	line "OLIVINE?"
+	text "Oh, you over here"
+	line "from NEW BARK TOWN"
+	cont "you say?"
 
-	para "Do you remember"
-	line "the four islands"
-	cont "along the way?"
+	para "We get a lot of"
+	line "visitors from out"
+	cont "of town."
 
-	para "I heard that a "
-	line "mythical sea crea-"
-	cont "ture is hiding in"
-	cont "them."
+	para "The SAFARI ZONE"
+	line "is big draw for"
+	cont "people! "
 	done
 
 CianwoodLugiaSpeechHouseLassText:
-	text "I heard that you"
-	line "can only see it if"
+	text "You know, those "
+	line "islands near here"
+	cont "flood during the"
+	cont "winter. "
 
-	para "you have a SILVER"
-	line "WING."
-
-	para "It must have the"
-	line "same scent as the"
-	cont "creature."
+	para "Those shifting"
+	line "tides make fools"
+	cont "of us all! "
 	done
 
 CianwoodLugiaSpeechHouseTwinText:
-	text "The whirlpools"
+	text "Those whirlpools"
 	line "around the islands"
 
-	para "must be caused by"
-	line "the sea creature."
+	para "seem to have gone"
+	line "away recently. "
 	done
 
 CianwoodLugiaSpeechHouse_MapEvents:
@@ -64,8 +63,8 @@ CianwoodLugiaSpeechHouse_MapEvents:
 	def_coord_events
 
 	def_bg_events
-	bg_event  0,  1, BGEVENT_READ, CianwoodLugiaSpeechHouseBookshelf
-	bg_event  1,  1, BGEVENT_READ, CianwoodLugiaSpeechHouseBookshelf
+	bg_event 0, 1, BGEVENT_READ, CianwoodLugiaSpeechHousePictureBookshelfScript
+	bg_event 1, 1, BGEVENT_READ, CianwoodLugiaSpeechHousePictureBookshelfScript
 
 	def_object_events
 	object_event  2,  4, SPRITE_TEACHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CianwoodLugiaSpeechHouseTeacherScript, -1

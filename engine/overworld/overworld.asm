@@ -1,5 +1,5 @@
 _UpdatePlayerSprite::
-	call GetPlayerSprite
+	call SetPlayerSprite
 	ld a, [wUsedSprites]
 	ld c, a
 	ld a, [wUsedSprites + 1]
@@ -39,7 +39,7 @@ RefreshSprites::
 	ld bc, wUsedSpritesEnd - wUsedSprites
 	ld hl, wUsedSprites
 	call ByteFill
-	call GetPlayerSprite
+	call SetPlayerSprite
 	call AddMapSprites
 	ret
 
@@ -493,5 +493,3 @@ INCLUDE "gfx/emotes.asm"
 INCLUDE "data/sprites/sprite_mons.asm"
 
 INCLUDE "data/maps/outdoor_sprites.asm"
-
-INCLUDE "data/sprites/sprites.asm"

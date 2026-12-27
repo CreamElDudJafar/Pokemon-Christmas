@@ -33,29 +33,28 @@ GoldenrodDeptStore1FReceptionistText:
 	done
 
 GoldenrodDeptStore1FGentlemanText:
-	text "The DEPT.STORE"
-	line "has a decent se-"
-	cont "lection."
+	text "I'm hooked on a"
+	line "feelin'!"
 
-	para "But some items"
-	line "are only available"
+	para "High on believin'!"
 
-	para "as GAME CORNER"
-	line "prizes."
+	para "That you're in"
+	line "love with-"
+
+	para "Sorry, song stuck"
+	line "in my head."
 	done
 
 GoldenrodDeptStore1FPokefanFText:
-	text "I'm raring to shop"
-	line "again today!"
+	text "Yeah! Shop 'til"
+	line "you drop! Woo! "
 	done
 
 GoldenrodDeptStore1FBugCatcherText:
-	text "Mom's good at"
-	line "bargain hunting."
-
-	para "She always buys"
-	line "stuff at lower"
-	cont "prices."
+	text "I want to evolve "
+	line "my EEVEE, but I "
+	cont "don't know how to "
+	cont "get a LEAFEON. "
 	done
 
 GoldenrodDeptStore1FDirectoryText:
@@ -67,7 +66,7 @@ GoldenrodDeptStore1FDirectoryText:
 	para "3F BATTLE"
 	line "   COLLECTION"
 
-	para "4F MEDICINE BOX"
+	para "4F GIFT CORNER "
 
 	para "5F TM CORNER"
 

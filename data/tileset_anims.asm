@@ -7,11 +7,17 @@ MACRO tileframe
 	dw \1 ; function
 ENDM
 
+TilesetPlayersHouseAnim:
+TilesetFacilityAnim:
+TilesetMansionAnim:
+TilesetChampionsRoomAnim:
+TilesetLighthouseAnim:
+TilesetPlayersRoomAnim:
+TilesetDarkCaveAnim:
 Tileset0Anim::
 TilesetJohtoModernAnim::
 TilesetKantoAnim::
 TilesetParkAnim::
-TilesetForestAnim::
 	tileframe AnimateWaterTile,        vTiles2 tile $14
 	tileframe WaitTileAnimation
 	tileframe WaitTileAnimation
@@ -24,6 +30,7 @@ TilesetForestAnim::
 	tileframe StandingTileFrame8
 	tileframe DoneTileAnimation
 
+TilesetTraditionalHouseAnim:
 TilesetJohtoAnim:
 	tileframe AnimateWaterTile,        vTiles2 tile $14
 	tileframe WaitTileAnimation
@@ -128,7 +135,6 @@ UnusedTilesetFontAnim: ; unreferenced
 	tileframe DoneTileAnimation
 
 TilesetCaveAnim:
-TilesetDarkCaveAnim:
 	tileframe ReadTileToAnimBuffer,    vTiles2 tile $14
 	tileframe FlickeringCaveEntrancePalette
 	tileframe ScrollTileRightLeft,     wTileAnimBuffer
@@ -149,7 +155,6 @@ TilesetDarkCaveAnim:
 	tileframe FlickeringCaveEntrancePalette
 	tileframe DoneTileAnimation
 
-TilesetIcePathAnim:
 	tileframe ReadTileToAnimBuffer,    vTiles2 tile $35
 	tileframe FlickeringCaveEntrancePalette
 	tileframe ScrollTileRightLeft,     wTileAnimBuffer
@@ -202,20 +207,15 @@ UnusedTilesetRocketHouseAnim: ; unreferenced
 	tileframe WaitTileAnimation
 	tileframe DoneTileAnimation
 
+TilesetIcePathAnim:
+TilesetForestAnim:
 TilesetHouseAnim:
-TilesetPlayersHouseAnim:
 TilesetPokecenterAnim:
 TilesetGateAnim:
 TilesetLabAnim:
-TilesetFacilityAnim:
 TilesetMartAnim:
-TilesetMansionAnim:
 TilesetGameCornerAnim:
-TilesetTraditionalHouseAnim:
 TilesetTrainStationAnim:
-TilesetChampionsRoomAnim:
-TilesetLighthouseAnim:
-TilesetPlayersRoomAnim:
 TilesetRuinsOfAlphAnim:
 TilesetRadioTowerAnim:
 TilesetUndergroundAnim:

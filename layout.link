@@ -25,57 +25,144 @@ ROM0
 	"serial"
 	org $0060
 	"joypad"
+	org $0063
+	"Double Index"
 	org $0100
 	"Header"
 	org $0150
 	"Home"
 ROMX $01
 	"bank1"
+	"Main Menu"
+	org $5ae4
+	"Main Menu Options"
+	"Oak Speech"
+	"Init Map"
+	"Item Attributes"
+	"NPC Movement"
+	org $765e
+	"Extra Pics 1"
+	"Player Names and Portraits"
+	org $7b78
+	"Extra Pics 1 Part 2"
+	"Load Christmas Tileset"
+	"Main Menu Data"
 ROMX $02
-	"bank2"
+	"Overworld Attributes"
+	org $45f1
+	"Player Object"
+	"Color Layouts"
+	"Pokemon Palettes"
+	"Trainer Palettes"
+	"Map Palettes and Layouts"
+	org $7ccf
+	"Extra Pics 2"
 ROMX $03
 	"bank3"
+	org $7a40
+	"Extra Pics 3"
+	org $7cf0
+	"Start Surf"
+	"Party Specials"
 ROMX $04
 	"bank4"
+	"Extra Pics 4"
+	"Player Naming Graphics"
 ROMX $05
 	"bank5"
+	"Overworld Sprite Functions"
+	"Overworld Sprites"
+	"Tile Events"
+	"Save Menu"
+	"Load Map Part"
+	"Tilesets"
+	"Pokecenter PC"
+	"Mart Inventories"
+	"Mom"
+	org $7840
+	"Extra Pics 5"
+	org $7f77
+	"Place Mei Naming Sprite"
+	org $7fba
+	"Player Sprite State"
 ROMX $06
+	org $44e0
+	"Rock Climb"
+	org $48c5
+	"Extra Pics 6"
+	org $4a00
 	"Tileset Data 1"
+	org $57cb
+	"Extra Pics 6 Part 2"
+	org $5a06
+	"Tileset Data 2"
 ROMX $07
 	"Roofs"
-	"Tileset Data 2"
+	"Tileset Data 3"
+	org $784c
 	"Extra Songs 1"
 ROMX $08
 	"Clock Reset"
-	"Tileset Data 3"
+	org $418c
+	"Tileset Data 4"
+	org $7971
 	"Catch Tutorial"
 	"Egg Moves"
+	org $7e48
+	"Extra Pics 8"
 ROMX $09
 	"bank9"
+	"Menu Items"
+	"Menu"
+	"Trainer Card Menu"
+	"Prof Oaks PC"
+	"Room Decorations"
+	"Return to Battle After Ball"
+	org $7bfa
+	"Tutor Move Menu"
+	org $7dab
+	"Extra Pics 9"
+	org $7f60
+	"Get Trainer Card GFX"
 ROMX $0a
 	"bankA"
 ROMX $0b
 	"bankB"
+	org $4a33
+	"Extra Pics 11"
 ROMX $0c
-	"Tileset Data 4"
+	org $4e40
+	"Tileset Data 5"
 ROMX $0d
 	"Effect Commands"
+	org $4529
+	"Battle Move Commands"
 ROMX $0e
 	"Enemy Trainers"
 ROMX $0f
 	"Battle Core"
+	"Load Player Backpic"
 ROMX $10
 	"bank10"
 	"Evolutions and Attacks"
 ROMX $11
 	"bank11"
 ROMX $12
-	org $4000
 	"Pic Pointers"
 	"Pics 1"
+ROMX $13
+	"Tileset Data 6"
 ROMX $14
-	"bank14"
+	"Party Menu"
+	"Load Fishing GFX"
+	"Player Hiro Fish"
+	"Poison Step"
+	"Base Data"
 	"Egg Pic"
+	org $7b20
+	"Player Mei Fish"
+	org $7bb0
+	"Fishing Frames"
 ROMX $15
 	"Pics 2"
 ROMX $16
@@ -84,10 +171,17 @@ ROMX $17
 	"Pics 4"
 ROMX $18
 	"Pics 5"
+	"Player Selection"
+	org $4315
+	"Pics 5 Part 2"
 ROMX $19
 	"Pics 6"
 ROMX $1a
 	"Pics 7"
+	org $682b
+	"Unused CalPic"
+	org $6ae4
+	"Pics 7 Part 2"
 ROMX $1b
 	"Pics 8"
 ROMX $1c
@@ -97,7 +191,6 @@ ROMX $1d
 ROMX $1e
 	"Pics 11"
 ROMX $1f
-	org $4000
 	"Unown Pic Pointers"
 	"Pics 12"
 ROMX $20
@@ -106,45 +199,82 @@ ROMX $20
 ROMX $21
 	"bank21"
 	"Credits"
+	org $7c00
+	"Tileset Data 7"
+ROMX $22
+	org $4400
+	"Tileset Data 8"
 ROMX $23
 	"bank23"
 ROMX $24
 	"bank24"
+	"Pokegear Menu"
+	"Fish"
+	"Slot Machine"
+	"Player Map Tiles"
 ROMX $25
 	"Maps"
 	"Events"
+	"Copy Player Tiles"
 ROMX $26
-	"Title Screen"
+	"Title Old Lower"
+	org $4476
+	"Title Upper"
+	org $4616
+	"Title Screen Tilemap"
+	org $4bf0
+	"Christmas Logo"
+	org $50f0
+	"Overworld Tile Palettes"
+	org $5170
+	"Tileset Palette Maps"
+	org $5de0
+	"Tileset Data 9"
+ROMX $27
+	"Pickup"
+	org $40b8
+	"Tileset Data 10"
+ROMX $28
+	"Tileset Data 11"
+ROMX $29
+	"Tileset Data 12"
 ROMX $2a
 	"Map Blocks 1"
 ROMX $2b
 	"Map Blocks 2"
+ROMX $2c
+	org $5000
+	"Move Category Lookup"
+	org $5400
+	"Move Categories"
 ROMX $2e
 	"Pics 14"
 	org $6300
-	"bank2E"
+	"Check for Hidden Items"
 ROMX $30
 	"Sprites 1"
 ROMX $31
 	"Sprites 2"
 	org $7a40
-	"bank31"
+	"Check Pokerus"
+	org $7d00
+	"Sprites 3"
 ROMX $32
 	"bank32"
 	"The End"
 ROMX $33
-	"Move Animations"
+	"bank33"
 	"Extra Songs 2"
 ROMX $36
 	"Font Inversed"
 ROMX $37
 	"Map Blocks 3"
-	"Tileset Data 5"
 ROMX $38
 	"bank38"
 ROMX $39
 	"Copyright"
-	"Title Screen 2"
+	"Title Trail"
+	org $4608
 	"bank39"
 ROMX $3a
 	"Audio"
@@ -159,7 +289,6 @@ ROMX $3d
 	"Songs 4"
 ROMX $3e
 	"bank3E"
-	"Shrink Pics"
 	"bank3E_2"
 ROMX $3f
 	"bank3F"
@@ -251,12 +380,38 @@ ROMX $6d
 	"Move Descriptions"
 ROMX $6e
 	"Item Descriptions"
+ROMX $6f
+	"Move Tutor"
+	"Move Tutor Script"
+	"Get Department Store Prize"
 ROMX $70
 	"bank70"
-	"Tileset Data 6"
+	org $4a0b
 	"bank70_2"
 	"Pokégear GFX"
 	"Credits Strings"
+	org $5700
+	"Extra Pics 112"
+	org $5f20
+	"Link Closed Text"
+ROMX $71
+	"Tileset Data 13"
+	org $5aa0
+	"Extra Pics 113"
+ROMX $72
+	org $4060
+	"Extra Pics 114"
+	org $7040
+	"Player Mei Back"
+	org $7540
+	"Extra Pics 114 Part 2"
+ROMX $73
+ROMX $7a
+	"Tileset Data 14"
+	org $4800
+	"Extra Pics 122"
+	org $4a00
+	"Tileset Data 15"
 ROMX $7f
 	org $7df8
 	"Stadium 2 Checksums"

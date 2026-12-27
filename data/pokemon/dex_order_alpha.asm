@@ -9,12 +9,12 @@ AlphabeticalPokedexOrder:
 	db AMPHAROS
 	db ARBOK
 	db ARCANINE
-	db ARIADOS
+	db WEAVILE
 	db ARTICUNO
 	db AZUMARILL
 	db BAYLEEF
 	db BEEDRILL
-	db BELLOSSOM
+	db GALLADE
 	db BELLSPROUT
 	db BLASTOISE
 	db BLISSEY
@@ -49,7 +49,7 @@ AlphabeticalPokedexOrder:
 	db DRATINI
 	db DROWZEE
 	db DUGTRIO
-	db DUNSPARCE
+	db LEAFEON
 	db EEVEE
 	db EKANS
 	db ELECTABUZZ
@@ -65,13 +65,13 @@ AlphabeticalPokedexOrder:
 	db FLAAFFY
 	db FLAREON
 	db FORRETRESS
-	db FURRET
+	db LINOONE
 	db GASTLY
 	db GENGAR
 	db GEODUDE
 	db GIRAFARIG
 	db GLIGAR
-	db GLOOM
+	db KIRLIA
 	db GOLBAT
 	db GOLDEEN
 	db GOLDUCK
@@ -88,7 +88,7 @@ AlphabeticalPokedexOrder:
 	db HITMONTOP
 	db HO_OH
 	db HOOTHOOT
-	db HOPPIP
+	db SNOVER
 	db HORSEA
 	db HOUNDOOM
 	db HOUNDOUR
@@ -97,7 +97,7 @@ AlphabeticalPokedexOrder:
 	db IVYSAUR
 	db JIGGLYPUFF
 	db JOLTEON
-	db JUMPLUFF
+	db ROTOM
 	db JYNX
 	db KABUTO
 	db KABUTOPS
@@ -149,8 +149,8 @@ AlphabeticalPokedexOrder:
 	db NIDORINO
 	db NINETALES
 	db NOCTOWL
-	db OCTILLERY
-	db ODDISH
+	db LUVDISC
+	db RALTS
 	db OMANYTE
 	db OMASTAR
 	db ONIX
@@ -184,7 +184,7 @@ AlphabeticalPokedexOrder:
 	db RAPIDASH
 	db RATICATE
 	db RATTATA
-	db REMORAID
+	db RELICANTH
 	db RHYDON
 	db RHYHORN
 	db SANDSHREW
@@ -194,11 +194,11 @@ AlphabeticalPokedexOrder:
 	db SEADRA
 	db SEAKING
 	db SEEL
-	db SENTRET
+	db ZIGZAGOON
 	db SHELLDER
 	db SHUCKLE
 	db SKARMORY
-	db SKIPLOOM
+	db ABOMASNOW
 	db SLOWBRO
 	db SLOWKING
 	db SLOWPOKE
@@ -209,7 +209,7 @@ AlphabeticalPokedexOrder:
 	db SNORLAX
 	db SNUBBULL
 	db SPEAROW
-	db SPINARAK
+	db MAMOSWINE
 	db SQUIRTLE
 	db STANTLER
 	db STARMIE
@@ -217,10 +217,10 @@ AlphabeticalPokedexOrder:
 	db STEELIX
 	db SUDOWOODO
 	db SUICUNE
-	db SUNFLORA
-	db SUNKERN
+	db GLALIE
+	db SNORUNT
 	db SWINUB
-	db TANGELA
+	db GLACEON
 	db TAUROS
 	db TEDDIURSA
 	db TENTACOOL
@@ -239,7 +239,7 @@ AlphabeticalPokedexOrder:
 	db VENONAT
 	db VENUSAUR
 	db VICTREEBEL
-	db VILEPLUME
+	db GARDEVOIR
 	db VOLTORB
 	db VULPIX
 	db WARTORTLE
@@ -250,7 +250,7 @@ AlphabeticalPokedexOrder:
 	db WOBBUFFET
 	db WOOPER
 	db XATU
-	db YANMA
+	db FROSLASS
 	db ZAPDOS
 	db ZUBAT
 	assert_table_length NUM_POKEMON

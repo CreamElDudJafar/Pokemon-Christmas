@@ -1,11 +1,3 @@
-	object_const_def
-	const CELADONGYM_ERIKA
-	const CELADONGYM_LASS1
-	const CELADONGYM_LASS2
-	const CELADONGYM_BEAUTY
-	const CELADONGYM_TWIN1
-	const CELADONGYM_TWIN2
-
 CeladonGym_MapScripts:
 	def_scene_scripts
 
@@ -15,7 +7,7 @@ CeladonGymErikaScript:
 	faceplayer
 	opentext
 	checkflag ENGINE_RAINBOWBADGE
-	iftrue .FightDone
+	iftrue CeladonGymErikaScript_FightDone
 	writetext ErikaBeforeBattleText
 	waitbutton
 	closetext
@@ -33,24 +25,26 @@ CeladonGymErikaScript:
 	playsound SFX_GET_BADGE
 	waitsfx
 	setflag ENGINE_RAINBOWBADGE
-.FightDone:
+
+CeladonGymErikaScript_FightDone:
 	checkevent EVENT_GOT_TM19_GIGA_DRAIN
-	iftrue .GotGigaDrain
+	iftrue CeladonGymErikaScript_GotGigaDrain
 	writetext ErikaExplainTMText
 	promptbutton
 	verbosegiveitem TM_GIGA_DRAIN
-	iffalse .GotGigaDrain
+	iffalse CeladonGymErikaScript_GotGigaDrain
 	setevent EVENT_GOT_TM19_GIGA_DRAIN
-.GotGigaDrain:
+
+CeladonGymErikaScript_GotGigaDrain:
 	writetext ErikaAfterBattleText
 	waitbutton
 	closetext
 	end
 
-TrainerLassMichelle:
-	trainer LASS, MICHELLE, EVENT_BEAT_LASS_MICHELLE, LassMichelleSeenText, LassMichelleBeatenText, 0, .Script
+CeladonGymLassMichelle:
+	trainer LASS, MICHELLE, EVENT_BEAT_LASS_MICHELLE, LassMichelleSeenText, LassMichelleBeatenText, 0, CeladonGymLassMichelleScript
 
-.Script:
+CeladonGymLassMichelleScript:
 	endifjustbattled
 	opentext
 	writetext LassMichelleAfterBattleText
@@ -59,9 +53,9 @@ TrainerLassMichelle:
 	end
 
 TrainerPicnickerTanya:
-	trainer PICNICKER, TANYA, EVENT_BEAT_PICNICKER_TANYA, PicnickerTanyaSeenText, PicnickerTanyaBeatenText, 0, .Script
+	trainer PICNICKER, TANYA, EVENT_BEAT_PICNICKER_TANYA, PicnickerTanyaSeenText, PicnickerTanyaBeatenText, 0, TrainerPicnickerTanyaScript
 
-.Script:
+TrainerPicnickerTanyaScript:
 	endifjustbattled
 	opentext
 	writetext PicnickerTanyaAfterBattleText
@@ -70,9 +64,9 @@ TrainerPicnickerTanya:
 	end
 
 TrainerBeautyJulia:
-	trainer BEAUTY, JULIA, EVENT_BEAT_BEAUTY_JULIA, BeautyJuliaSeenText, BeautyJuliaBeatenText, 0, .Script
+	trainer BEAUTY, JULIA, EVENT_BEAT_BEAUTY_JULIA, BeautyJuliaSeenText, BeautyJuliaBeatenText, 0, TrainerBeautyJuliaScript
 
-.Script:
+TrainerBeautyJuliaScript:
 	endifjustbattled
 	opentext
 	writetext BeautyJuliaAfterBattleText
@@ -80,10 +74,10 @@ TrainerBeautyJulia:
 	closetext
 	end
 
-TrainerTwinsJoAndZoe1:
-	trainer TWINS, JOANDZOE1, EVENT_BEAT_TWINS_JO_AND_ZOE, TwinsJoAndZoe1SeenText, TwinsJoAndZoe1BeatenText, 0, .Script
+TrainerPicnickerBrooke:
+	trainer PICNICKER, BROOKE, EVENT_BEAT_TWINS_JO_AND_ZOE, TwinsJoAndZoe1SeenText, TwinsJoAndZoe1BeatenText, 0, TrainerPicnickerBrookeScript
 
-.Script:
+TrainerPicnickerBrookeScript:
 	endifjustbattled
 	opentext
 	writetext TwinsJoAndZoe1AfterBattleText
@@ -91,10 +85,10 @@ TrainerTwinsJoAndZoe1:
 	closetext
 	end
 
-TrainerTwinsJoAndZoe2:
-	trainer TWINS, JOANDZOE2, EVENT_BEAT_TWINS_JO_AND_ZOE, TwinsJoAndZoe2SeenText, TwinsJoAndZoe2BeatenText, 0, .Script
+TrainerTwinsJoandzoe2:
+	trainer COUPLE, JOANDZOE2, EVENT_BEAT_TWINS_JO_AND_ZOE, TwinsJoAndZoe2SeenText, TrainerTwinsJoandzoe2BeatenText, 0, TrainerTwinsJoandzoe2Script
 
-.Script:
+TrainerTwinsJoandzoe2Script:
 	endifjustbattled
 	opentext
 	writetext TwinsJoAndZoe2AfterBattleText
@@ -104,9 +98,10 @@ TrainerTwinsJoAndZoe2:
 
 CeladonGymStatue:
 	checkflag ENGINE_RAINBOWBADGE
-	iftrue .Beaten
+	iftrue CeladonGymStatue_Beaten
 	jumpstd GymStatue1Script
-.Beaten:
+
+CeladonGymStatue_Beaten:
 	gettrainername STRING_BUFFER_4, ERIKA, ERIKA1
 	jumpstd GymStatue2Script
 
@@ -188,8 +183,9 @@ ErikaAfterBattleText:
 	done
 
 LassMichelleSeenText:
-	text "Wait! Only girls"
-	line "are allowed here!"
+	text "ERIKA helped my"
+	line "#MON get"
+	cont "stronger!"
 	done
 
 LassMichelleBeatenText:
@@ -197,20 +193,21 @@ LassMichelleBeatenText:
 	done
 
 LassMichelleAfterBattleText:
-	text "We don't dislike"
-	line "boys or anything."
+	text "Looks like my"
+	line "#MON still"
 
-	para "But there are"
-	line "certain subjects"
+	para "weren't ready to"
+	line "take on the "
 
-	para "that only girls"
-	line "can talk about."
+	para "CHAMPION like that"
+	line "right now. "
+
+	para "Of course. "
 	done
 
 PicnickerTanyaSeenText:
-	text "Oh, a battle?"
-	line "That's kind of"
-	cont "scary, but OK!"
+	text "Hey! You feelin'"
+	line "thorney?"
 	done
 
 PicnickerTanyaBeatenText:
@@ -226,9 +223,10 @@ PicnickerTanyaAfterBattleText:
 	done
 
 BeautyJuliaSeenText:
-	text "Were you looking"
-	line "at these flowers"
-	cont "or at me?"
+	text "Surrounded by"
+	line "lovely flowers?"
+
+	para "Yes, please! "
 	done
 
 BeautyJuliaBeatenText:
@@ -242,27 +240,27 @@ BeautyJuliaAfterBattleText:
 	done
 
 TwinsJoAndZoe1SeenText:
-	text "We'll show you"
+	text "I'll show you"
 	line "#MON moves that"
-	cont "ERIKA taught us!"
+	cont "ERIKA taught me! "
 	done
 
 TwinsJoAndZoe1BeatenText:
-	text "Oh… We lost…"
+	text "Oh… I lost… "
 	done
 
 TwinsJoAndZoe1AfterBattleText:
 	text "ERIKA will get you"
-	line "back for us!"
+	line "back for me!"
 	done
 
 TwinsJoAndZoe2SeenText:
-	text "We're going to"
-	line "protect ERIKA!"
+	text "I'm going to "
+	line "protect ERIKA! "
 	done
 
-TwinsJoAndZoe2BeatenText:
-	text "We couldn't win…"
+TrainerTwinsJoandzoe2BeatenText:
+	text "I couldn't win… "
 	done
 
 TwinsJoAndZoe2AfterBattleText:
@@ -285,8 +283,8 @@ CeladonGym_MapEvents:
 
 	def_object_events
 	object_event  5,  3, SPRITE_ERIKA, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, CeladonGymErikaScript, -1
-	object_event  7,  8, SPRITE_LASS, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 2, TrainerLassMichelle, -1
+	object_event 7, 8, SPRITE_LASS, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 2, CeladonGymLassMichelle, -1
 	object_event  2,  8, SPRITE_LASS, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 2, TrainerPicnickerTanya, -1
 	object_event  3,  5, SPRITE_BEAUTY, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 2, TrainerBeautyJulia, -1
-	object_event  4, 10, SPRITE_TWIN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 1, TrainerTwinsJoAndZoe1, -1
-	object_event  5, 10, SPRITE_TWIN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 1, TrainerTwinsJoAndZoe2, -1
+	object_event 3, 11, SPRITE_LASS, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 2, TrainerPicnickerBrooke, -1
+	object_event 15, 17, SPRITE_TWIN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 1, TrainerTwinsJoandzoe2, -1

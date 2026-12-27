@@ -1,65 +1,72 @@
 	object_const_def
-	const WHIRLISLANDLUGIACHAMBER_LUGIA
+	const WHIRLISLANDLUGIACHAMBER_CAL
 
 WhirlIslandLugiaChamber_MapScripts:
-	def_scene_scripts
-
-	def_callbacks
-	callback MAPCALLBACK_OBJECTS, WhirlIslandLugiaChamberLugiaCallback
-
-WhirlIslandLugiaChamberLugiaCallback:
-	checkevent EVENT_FOUGHT_LUGIA
-	iftrue .NoAppear
-	checkitem SILVER_WING
-	iftrue .Appear
-	sjump .NoAppear
-
-.Appear:
-	appear WHIRLISLANDLUGIACHAMBER_LUGIA
-	endcallback
-
-.NoAppear:
-	disappear WHIRLISLANDLUGIACHAMBER_LUGIA
-	endcallback
-
-Lugia:
-	faceplayer
-	opentext
-	writetext LugiaText
-	cry LUGIA
-	pause 15
-	closetext
-	setevent EVENT_FOUGHT_LUGIA
-	checkver
-	iftrue .Silver
-	loadvar VAR_BATTLETYPE, BATTLETYPE_FORCEITEM
-	loadwildmon LUGIA, 70
-	startbattle
-	disappear WHIRLISLANDLUGIACHAMBER_LUGIA
-	reloadmapafterbattle
-	end
-
-.Silver:
-	loadvar VAR_BATTLETYPE, BATTLETYPE_FORCEITEM
-	loadwildmon LUGIA, 40
-	startbattle
-	disappear WHIRLISLANDLUGIACHAMBER_LUGIA
-	reloadmapafterbattle
-	end
-
-LugiaText:
-	text "Gyaaas!"
-	done
-
 WhirlIslandLugiaChamber_MapEvents:
 	db 0, 0 ; filler
 
 	def_warp_events
-	warp_event  9, 13, WHIRL_ISLAND_B2F, 3
+	warp_event 5, 5, SILVER_CAVE_ROOM_3, 2
 
 	def_coord_events
 
 	def_bg_events
 
 	def_object_events
-	object_event  9,  5, SPRITE_LUGIA, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, Lugia, EVENT_WHIRL_ISLAND_LUGIA_CHAMBER_LUGIA
+	object_event 8, 9, SPRITE_CAL, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, WhirlIslandLugiaChamberBrickTownPathScript, EVENT_GOLDENROD_WATER_DOJO_FULL_RESTORE
+
+WhirlIslandLugiaChamberBrickTownPathScript:
+	faceplayer
+	opentext
+	writetext WhirlIslandLugiaChamberBrickTownBlockedText
+	waitbutton
+	closetext
+	winlosstext WhirlIslandLugiaChamberMistStoneText, WhirlIslandLugiaChamberLostBattleText
+	loadtrainer LEAF, LEAF1
+	startbattle
+	reloadmapafterbattle
+	opentext
+	writetext WhirlIslandLugiaChamberJourneyContinuesText
+	waitbutton
+	closetext
+	special FadeOutToBlack
+	special ReloadSpritesNoPalettes
+	disappear WHIRLISLANDLUGIACHAMBER_CAL
+	setevent EVENT_GOLDENROD_WATER_DOJO_FULL_RESTORE
+	pause 15
+	special FadeInFromBlack
+	pause 30
+	special HealParty
+	reanchormap 0
+	credits
+
+	end
+
+WhirlIslandLugiaChamberBrickTownBlockedText:
+	text "Looks like I can't"
+	line "get to BRICK TOWN"
+
+	para "because of all the"
+	line "boulders."
+	done
+
+WhirlIslandLugiaChamberMistStoneText:
+	text "If I had a MIST"
+	line "STONE to use, I"
+
+	para "probably would"
+	line "have won!"
+	done
+
+WhirlIslandLugiaChamberLostBattleText:
+	text "Well, that's how"
+	line "it goes sometimes."
+	done
+
+WhirlIslandLugiaChamberJourneyContinuesText:
+	text "The journey is"
+	line "never really over."
+
+	para "Always new places"
+	line "to explore!"
+	done

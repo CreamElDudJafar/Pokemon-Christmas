@@ -518,7 +518,7 @@ AskSurfScript:
 	opentext
 	writetext AskSurfText
 	yesorno
-	iftrue UsedSurfScript
+	iftrue StartSurfScript
 	closetext
 	end
 
@@ -1384,7 +1384,7 @@ AskRockSmashText:
 	text_end
 
 HasRockSmash:
-	ld d, ROCK_SMASH
+	ld d, FLAME_BALL
 	call CheckPartyMove
 	jr nc, .yes
 ; no
@@ -1790,3 +1790,25 @@ CantCutScript:
 CanCutText:
 	text_far _CanCutText
 	text_end
+
+PUSHS
+SECTION "Start Surf", ROMX
+
+StartSurfScript:
+	writetext UsedSurfText
+	waitbutton
+	closetext
+	callasm SetSurfPalette
+	readmem wSurfingPlayerState
+	writevar VAR_MOVEMENT
+	special UpdatePlayerSprite
+	special PlayMapMusic
+	special SurfStartStep
+	applymovement PLAYER, wMovementBuffer
+	end
+
+SetSurfPalette:
+	ld hl, wPlayerPalette
+	ld [hl], 1
+	ret
+POPS

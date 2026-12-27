@@ -12,9 +12,9 @@ Route12_MapScripts:
 	def_callbacks
 
 TrainerFisherKyle:
-	trainer FISHER, KYLE, EVENT_BEAT_FISHER_KYLE, FisherKyleSeenText, FisherKyleBeatenText, 0, .Script
+	trainer FISHER, KYLE, EVENT_BEAT_FISHER_KYLE, FisherKyleSeenText, FisherKyleBeatenText, 0, TrainerFisherKyleScript
 
-.Script:
+TrainerFisherKyleScript:
 	endifjustbattled
 	opentext
 	writetext FisherKyleAfterBattleText
@@ -23,9 +23,9 @@ TrainerFisherKyle:
 	end
 
 TrainerFisherMartin:
-	trainer FISHER, MARTIN, EVENT_BEAT_FISHER_MARTIN, FisherMartinSeenText, FisherMartinBeatenText, 0, .Script
+	trainer FISHER, MARTIN, EVENT_BEAT_FISHER_MARTIN, FisherMartinSeenText, FisherMartinBeatenText, 0, TrainerFisherMartinScript
 
-.Script:
+TrainerFisherMartinScript:
 	endifjustbattled
 	opentext
 	writetext FisherMartinAfterBattleText
@@ -34,9 +34,9 @@ TrainerFisherMartin:
 	end
 
 TrainerFisherStephen:
-	trainer FISHER, STEPHEN, EVENT_BEAT_FISHER_STEPHEN, FisherStephenSeenText, FisherStephenBeatenText, 0, .Script
+	trainer FISHER, STEPHEN, EVENT_BEAT_FISHER_STEPHEN, FisherStephenSeenText, FisherStephenBeatenText, 0, TrainerFisherStephenScript
 
-.Script:
+TrainerFisherStephenScript:
 	endifjustbattled
 	opentext
 	writetext FisherStephenAfterBattleText
@@ -45,9 +45,9 @@ TrainerFisherStephen:
 	end
 
 TrainerFisherBarney:
-	trainer FISHER, BARNEY, EVENT_BEAT_FISHER_BARNEY, FisherBarneySeenText, FisherBarneyBeatenText, 0, .Script
+	trainer FISHER, BARNEY, EVENT_BEAT_FISHER_BARNEY, FisherBarneySeenText, FisherBarneyBeatenText, 0, TrainerFisherBarneyScript
 
-.Script:
+TrainerFisherBarneyScript:
 	endifjustbattled
 	opentext
 	writetext FisherBarneyAfterBattleText
@@ -168,13 +168,16 @@ Route12_MapEvents:
 	db 0, 0 ; filler
 
 	def_warp_events
-	warp_event 11, 33, ROUTE_12_SUPER_ROD_HOUSE, 1
+	warp_event 9, 34, ROUTE_12_SUPER_ROD_HOUSE, 1
+	warp_event 9, 3, TEAM_ROCKET_BASE_B1F, 5
+	warp_event 2, 26, TEAM_ROCKET_BASE_B1F, 3
+	warp_event 2, 27, TEAM_ROCKET_BASE_B1F, 4
 
 	def_coord_events
 
 	def_bg_events
-	bg_event 11, 27, BGEVENT_READ, Route12Sign
-	bg_event 13,  9, BGEVENT_READ, FishingSpotSign
+	bg_event 10, 26, BGEVENT_READ, Route12Sign
+	bg_event 12, 8, BGEVENT_READ, FishingSpotSign
 	bg_event 14, 13, BGEVENT_ITEM, Route12HiddenElixer
 
 	def_object_events

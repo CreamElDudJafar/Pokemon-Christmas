@@ -1,5 +1,5 @@
 	object_const_def
-	const VICTORYROAD_RIVAL
+	const VICTORYROAD_NEIGHBOR
 	const VICTORYROAD_POKE_BALL1
 	const VICTORYROAD_POKE_BALL2
 	const VICTORYROAD_POKE_BALL3
@@ -20,16 +20,16 @@ VictoryRoadNoop2Scene:
 	end
 
 VictoryRoadRivalLeft:
-	moveobject VICTORYROAD_RIVAL, 18, 11
+	moveobject VICTORYROAD_NEIGHBOR, 18, 11
 	turnobject PLAYER, DOWN
 	showemote EMOTE_SHOCK, PLAYER, 15
 	special FadeOutMusic
 	pause 15
-	appear VICTORYROAD_RIVAL
-	applymovement VICTORYROAD_RIVAL, VictoryRoadRivalBattleApproachMovement1
-	scall VictoryRoadRivalNext
-	applymovement VICTORYROAD_RIVAL, VictoryRoadRivalBattleExitMovement1
-	disappear VICTORYROAD_RIVAL
+	appear VICTORYROAD_NEIGHBOR
+	applymovement VICTORYROAD_NEIGHBOR, VictoryRoadRivalBattleApproachMovement1
+	scall VictoryRoadRivalChallengeScript
+	applymovement VICTORYROAD_NEIGHBOR, VictoryRoadRivalBattleExitMovement1
+	disappear VICTORYROAD_NEIGHBOR
 	setscene SCENE_VICTORYROAD_NOOP
 	playmapmusic
 	end
@@ -39,54 +39,56 @@ VictoryRoadRivalRight:
 	showemote EMOTE_SHOCK, PLAYER, 15
 	special FadeOutMusic
 	pause 15
-	appear VICTORYROAD_RIVAL
-	applymovement VICTORYROAD_RIVAL, VictoryRoadRivalBattleApproachMovement2
-	scall VictoryRoadRivalNext
-	applymovement VICTORYROAD_RIVAL, VictoryRoadRivalBattleExitMovement2
-	disappear VICTORYROAD_RIVAL
+	appear VICTORYROAD_NEIGHBOR
+	applymovement VICTORYROAD_NEIGHBOR, VictoryRoadRivalBattleApproachMovement2
+	scall VictoryRoadRivalChallengeScript
+	applymovement VICTORYROAD_NEIGHBOR, VictoryRoadRivalBattleExitMovement2
+	disappear VICTORYROAD_NEIGHBOR
 	setscene SCENE_VICTORYROAD_NOOP
 	playmapmusic
 	end
 
-VictoryRoadRivalNext:
+VictoryRoadRivalChallengeScript:
 	turnobject PLAYER, DOWN
-	playmusic MUSIC_RIVAL_ENCOUNTER
+	playmusic MUSIC_LASS_ENCOUNTER
 	opentext
-	writetext VictoryRoadRivalBeforeText
+	writetext VictoryRoadRivalChallengeText
 	waitbutton
 	closetext
 	setevent EVENT_RIVAL_VICTORY_ROAD
-	checkevent EVENT_GOT_TOTODILE_FROM_ELM
-	iftrue .GotTotodile
-	checkevent EVENT_GOT_CHIKORITA_FROM_ELM
-	iftrue .GotChikorita
+	checkevent EVENT_ROUTE_2_HIDDEN_REVIVE
+	iftrue VictoryRoadRivalBattleScript
 	winlosstext VictoryRoadRivalDefeatText, VictoryRoadRivalVictoryText
-	setlasttalked VICTORYROAD_RIVAL
-	loadtrainer RIVAL1, RIVAL1_5_TOTODILE
+	setlasttalked VICTORYROAD_NEIGHBOR
+	loadtrainer MEI, MEI3
 	startbattle
 	dontrestartmapmusic
 	reloadmapafterbattle
-	sjump .AfterBattle
+	sjump VictoryRoadRivalAfterBattleScript
 
-.GotTotodile:
-	winlosstext VictoryRoadRivalDefeatText, VictoryRoadRivalVictoryText
-	setlasttalked VICTORYROAD_RIVAL
-	loadtrainer RIVAL1, RIVAL1_5_CHIKORITA
 	startbattle
 	dontrestartmapmusic
 	reloadmapafterbattle
-	sjump .AfterBattle
+	sjump VictoryRoadRivalAfterBattleScript
 
-.GotChikorita:
+VictoryRoadRivalBattleScript:
 	winlosstext VictoryRoadRivalDefeatText, VictoryRoadRivalVictoryText
-	setlasttalked VICTORYROAD_RIVAL
-	loadtrainer RIVAL1, RIVAL1_5_CYNDAQUIL
+	setlasttalked VICTORYROAD_NEIGHBOR
+	loadtrainer HIRO, HIRO3
 	startbattle
 	dontrestartmapmusic
 	reloadmapafterbattle
-	sjump .AfterBattle
+	sjump VictoryRoadRivalAfterBattleScript
 
-.AfterBattle:
+	winlosstext VictoryRoadRivalDefeatText, VictoryRoadRivalVictoryText
+	setlasttalked VICTORYROAD_NEIGHBOR
+	loadtrainer RIVAL1, RIVAL1_2_CYNDAQUIL
+	startbattle
+	dontrestartmapmusic
+	reloadmapafterbattle
+	sjump VictoryRoadRivalAfterBattleScript
+
+VictoryRoadRivalAfterBattleScript:
 	playmusic MUSIC_RIVAL_AFTER
 	opentext
 	writetext VictoryRoadRivalAfterText
@@ -161,79 +163,60 @@ VictoryRoadRivalBattleExitMovement2:
 	step DOWN
 	step_end
 
-VictoryRoadRivalBeforeText:
-	text "Hold it."
+VictoryRoadRivalChallengeText:
+	text "<PLAYER>!"
 
 	para "…Are you going to"
 	line "take the #MON"
 	cont "LEAGUE challenge?"
 
-	para "…Don't make me"
-	line "laugh."
+	para "That's great!"
+	line "I'm on my way there"
+	cont "too!"
 
-	para "You're so much"
-	line "weaker than I am."
+	para "You want to have a"
+	line "battle? I'm a lot"
+	cont "stronger than I"
+	cont "was last time!"
 
-	para "I'm not like I was"
-	line "before."
-
-	para "I now have the"
-	line "best and strongest"
-
-	para "#MON with me."
-	line "I'm invincible!"
-
-	para "<PLAYER>!"
-	line "I challenge you!"
+	para "Let's go!"
 	done
 
 VictoryRoadRivalDefeatText:
-	text "…I couldn't win…"
+	text "…Darn, that didn't"
+	line "cut it."
 
-	para "I gave it every-"
-	line "thing I had…"
-
-	para "What you possess,"
-	line "and what I lack…"
-
-	para "I'm beginning to"
-	line "understand what"
-
-	para "that dragon master"
-	line "said to me…"
+	para "I guess I still"
+	line "need some more"
+	cont "training before"
+	cont "I'm ready."
 	done
 
 VictoryRoadRivalAfterText:
-	text "…I haven't given up"
-	line "on becoming the"
-	cont "greatest trainer…"
+	text "Oh well, I'm not"
+	line "giving up yet!"
 
-	para "I'm going to find"
-	line "out why I can't"
+	para "You know me, I'm"
+	line "never one to give"
+	cont "up that easily."
 
-	para "win and become"
-	line "stronger…"
-
-	para "When I do, I will"
-	line "challenge you."
-
-	para "And I'll beat you"
-	line "down with all my"
-	cont "power."
-
-	para "…Humph! You keep"
-	line "at it until then."
+	para "I'll keep up my"
+	line "training, and one"
+	cont "day I'll be as"
+	cont "strong as you are,"
+	cont "<PLAYER>!"
 	done
 
 VictoryRoadRivalVictoryText:
-	text "…Humph!"
+	text "Hey! I won! "
+	line "Looks like I'm on"
 
-	para "When it comes down"
-	line "to it, nothing can"
-	cont "beat power."
+	para "the way to the"
+	line "#MON LEAGUE"
+	cont "after all! "
 
-	para "I don't need any-"
-	line "thing else."
+	para "See ya later, "
+	line "<PLAYER>!"
 	done
 
 VictoryRoad_MapEvents:
@@ -260,7 +243,7 @@ VictoryRoad_MapEvents:
 	bg_event  3, 65, BGEVENT_ITEM, VictoryRoadHiddenFullHeal
 
 	def_object_events
-	object_event 18, 13, SPRITE_RIVAL, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_RIVAL_VICTORY_ROAD
+	object_event 18, 13, SPRITE_NEIGHBOR, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_OW_PINK, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_RIVAL_VICTORY_ROAD
 	object_event  3, 28, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, VictoryRoadTMEarthquake, EVENT_VICTORY_ROAD_TM_EARTHQUAKE
 	object_event 12, 48, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, VictoryRoadMaxRevive, EVENT_VICTORY_ROAD_MAX_REVIVE
 	object_event 18, 29, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, VictoryRoadFullRestore, EVENT_VICTORY_ROAD_FULL_RESTORE

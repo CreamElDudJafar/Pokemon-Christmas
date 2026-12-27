@@ -11,12 +11,13 @@ OlivineCafeStrengthSailorScript:
 	faceplayer
 	opentext
 	checkevent EVENT_GOT_HM04_STRENGTH
-	iftrue .GotStrength
+	iftrue OlivineCafeStrengthSailorScript_GotStrength
 	writetext OlivineCafeStrengthSailorText
 	promptbutton
 	verbosegiveitem HM_STRENGTH
 	setevent EVENT_GOT_HM04_STRENGTH
-.GotStrength:
+
+OlivineCafeStrengthSailorScript_GotStrength:
 	writetext OlivineCafeStrengthSailorText_GotStrength
 	waitbutton
 	closetext
@@ -57,31 +58,31 @@ OlivineCafeStrengthSailorText_GotStrength:
 	done
 
 OlivineCafeFishingGuruText:
-	text "Crossing the sea?"
-	line "Then listen up!"
+	text "The WHIRL ISLANDS"
+	line "flood this time of"
 
-	para "There are whirl-"
-	line "pools on the way"
-	cont "to CIANWOOD."
+	para "year, so they are"
+	line "impossible to "
+	cont "explore."
 
-	para "Your #MON must"
-	line "know a special"
+	para "It's a shame, they"
+	line "are usually very"
 
-	para "move to get over"
-	line "the whirlpools."
+	para "impressive caverns"
+	line "to visit! "
 	done
 
 OlivineCafe_MapEvents:
 	db 0, 0 ; filler
 
 	def_warp_events
-	warp_event  2,  7, OLIVINE_CITY, 7
-	warp_event  3,  7, OLIVINE_CITY, 7
+	warp_event 6, 7, OLIVINE_CITY, 7
+	warp_event 7, 7, OLIVINE_CITY, 7
 
 	def_coord_events
 
 	def_bg_events
 
 	def_object_events
-	object_event  4,  3, SPRITE_SAILOR, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, OlivineCafeStrengthSailorScript, -1
-	object_event  1,  5, SPRITE_FISHING_GURU, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, OlivineCafeFishingGuruScript, -1
+	object_event 4, 3, SPRITE_SAILOR, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, OlivineCafeStrengthSailorScript, -1
+	object_event 1, 5, SPRITE_FISHING_GURU, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, OlivineCafeFishingGuruScript, -1

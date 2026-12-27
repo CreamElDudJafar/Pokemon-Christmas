@@ -126,5 +126,5 @@ SpecialsPointers::
 	add_special PrintDiploma
 	add_special InitialSetDSTFlag
 	add_special InitialClearDSTFlag
-	add_special MrChrono
-	add_special UnusedDummySpecial ; unused
+	add_special CheckPartyForMove
+	add_special RemoveSelectedPartyMon

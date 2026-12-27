@@ -1805,8 +1805,16 @@ Script_checkphonecall:
 
 Script_givepoke:
 	call GetScriptByte
+	and a
+	jr nz, .got_species
+	ld a, [wScriptVar]
+.got_species
 	ld [wCurPartySpecies], a
 	call GetScriptByte
+	and a
+	jr nz, .got_level
+	ld a, [wScriptDelay]
+.got_level
 	ld [wCurPartyLevel], a
 	call GetScriptByte
 	ld [wCurItem], a

@@ -14,13 +14,13 @@ Route6SaffronGuardScript:
 	faceplayer
 	opentext
 	checkevent EVENT_RETURNED_MACHINE_PART
-	iftrue .ReturnedPart
+	iftrue Route6SaffronGuardScript_ReturnedPart
 	writetext Route6SaffronGuardWelcomeText
 	waitbutton
 	closetext
 	end
 
-.ReturnedPart:
+Route6SaffronGuardScript_ReturnedPart:
 	writetext Route6SaffronGuardMagnetTrainText
 	waitbutton
 	closetext
@@ -30,8 +30,10 @@ Route6SaffronGuardWelcomeText:
 	text "Welcome to SAFFRON"
 	line "CITY, home of the"
 	cont "MAGNET TRAIN!"
+	done
 
-	para "…That's what I'd"
+Route6SaffronGateOfficerExceptionText:
+	text "That's what I'd"
 	line "normally say, but"
 
 	para "the MAGNET TRAIN"

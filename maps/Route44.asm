@@ -2,8 +2,8 @@
 	const ROUTE44_FISHER1
 	const ROUTE44_FISHER2
 	const ROUTE44_YOUNGSTER1
-	const ROUTE44_SUPER_NERD
-	const ROUTE44_YOUNGSTER2
+	const ROUTE44_YOUNGSTER
+	const ROUTE44_RIVAL
 	const ROUTE44_COOLTRAINER_M
 	const ROUTE44_COOLTRAINER_F
 	const ROUTE44_FRUIT_TREE
@@ -15,60 +15,44 @@ Route44_MapScripts:
 
 	def_callbacks
 
-TrainerBirdKeeperVance1:
-	trainer BIRD_KEEPER, VANCE1, EVENT_BEAT_BIRD_KEEPER_VANCE, BirdKeeperVance1SeenText, BirdKeeperVance1BeatenText, 0, .Script
+TrainerRival2Chikorita:
+	trainer RIVAL1, RIVAL1_2_CHIKORITA, EVENT_BEAT_BIRD_KEEPER_VANCE, BirdKeeperVance1SeenText, BirdKeeperVance1BeatenText, 0, TrainerRival2ChikoritaScript
 
-.Script:
-	endifjustbattled
+TrainerRival2ChikoritaScript:
 	opentext
-	checkevent EVENT_VANCE_READY_FOR_REMATCH
-	iftrue .WantsBattle
-	checkcellnum PHONE_BIRDKEEPER_VANCE
-	iftrue Route44NumberAcceptedM
-	checkevent EVENT_VANCE_ASKED_FOR_PHONE_NUMBER
-	iftrue .AskedAlready
-	writetext BirdKeeperVanceLegendaryBirdsText
-	promptbutton
-	setevent EVENT_VANCE_ASKED_FOR_PHONE_NUMBER
-	scall Route44AskNumber1M
-	sjump .AskForNumber
-
-.AskedAlready:
-	scall Route44AskNumber2M
-.AskForNumber:
-	askforphonenumber PHONE_BIRDKEEPER_VANCE
-	ifequal PHONE_CONTACTS_FULL, Route44PhoneFullM
-	ifequal PHONE_CONTACT_REFUSED, Route44NumberDeclinedM
-	gettrainername STRING_BUFFER_3, BIRD_KEEPER, VANCE1
-	scall Route44RegisteredNumberM
-	sjump Route44NumberAcceptedM
-
-.WantsBattle:
-	scall Route44RematchM
-	winlosstext BirdKeeperVance1BeatenText, 0
-	checkevent EVENT_RESTORED_POWER_TO_KANTO
-	iftrue .LoadFight2
-	checkevent EVENT_BEAT_ELITE_FOUR
-	iftrue .LoadFight1
-	loadtrainer BIRD_KEEPER, VANCE1
-	startbattle
-	reloadmapafterbattle
-	clearevent EVENT_VANCE_READY_FOR_REMATCH
+	writetext Route44IntenseBattleText
+	waitbutton
+	closetext
+	applymovement ROUTE44_RIVAL, Route44RivalLeavesMovement
+	disappear ROUTE44_RIVAL
 	end
 
-.LoadFight1:
-	loadtrainer BIRD_KEEPER, VANCE2
-	startbattle
-	reloadmapafterbattle
-	clearevent EVENT_VANCE_READY_FOR_REMATCH
+	disappear ROUTE44_RIVAL
+	dontrestartmapmusic
+	reloadmap
 	end
 
-.LoadFight2:
-	loadtrainer BIRD_KEEPER, VANCE3
-	startbattle
-	reloadmapafterbattle
-	clearevent EVENT_VANCE_READY_FOR_REMATCH
-	end
+Route44IntenseBattleText:
+	text "That was intense!"
+
+	para "Looks like you won"
+	line "this time."
+
+	para "Next time things"
+	line "will be different,"
+	cont "though."
+
+	para "See ya, <PLAYER>!"
+	done
+
+Route44RivalLeavesMovement:
+	step UP
+	step UP
+	step UP
+	step UP
+	step UP
+	step UP
+	step_end
 
 Route44AskNumber1M:
 	jumpstd AskNumber1MScript
@@ -98,10 +82,10 @@ Route44RematchM:
 	jumpstd RematchMScript
 	end
 
-TrainerPsychicPhil:
-	trainer PSYCHIC_T, PHIL, EVENT_BEAT_PSYCHIC_PHIL, PsychicPhilSeenText, PsychicPhilBeatenText, 0, .Script
+TrainerPsychicTPhil:
+	trainer PSYCHIC_T, PHIL, EVENT_BEAT_PSYCHIC_PHIL, PsychicPhilSeenText, PsychicPhilBeatenText, 0, TrainerPsychicTPhilScript
 
-.Script:
+TrainerPsychicTPhilScript:
 	endifjustbattled
 	opentext
 	writetext PsychicPhilAfterBattleText
@@ -110,26 +94,28 @@ TrainerPsychicPhil:
 	end
 
 TrainerFisherWilton1:
-	trainer FISHER, WILTON1, EVENT_BEAT_FISHER_WILTON, FisherWilton1SeenText, FisherWilton1BeatenText, 0, .Script
+	trainer FISHER, WILTON1, EVENT_BEAT_FISHER_WILTON, FisherWilton1SeenText, FisherWilton1BeatenText, 0, TrainerFisherWilton1Script
 
-.Script:
+TrainerFisherWilton1Script:
 	endifjustbattled
-	opentext
+	jumptextfaceplayer FisherWiltonHugePoliwagText
+
 	checkevent EVENT_WILTON_READY_FOR_REMATCH
-	iftrue .WantsBattle
+	iftrue TrainerFisherWilton1_WantsBattle
 	checkcellnum PHONE_FISHER_WILTON
 	iftrue Route44NumberAcceptedM
 	checkevent EVENT_WILTON_ASKED_FOR_PHONE_NUMBER
-	iftrue .AskedAlready
+	iftrue TrainerFisherWilton1_AskedAlready
 	writetext FisherWiltonHugePoliwagText
 	promptbutton
 	setevent EVENT_WILTON_ASKED_FOR_PHONE_NUMBER
 	scall Route44AskNumber1M
-	sjump .AskForNumber
+	sjump TrainerFisherWilton1_AskForNumber
 
-.AskedAlready:
+TrainerFisherWilton1_AskedAlready:
 	scall Route44AskNumber2M
-.AskForNumber:
+
+TrainerFisherWilton1_AskForNumber:
 	askforphonenumber PHONE_FISHER_WILTON
 	ifequal PHONE_CONTACTS_FULL, Route44PhoneFullM
 	ifequal PHONE_CONTACT_REFUSED, Route44NumberDeclinedM
@@ -137,27 +123,27 @@ TrainerFisherWilton1:
 	scall Route44RegisteredNumberM
 	sjump Route44NumberAcceptedM
 
-.WantsBattle:
+TrainerFisherWilton1_WantsBattle:
 	scall Route44RematchM
 	winlosstext FisherWilton1BeatenText, 0
 	checkevent EVENT_RESTORED_POWER_TO_KANTO
-	iftrue .LoadFight2
+	iftrue TrainerFisherWilton1_LoadFight2
 	checkevent EVENT_BEAT_ELITE_FOUR
-	iftrue .LoadFight1
+	iftrue TrainerFisherWilton1_LoadFight1
 	loadtrainer FISHER, WILTON1
 	startbattle
 	reloadmapafterbattle
 	clearevent EVENT_WILTON_READY_FOR_REMATCH
 	end
 
-.LoadFight1:
+TrainerFisherWilton1_LoadFight1:
 	loadtrainer FISHER, WILTON2
 	startbattle
 	reloadmapafterbattle
 	clearevent EVENT_WILTON_READY_FOR_REMATCH
 	end
 
-.LoadFight2:
+TrainerFisherWilton1_LoadFight2:
 	loadtrainer FISHER, WILTON3
 	startbattle
 	reloadmapafterbattle
@@ -165,9 +151,9 @@ TrainerFisherWilton1:
 	end
 
 TrainerFisherEdgar:
-	trainer FISHER, EDGAR, EVENT_BEAT_FISHER_EDGAR, FisherEdgarSeenText, FisherEdgarBeatenText, 0, .Script
+	trainer FISHER, EDGAR, EVENT_BEAT_FISHER_EDGAR, FisherEdgarSeenText, FisherEdgarBeatenText, 0, TrainerFisherEdgarScript
 
-.Script:
+TrainerFisherEdgarScript:
 	endifjustbattled
 	opentext
 	writetext FisherEdgarAfterBattleText
@@ -176,9 +162,9 @@ TrainerFisherEdgar:
 	end
 
 TrainerCooltrainerfCybil:
-	trainer COOLTRAINERF, CYBIL, EVENT_BEAT_COOLTRAINERF_CYBIL, CooltrainerfCybilSeenText, CooltrainerfCybilBeatenText, 0, .Script
+	trainer COOLTRAINERF, CYBIL, EVENT_BEAT_COOLTRAINERF_CYBIL, CooltrainerfCybilSeenText, CooltrainerfCybilBeatenText, 0, TrainerCooltrainerfCybilScript
 
-.Script:
+TrainerCooltrainerfCybilScript:
 	endifjustbattled
 	opentext
 	writetext CooltrainerfCybilAfterBattleText
@@ -186,10 +172,9 @@ TrainerCooltrainerfCybil:
 	closetext
 	end
 
-TrainerPokemaniacZach:
-	trainer POKEMANIAC, ZACH, EVENT_BEAT_POKEMANIAC_ZACH, PokemaniacZachSeenText, PokemaniacZachBeatenText, 0, .Script
+	trainer POKEMANIAC, ZACH, EVENT_BEAT_POKEMANIAC_ZACH, PokemaniacZachSeenText, PokemaniacZachBeatenText, 0, TrainerPokemaniacZach_Script
 
-.Script:
+TrainerPokemaniacZach_Script:
 	endifjustbattled
 	opentext
 	writetext PokemaniacZachAfterBattleText
@@ -198,9 +183,9 @@ TrainerPokemaniacZach:
 	end
 
 TrainerCooltrainermAllen:
-	trainer COOLTRAINERM, ALLEN, EVENT_BEAT_COOLTRAINERM_ALLEN, CooltrainermAllenSeenText, CooltrainermAllenBeatenText, 0, .Script
+	trainer COOLTRAINERM, ALLEN, EVENT_BEAT_COOLTRAINERM_ALLEN, CooltrainermAllenSeenText, CooltrainermAllenBeatenText, 0, TrainerCooltrainermAllenScript
 
-.Script:
+TrainerCooltrainermAllenScript:
 	endifjustbattled
 	opentext
 	writetext CooltrainermAllenAfterBattleText
@@ -215,15 +200,13 @@ Route44Sign2:
 	jumptext Route44Sign2Text
 
 Route44FruitTree:
-	fruittree FRUITTREE_ROUTE_44
+	fruittree 16
 
 Route44MaxRevive:
 	itemball MAX_REVIVE
 
 Route44UltraBall:
 	itemball ULTRA_BALL
-
-Route44HiddenElixer:
 	hiddenitem ELIXER, EVENT_ROUTE_44_HIDDEN_ELIXER
 
 FisherWilton1SeenText:
@@ -274,14 +257,16 @@ FisherEdgarAfterBattleText:
 	done
 
 BirdKeeperVance1SeenText:
-	text "Do you know about"
-	line "the legendary bird"
-	cont "#MON?"
+	text "<PLAYER>! Long time"
+	line "no see!"
+
+	para "So, shall we"
+	line "battle? "
 	done
 
 BirdKeeperVance1BeatenText:
-	text "Whew! You're hot"
-	line "stuff."
+	text "Wow! You're doing"
+	line "good!"
 	done
 
 BirdKeeperVanceLegendaryBirdsText:
@@ -405,23 +390,128 @@ Route44_MapEvents:
 	db 0, 0 ; filler
 
 	def_warp_events
-	warp_event 56,  7, ICE_PATH_1F, 1
+	warp_event 57, 7, ICE_PATH_1F, 1
 
 	def_coord_events
 
 	def_bg_events
 	bg_event 53,  7, BGEVENT_READ, Route44Sign1
 	bg_event  6, 10, BGEVENT_READ, Route44Sign2
-	bg_event 32,  9, BGEVENT_ITEM, Route44HiddenElixer
+	bg_event 48, 4, BGEVENT_READ, Route44IncenseBurnerScript
 
 	def_object_events
-	object_event 42,  5, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 1, TrainerFisherWilton1, -1
-	object_event 19, 13, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 1, TrainerFisherEdgar, -1
-	object_event 10,  9, SPRITE_YOUNGSTER, SPRITEMOVEDATA_SPINCLOCKWISE, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerPsychicPhil, -1
-	object_event 35,  2, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 5, TrainerPokemaniacZach, -1
-	object_event 50,  7, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 3, TrainerBirdKeeperVance1, -1
+	object_event 38, 6, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 1, TrainerFisherWilton1, -1
+	object_event 27, 10, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 1, TrainerFisherEdgar, -1
+	object_event 10, 9, SPRITE_YOUNGSTER, SPRITEMOVEDATA_SPINCLOCKWISE, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerPsychicTPhil, -1
+	object_event 49, 14, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, Route44WaitingForFriendsScript, EVENT_BEAT_PRYCE
+	object_event 49, 10, SPRITE_RIVAL, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 3, TrainerRival2Chikorita, EVENT_BEAT_BIRD_KEEPER_VANCE
 	object_event 41, 15, SPRITE_COOLTRAINER_M, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 5, TrainerCooltrainermAllen, -1
 	object_event 31, 14, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 5, TrainerCooltrainerfCybil, -1
 	object_event  9,  5, SPRITE_FRUIT_TREE, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route44FruitTree, -1
 	object_event 30,  8, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Route44MaxRevive, EVENT_ROUTE_44_MAX_REVIVE
 	object_event 43,  2, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Route44UltraBall, EVENT_ROUTE_44_ULTRA_BALL
+
+Route44IncenseBurnerScript:
+	opentext
+	writetext Route44IncenseBurnerText
+	waitbutton
+	checkitem INCENSE
+	iffalse Route44CancelIncenseScript
+	writetext Route44BurnIncensePromptText
+	yesorno
+	iffalse Route44CancelIncenseScript
+	writetext Route44BurnedIncenseText
+	waitbutton
+	takeitem INCENSE, 1
+	random 3
+	ifequal 2, Route44NoEncounterScript
+	random 4
+	ifequal 1, Route44IncenseTeddiursaScript
+	ifequal 2, Route44IncenseWobbuffetScript
+	ifequal 3, Route44IncenseSneaselScript
+	pause 10
+	showemote EMOTE_SHOCK, 1, 15
+	cry SWINUB
+	loadvar VAR_BATTLETYPE, BATTLETYPE_CANLOSE
+	loadwildmon SWINUB, 24
+	startbattle
+	reloadmapafterbattle
+	end
+
+Route44CancelIncenseScript:
+	closetext
+	end
+
+Route44NoEncounterScript:
+	opentext
+	writetext Route44NothingHappenedText
+	waitbutton
+	closetext
+	end
+
+Route44IncenseTeddiursaScript:
+	pause 10
+	showemote EMOTE_SHOCK, PLAYER, 15
+	cry TEDDIURSA
+	loadvar VAR_BATTLETYPE, BATTLETYPE_CANLOSE
+	loadwildmon TEDDIURSA, 24
+	startbattle
+	reloadmapafterbattle
+	end
+
+Route44IncenseWobbuffetScript:
+	pause 10
+	showemote EMOTE_SHOCK, PLAYER, 15
+	cry WOBBUFFET
+	loadvar VAR_BATTLETYPE, BATTLETYPE_CANLOSE
+	loadwildmon WOBBUFFET, 25
+	startbattle
+	reloadmapafterbattle
+	end
+
+Route44IncenseSneaselScript:
+	pause 10
+	showemote EMOTE_SHOCK, PLAYER, 15
+	cry SNEASEL
+	loadvar VAR_BATTLETYPE, BATTLETYPE_CANLOSE
+	loadwildmon SNEASEL, 23
+	startbattle
+	reloadmapafterbattle
+	end
+
+Route44IncenseBurnerText:
+	text "Its an INCENSE"
+	line "BURNER!"
+	done
+
+Route44BurnIncensePromptText:
+	text "Would you like to"
+	line "burn some INCENSE?"
+	done
+
+Route44BurnedIncenseText:
+	text "<PLAYER> burned"
+	line "some INCENSE!"
+	done
+
+Route44NothingHappenedText:
+	text "But nothing"
+	line "happened."
+	done
+
+Route44WaitingForFriendsScript:
+	jumptextfaceplayer Route44WaitingForFriendsText
+
+Route44WaitingForFriendsText:
+	text "I wonder when my"
+	line "friends will get"
+	cont "here?"
+
+	para "We're supposed to"
+	line "go exploring in"
+	cont "ICE PATH later."
+
+	para "I hope they hurry"
+	line "up, I'm getting"
+	cont "tired of waiting…"
+	done

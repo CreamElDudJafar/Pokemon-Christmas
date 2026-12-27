@@ -1,8 +1,8 @@
 	object_const_def
 	const PLAYERSHOUSE1F_MOM1
-	const PLAYERSHOUSE1F_MOM2
+	const PLAYERSHOUSE1F_GRANNY
 	const PLAYERSHOUSE1F_MOM3
-	const PLAYERSHOUSE1F_MOM4
+	const PLAYERSHOUSE1F_GRAMPS
 
 PlayersHouse1F_MapScripts:
 	def_scene_scripts
@@ -24,13 +24,14 @@ MeetMomScript:
 	turnobject PLAYERSHOUSE1F_MOM1, UP
 	showemote EMOTE_SHOCK, PLAYERSHOUSE1F_MOM1, 15
 	applymovement PLAYERSHOUSE1F_MOM1, MomWalksToPlayerMovement
+	setscene SCENE_PLAYERSHOUSE1F_NOOP
+	setevent EVENT_PLAYERS_HOUSE_MOM_1
+	clearevent EVENT_PLAYERS_HOUSE_MOM_2
 	opentext
 	writetext ElmsLookingForYouText
 	promptbutton
-	getstring STRING_BUFFER_4, PokegearName
-	scall PlayersHouse1FReceiveItemStd
-	setflag ENGINE_POKEGEAR
-	setflag ENGINE_PHONE_CARD
+	sjump PlayersHouse1FMomDaylightSavingScript
+
 	addcellnum PHONE_MOM
 	setscene SCENE_PLAYERSHOUSE1F_NOOP
 	setevent EVENT_PLAYERS_HOUSE_MOM_1
@@ -38,47 +39,35 @@ MeetMomScript:
 	writetext MomGivesPokegearText
 	promptbutton
 	special SetDayOfWeek
-.SetDayOfWeek:
+
+MeetMomScript_SetDayOfWeek:
 	writetext IsItDSTText
 	yesorno
-	iffalse .WrongDay
+	iffalse MeetMomScript_WrongDay
 	special InitialSetDSTFlag
 	yesorno
-	iffalse .SetDayOfWeek
-	sjump .DayOfWeekDone
+	iffalse MeetMomScript_SetDayOfWeek
+	sjump PlayersHouse1FMomDaylightSavingScript
 
-.WrongDay:
+MeetMomScript_WrongDay:
 	special InitialClearDSTFlag
 	yesorno
-	iffalse .SetDayOfWeek
-.DayOfWeekDone:
+	iffalse MeetMomScript_SetDayOfWeek
+
+PlayersHouse1FMomDaylightSavingScript:
 	writetext ComeHomeForDSTText
-	yesorno
-	iffalse .ExplainPhone
-	sjump .KnowPhone
-
-.KnowPhone:
-	writetext KnowTheInstructionsText
 	promptbutton
-	sjump .FinishPhone
-
-.ExplainPhone:
-	writetext DontKnowTheInstructionsText
-	promptbutton
-	sjump .FinishPhone
-
-.FinishPhone:
+	special NameRival
 	writetext InstructionsNextText
 	waitbutton
 	closetext
 	applymovement PLAYERSHOUSE1F_MOM1, MomWalksBackMovement
 	special RestartMapMusic
+	scall PlayersHouse1FChooseNeighborScript
 	end
 
-PokegearName:
+PlayersHouse1FPokegearName:
 	db "#GEAR@"
-
-PlayersHouse1FReceiveItemStd:
 	jumpstd ReceiveItemScript
 	end
 
@@ -86,33 +75,34 @@ MomScript:
 	faceplayer
 	opentext
 	checkevent EVENT_FIRST_TIME_BANKING_WITH_MOM
-	iftrue .FirstTimeBanking
-	checkevent EVENT_TALKED_TO_MOM_AFTER_MYSTERY_EGG_QUEST
-	iftrue .BankOfMom
-	checkevent EVENT_GAVE_MYSTERY_EGG_TO_ELM
-	iftrue .GaveMysteryEgg
+	iftrue MomScript_FirstTimeBanking
 	checkevent EVENT_GOT_A_POKEMON_FROM_ELM
-	iftrue .GotAPokemon
+	iftrue MomScript_GotAPokemon
 	writetext HurryUpElmIsWaitingText
 	waitbutton
 	closetext
 	end
 
-.GotAPokemon:
+	checkevent EVENT_GOT_A_POKEMON_FROM_ELM
+	iftrue MomScript_GotAPokemon
+	writetext HurryUpElmIsWaitingText
+	waitbutton
+	closetext
+	end
+
+MomScript_GotAPokemon:
 	writetext SoWhatWasProfElmsErrandText
 	waitbutton
 	closetext
 	end
 
-.FirstTimeBanking:
+MomScript_FirstTimeBanking:
 	writetext ImBehindYouText
 	waitbutton
 	closetext
 	end
 
-.GaveMysteryEgg:
 	setevent EVENT_FIRST_TIME_BANKING_WITH_MOM
-.BankOfMom:
 	setevent EVENT_TALKED_TO_MOM_AFTER_MYSTERY_EGG_QUEST
 	special BankOfMom
 	waitbutton
@@ -148,32 +138,31 @@ MomWalksBackMovement:
 	step_end
 
 ElmsLookingForYouText:
-	text "Oh, <PLAYER>…! Our"
-	line "neighbor, PROF."
+	text "MOM: Oh good,"
+	line "you're all set."
 
-	para "ELM, was looking"
-	line "for you."
+	para "You're looking"
+	line "like a trainer"
+	cont "already."
 
-	para "He said he wanted"
-	line "you to do some-"
-	cont "thing for him."
+	para "Make sure you stay"
+	line "out of trouble out"
+	cont "there on your own."
 
-	para "Oh! I almost for-"
-	line "got! Your #MON"
+	para "I hope you"
+	line "remembered the"
+	cont "POTION in your PC."
 
-	para "GEAR is back from"
-	line "the repair shop."
-
-	para "Here you go!"
+	para "You'll want it!"
 	done
 
 MomGivesPokegearText:
-	text "#MON GEAR, or"
-	line "just #GEAR."
+	text "Oh, nice! "
+	line "It's a #GEAR! "
 
 	para "It's essential if"
 	line "you want to be a"
-	cont "good trainer."
+	cont "good trainer. "
 
 	para "Oh, the day of the"
 	line "week isn't set."
@@ -188,15 +177,15 @@ IsItDSTText:
 	done
 
 ComeHomeForDSTText:
-	text "Come home to"
-	line "adjust your clock"
+	text "Oh! PROF. ELM's "
+	line "daughter came by"
+	cont "here earlier. "
 
-	para "for Daylight"
-	line "Saving Time."
+	para "She seems like a"
+	line "nice girl. "
 
-	para "By the way, do you"
-	line "know how to use"
-	cont "the PHONE?"
+	para "What was her name"
+	line "again? "
 	done
 
 KnowTheInstructionsText:
@@ -217,14 +206,15 @@ DontKnowTheInstructionsText:
 	done
 
 InstructionsNextText:
-	text "Phone numbers are"
-	line "stored in memory."
+	text "Ah, that's right!"
+	line "She's <RIVAL>!"
 
-	para "Just choose a name"
-	line "you want to call."
+	para "Anyway, I've kept"
+	line "you too long."
 
-	para "Gee, isn't that"
-	line "convenient?"
+	para "PROF. ELM will be"
+	line "wondering where"
+	cont "you are! "
 	done
 
 HurryUpElmIsWaitingText:
@@ -235,17 +225,16 @@ HurryUpElmIsWaitingText:
 	done
 
 SoWhatWasProfElmsErrandText:
-	text "So, what was PROF."
-	line "ELM's errand?"
+	text "I hope you have"
+	line "fun on your"
+	cont "adventure!"
 
-	para "…"
+	para "I'll keep your"
+	line "room clean for you"
 
-	para "That does sound"
-	line "challenging."
-
-	para "But, you should be"
-	line "proud that people"
-	cont "rely on you."
+	para "if you want to"
+	line "stop by to rest or"
+	cont "visit."
 	done
 
 ImBehindYouText:
@@ -256,10 +245,10 @@ ImBehindYouText:
 	done
 
 PlayersHouse1FStoveText:
-	text "Mom's specialty!"
+	text "Mom's baking"
+	line "sugar cookies!"
 
-	para "CINNABAR VOLCANO"
-	line "BURGER!"
+	para "My favourite!"
 	done
 
 PlayersHouse1FSinkText:
@@ -278,33 +267,96 @@ PlayersHouse1FFridgeText:
 
 PlayersHouse1FTVText:
 	text "There's a movie on"
-	line "TV: Stars dot the"
+	line "TV: A sleigh being"
+	cont "pulled by STANTLER"
 
-	para "sky as two boys"
-	line "ride on a train…"
-
-	para "I'd better get"
-	line "rolling too!"
+	para "flies away as "
+	line "SANTA waves good"
+	cont "night. "
 	done
 
 PlayersHouse1F_MapEvents:
 	db 0, 0 ; filler
 
 	def_warp_events
-	warp_event  6,  7, NEW_BARK_TOWN, 2
-	warp_event  7,  7, NEW_BARK_TOWN, 2
+	warp_event 2, 7, NEW_BARK_TOWN, 2
+	warp_event 3, 7, NEW_BARK_TOWN, 2
 	warp_event  9,  0, PLAYERS_HOUSE_2F, 1
 
 	def_coord_events
 
 	def_bg_events
-	bg_event  0,  1, BGEVENT_READ, PlayersHouse1FStoveScript
-	bg_event  1,  1, BGEVENT_READ, PlayersHouse1FSinkScript
+	bg_event 1, 1, BGEVENT_READ, PlayersHouse1FStoveScript
+	bg_event 0, 1, BGEVENT_READ, PlayersHouse1FSinkScript
 	bg_event  2,  1, BGEVENT_READ, PlayersHouse1FFridgeScript
 	bg_event  4,  1, BGEVENT_READ, PlayersHouse1FTVScript
 
 	def_object_events
 	object_event  7,  3, SPRITE_MOM, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, MomScript, EVENT_PLAYERS_HOUSE_MOM_1
-	object_event  2,  2, SPRITE_MOM, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, MORN, 0, OBJECTTYPE_SCRIPT, 0, MomScript, EVENT_PLAYERS_HOUSE_MOM_2
-	object_event  7,  3, SPRITE_MOM, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, DAY, 0, OBJECTTYPE_SCRIPT, 0, MomScript, EVENT_PLAYERS_HOUSE_MOM_2
-	object_event  0,  2, SPRITE_MOM, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, NITE, 0, OBJECTTYPE_SCRIPT, 0, MomScript, EVENT_PLAYERS_HOUSE_MOM_2
+	object_event 4, 3, SPRITE_GRANNY, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, PlayersHouse1FGrandmaChristmasScript, -1
+	object_event 7, 3, SPRITE_MOM, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, MomScript, EVENT_PLAYERS_HOUSE_MOM_2
+	object_event 4, 4, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, PlayersHouse1FGrandpaChristmasScript, -1
+
+PlayersHouse1FGrandmaChristmasText:
+	text "GRANDMA: Merry"
+	line "Christmas,"
+	cont "<PLAYER>!"
+
+	para "I love that scarf."
+	line "It makes you favor"
+	cont "TOM BAKER a bit!"
+	done
+
+PlayersHouse1FGrandpaChristmasText:
+	text "GRANDPA: Happy"
+	line "Christmas!"
+
+	para "You staying out of"
+	line "trouble so SANTA"
+
+	para "CLAUS will bring"
+	line "you what you asked"
+	cont "him for?"
+	done
+
+	jumptextfaceplayer PlayersHouse1FGrandmaChristmasText
+
+PlayersHouse1FGrandpaChristmasScript:
+	jumptextfaceplayer PlayersHouse1FGrandpaChristmasText
+
+PlayersHouse1FChooseNeighborScript:
+	readmem wPlayerGender
+	iftrue PlayersHouse1FSetHiroSpriteScript
+	variablesprite SPRITE_NEIGHBOR, SPRITE_MEI
+	end
+
+PlayersHouse1FSetHiroSpriteScript:
+	setevent EVENT_ROUTE_2_HIDDEN_REVIVE
+	variablesprite SPRITE_NEIGHBOR, SPRITE_CHRIS
+	end
+
+PlayersHouse1FGrandmaChristmasScript:
+	faceplayer
+	opentext
+	checkevent EVENT_ROUTE_2_HIDDEN_REVIVE
+	iftrue PlayersHouse1FGrandmaGreetingScript
+	writetext PlayersHouse1FGrandmaChristmasText
+	waitbutton
+	closetext
+	end
+
+PlayersHouse1FGrandmaGreetingScript:
+	writetext PlayersHouse1FGrandmaGreetingText
+	waitbutton
+	closetext
+	end
+
+PlayersHouse1FGrandmaGreetingText:
+	text "GRANDMA: Oh honey,"
+	line "isn't your skirt a"
+	cont "bit short for this"
+	cont "weather?"
+
+	para "Don't catch a cold"
+	line "on me now!"
+	done

@@ -1,4 +1,4 @@
-; Pics are defined in gfx/pics.asm
+; Pics are defined in gfx/pics_gold.asm
 
 TrainerPicPointers::
 ; entries correspond to trainer classes (see constants/trainer_constants.asm)
@@ -12,9 +12,9 @@ TrainerPicPointers::
 	dba_pic ChuckPic
 	dba_pic ClairPic
 	dba_pic Rival1Pic
-	dba_pic PokemonProfPic
-	dba_pic WillPic
-	dba_pic CalPic
+	dba_pic LeafPic
+	dba_pic LoreleiPic
+	dba_pic HiroPic
 	dba_pic BrunoPic
 	dba_pic KarenPic
 	dba_pic KogaPic
@@ -29,44 +29,44 @@ TrainerPicPointers::
 	dba_pic BirdKeeperPic
 	dba_pic LassPic
 	dba_pic JaninePic
-	dba_pic CooltrainermPic
-	dba_pic CooltrainerfPic
+	dba_pic CooltrainerMPic
+	dba_pic CooltrainerFPic
 	dba_pic BeautyPic
 	dba_pic PokemaniacPic
-	dba_pic GruntmPic
+	dba_pic GruntMPic
 	dba_pic GentlemanPic
 	dba_pic SkierPic
 	dba_pic TeacherPic
 	dba_pic SabrinaPic
 	dba_pic BugCatcherPic
 	dba_pic FisherPic
-	dba_pic SwimmermPic
-	dba_pic SwimmerfPic
+	dba_pic SwimmerMPic
+	dba_pic SwimmerFPic
 	dba_pic SailorPic
-	dba_pic SuperNerdPic
-	dba_pic Rival2Pic
+	dba_pic OtakuPic
+	dba_pic MeiPic
 	dba_pic GuitaristPic
 	dba_pic HikerPic
 	dba_pic BikerPic
 	dba_pic BlainePic
 	dba_pic BurglarPic
-	dba_pic FirebreatherPic
+	dba_pic CueBallPic
 	dba_pic JugglerPic
-	dba_pic BlackbeltTPic
-	dba_pic ExecutivemPic
-	dba_pic PsychicTPic
+	dba_pic BlackbeltPic
+	dba_pic ExecutiveMPic
+	dba_pic PsychicPic
 	dba_pic PicnickerPic
 	dba_pic CamperPic
-	dba_pic ExecutivefPic
+	dba_pic ExecutiveFPic
 	dba_pic SagePic
-	dba_pic MediumPic
+	dba_pic ChannelerPic
 	dba_pic BoarderPic
-	dba_pic PokefanmPic
+	dba_pic PokefanMPic
 	dba_pic KimonoGirlPic
-	dba_pic TwinsPic
-	dba_pic PokefanfPic
-	dba_pic RedPic
-	dba_pic BluePic
-	dba_pic OfficerPic
-	dba_pic GruntfPic
+	dba_pic CouplePic
+	dba_pic PokefanFPic
+	dba_pic MateoPic
+	dba_pic GiovanniPic
+	dba_pic FlanneryPic
+	dba_pic GruntFPic
 	assert_table_length NUM_TRAINER_CLASSES

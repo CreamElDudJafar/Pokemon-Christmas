@@ -1,11 +1,3 @@
-	object_const_def
-	const ECRUTEAKGYM_MORTY
-	const ECRUTEAKGYM_SAGE1
-	const ECRUTEAKGYM_SAGE2
-	const ECRUTEAKGYM_GRANNY1
-	const ECRUTEAKGYM_GRANNY2
-	const ECRUTEAKGYM_GYM_GUIDE
-
 EcruteakGym_MapScripts:
 	def_scene_scripts
 
@@ -15,7 +7,7 @@ EcruteakGymMortyScript:
 	faceplayer
 	opentext
 	checkevent EVENT_BEAT_MORTY
-	iftrue .FightDone
+	iftrue EcruteakGymMortyScript_FightDone
 	writetext MortyIntroText
 	waitbutton
 	closetext
@@ -32,9 +24,10 @@ EcruteakGymMortyScript:
 	readvar VAR_BADGES
 	scall EcruteakGymActivateRockets
 	setmapscene ECRUTEAK_TIN_TOWER_ENTRANCE, SCENE_ECRUTEAKTINTOWERENTRANCE_NOOP
-.FightDone:
+
+EcruteakGymMortyScript_FightDone:
 	checkevent EVENT_GOT_TM30_SHADOW_BALL
-	iftrue .GotShadowBall
+	iftrue EcruteakGymMortyScript_GotShadowBall
 	setevent EVENT_BEAT_SAGE_JEFFREY
 	setevent EVENT_BEAT_SAGE_PING
 	setevent EVENT_BEAT_MEDIUM_MARTHA
@@ -42,35 +35,36 @@ EcruteakGymMortyScript:
 	writetext MortyText_FogBadgeSpeech
 	promptbutton
 	verbosegiveitem TM_SHADOW_BALL
-	iffalse .NoRoomForShadowBall
+	iffalse EcruteakGymMortyScript_NoRoomForShadowBall
 	setevent EVENT_GOT_TM30_SHADOW_BALL
 	writetext MortyText_ShadowBallSpeech
 	waitbutton
 	closetext
 	end
 
-.GotShadowBall:
+EcruteakGymMortyScript_GotShadowBall:
 	writetext MortyFightDoneText
 	waitbutton
-.NoRoomForShadowBall:
+
+EcruteakGymMortyScript_NoRoomForShadowBall:
 	closetext
 	end
 
 EcruteakGymActivateRockets:
-	ifequal 7, .RadioTowerRockets
-	ifequal 6, .GoldenrodRockets
+	ifequal 7, EcruteakGymActivateRockets_RadioTowerRockets
+	ifequal 6, EcruteakGymActivateRockets_GoldenrodRockets
 	end
 
-.GoldenrodRockets:
+EcruteakGymActivateRockets_GoldenrodRockets:
 	jumpstd GoldenrodRocketsScript
 
-.RadioTowerRockets:
+EcruteakGymActivateRockets_RadioTowerRockets:
 	jumpstd RadioTowerRocketsScript
 
 TrainerSageJeffrey:
-	trainer SAGE, JEFFREY, EVENT_BEAT_SAGE_JEFFREY, SageJeffreySeenText, SageJeffreyBeatenText, 0, .Script
+	trainer SAGE, JEFFREY, EVENT_BEAT_SAGE_JEFFREY, SageJeffreySeenText, SageJeffreyBeatenText, 0, TrainerSageJeffreyScript
 
-.Script:
+TrainerSageJeffreyScript:
 	endifjustbattled
 	opentext
 	writetext SageJeffreyAfterBattleText
@@ -79,9 +73,9 @@ TrainerSageJeffrey:
 	end
 
 TrainerSagePing:
-	trainer SAGE, PING, EVENT_BEAT_SAGE_PING, SagePingSeenText, SagePingBeatenText, 0, .Script
+	trainer SAGE, PING, EVENT_BEAT_SAGE_PING, SagePingSeenText, SagePingBeatenText, 0, TrainerSagePingScript
 
-.Script:
+TrainerSagePingScript:
 	endifjustbattled
 	opentext
 	writetext SagePingAfterBattleText
@@ -90,9 +84,9 @@ TrainerSagePing:
 	end
 
 TrainerMediumMartha:
-	trainer MEDIUM, MARTHA, EVENT_BEAT_MEDIUM_MARTHA, MediumMarthaSeenText, MediumMarthaBeatenText, 0, .Script
+	trainer CHANNELER, MARTHA, EVENT_BEAT_MEDIUM_MARTHA, MediumMarthaSeenText, MediumMarthaBeatenText, 0, TrainerMediumMarthaScript
 
-.Script:
+TrainerMediumMarthaScript:
 	endifjustbattled
 	opentext
 	writetext MediumMarthaAfterBattleText
@@ -101,9 +95,9 @@ TrainerMediumMartha:
 	end
 
 TrainerMediumGrace:
-	trainer MEDIUM, GRACE, EVENT_BEAT_MEDIUM_GRACE, MediumGraceSeenText, MediumGraceBeatenText, 0, .Script
+	trainer CHANNELER, GRACE, EVENT_BEAT_MEDIUM_GRACE, MediumGraceSeenText, MediumGraceBeatenText, 0, TrainerMediumGraceScript
 
-.Script:
+TrainerMediumGraceScript:
 	endifjustbattled
 	opentext
 	writetext MediumGraceAfterBattleText
@@ -115,13 +109,13 @@ EcruteakGymGuideScript:
 	faceplayer
 	opentext
 	checkevent EVENT_BEAT_MORTY
-	iftrue .EcruteakGymGuideWinScript
+	iftrue EcruteakGymGuideScript_EcruteakGymGuideWinScript
 	writetext EcruteakGymGuideText
 	waitbutton
 	closetext
 	end
 
-.EcruteakGymGuideWinScript:
+EcruteakGymGuideScript_EcruteakGymGuideWinScript:
 	writetext EcruteakGymGuideWinText
 	waitbutton
 	closetext
@@ -129,9 +123,10 @@ EcruteakGymGuideScript:
 
 EcruteakGymStatue:
 	checkflag ENGINE_FOGBADGE
-	iftrue .Beaten
+	iftrue EcruteakGymStatue_Beaten
 	jumpstd GymStatue1Script
-.Beaten:
+
+EcruteakGymStatue_Beaten:
 	gettrainername STRING_BUFFER_4, MORTY, MORTY1
 	jumpstd GymStatue2Script
 
@@ -189,19 +184,18 @@ Text_ReceivedFogBadge:
 
 MortyText_FogBadgeSpeech:
 	text "By having FOG-"
-	line "BADGE, #MON up"
+	line "BADGE, any"
 
-	para "to L50 will obey"
-	line "you."
+	para "#MON that know"
+	line "SURF can use it"
+	cont "in the field."
 
-	para "Also, #MON that"
-	line "know SURF will be"
-
-	para "able to use that"
-	line "move anytime."
+	para "You're also a step"
+	line "closer to the"
+	cont "#MON LEAGUE."
 
 	para "I want you to have"
-	line "this too."
+	line "this, too."
 	done
 
 MortyText_ShadowBallSpeech:
@@ -334,8 +328,8 @@ EcruteakGym_MapEvents:
 	db 0, 0 ; filler
 
 	def_warp_events
-	warp_event  4, 17, ECRUTEAK_CITY, 10
-	warp_event  5, 17, ECRUTEAK_CITY, 10
+	warp_event 4, 17, ECRUTEAK_CITY, 9
+	warp_event 5, 17, ECRUTEAK_CITY, 9
 	warp_event  4, 14, ECRUTEAK_GYM, 4
 	warp_event  2,  4, ECRUTEAK_GYM, 3
 	warp_event  3,  4, ECRUTEAK_GYM, 3
@@ -378,6 +372,6 @@ EcruteakGym_MapEvents:
 	object_event  5,  1, SPRITE_MORTY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, EcruteakGymMortyScript, -1
 	object_event  2,  7, SPRITE_SAGE, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 1, TrainerSageJeffrey, -1
 	object_event  3, 13, SPRITE_SAGE, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerSagePing, -1
-	object_event  7,  5, SPRITE_GRANNY, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 1, TrainerMediumMartha, -1
-	object_event  7,  9, SPRITE_GRANNY, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 1, TrainerMediumGrace, -1
+	object_event 7, 5, SPRITE_SABRINA, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 1, TrainerMediumMartha, -1
+	object_event 7, 9, SPRITE_SABRINA, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 1, TrainerMediumGrace, -1
 	object_event  7, 15, SPRITE_GYM_GUIDE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, EcruteakGymGuideScript, -1

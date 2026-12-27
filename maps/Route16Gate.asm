@@ -15,10 +15,10 @@ Route16GateOfficerScript:
 
 Route16GateBicycleCheck:
 	checkitem BICYCLE
-	iffalse .NoBicycle
+	iffalse Route16GateBicycleCheck_NoBicycle
 	end
 
-.NoBicycle:
+Route16GateBicycleCheck_NoBicycle:
 	showemote EMOTE_SHOCK, ROUTE16GATE_OFFICER, 15
 	turnobject PLAYER, UP
 	opentext
@@ -70,8 +70,9 @@ Route16Gate_MapEvents:
 	def_coord_events
 	coord_event  5,  4, SCENE_ROUTE16GATE_BICYCLE_CHECK, Route16GateBicycleCheck
 	coord_event  5,  5, SCENE_ROUTE16GATE_BICYCLE_CHECK, Route16GateBicycleCheck
+	coord_event 5, 3, SCENE_ROUTE16GATE_BICYCLE_CHECK, Route16GateBicycleCheck
 
 	def_bg_events
 
 	def_object_events
-	object_event  5,  2, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, Route16GateOfficerScript, -1
+	object_event 5, 1, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, Route16GateOfficerScript, -1

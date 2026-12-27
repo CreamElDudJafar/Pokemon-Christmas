@@ -122,7 +122,7 @@ NamingScreenJumptable:
 
 .Player:
 	ld de, ChrisSpriteGFX
-	call .LoadSprite
+	call NamingScreenPlayer
 	hlcoord 5, 2
 	ld de, .PlayerNameString
 	call PlaceString
@@ -145,7 +145,7 @@ NamingScreenJumptable:
 	db "RIVAL'S NAME?@"
 
 .Mom:
-	ld de, MomSpriteGFX
+	ld de, ChrisSpriteGFX
 	call .LoadSprite
 	hlcoord 5, 2
 	ld de, .MomNameString
@@ -154,7 +154,7 @@ NamingScreenJumptable:
 	ret
 
 .MomNameString:
-	db "MOTHER'S NAME?@"
+	db "TRENDY PHRASE?@"
 
 .Box:
 	ld de, PokeBallSpriteGFX

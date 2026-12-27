@@ -1,8 +1,3 @@
-	object_const_def
-	const ROUTE20_SWIMMER_GIRL1
-	const ROUTE20_SWIMMER_GIRL2
-	const ROUTE20_SWIMMER_GUY
-
 Route20_MapScripts:
 	def_scene_scripts
 
@@ -14,9 +9,9 @@ Route20ClearRocksCallback:
 	endcallback
 
 TrainerSwimmerfNicole:
-	trainer SWIMMERF, NICOLE, EVENT_BEAT_SWIMMERF_NICOLE, SwimmerfNicoleSeenText, SwimmerfNicoleBeatenText, 0, .Script
+	trainer SWIMMERF, NICOLE, EVENT_BEAT_SWIMMERF_NICOLE, SwimmerfNicoleSeenText, SwimmerfNicoleBeatenText, 0, TrainerSwimmerfNicoleScript
 
-.Script:
+TrainerSwimmerfNicoleScript:
 	endifjustbattled
 	opentext
 	writetext SwimmerfNicoleAfterBattleText
@@ -25,9 +20,9 @@ TrainerSwimmerfNicole:
 	end
 
 TrainerSwimmerfLori:
-	trainer SWIMMERF, LORI, EVENT_BEAT_SWIMMERF_LORI, SwimmerfLoriSeenText, SwimmerfLoriBeatenText, 0, .Script
+	trainer SWIMMERF, LORI, EVENT_BEAT_SWIMMERF_LORI, SwimmerfLoriSeenText, SwimmerfLoriBeatenText, 0, TrainerSwimmerfLoriScript
 
-.Script:
+TrainerSwimmerfLoriScript:
 	endifjustbattled
 	opentext
 	writetext SwimmerfLoriAfterBattleText
@@ -36,9 +31,9 @@ TrainerSwimmerfLori:
 	end
 
 TrainerSwimmermCameron:
-	trainer SWIMMERM, CAMERON, EVENT_BEAT_SWIMMERM_CAMERON, SwimmermCameronSeenText, SwimmermCameronBeatenText, 0, .Script
+	trainer SWIMMERM, CAMERON, EVENT_BEAT_SWIMMERM_CAMERON, SwimmermCameronSeenText, SwimmermCameronBeatenText, 0, TrainerSwimmermCameronScript
 
-.Script:
+TrainerSwimmermCameronScript:
 	endifjustbattled
 	opentext
 	writetext SwimmermCameronAfterBattleText
@@ -103,18 +98,18 @@ SwimmermCameronAfterBattleText:
 	done
 
 CinnabarGymSignText:
-	text "What does this"
-	line "sign say?"
+	text "SEAFOAM ISLANDS"
 
-	para "CINNABAR GYM"
-	line "LEADER: BLAINE"
+	para "The rest of the"
+	line "text is badly"
+	cont "faded…"
 	done
 
 Route20_MapEvents:
 	db 0, 0 ; filler
 
 	def_warp_events
-	warp_event 38,  7, SEAFOAM_GYM, 1
+	warp_event 30, 5, SEAFOAM_GYM, 1
 
 	def_coord_events
 
@@ -122,6 +117,18 @@ Route20_MapEvents:
 	bg_event 37, 11, BGEVENT_READ, CinnabarGymSign
 
 	def_object_events
-	object_event 52,  8, SPRITE_SWIMMER_GIRL, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 3, TrainerSwimmerfNicole, -1
-	object_event 45, 13, SPRITE_SWIMMER_GIRL, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 3, TrainerSwimmerfLori, -1
-	object_event 12, 13, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerSwimmermCameron, -1
+	object_event 41, 2, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 3, TrainerSwimmerfNicole, -1
+	object_event 38, 9, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 4, TrainerSwimmerfLori, -1
+	object_event 32, 7, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 0, TrainerSwimmermCameron, EVENT_BEAT_FALKNER
+
+	checkevent EVENT_CINNABAR_ROCKS_CLEARED
+	iftrue Route19ClearRocksCallback_Done
+	changeblock  6,  6, $7a
+	changeblock  8,  6, $7a
+	changeblock 10,  6, $7a
+	changeblock 12,  8, $7a
+	changeblock  4,  8, $7a
+	changeblock 10, 10, $7a
+
+Route19ClearRocksCallback_Done:
+	endcallback

@@ -58,33 +58,32 @@ GoldenrodDeptStore2FUnusedText2: ; unreferenced
 	done
 
 GoldenrodDeptStore2FYoungsterText:
-	text "#GEAR can store"
-	line "up to ten phone"
-	cont "numbers."
+	text "I hate it when the"
+	line "NPCs in video"
+	cont "games break the"
+	cont "fourth wall."
 
-	para "It's hard to de-"
-	line "cide which numbers"
-	cont "to keep."
+	para "Kind of like I'm"
+	line "doing!"
 	done
 
 GoldenrodDeptStore2FCooltrainerFText:
-	text "I got my ABRA at"
-	line "the GAME CORNER."
-
-	para "Now it's my best"
-	line "partner."
+	text "This floor isn't"
+	line "much different"
+	cont "from a normal MART"
+	cont "I guess."
 	done
 
 GoldenrodDeptStore2FGentlemanText:
-	text "This DEPT.STORE"
-	line "makes me realize"
+	text "Do you have any"
+	line "idea which floor "
 
-	para "that GOLDENROD is"
-	line "a big city."
+	para "the EVOLUTION"
+	line "STONES are on? "
 
-	para "The selection here"
-	line "is unmatched any-"
-	cont "where else."
+	para "I can't seem to"
+	line "find them anywhere"
+	cont "around here. "
 	done
 
 GoldenrodDeptStore2FDirectoryText:
@@ -114,4 +113,4 @@ GoldenrodDeptStore2F_MapEvents:
 	object_event 13,  6, SPRITE_CLERK, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, GoldenrodDeptStore2FClerk2Script, -1
 	object_event  9,  6, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, GoldenrodDeptStore2FYoungsterScript, -1
 	object_event  6,  2, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 2, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, GoldenrodDeptStore2FCooltrainerFScript, -1
-	object_event  2,  6, SPRITE_GENTLEMAN, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, GoldenrodDeptStore2FGentlemanScript, -1
+	object_event 1, 6, SPRITE_GENTLEMAN, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, GoldenrodDeptStore2FGentlemanScript, -1

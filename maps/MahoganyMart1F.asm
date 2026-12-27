@@ -5,13 +5,9 @@
 	const MAHOGANYMART1F_DRAGONITE
 	const MAHOGANYMART1F_GRANNY
 
-MahoganyMart1F_MapScripts:
-	def_scene_scripts
-	scene_script MahoganyMart1FNoopScene,                SCENE_MAHOGANYMART1F_NOOP
-	scene_script MahoganyMart1FLanceUncoversStairsScene, SCENE_MAHOGANYMART1F_LANCE_UNCOVERS_STAIRS
-
-	def_callbacks
-	callback MAPCALLBACK_TILES, MahoganyMart1FStaircaseCallback
+	const_def
+	scene_const SCENE_MAHOGANYMART1F_NOOP
+	scene_const SCENE_MAHOGANYMART1F_LANCE_UNCOVERS_STAIRS
 
 MahoganyMart1FNoopScene:
 	end
@@ -33,12 +29,12 @@ MahoganyMart1FPharmacistScript:
 	faceplayer
 	opentext
 	checkevent EVENT_DECIDED_TO_HELP_LANCE
-	iftrue .LanceEntered
+	iftrue MahoganyMart1FPharmacistScript_LanceEntered
 	pokemart MARTTYPE_STANDARD, MART_MAHOGANY_1
 	closetext
 	end
 
-.LanceEntered:
+MahoganyMart1FPharmacistScript_LanceEntered:
 	writetext MahoganyMart1FPharmacistText_LanceEntered
 	waitbutton
 	closetext
@@ -48,13 +44,13 @@ MahoganyMart1FBlackBeltScript:
 	faceplayer
 	opentext
 	checkevent EVENT_DECIDED_TO_HELP_LANCE
-	iftrue .LanceEntered
+	iftrue MahoganyMart1FBlackBeltScript_LanceEntered
 	writetext MahoganyMart1FBlackBeltText
 	waitbutton
 	closetext
 	end
 
-.LanceEntered:
+MahoganyMart1FBlackBeltScript_LanceEntered:
 	writetext MahoganyMart1FBlackBeltText_LanceEntered
 	waitbutton
 	closetext
@@ -218,21 +214,22 @@ MahoganyMart1FLanceSplitUpText:
 	line "I'll go first."
 	done
 
+MahoganyMart1F_MapScripts:
 MahoganyMart1F_MapEvents:
 	db 0, 0 ; filler
 
 	def_warp_events
 	warp_event  3,  7, MAHOGANY_TOWN, 1
 	warp_event  4,  7, MAHOGANY_TOWN, 1
-	warp_event  7,  3, TEAM_ROCKET_BASE_B1F, 1
+	warp_event 11, 0, TEAM_ROCKET_BASE_B1F, 1
 
 	def_coord_events
 
 	def_bg_events
 
 	def_object_events
-	object_event  4,  3, SPRITE_PHARMACIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, MahoganyMart1FPharmacistScript, EVENT_TEAM_ROCKET_BASE_POPULATION
-	object_event  1,  6, SPRITE_BLACK_BELT, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, MahoganyMart1FBlackBeltScript, EVENT_TEAM_ROCKET_BASE_POPULATION
-	object_event  4,  6, SPRITE_LANCE, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_MAHOGANY_MART_LANCE_AND_DRAGONITE
-	object_event  3,  6, SPRITE_DRAGON, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_MAHOGANY_MART_LANCE_AND_DRAGONITE
-	object_event  1,  3, SPRITE_GRANNY, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, MahoganyMart1FGrannyScript, EVENT_MAHOGANY_MART_OWNERS
+	object_event 12, 0, SPRITE_PHARMACIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, MahoganyMart1FPharmacistScript, EVENT_PLAYERS_HOUSE_MOM_1
+	object_event 12, 1, SPRITE_BLACK_BELT, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, MahoganyMart1FBlackBeltScript, EVENT_CYNDAQUIL_POKEBALL_IN_ELMS_LAB
+	object_event 12, 2, SPRITE_LANCE, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_PLAYERS_HOUSE_MOM_1
+	object_event 12, 3, SPRITE_DRAGON, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_PLAYERS_HOUSE_MOM_1
+	object_event 0, 3, SPRITE_GRANNY, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, MahoganyMart1FGrannyScript, -1

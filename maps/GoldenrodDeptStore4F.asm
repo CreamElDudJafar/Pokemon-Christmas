@@ -34,45 +34,43 @@ GoldenrodDeptStore4FGameboyKidScript:
 GoldenrodDeptStore4FDirectory:
 	jumptext GoldenrodDeptStore4FDirectoryText
 
-GoldenrodDeptStore4FElevatorButton:
+GoldenrodDeptStore4FElevatorButtonScript:
 	jumpstd ElevatorButtonScript
 
 GoldenrodDeptStore4FCooltrainerMText:
-	text "Hey. I love strong"
-	line "#MON."
+	text "I'm just browsing"
+	line "the games today.  "
 
-	para "I feed them PRO-"
-	line "TEIN to crank up"
-	cont "their ATTACK."
+	para "PSO looks cool, I"
+	line "may get that one. "
 	done
 
 GoldenrodDeptStore4FBugCatcherText:
-	text "IRON adds to your"
-	line "#MON's DEFENSE."
+	text "Such stones. Very"
+	line "purchase. Wow."
 	done
 
 GoldenrodDeptStore4FGameboyKidText:
-	text "Some #MON"
-	line "evolve only by"
+	text "Some guy named"
+	line "LINKANDZELDA made"
+	cont "a hack about stuff"
+	cont "that went on this"
+	cont "summer."
 
-	para "being traded via a"
-	line "Game Link cable."
+	para "It's called"
+	line "#MON LIQUID"
+	cont "CRYSTAL. "
 
-	para "I know of four:"
-	line "MACHOKE, KADABRA,"
-
-	para "HAUNTER and, um,"
-	line "GRAVELER."
-
-	para "I heard there are"
-	line "others too."
+	para "I downloaded it"
+	line "from the thread on"
+	cont "PHO. "
 	done
 
 GoldenrodDeptStore4FDirectoryText:
-	text "Let Us Pump Up"
-	line "Your #MON!"
+	text "For all your gift"
+	line "needs! "
 
-	para "4F MEDICINE BOX"
+	para "4F GIFT CORNER "
 	done
 
 GoldenrodDeptStore4F_MapEvents:
@@ -87,10 +85,10 @@ GoldenrodDeptStore4F_MapEvents:
 
 	def_bg_events
 	bg_event 14,  0, BGEVENT_READ, GoldenrodDeptStore4FDirectory
-	bg_event  3,  0, BGEVENT_READ, GoldenrodDeptStore4FElevatorButton
+	bg_event 3, 0, BGEVENT_READ, GoldenrodDeptStore4FElevatorButtonScript
 
 	def_object_events
 	object_event 13,  5, SPRITE_CLERK, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, GoldenrodDeptStore4FClerkScript, -1
-	object_event 11,  7, SPRITE_COOLTRAINER_M, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, GoldenrodDeptStore4FCooltrainerMScript, -1
-	object_event  7,  2, SPRITE_BUG_CATCHER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, GoldenrodDeptStore4FBugCatcherScript, -1
-	object_event  5,  1, SPRITE_GAMEBOY_KID, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, GoldenrodDeptStore4FGameboyKidScript, -1
+	object_event 4, 4, SPRITE_COOLTRAINER_M, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, GoldenrodDeptStore4FCooltrainerMScript, -1
+	object_event 11, 6, SPRITE_BUG_CATCHER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, GoldenrodDeptStore4FBugCatcherScript, -1
+	object_event 10, 1, SPRITE_GAMEBOY_KID, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, GoldenrodDeptStore4FGameboyKidScript, -1

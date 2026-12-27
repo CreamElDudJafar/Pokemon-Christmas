@@ -1094,24 +1094,12 @@ INCLUDE "gfx/sgb/predef.pal"
 
 SGBBorderMapAndPalettes:
 ; interleaved tile ids and palette ids, without the center 20x18 screen area
-IF DEF(_GOLD)
 INCBIN "gfx/sgb/gold_border.sgb.tilemap"
-ELIF DEF(_SILVER)
-INCBIN "gfx/sgb/silver_border.sgb.tilemap"
-ENDC
 ; four SGB palettes of 16 colors each; only the first 4 colors are used
-IF DEF(_GOLD)
 INCLUDE "gfx/sgb/gold_border.pal"
-ELIF DEF(_SILVER)
-INCLUDE "gfx/sgb/silver_border.pal"
-ENDC
 
 SGBBorderGFX:
-IF DEF(_GOLD)
 INCBIN "gfx/sgb/gold_border.2bpp"
-ELIF DEF(_SILVER)
-INCBIN "gfx/sgb/silver_border.2bpp"
-ENDC
 
 HPBarPals:
 INCLUDE "gfx/battle/hp_bar.pal"
@@ -1119,9 +1107,7 @@ INCLUDE "gfx/battle/hp_bar.pal"
 ExpBarPalette:
 INCLUDE "gfx/battle/exp_bar.pal"
 
-INCLUDE "data/pokemon/palettes.asm"
-
-INCLUDE "data/trainers/palettes.asm"
+SECTION "Map Palettes and Layouts", ROMX
 
 LoadMapPals:
 	; Which palette group is based on whether we're outside or inside
@@ -1232,11 +1218,7 @@ UnusedBattleObjectPals: ; unreferenced
 INCLUDE "gfx/battle_anims/unused_battle_anims.pal"
 
 GSTitleBGPals:
-IF DEF(_GOLD)
 INCLUDE "gfx/title/title_bg_gold.pal"
-ELIF DEF(_SILVER)
-INCLUDE "gfx/title/title_bg_silver.pal"
-ENDC
 
 GSTitleOBPals:
 INCLUDE "gfx/title/title_fg.pal"
@@ -1248,8 +1230,4 @@ BetaPokerPals:
 INCLUDE "gfx/beta_poker/beta_poker.pal"
 
 SlotMachinePals:
-IF DEF(_GOLD)
 INCLUDE "gfx/slots/slots_gold.pal"
-ELIF DEF(_SILVER)
-INCLUDE "gfx/slots/slots_silver.pal"
-ENDC

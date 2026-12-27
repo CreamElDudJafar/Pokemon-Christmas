@@ -51,39 +51,41 @@ CeladonGameCornerFisherScript:
 	faceplayer
 	opentext
 	checkevent EVENT_GOT_COINS_FROM_GAMBLER_AT_CELADON
-	iftrue .GotCoins
+	iftrue CeladonGameCornerFisherScript_GotCoins
 	writetext CeladonGameCornerFisherText1
 	promptbutton
 	checkitem COIN_CASE
-	iffalse .NoCoinCase
+	iffalse CeladonGameCornerFisherScript_NoCoinCase
 	checkcoins MAX_COINS - 1
-	ifequal HAVE_MORE, .FullCoinCase
-	getstring STRING_BUFFER_4, .coinname
-	scall .GiveCoins
+	ifequal HAVE_MORE, CeladonGameCornerFisherScript_FullCoinCase
+	getstring STRING_BUFFER_4, CeladonGameCornerCoinString
+	scall CeladonGameCornerFisherScript_GiveCoins
 	givecoins 18
 	setevent EVENT_GOT_COINS_FROM_GAMBLER_AT_CELADON
-.GotCoins:
+
+CeladonGameCornerFisherScript_GotCoins:
 	writetext CeladonGameCornerFisherText2
 	waitbutton
 	closetext
 	turnobject LAST_TALKED, LEFT
 	end
 
-.GiveCoins:
+CeladonGameCornerFisherScript_GiveCoins:
 	jumpstd ReceiveItemScript
+
 	end
 
-.coinname
+CeladonGameCornerCoinString:
 	db "COIN@"
 
-.NoCoinCase:
+CeladonGameCornerFisherScript_NoCoinCase:
 	writetext CeladonGameCornerFisherNoCoinCaseText
 	waitbutton
 	closetext
 	turnobject LAST_TALKED, LEFT
 	end
 
-.FullCoinCase:
+CeladonGameCornerFisherScript_FullCoinCase:
 	writetext CeladonGameCornerFisherFullCoinCaseText
 	waitbutton
 	closetext
@@ -111,21 +113,21 @@ CeladonGameCornerPoster2Script:
 CeladonGameCornerLuckySlotMachineScript:
 	random 6
 	ifequal 0, CeladonGameCornerSlotMachineScript
-	reanchormap
+	reanchormap 0
 	setval FALSE
 	special SlotMachine
 	closetext
 	end
 
 CeladonGameCornerSlotMachineScript:
-	reanchormap
+	reanchormap 0
 	setval TRUE
 	special SlotMachine
 	closetext
 	end
 
 CeladonGameCornerCardFlipScript:
-	reanchormap
+	reanchormap 0
 	special CardFlip
 	closetext
 	end
@@ -174,12 +176,11 @@ CeladonGameCornerTeacherText:
 	done
 
 CeladonGameCornerFishingGuruText:
-	text "I think this slot"
-	line "machine will pay"
-	cont "out…"
+	text "I hear they tried"
+	line "a memory game but"
 
-	para "The odds vary"
-	line "among machines."
+	para "it didn't catch on"
+	line "like card flip!"
 	done
 
 CeladonGameCornerFisherText1:
@@ -324,8 +325,8 @@ CeladonGameCorner_MapEvents:
 	bg_event 18,  9, BGEVENT_READ, CeladonGameCornerLuckySlotMachineScript
 	bg_event 18, 10, BGEVENT_READ, CeladonGameCornerLuckySlotMachineScript
 	bg_event 18, 11, BGEVENT_RIGHT, CeladonGameCornerLuckySlotMachineScript
-	bg_event 15,  0, BGEVENT_READ, CeladonGameCornerPoster1Script
-	bg_event  9,  0, BGEVENT_READ, CeladonGameCornerPoster2Script
+	bg_event 6, 0, BGEVENT_READ, CeladonGameCornerPoster1Script
+	bg_event 5, 0, BGEVENT_READ, CeladonGameCornerPoster2Script
 
 	def_object_events
 	object_event  5,  2, SPRITE_CLERK, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, CeladonGameCornerClerkScript, -1
@@ -333,7 +334,7 @@ CeladonGameCorner_MapEvents:
 	object_event 14, 10, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CeladonGameCornerPokefanMScript, -1
 	object_event 17,  7, SPRITE_TEACHER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, CeladonGameCornerTeacherScript, -1
 	object_event 11,  7, SPRITE_FISHING_GURU, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, CeladonGameCornerFishingGuruScript, -1
-	object_event  8, 10, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, DAY, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CeladonGameCornerFisherScript, -1
-	object_event  8, 10, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, NITE, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CeladonGameCornerFisherScript, -1
+	object_event 8, 10, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, DAY, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CeladonGameCornerFisherScript, -1
+	object_event 8, 10, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, NITE, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CeladonGameCornerFisherScript, -1
 	object_event 11,  3, SPRITE_GYM_GUIDE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CeladonGymGuideScript, -1
 	object_event  2,  8, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, CeladonGameCornerGrampsScript, -1

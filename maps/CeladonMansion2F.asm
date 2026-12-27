@@ -9,7 +9,6 @@ CeladonMansion2FComputer:
 CeladonMansion2FMeetingRoomSign:
 	jumptext CeladonMansion2FMeetingRoomSignText
 
-CeladonMansion2FBookshelf:
 	jumpstd DifficultBookshelfScript
 
 CeladonMansion2FComputerText:
@@ -18,33 +17,28 @@ CeladonMansion2FComputerText:
 
 	para "…"
 
-	para "Someone was in the"
-	line "middle of compos-"
-	cont "ing an e-mail."
+	para "Nevermind, it's"
+	line "actually a MAC."
 
-	para "…I hope you'll"
-	line "come visit KANTO."
+	para "This isn't of any"
+	line "use to me as a"
 
-	para "I think you'll be"
-	line "surprised at how"
+	para "#MON TRAINER,"
+	line "since all the"
 
-	para "much things have"
-	line "changed here."
+	para "storage programs"
+	line "are for PC."
 
-	para "You'll also see"
-	line "many #MON that"
+	para "Might be cool if I"
+	line "was a #MON"
 
-	para "aren't native to"
-	line "JOHTO."
-
-	para "To the PRODUCER"
-
-	para "…"
+	para "COORDINATOR or"
+	line "something, though!"
 	done
 
 CeladonMansion2FMeetingRoomSignText:
-	text "GAME FREAK"
-	line "MEETING ROOM"
+	text "DAWN'S SUITE "
+	line "(VACANT) "
 	done
 
 CeladonMansion2F_MapEvents:
@@ -60,7 +54,57 @@ CeladonMansion2F_MapEvents:
 
 	def_bg_events
 	bg_event  0,  3, BGEVENT_READ, CeladonMansion2FComputer
-	bg_event  5,  8, BGEVENT_UP, CeladonMansion2FMeetingRoomSign
-	bg_event  2,  3, BGEVENT_READ, CeladonMansion2FBookshelf
+	bg_event 5, 9, BGEVENT_READ, CeladonMansion2FMeetingRoomSign
+	bg_event 5, 0, BGEVENT_READ, CeladonMansion2FDresserScript
 
 	def_object_events
+
+CeladonMansion2FCloseDresserScript:
+	closetext
+	end
+
+CeladonMansion2FDresserPromptText:
+	text "It's a dresser."
+
+	para "Want to change"
+	line "your outfit?"
+	done
+
+CeladonMansion2FGotDressedText:
+	text "<PLAYER> got"
+	line "dressed!"
+	done
+
+CeladonMansion2FDresserScript:
+	opentext
+	writetext CeladonMansion2FDresserPromptText
+	yesorno
+	iffalse CeladonMansion2FCloseDresserScript
+	checkevent EVENT_BEAT_SWIMMERM_HAROLD
+	iftrue CeladonMansion2FGetDressedScript
+	special FadeOutToBlack
+	special ReloadSpritesNoPalettes
+	variablesprite SPRITE_JANINE_IMPERSONATOR, SPRITE_MEI
+	variablesprite SPRITE_WEIRD_TREE, SPRITE_MEI_BIKE
+	special LoadUsedSpritesGFX
+	special FadeInFromBlack
+	opentext
+	writetext CeladonMansion2FGotDressedText
+	waitbutton
+	closetext
+	setevent EVENT_BEAT_SWIMMERM_HAROLD
+	end
+
+CeladonMansion2FGetDressedScript:
+	special FadeOutToBlack
+	special ReloadSpritesNoPalettes
+	variablesprite SPRITE_JANINE_IMPERSONATOR, SPRITE_CHRIS
+	variablesprite SPRITE_WEIRD_TREE, SPRITE_CHRIS_BIKE
+	special LoadUsedSpritesGFX
+	special FadeInFromBlack
+	opentext
+	writetext CeladonMansion2FGotDressedText
+	waitbutton
+	closetext
+	clearevent EVENT_BEAT_SWIMMERM_HAROLD
+	end

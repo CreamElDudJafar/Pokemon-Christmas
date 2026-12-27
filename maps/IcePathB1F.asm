@@ -3,7 +3,7 @@
 	const ICEPATHB1F_BOULDER2
 	const ICEPATHB1F_BOULDER3
 	const ICEPATHB1F_BOULDER4
-	const ICEPATHB1F_POKE_BALL
+	const ICEPATHB1F_ROCKER
 
 IcePathB1F_MapScripts:
 	def_scene_scripts
@@ -62,7 +62,6 @@ IcePathB1FSetUpStoneTableCallback:
 IcePathB1FBoulder:
 	jumpstd StrengthBoulderScript
 
-IcePathB1FIron:
 	itemball IRON
 
 IcePathB1FHiddenMaxPotion:
@@ -89,11 +88,39 @@ IcePathB1F_MapEvents:
 	def_coord_events
 
 	def_bg_events
-	bg_event 15, 31, BGEVENT_ITEM, IcePathB1FHiddenMaxPotion
+	bg_event 4, 35, BGEVENT_ITEM, IcePathB1FHiddenMaxPotion
 
 	def_object_events
-	object_event 11,  7, SPRITE_BOULDER, SPRITEMOVEDATA_STRENGTH_BOULDER, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, IcePathB1FBoulder, EVENT_BOULDER_IN_ICE_PATH_1
-	object_event  7,  8, SPRITE_BOULDER, SPRITEMOVEDATA_STRENGTH_BOULDER, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, IcePathB1FBoulder, EVENT_BOULDER_IN_ICE_PATH_2
-	object_event  8,  9, SPRITE_BOULDER, SPRITEMOVEDATA_STRENGTH_BOULDER, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, IcePathB1FBoulder, EVENT_BOULDER_IN_ICE_PATH_3
-	object_event 17,  7, SPRITE_BOULDER, SPRITEMOVEDATA_STRENGTH_BOULDER, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, IcePathB1FBoulder, EVENT_BOULDER_IN_ICE_PATH_4
-	object_event  5, 35, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, IcePathB1FIron, EVENT_ICE_PATH_B1F_IRON
+	object_event 11, 7, SPRITE_BOULDER, SPRITEMOVEDATA_STRENGTH_BOULDER, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, IcePathB1FBoulder, EVENT_BOULDER_IN_ICE_PATH_1
+	object_event 7, 8, SPRITE_BOULDER, SPRITEMOVEDATA_STRENGTH_BOULDER, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, IcePathB1FBoulder, EVENT_BOULDER_IN_ICE_PATH_2
+	object_event 8, 9, SPRITE_BOULDER, SPRITEMOVEDATA_STRENGTH_BOULDER, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, IcePathB1FBoulder, EVENT_BOULDER_IN_ICE_PATH_3
+	object_event 17, 7, SPRITE_BOULDER, SPRITEMOVEDATA_STRENGTH_BOULDER, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, IcePathB1FBoulder, EVENT_BOULDER_IN_ICE_PATH_4
+	object_event 14, 25, SPRITE_ROCKER, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_OW_BLUE, OBJECTTYPE_TRAINER, 1, TrainerBoarderAlan, -1
+
+IcePathB1FLookingForArticunoText:
+	text "I was looking for"
+	line "ARTICUNO, but he"
+	cont "isn't here."
+
+	para "I got lost for"
+	line "nothing…"
+	done
+
+TrainerBoarderAlanScript:
+	endifjustbattled
+	jumptextfaceplayer IcePathB1FLookingForArticunoText
+
+TrainerSkierMartinaSeenText:
+	text "It's hard to ski"
+	line "with all these"
+	cont "stairs."
+	done
+
+TrainerSkierMartinaBeatenText:
+	text "It's hard to focus"
+	line "on battling with"
+	cont "all this skiing!"
+	done
+
+TrainerBoarderAlan:
+	trainer BOARDER, BOARDER_ALAN, EVENT_BEAT_BOARDER_ALAN, TrainerBoarderAlanSeenText, TrainerBoarderAlanBeatenText, 0, TrainerBoarderAlanScript

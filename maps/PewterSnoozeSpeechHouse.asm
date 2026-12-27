@@ -13,9 +13,10 @@ PewterSnoozeSpeechHouseBookshelf:
 	jumpstd PictureBookshelfScript
 
 PewterSnoozeSpeechHouseGrampsText:
-	text "I like snoozing"
-	line "with the radio on…"
-	cont "…Zzzz…"
+	text "I love Christmas!"
+
+	para "Friends, Family,"
+	line "#MON! "
 	done
 
 PewterSnoozeSpeechHouse_MapEvents:

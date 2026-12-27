@@ -28,7 +28,7 @@ MrPokemonsHouseMrPokemonEventScript:
 	writetext MrPokemonIntroText2
 	promptbutton
 	waitsfx
-	giveitem MYSTERY_EGG
+	giveitem SMALL_GIFT, 1
 	writetext MrPokemonsHouse_GotEggText
 	playsound SFX_KEY_ITEM
 	waitsfx
@@ -36,8 +36,9 @@ MrPokemonsHouseMrPokemonEventScript:
 	setevent EVENT_GOT_MYSTERY_EGG_FROM_MR_POKEMON
 	blackoutmod CHERRYGROVE_CITY
 	writetext MrPokemonIntroText3
-	promptbutton
-	turnobject MRPOKEMONSHOUSE_GENTLEMAN, RIGHT
+	waitbutton
+	sjump MrPokemonsHouse_OakScript
+
 	writetext MrPokemonIntroText4
 	promptbutton
 	turnobject MRPOKEMONSHOUSE_GENTLEMAN, DOWN
@@ -51,57 +52,59 @@ MrPokemonsHouse_MrPokemonScript:
 	faceplayer
 	opentext
 	checkitem RED_SCALE
-	iftrue .RedScale
+	iftrue MrPokemonsHouse_MrPokemonScript_RedScale
 	checkevent EVENT_GAVE_MYSTERY_EGG_TO_ELM
-	iftrue .AlwaysNewDiscoveries
+	iftrue MrPokemonsHouse_MrPokemonScript_AlwaysNewDiscoveries
 	writetext MrPokemonText_ImDependingOnYou
 	waitbutton
 	closetext
 	end
 
-.AlwaysNewDiscoveries:
+MrPokemonsHouse_MrPokemonScript_AlwaysNewDiscoveries:
 	writetext MrPokemonText_AlwaysNewDiscoveries
 	waitbutton
 	closetext
 	end
 
-.RedScale:
+MrPokemonsHouse_MrPokemonScript_RedScale:
 	writetext MrPokemonText_GimmeTheScale
 	yesorno
-	iffalse .refused
-	verbosegiveitem EXP_SHARE
-	iffalse .full
-	takeitem RED_SCALE
-	sjump .AlwaysNewDiscoveries
+	iffalse MrPokemonsHouse_MrPokemonScript_refused
+	verbosegiveitem EXP_SHARE, 1
+	iffalse MrPokemonsHouseEndConversationScript
+	takeitem RED_SCALE, 1
+	sjump MrPokemonsHouse_MrPokemonScript_AlwaysNewDiscoveries
 
-.refused
+MrPokemonsHouse_MrPokemonScript_refused:
 	writetext MrPokemonText_Disappointed
 	waitbutton
-.full
+
+MrPokemonsHouseEndConversationScript:
 	closetext
 	end
 
 MrPokemonsHouse_OakScript:
-	playmusic MUSIC_PROF_OAK
-	applymovement MRPOKEMONSHOUSE_OAK, MrPokemonsHouse_OakWalksToPlayer
-	turnobject PLAYER, RIGHT
-	opentext
-	writetext MrPokemonsHouse_OakText1
-	promptbutton
-	waitsfx
-	writetext MrPokemonsHouse_GetDexText
-	playsound SFX_ITEM
-	waitsfx
-	setflag ENGINE_POKEDEX
-	writetext MrPokemonsHouse_OakText2
+	writetext MrPokemonsHouse_MrPokemonHealText
 	waitbutton
 	closetext
-	turnobject PLAYER, DOWN
-	applymovement MRPOKEMONSHOUSE_OAK, MrPokemonsHouse_OakExits
-	playsound SFX_EXIT_BUILDING
-	disappear MRPOKEMONSHOUSE_OAK
-	waitsfx
+	special FadeOutToBlack
+	special ReloadSpritesNoPalettes
+	playmusic MUSIC_HEAL
+	special HealParty
+	pause 60
+	special FadeInFromBlack
 	special RestartMapMusic
+	opentext
+	writetext MrPokemonText_ImDependingOnYou
+	waitbutton
+	closetext
+	setevent EVENT_RIVAL_NEW_BARK_TOWN
+	setscene SCENE_MRPOKEMONSHOUSE_NOOP
+	setmapscene ELMS_LAB, SCENE_ELMSLAB_MEET_OFFICER
+	clearevent EVENT_COP_IN_ELMS_LAB
+	setevent EVENT_BEAT_SWIMMERM_CAMERON
+	end
+
 	pause 15
 	turnobject PLAYER, UP
 	opentext
@@ -123,21 +126,8 @@ MrPokemonsHouse_OakScript:
 	setscene SCENE_MRPOKEMONSHOUSE_NOOP
 	setmapscene CHERRYGROVE_CITY, SCENE_CHERRYGROVECITY_MEET_RIVAL
 	setmapscene ELMS_LAB, SCENE_ELMSLAB_MEET_OFFICER
-	specialphonecall SPECIALCALL_ROBBED
 	clearevent EVENT_COP_IN_ELMS_LAB
-	checkevent EVENT_GOT_TOTODILE_FROM_ELM
-	iftrue .RivalTakesChikorita
-	checkevent EVENT_GOT_CHIKORITA_FROM_ELM
-	iftrue .RivalTakesCyndaquil
-	setevent EVENT_TOTODILE_POKEBALL_IN_ELMS_LAB
-	end
-
-.RivalTakesChikorita:
-	setevent EVENT_CHIKORITA_POKEBALL_IN_ELMS_LAB
-	end
-
-.RivalTakesCyndaquil:
-	setevent EVENT_CYNDAQUIL_POKEBALL_IN_ELMS_LAB
+	setevent EVENT_BEAT_SWIMMERM_CAMERON
 	end
 
 MrPokemonsHouse_ForeignMagazines:
@@ -172,60 +162,56 @@ MrPokemonIntroText1:
 	line "must be <PLAYER>."
 
 	para "PROF.ELM said that"
-	line "you would visit."
+	line "you might visit."
 	done
 
 MrPokemonIntroText2:
-	text "This is what I"
-	line "want PROF.ELM to"
-	cont "examine."
+	text "Would you mind"
+	line "running this back"
+	cont "to him?"
 	done
 
 MrPokemonsHouse_GotEggText:
 	text "<PLAYER> received"
-	line "MYSTERY EGG."
+	line "SMALL GIFT. "
 	done
 
 MrPokemonIntroText3:
-	text "I know a couple"
-	line "who run a #MON"
-	cont "DAY-CARE service."
+	text "PROF.ELM is a good"
+	line "friend of mine,"
+	cont "and I don't want"
+	cont "to leave any of my"
+	cont "friends out."
 
-	para "They gave me that"
-	line "EGG."
-
-	para "I was intrigued,"
-	line "so I sent mail to"
-	cont "PROF.ELM."
-
-	para "For #MON evolu-"
-	line "tion, PROF.ELM is"
-	cont "the authority."
+	para "Sadly, I'm too"
+	line "busy fixing this"
+	cont "machine to deliver"
+	cont "it myself."
 	done
 
 MrPokemonIntroText4:
-	text "Even PROF.OAK here"
-	line "recognizes that."
+	text "Even PROF.OAK is "
+	line "here helping me. "
 	done
 
 MrPokemonIntroText5:
 	text "If my assumption"
 	line "is correct, PROF."
-	cont "ELM will know it."
+	cont "ELM will like it."
 	done
 
 MrPokemonsHouse_MrPokemonHealText:
-	text "You are returning"
-	line "to PROF.ELM?"
+	text "Before you leave"
+	line "for NEW BARK TOWN,"
 
-	para "Here. Your #MON"
-	line "should have some"
+	para "let's give your"
+	line "#MON a quick"
 	cont "rest."
 	done
 
 MrPokemonText_ImDependingOnYou:
-	text "I'm depending on"
-	line "you!"
+	text "Thank you,"
+	line "<PLAYER>!"
 	done
 
 MrPokemonText_AlwaysNewDiscoveries:
@@ -385,4 +371,4 @@ MrPokemonsHouse_MapEvents:
 
 	def_object_events
 	object_event  3,  5, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, MrPokemonsHouse_MrPokemonScript, -1
-	object_event  6,  5, SPRITE_OAK, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_MR_POKEMONS_HOUSE_OAK
+	object_event 6, 5, SPRITE_OAK, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_RIVAL_CHERRYGROVE_CITY

@@ -13,9 +13,9 @@ UnionCaveB1F_MapScripts:
 	def_callbacks
 
 TrainerPokemaniacAndrew:
-	trainer POKEMANIAC, ANDREW, EVENT_BEAT_POKEMANIAC_ANDREW, PokemaniacAndrewSeenText, PokemaniacAndrewBeatenText, 0, .Script
+	trainer POKEMANIAC, ANDREW, EVENT_BEAT_POKEMANIAC_ANDREW, PokemaniacAndrewSeenText, PokemaniacAndrewBeatenText, 0, TrainerPokemaniacAndrewScript
 
-.Script:
+TrainerPokemaniacAndrewScript:
 	endifjustbattled
 	opentext
 	writetext PokemaniacAndrewAfterBattleText
@@ -24,9 +24,9 @@ TrainerPokemaniacAndrew:
 	end
 
 TrainerPokemaniacCalvin:
-	trainer POKEMANIAC, CALVIN, EVENT_BEAT_POKEMANIAC_CALVIN, PokemaniacCalvinSeenText, PokemaniacCalvinBeatenText, 0, .Script
+	trainer POKEMANIAC, CALVIN, EVENT_BEAT_POKEMANIAC_CALVIN, PokemaniacCalvinSeenText, PokemaniacCalvinBeatenText, 0, TrainerPokemaniacCalvinScript
 
-.Script:
+TrainerPokemaniacCalvinScript:
 	endifjustbattled
 	opentext
 	writetext PokemaniacCalvinAfterBattleText
@@ -35,9 +35,9 @@ TrainerPokemaniacCalvin:
 	end
 
 TrainerHikerPhillip:
-	trainer HIKER, PHILLIP, EVENT_BEAT_HIKER_PHILLIP, HikerPhillipSeenText, HikerPhillipBeatenText, 0, .Script
+	trainer HIKER, PHILLIP, EVENT_BEAT_HIKER_PHILLIP, HikerPhillipSeenText, HikerPhillipBeatenText, 0, TrainerHikerPhillipScript
 
-.Script:
+TrainerHikerPhillipScript:
 	endifjustbattled
 	opentext
 	writetext HikerPhillipAfterBattleText
@@ -46,9 +46,9 @@ TrainerHikerPhillip:
 	end
 
 TrainerHikerLeonard:
-	trainer HIKER, LEONARD, EVENT_BEAT_HIKER_LEONARD, HikerLeonardSeenText, HikerLeonardBeatenText, 0, .Script
+	trainer HIKER, LEONARD, EVENT_BEAT_HIKER_LEONARD, HikerLeonardSeenText, HikerLeonardBeatenText, 0, TrainerHikerLeonardScript
 
-.Script:
+TrainerHikerLeonardScript:
 	endifjustbattled
 	opentext
 	writetext HikerLeonardAfterBattleText
@@ -56,8 +56,8 @@ TrainerHikerLeonard:
 	closetext
 	end
 
-UnionCaveB1FTMSwift:
-	itemball TM_SWIFT
+UnionCaveB1FMoonStone:
+	itemball MOON_STONE
 
 UnionCaveB1FXDefend:
 	itemball X_DEFEND
@@ -169,6 +169,6 @@ UnionCaveB1F_MapEvents:
 	object_event 17, 10, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 3, TrainerHikerLeonard, -1
 	object_event  5, 32, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerPokemaniacAndrew, -1
 	object_event 17, 30, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerPokemaniacCalvin, -1
-	object_event  2, 16, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, UnionCaveB1FTMSwift, EVENT_UNION_CAVE_B1F_TM_SWIFT
-	object_event  7, 10, SPRITE_BOULDER, SPRITEMOVEDATA_STRENGTH_BOULDER, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, UnionCaveB1FBoulder, -1
+	object_event 2, 16, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, UnionCaveB1FMoonStone, EVENT_UNION_CAVE_B1F_TM_SWIFT
+	object_event 7, 10, SPRITE_BOULDER, SPRITEMOVEDATA_STRENGTH_BOULDER, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, UnionCaveB1FBoulder, -1
 	object_event 17, 23, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, UnionCaveB1FXDefend, EVENT_UNION_CAVE_B1F_X_DEFEND

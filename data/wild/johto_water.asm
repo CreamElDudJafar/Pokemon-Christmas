@@ -32,20 +32,16 @@ JohtoWaterWildMons:
 
 	def_water_wildmons SLOWPOKE_WELL_B1F
 	db 2 percent ; encounter rate
-	db 15, SLOWPOKE
-	db 20, SLOWPOKE
-	db 10, SLOWPOKE
+	db 15, SEEL
+	db 20, SEEL
+	db 10, STARYU
 	end_water_wildmons
 
 	def_water_wildmons SLOWPOKE_WELL_B2F
-	IF DEF(_GOLD)
 	db 4 percent ; encounter rate
-	ELIF DEF(_SILVER)
-	db 2 percent ; encounter rate
-	ENDC
-	db 15, SLOWPOKE
-	db 20, SLOWPOKE
-	db 20, SLOWBRO
+	db 15, CHINCHOU
+	db 20, KRABBY
+	db 20, STARYU
 	end_water_wildmons
 
 	def_water_wildmons ILEX_FOREST
@@ -160,24 +156,17 @@ JohtoWaterWildMons:
 	db 20, GOLDUCK
 	end_water_wildmons
 
-	def_water_wildmons ROUTE_40
-	db 6 percent ; encounter rate
+	db MAPGROUP_CIANWOOD, 0
+	db 0 percent ; encounter rate
 	db 20, TENTACOOL
-	db 15, TENTACOOL
+	db 15, LUVDISC
 	db 20, TENTACRUEL
-	end_water_wildmons
 
 	def_water_wildmons ROUTE_41
 	db 6 percent ; encounter rate
-	IF DEF(_GOLD)
 	db 20, TENTACOOL
-	db 20, TENTACRUEL
+	db 20, LUVDISC
 	db 20, MANTINE
-	ELIF DEF(_SILVER)
-	db 20, TENTACOOL
-	db 20, TENTACRUEL
-	db 15, TENTACOOL
-	ENDC
 	end_water_wildmons
 
 	def_water_wildmons ROUTE_42
@@ -217,8 +206,8 @@ JohtoWaterWildMons:
 
 	def_water_wildmons CHERRYGROVE_CITY
 	db 6 percent ; encounter rate
-	db 20, TENTACOOL
 	db 15, TENTACOOL
+	db 15, WOOPER
 	db 20, TENTACRUEL
 	end_water_wildmons
 
@@ -251,11 +240,7 @@ JohtoWaterWildMons:
 	end_water_wildmons
 
 	def_water_wildmons LAKE_OF_RAGE
-	IF DEF(_GOLD)
-	db 4 percent ; encounter rate
-	ELIF DEF(_SILVER)
-	db 6 percent ; encounter rate
-	ENDC
+	db 7 percent ; encounter rate
 	db 15, MAGIKARP
 	db 10, MAGIKARP
 	db 15, GYARADOS
@@ -270,9 +255,9 @@ JohtoWaterWildMons:
 
 	def_water_wildmons SILVER_CAVE_OUTSIDE
 	db 2 percent ; encounter rate
-	db 35, POLIWHIRL
-	db 40, POLIWHIRL
-	db 35, POLIWAG
+	db 20, POLIWHIRL
+	db 15, POLIWHIRL
+	db 20, POLIWAG
 	end_water_wildmons
 
 	def_water_wildmons OLIVINE_PORT

@@ -11,16 +11,16 @@ RedsHouse2FPCScript:
 
 RedsHouse2FN64Text:
 	text "<PLAYER> played the"
-	line "N64."
+	line "SNES."
 
-	para "Better get going--"
-	line "no time to lose!"
+	para "Enough nostalgia,"
+	line "time to head on!"
 	done
 
 RedsHouse2FPCText:
-	text "It looks like it"
-	line "hasn't been used"
-	cont "in a long time…"
+	text "Wow, this computer"
+	line "is still running"
+	cont "Windows 98. "
 	done
 
 RedsHouse2F_MapEvents:

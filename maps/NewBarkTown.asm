@@ -1,17 +1,16 @@
 	object_const_def
 	const NEWBARKTOWN_TEACHER
 	const NEWBARKTOWN_FISHER
-	const NEWBARKTOWN_RIVAL
+	const NEWBARKTOWN_NEIGHBOR
 
 NewBarkTown_MapScripts:
 	def_scene_scripts
-	scene_script NewBarkTownNoop1Scene, SCENE_NEWBARKTOWN_TEACHER_STOPS_YOU
+	scene_script NewBarkTownIntroScene, SCENE_NEWBARKTOWN_INTRO
 	scene_script NewBarkTownNoop2Scene, SCENE_NEWBARKTOWN_NOOP
 
 	def_callbacks
 	callback MAPCALLBACK_NEWMAP, NewBarkTownFlypointCallback
 
-NewBarkTownNoop1Scene:
 	end
 
 NewBarkTownNoop2Scene:
@@ -22,7 +21,6 @@ NewBarkTownFlypointCallback:
 	clearevent EVENT_FIRST_TIME_BANKING_WITH_MOM
 	endcallback
 
-NewBarkTown_TeacherStopsYouScene1:
 	playmusic MUSIC_MOM
 	turnobject NEWBARKTOWN_TEACHER, LEFT
 	opentext
@@ -44,8 +42,6 @@ NewBarkTown_TeacherStopsYouScene1:
 	closetext
 	special RestartMapMusic
 	end
-
-NewBarkTown_TeacherStopsYouScene2:
 	playmusic MUSIC_MOM
 	turnobject NEWBARKTOWN_TEACHER, LEFT
 	opentext
@@ -72,30 +68,32 @@ NewBarkTown_TeacherStopsYouScene2:
 NewBarkTownTeacherScript:
 	faceplayer
 	opentext
-	checkevent EVENT_TALKED_TO_MOM_AFTER_MYSTERY_EGG_QUEST
-	iftrue .CallMom
-	checkevent EVENT_GAVE_MYSTERY_EGG_TO_ELM
-	iftrue .TellMomYoureLeaving
 	checkevent EVENT_GOT_A_POKEMON_FROM_ELM
-	iftrue .MonIsAdorable
+	iftrue NewBarkTownTeacherScript_MonIsAdorable
+	checkevent EVENT_ROUTE_2_HIDDEN_REVIVE
+	iftrue NewBarkTownTeacherScript_CallMom
 	writetext Text_GearIsImpressive
 	waitbutton
 	closetext
 	end
 
-.MonIsAdorable:
+	writetext Text_GearIsImpressive
+	waitbutton
+	closetext
+	end
+
+NewBarkTownTeacherScript_MonIsAdorable:
 	writetext Text_YourMonIsAdorable
 	waitbutton
 	closetext
 	end
 
-.TellMomYoureLeaving:
 	writetext Text_TellMomIfLeaving
 	waitbutton
 	closetext
 	end
 
-.CallMom:
+NewBarkTownTeacherScript_CallMom:
 	writetext Text_CallMomOnGear
 	waitbutton
 	closetext
@@ -103,27 +101,6 @@ NewBarkTownTeacherScript:
 
 NewBarkTownFisherScript:
 	jumptextfaceplayer Text_ElmDiscoveredNewMon
-
-NewBarkTownRivalScript:
-	opentext
-	writetext NewBarkTownRivalText1
-	waitbutton
-	closetext
-	turnobject NEWBARKTOWN_RIVAL, LEFT
-	opentext
-	writetext NewBarkTownRivalText2
-	waitbutton
-	closetext
-	follow PLAYER, NEWBARKTOWN_RIVAL
-	applymovement PLAYER, NewBarkTown_RivalPushesYouAwayMovement
-	stopfollow
-	pause 5
-	turnobject NEWBARKTOWN_RIVAL, DOWN
-	pause 5
-	playsound SFX_TACKLE
-	applymovement PLAYER, NewBarkTown_RivalShovesYouOutMovement
-	applymovement NEWBARKTOWN_RIVAL, NewBarkTown_RivalReturnsToTheShadowsMovement
-	end
 
 NewBarkTownSign:
 	jumptext NewBarkTownSignText
@@ -134,14 +111,13 @@ NewBarkTownPlayersHouseSign:
 NewBarkTownElmsLabSign:
 	jumptext NewBarkTownElmsLabSignText
 
-NewBarkTownElmsHouseSign:
 	jumptext NewBarkTownElmsHouseSignText
 
 MrChronoScript: ; unreferenced
 	faceplayer
 	opentext
 	writetext MrChronoText
-	special MrChrono
+	special CheckPartyForMove
 	closetext
 	end
 
@@ -177,29 +153,23 @@ NewBarkTown_TeacherBringsYouBackMovement2:
 	step RIGHT
 	turn_head LEFT
 	step_end
-
-NewBarkTown_RivalPushesYouAwayMovement:
 	turn_head UP
 	step DOWN
 	step_end
-
-NewBarkTown_RivalShovesYouOutMovement:
 	turn_head UP
 	fix_facing
 	jump_step DOWN
 	remove_fixed_facing
 	step_end
-
-NewBarkTown_RivalReturnsToTheShadowsMovement:
 	step RIGHT
 	step_end
 
 Text_GearIsImpressive:
-	text "Wow, your #GEAR"
-	line "is impressive!"
+	text "I heard you and"
+	line "MEI were leaving"
+	cont "to be trainers."
 
-	para "Did your mom get"
-	line "it for you?"
+	para "Good luck!"
 	done
 
 Text_WaitPlayer:
@@ -239,27 +209,23 @@ Text_TellMomIfLeaving:
 	done
 
 Text_CallMomOnGear:
-	text "Call your mom on"
-	line "your #GEAR to"
+	text "I heard you and"
+	line "HIRO were leaving"
+	cont "to be trainers."
 
-	para "let her know how"
-	line "you're doing."
+	para "Good luck!"
 	done
 
 Text_ElmDiscoveredNewMon:
-	text "Yo, <PLAYER>!"
+	text "Hey, <PLAYER>!"
 
-	para "I hear PROF.ELM"
-	line "discovered some"
-	cont "new #MON."
+	para "Happy Christmas!"
 	done
 
 NewBarkTownRivalText1:
-	text "<……>"
-
-	para "So this is the"
-	line "famous ELM #MON"
-	cont "LAB…"
+	text "School's out! "
+	line "It's Christmas!"
+	cont "Hooray! "
 	done
 
 NewBarkTownRivalText2:
@@ -295,22 +261,156 @@ NewBarkTown_MapEvents:
 	db 0, 0 ; filler
 
 	def_warp_events
-	warp_event  6,  3, ELMS_LAB, 1
+	warp_event 4, 3, ELMS_LAB, 1
 	warp_event 13,  5, PLAYERS_HOUSE_1F, 1
-	warp_event  3, 11, PLAYERS_NEIGHBORS_HOUSE, 1
-	warp_event 11, 13, ELMS_HOUSE, 1
+	warp_event 3, 12, PLAYERS_NEIGHBORS_HOUSE, 1
+	warp_event 8, 2, ELMS_HOUSE, 1
+	warp_event 11, 15, NEW_BARK_HIRO_MEI_HOUSE, 1
 
 	def_coord_events
-	coord_event  1,  8, SCENE_NEWBARKTOWN_TEACHER_STOPS_YOU, NewBarkTown_TeacherStopsYouScene1
-	coord_event  1,  9, SCENE_NEWBARKTOWN_TEACHER_STOPS_YOU, NewBarkTown_TeacherStopsYouScene2
 
 	def_bg_events
 	bg_event  8,  8, BGEVENT_READ, NewBarkTownSign
 	bg_event 11,  5, BGEVENT_READ, NewBarkTownPlayersHouseSign
-	bg_event  3,  3, BGEVENT_READ, NewBarkTownElmsLabSign
-	bg_event  9, 13, BGEVENT_READ, NewBarkTownElmsHouseSign
+	bg_event 2, 4, BGEVENT_READ, NewBarkTownElmsLabSign
+	bg_event 9, 15, BGEVENT_READ, NewBarkTownNeighborHouseSign
 
 	def_object_events
-	object_event  6,  8, SPRITE_TEACHER, SPRITEMOVEDATA_SPINRANDOM_SLOW, 1, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, NewBarkTownTeacherScript, -1
-	object_event 12,  9, SPRITE_FISHER, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 1, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, NewBarkTownFisherScript, -1
-	object_event  3,  2, SPRITE_RIVAL, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, NewBarkTownRivalScript, EVENT_RIVAL_NEW_BARK_TOWN
+	object_event 6, 6, SPRITE_TEACHER, SPRITEMOVEDATA_SPINRANDOM_SLOW, 1, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, NewBarkTownTeacherScript, -1
+	object_event 10, 11, SPRITE_FISHER, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, NewBarkTownFisherScript, -1
+	object_event 8, 7, SPRITE_NEIGHBOR, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 1, -1, -1, PAL_OW_PINK, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_SECURITY_CAMERA_1
+
+NewBarkTownNeighborHouseSign:
+	opentext
+	checkevent EVENT_ROUTE_2_HIDDEN_REVIVE
+	iftrue NewBarkTownHiroHouseSign
+	writetext NewBarkTownMeiHouseText
+	waitbutton
+	closetext
+	end
+
+NewBarkTownHiroHouseSign:
+	writetext NewBarkTownHiroHouseText
+	waitbutton
+	closetext
+	end
+
+NewBarkTownMeiHouseText:
+	text "MEI's House"
+	done
+
+NewBarkTownHiroHouseText:
+	text "HIRO's House"
+	done
+
+	playmusic MUSIC_RIVAL_AFTER
+	opentext
+	writetext GoldenrodRivalSurprisedText
+	waitbutton
+	faceplayer
+	writetext GoldenrodRivalBeforeText
+	waitbutton
+	winlosstext GoldenrodRivalBeatenText, GoldenrodRivalWonText
+	setlasttalked 9
+	loadtrainer RIVAL1, RIVAL1_1_TOTODILE
+	loadvar VAR_BATTLETYPE, BATTLETYPE_CANLOSE
+	startbattle
+	dontrestartmapmusic
+	reloadmap
+	opentext
+	writetext GoldenrodRivalAfterText
+	waitbutton
+	closetext
+	turnobject 9, LEFT
+	pause 15
+	playsound SFX_WARP_TO
+	disappear 9
+	end
+
+NewBarkTownIntroScene:
+	sdefer NewBarkTownMeetNeighbor
+
+NewBarkTownMeetNeighbor:
+	applymovement PLAYER, NewBarkTownPlayerStepsDownMovement
+	applymovement NEWBARKTOWN_NEIGHBOR, NewBarkTownNeighborApproachesMovement
+	opentext
+	checkevent EVENT_ROUTE_2_HIDDEN_REVIVE
+	iftrue NewBarkTownHiroGreeting
+	writetext NewBarkTownMeiGreetingText
+
+NewBarkTownNeighborLeaves:
+	waitbutton
+	closetext
+	applymovement NEWBARKTOWN_NEIGHBOR, NewBarkTownNeighborLeavesMovement
+	disappear NEWBARKTOWN_NEIGHBOR
+	setscene SCENE_NEWBARKTOWN_NOOP
+	end
+
+NewBarkTownHiroGreeting:
+	writetext NewBarkTownHiroGreetingText
+	sjump NewBarkTownNeighborLeaves
+
+NewBarkTownMeiGreetingText:
+	text "MEI: Oh, hi there"
+	line "<PLAYER>!"
+
+	para "I was just getting"
+	line "my first #MON"
+	cont "from PROF. ELM!"
+
+	para "I'm really excited"
+	line "to go on a journey"
+
+	para "but I have to"
+	line "convince my mom to"
+	cont "let me go."
+
+	para "Maybe I'll see you"
+	line "around though!"
+
+	para "See ya, <PLAYER>!"
+	done
+
+NewBarkTownHiroGreetingText:
+	text "HIRO: Oh, hey"
+	line "<PLAYER>!"
+
+	para "Are you leaving on"
+	line "a journey today?"
+
+	para "I just got my"
+	line "first #MON from"
+
+	para "PROF. ELM, but I"
+	line "still haven't"
+
+	para "convinced my mom"
+	line "to let me leave"
+	cont "home yet."
+
+	para "Hope I'll see you"
+	line "around, though!"
+
+	para "Later, <PLAYER>!"
+	done
+
+NewBarkTownPlayerStepsDownMovement:
+	step DOWN
+	step_end
+
+NewBarkTownNeighborApproachesMovement:
+	step RIGHT
+	step RIGHT
+	step RIGHT
+	step RIGHT
+	step RIGHT
+	turn_head UP
+	step_end
+
+NewBarkTownNeighborLeavesMovement:
+	step RIGHT
+	step DOWN
+	step DOWN
+	step DOWN
+	step DOWN
+	step_end

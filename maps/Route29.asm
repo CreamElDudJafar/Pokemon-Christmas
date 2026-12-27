@@ -24,23 +24,30 @@ Route29Noop2Scene:
 
 Route29TuscanyCallback:
 	checkflag ENGINE_ZEPHYRBADGE
-	iftrue .DoesTuscanyAppear
+	iftrue Route29TuscanyCallback_DoesTuscanyAppear
 
-.TuscanyDisappears:
+Route29TuscanyCallback_TuscanyDisappears:
 	disappear ROUTE29_TUSCANY
 	endcallback
 
-.DoesTuscanyAppear:
+Route29TuscanyCallback_DoesTuscanyAppear:
 	readvar VAR_WEEKDAY
-	ifnotequal TUESDAY, .TuscanyDisappears
+	ifnotequal TUESDAY, Route29TuscanyCallback_TuscanyDisappears
 	appear ROUTE29_TUSCANY
 	endcallback
 
-Route29Tutorial1:
-	turnobject ROUTE29_COOLTRAINER_M1, UP
-	showemote EMOTE_SHOCK, ROUTE29_COOLTRAINER_M1, 15
-	applymovement ROUTE29_COOLTRAINER_M1, DudeMovementData1a
-	turnobject PLAYER, LEFT
+Route29CatchingTutorialScript:
+	opentext
+	writetext CatchingTutorialIntroText
+	waitbutton
+	closetext
+	applymovement PLAYER, Route29PlayerStepRightMovement
+	end
+
+Route29PlayerStepRightMovement:
+	step RIGHT
+	step_end
+
 	setevent EVENT_DUDE_TALKED_TO_YOU
 	opentext
 	writetext CatchingTutorialIntroText
@@ -60,8 +67,6 @@ Route29Tutorial1:
 	setscene SCENE_ROUTE29_NOOP
 	setevent EVENT_LEARNED_TO_CATCH_POKEMON
 	end
-
-Route29Tutorial2:
 	turnobject ROUTE29_COOLTRAINER_M1, UP
 	showemote EMOTE_SHOCK, ROUTE29_COOLTRAINER_M1, 15
 	applymovement ROUTE29_COOLTRAINER_M1, DudeMovementData2a
@@ -102,18 +107,21 @@ Script_RefusedTutorial2:
 	setscene SCENE_ROUTE29_NOOP
 	end
 
-CatchingTutorialDudeScript:
+Route29StartTutorialScript:
 	faceplayer
 	opentext
-	readvar VAR_BOXSPACE
-	ifequal 0, .BoxFull
+	writetext CatchingTutorialBoxFullText
+	waitbutton
+	closetext
+	end
+
 	checkevent EVENT_LEARNED_TO_CATCH_POKEMON
-	iftrue .BoxFull
+	iftrue CatchingTutorialDudeScript_BoxFull
 	checkevent EVENT_GAVE_MYSTERY_EGG_TO_ELM
-	iffalse .BoxFull
+	iffalse CatchingTutorialDudeScript_BoxFull
 	writetext CatchingTutorialRepeatText
 	yesorno
-	iffalse .Declined
+	iffalse CatchingTutorialDudeScript_Declined
 	closetext
 	loadwildmon RATTATA, 5
 	catchtutorial BATTLETYPE_TUTORIAL
@@ -124,13 +132,13 @@ CatchingTutorialDudeScript:
 	setevent EVENT_LEARNED_TO_CATCH_POKEMON
 	end
 
-.BoxFull:
+CatchingTutorialDudeScript_BoxFull:
 	writetext CatchingTutorialBoxFullText
 	waitbutton
 	closetext
 	end
 
-.Declined:
+CatchingTutorialDudeScript_Declined:
 	writetext CatchingTutorialDeclinedText
 	waitbutton
 	closetext
@@ -148,17 +156,18 @@ Route29FisherScript:
 Route29CooltrainerMScript:
 	faceplayer
 	opentext
-	checktime DAY
-	iftrue .day_morn
-	checktime NITE
-	iftrue .nite
-.day_morn
+	checktime 2
+	iftrue Route29CooltrainerMScript_day_morn
+	checktime 4
+	iftrue Route29CooltrainerMScript_nite
+
+Route29CooltrainerMScript_day_morn:
 	writetext Route29CooltrainerMText_WaitingForNight
 	waitbutton
 	closetext
 	end
 
-.nite
+Route29CooltrainerMScript_nite:
 	writetext Route29CooltrainerMText_WaitingForMorning
 	waitbutton
 	closetext
@@ -172,14 +181,15 @@ TuscanyScript:
 	readvar VAR_WEEKDAY
 	ifnotequal TUESDAY, TuscanyNotTuesdayScript
 	checkevent EVENT_MET_TUSCANY_OF_TUESDAY
-	iftrue .MetTuscany
+	iftrue TuscanyScript_MetTuscany
 	writetext MeetTuscanyText
 	promptbutton
 	setevent EVENT_MET_TUSCANY_OF_TUESDAY
-.MetTuscany:
+
+TuscanyScript_MetTuscany:
 	writetext TuscanyGivesGiftText
 	promptbutton
-	verbosegiveitem PINK_BOW
+	verbosegiveitem PINK_BOW, 1
 	iffalse TuscanyDoneScript
 	setevent EVENT_GOT_PINK_BOW_FROM_TUSCANY
 	writetext TuscanyGaveGiftText
@@ -207,12 +217,10 @@ Route29Sign2:
 	jumptext Route29Sign2Text
 
 Route29FruitTree:
-	fruittree FRUITTREE_ROUTE_29
+	fruittree 1
 
 Route29Potion:
 	itemball POTION
-
-DudeMovementData1a:
 	step UP
 	step UP
 	step UP
@@ -247,23 +255,18 @@ DudeMovementData2b:
 	step_end
 
 CatchingTutorialBoxFullText:
-	text "#MON hide in"
-	line "the grass. Who"
+	text "I'm looking for a"
+	line "ZIGZAGOON!"
 
-	para "knows when they'll"
-	line "pop out…"
+	para "I think they are"
+	line "so cool."
 	done
 
 CatchingTutorialIntroText:
-	text "I've seen you a"
-	line "couple times. How"
-
-	para "many #MON have"
-	line "you caught?"
-
-	para "Would you like me"
-	line "to show you how to"
-	cont "catch #MON?"
+	text "I should probably"
+	line "visit PROF. ELM"
+	cont "before I leave on"
+	cont "a journey."
 	done
 
 CatchingTutorialDebriefText:
@@ -303,23 +306,23 @@ Route29YoungsterText:
 	done
 
 Route29TeacherText:
-	text "See those ledges?"
-	line "It's scary to jump"
-	cont "off them."
+	text "I love playing "
+	line "around in the snow"
+	cont "with my #MON! "
 
-	para "But you can go to"
-	line "NEW BARK without"
-
-	para "walking through"
-	line "the grass."
+	para "I built a snowman,"
+	line "but the other "
+	cont "#MON knocked it"
+	cont "down.  "
 	done
 
 Route29FisherText:
-	text "I wanted to take a"
-	line "break, so I saved"
+	text "I'm out here "
+	line "slacking like a"
+	cont "boss. "
 
-	para "to record my"
-	line "progress."
+	para "That's just how I"
+	line "roll! "
 	done
 
 Route29CooltrainerMText_WaitingForDay: ; unreferenced
@@ -419,18 +422,18 @@ Route29_MapEvents:
 	warp_event 27,  1, ROUTE_29_ROUTE_46_GATE, 3
 
 	def_coord_events
-	coord_event 53,  8, SCENE_ROUTE29_CATCH_TUTORIAL, Route29Tutorial1
-	coord_event 53,  9, SCENE_ROUTE29_CATCH_TUTORIAL, Route29Tutorial2
+	coord_event 53, 8, SCENE_ROUTE29_NOOP, Route29CatchingTutorialScript
+	coord_event 53, 9, SCENE_ROUTE29_NOOP, Route29CatchingTutorialScript
 
 	def_bg_events
 	bg_event 51,  7, BGEVENT_READ, Route29Sign1
-	bg_event  3,  5, BGEVENT_READ, Route29Sign2
+	bg_event 1, 5, BGEVENT_READ, Route29Sign2
 
 	def_object_events
-	object_event 50, 12, SPRITE_COOLTRAINER_M, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CatchingTutorialDudeScript, -1
+	object_event 43, 16, SPRITE_COOLTRAINER_M, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route29StartTutorialScript, -1
 	object_event 27, 16, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 1, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, Route29YoungsterScript, -1
 	object_event 15, 11, SPRITE_TEACHER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, Route29TeacherScript, -1
-	object_event 12,  2, SPRITE_FRUIT_TREE, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route29FruitTree, -1
+	object_event 11, 2, SPRITE_FRUIT_TREE, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route29FruitTree, -1
 	object_event 25,  3, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, Route29FisherScript, -1
 	object_event 13,  4, SPRITE_COOLTRAINER_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, Route29CooltrainerMScript, -1
 	object_event 29, 12, SPRITE_TEACHER, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, TuscanyScript, EVENT_ROUTE_29_TUSCANY_OF_TUESDAY

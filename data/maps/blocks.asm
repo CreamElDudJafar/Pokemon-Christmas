@@ -30,8 +30,8 @@ Route2_Blocks:
 ElmsHouse_Blocks:
 	INCBIN "maps/ElmsHouse.blk"
 
-BetaSproutTower1_Blocks: ; unreferenced
-	INCBIN "maps/unused/BetaSproutTower1.blk"
+SeafoamGym_Blocks:
+	INCBIN "maps/SeafoamGym.blk"
 
 Route11_Blocks:
 	INCBIN "maps/Route11.blk"
@@ -48,24 +48,17 @@ BetaSproutTower9_Blocks: ; unreferenced
 Route19_Blocks:
 	INCBIN "maps/Route19.blk"
 
-BetaBlackthornCity_Blocks: ; unreferenced
-	INCBIN "maps/unused/BetaBlackthornCity.blk"
+SlowpokeWellB2F_Blocks:
+	INCBIN "maps/SlowpokeWellB2F.blk"
 
 Route10South_Blocks:
 	INCBIN "maps/Route10South.blk"
 
-Pokecenter2F_Blocks:
-CinnabarPokecenter2FBeta_Blocks:
-CeruleanPokecenter2FBeta_Blocks:
-Route10Pokecenter2FBeta_Blocks:
-VermilionPokecenter2FBeta_Blocks:
-PewterPokecenter2FBeta_Blocks:
-FuchsiaPokecenter2FBeta_Blocks:
 LavenderPokecenter2FBeta_Blocks:
-CeladonPokecenter2FBeta_Blocks:
-ViridianPokecenter2FBeta_Blocks:
+Pokecenter2F_Blocks:
 SaffronPokecenter2FBeta_Blocks:
-	INCBIN "maps/Pokecenter2F.blk"
+FuchsiaPokecenter2FBeta_Blocks:
+	INCBIN "maps/FuchsiaPokecenter2FBeta.blk"
 
 Route41_Blocks:
 	INCBIN "maps/Route41.blk"
@@ -94,8 +87,8 @@ Route25_Blocks:
 Route24_Blocks:
 	INCBIN "maps/Route24.blk"
 
-BetaVioletCity_Blocks: ; unreferenced
-	INCBIN "maps/unused/BetaVioletCity.blk"
+SafariZoneBeta_Blocks:
+	INCBIN "maps/SafariZoneBeta.blk"
 
 Route3_Blocks:
 	INCBIN "maps/Route3.blk"
@@ -103,8 +96,8 @@ Route3_Blocks:
 PewterCity_Blocks:
 	INCBIN "maps/PewterCity.blk"
 
-BetaSilverCaveOutside_Blocks: ; unreferenced
-	INCBIN "maps/unused/BetaSilverCaveOutside.blk"
+CianwoodSafariZone_Blocks:
+	INCBIN "maps/CianwoodSafariZone.blk"
 
 BetaSproutTower2_Blocks: ; unreferenced
 	INCBIN "maps/unused/BetaSproutTower2.blk"
@@ -112,8 +105,8 @@ BetaSproutTower2_Blocks: ; unreferenced
 Route12_Blocks:
 	INCBIN "maps/Route12.blk"
 
-BetaGoldenrodCity_Blocks: ; unreferenced
-	INCBIN "maps/unused/BetaGoldenrodCity.blk"
+MountMoon_Blocks:
+	INCBIN "maps/MountMoon.blk"
 
 Route20_Blocks:
 	INCBIN "maps/Route20.blk"
@@ -148,8 +141,6 @@ Route38_Blocks:
 BetaCianwoodCity_Blocks: ; unreferenced
 	INCBIN "maps/unused/BetaCianwoodCity.blk"
 
-OlivineTimsHouse_Blocks:
-OlivineHouseBeta_Blocks:
 OlivinePunishmentSpeechHouse_Blocks:
 OlivineGoodRodHouse_Blocks:
 Route39Farmhouse_Blocks:
@@ -183,9 +174,7 @@ CeladonMansionRoofHouse_Blocks:
 Route16FuchsiaSpeechHouse_Blocks:
 ManiasHouse_Blocks:
 CianwoodPharmacy_Blocks:
-CianwoodPhotoStudio_Blocks:
 CianwoodLugiaSpeechHouse_Blocks:
-PokeSeersHouse_Blocks:
 ViridianNicknameSpeechHouse_Blocks:
 Route2NuggetHouse_Blocks:
 PlayersNeighborsHouse_Blocks:
@@ -193,14 +182,13 @@ Route26HealHouse_Blocks:
 DayOfWeekSiblingsHouse_Blocks:
 Route27SandstormHouse_Blocks:
 MrPsychicsHouse_Blocks:
-Route5CleanseTagHouse_Blocks:
 CherrygroveGymSpeechHouse_Blocks:
 GuideGentsHouse_Blocks:
-CherrygroveEvolutionSpeechHouse_Blocks:
 Route30BerryHouse_Blocks:
-	INCBIN "maps/House1.blk"
+OlivineTimsHouse_Blocks:
+	INCBIN "maps/OlivineTimsHouse.blk"
 
-SafariZoneFuchsiaGateBeta_Blocks:
+EcruteakTinTowerBackEntrance_Blocks:
 Route19FuchsiaGate_Blocks:
 Route43MahoganyGate_Blocks:
 Route43Gate_Blocks:
@@ -208,14 +196,17 @@ Route35GoldenrodGate_Blocks:
 Route36RuinsOfAlphGate_Blocks:
 Route34IlexForestGate_Blocks:
 Route6SaffronGate_Blocks:
-Route40BattleTowerGate_Blocks:
-Route2Gate_Blocks:
+BattleTowerGate_Blocks:
 Route29Route46Gate_Blocks:
 Route5SaffronGate_Blocks:
-	INCBIN "maps/NorthSouthGate.blk"
+SafariZoneFuchsiaGateBeta_Blocks:
+	INCBIN "maps/SafariZoneFuchsiaGateBeta.blk"
+
+Route2Gate_Blocks:
+	INCBIN "maps/Route2Gate.blk"
 
 BetaEcruteakCity_Blocks: ; unreferenced
-	INCBIN "maps/unused/BetaEcruteakCity.blk"
+	INCBIN "maps/unused/BetaEcruteakCityTail.blk"
 
 BetaCherrygroveCity_Blocks: ; unreferenced
 	INCBIN "maps/unused/BetaCherrygroveCity.blk"
@@ -268,7 +259,6 @@ Route39_Blocks:
 PlayersHouse1F_Blocks:
 	INCBIN "maps/PlayersHouse1F.blk"
 
-Route38EcruteakGate_Blocks:
 Route42EcruteakGate_Blocks:
 Route32RuinsOfAlphGate_Blocks:
 IlexForestAzaleaGate_Blocks:
@@ -278,7 +268,8 @@ Route16Gate_Blocks:
 Route7SaffronGate_Blocks:
 Route17Route18Gate_Blocks:
 Route31VioletGate_Blocks:
-	INCBIN "maps/EastWestGate.blk"
+Route38EcruteakGate_Blocks:
+	INCBIN "maps/Route38EcruteakGate.blk"
 
 BetaAzaleaTown_Blocks: ; unreferenced
 	INCBIN "maps/unused/BetaAzaleaTown.blk"
@@ -289,8 +280,8 @@ VermilionCity_Blocks:
 BetaOlivineCity_Blocks: ; unreferenced
 	INCBIN "maps/unused/BetaOlivineCity.blk"
 
-BetaNewBarkTown_Blocks: ; unreferenced
-	INCBIN "maps/unused/BetaNewBarkTown.blk"
+ViridianGym_Blocks:
+	INCBIN "maps/ViridianGym.blk"
 
 ElmsLab_Blocks:
 	INCBIN "maps/ElmsLab.blk"
@@ -310,7 +301,6 @@ Route9_Blocks:
 Route22_Blocks:
 	INCBIN "maps/Route22.blk"
 
-
 SECTION "Map Blocks 2", ROMX
 
 Route14_Blocks:
@@ -319,7 +309,6 @@ Route14_Blocks:
 BetaSproutTower8_Blocks: ; unreferenced
 	INCBIN "maps/unused/BetaSproutTower8.blk"
 
-OlivineMart_Blocks:
 EcruteakMart_Blocks:
 BlackthornMart_Blocks:
 CeruleanMart_Blocks:
@@ -332,7 +321,8 @@ LavenderMart_Blocks:
 ViridianMart_Blocks:
 SaffronMart_Blocks:
 CherrygroveMart_Blocks:
-	INCBIN "maps/Mart.blk"
+OlivineMart_Blocks:
+	INCBIN "maps/OlivineMart.blk"
 
 Route10North_Blocks:
 	INCBIN "maps/Route10North.blk"
@@ -340,28 +330,6 @@ Route10North_Blocks:
 BetaLakeOfRage_Blocks: ; unreferenced
 	INCBIN "maps/unused/BetaLakeOfRage.blk"
 
-OlivinePokecenter1F_Blocks:
-MahoganyPokecenter1F_Blocks:
-EcruteakPokecenter1F_Blocks:
-BlackthornPokecenter1F_Blocks:
-CinnabarPokecenter1F_Blocks:
-CeruleanPokecenter1F_Blocks:
-Route10Pokecenter1F_Blocks:
-AzaleaPokecenter1F_Blocks:
-VioletPokecenter1F_Blocks:
-Route32Pokecenter1F_Blocks:
-GoldenrodPokecenter1F_Blocks:
-VermilionPokecenter1F_Blocks:
-PewterPokecenter1F_Blocks:
-FuchsiaPokecenter1F_Blocks:
-LavenderPokecenter1F_Blocks:
-SilverCavePokecenter1F_Blocks:
-CeladonPokecenter1F_Blocks:
-CianwoodPokecenter1F_Blocks:
-ViridianPokecenter1F_Blocks:
-SaffronPokecenter1F_Blocks:
-CherrygrovePokecenter1F_Blocks:
-	INCBIN "maps/Pokecenter1F.blk"
 
 BetaPewterMuseumOfScience1F_Blocks: ; unreferenced
 	INCBIN "maps/unused/BetaPewterMuseumOfScience1F.blk"
@@ -369,8 +337,8 @@ BetaPewterMuseumOfScience1F_Blocks: ; unreferenced
 BetaPewterMuseumOfScience2F_Blocks: ; unreferenced
 	INCBIN "maps/unused/BetaPewterMuseumOfScience2F.blk"
 
-EarlsPokemonAcademy_Blocks:
-	INCBIN "maps/EarlsPokemonAcademy.blk"
+UnusedBattleTower_Blocks:
+	INCBIN "maps/unused/EarlsPokemonAcademy.blk"
 
 BetaCinnabarPokemonLabHallway_Blocks: ; unreferenced
 	INCBIN "maps/unused/BetaCinnabarPokemonLabHallway.blk"
@@ -384,42 +352,34 @@ BetaCinnabarPokemonLabRoom2_Blocks: ; unreferenced
 BetaCinnabarPokemonLabRoom3_Blocks: ; unreferenced
 	INCBIN "maps/unused/BetaCinnabarPokemonLabRoom3.blk"
 
-GoldenrodDeptStore1F_Blocks:
 CeladonDeptStore1F_Blocks:
-	INCBIN "maps/DeptStore1F.blk"
+GoldenrodDeptStore1F_Blocks:
+	INCBIN "maps/GoldenrodDeptStore1F.blk"
 
-GoldenrodDeptStore2F_Blocks:
 CeladonDeptStore2F_Blocks:
-	INCBIN "maps/DeptStore2F.blk"
+GoldenrodDeptStore2F_Blocks:
+	INCBIN "maps/GoldenrodDeptStore2F.blk"
 
-GoldenrodDeptStore3F_Blocks:
 CeladonDeptStore3F_Blocks:
-	INCBIN "maps/DeptStore3F.blk"
+GoldenrodDeptStore3F_Blocks:
+	INCBIN "maps/GoldenrodDeptStore3F.blk"
 
-GoldenrodDeptStore4F_Blocks:
 CeladonDeptStore4F_Blocks:
-	INCBIN "maps/DeptStore4F.blk"
+GoldenrodDeptStore4F_Blocks:
+	INCBIN "maps/GoldenrodDeptStore4F.blk"
 
-GoldenrodDeptStore5F_Blocks:
 CeladonDeptStore5F_Blocks:
-	INCBIN "maps/DeptStore5F.blk"
+GoldenrodDeptStore5F_Blocks:
+	INCBIN "maps/GoldenrodDeptStore5F.blk"
 
-GoldenrodDeptStore6F_Blocks:
 CeladonDeptStore6F_Blocks:
-	INCBIN "maps/DeptStore6F.blk"
+GoldenrodDeptStore6F_Blocks:
+	INCBIN "maps/GoldenrodDeptStore6F.blk"
 
-GoldenrodDeptStoreElevator_Blocks:
 CeladonDeptStoreElevator_Blocks:
-	INCBIN "maps/DeptStoreElevator.blk"
+GoldenrodDeptStoreElevator_Blocks:
+	INCBIN "maps/GoldenrodDeptStoreElevator.blk"
 
-CeladonMansion1F_Blocks:
-	INCBIN "maps/CeladonMansion1F.blk"
-
-CeladonMansion2F_Blocks:
-	INCBIN "maps/CeladonMansion2F.blk"
-
-CeladonMansion3F_Blocks:
-	INCBIN "maps/CeladonMansion3F.blk"
 
 CeladonMansionRoof_Blocks:
 	INCBIN "maps/CeladonMansionRoof.blk"
@@ -436,15 +396,15 @@ CeladonGameCornerPrizeRoom_Blocks:
 Colosseum_Blocks:
 	INCBIN "maps/Colosseum.blk"
 
-TradeCenter_Blocks:
 TimeCapsule_Blocks:
+TradeCenter_Blocks:
 	INCBIN "maps/TradeCenter.blk"
 
-EcruteakLugiaSpeechHouse_Blocks:
 EcruteakItemfinderHouse_Blocks:
 VioletNicknameSpeechHouse_Blocks:
 VioletKylesHouse_Blocks:
-	INCBIN "maps/House2.blk"
+EcruteakLugiaSpeechHouse_Blocks:
+	INCBIN "maps/EcruteakLugiaSpeechHouse.blk"
 
 BetaUnionCave_Blocks: ; unreferenced
 	INCBIN "maps/unused/BetaUnionCave.blk"
@@ -458,13 +418,13 @@ UnionCaveB2F_Blocks:
 UnionCave1F_Blocks:
 	INCBIN "maps/UnionCave1F.blk"
 
-NationalPark_Blocks:
 NationalParkBugContest_Blocks:
+NationalPark_Blocks:
 	INCBIN "maps/NationalPark.blk"
 
 Route5UndergroundPathEntrance_Blocks:
 Route6UndergroundPathEntrance_Blocks:
-	INCBIN "maps/UndergroundPathEntrance.blk"
+	INCBIN "maps/Route6UndergroundPathEntrance.blk"
 
 BetaCapsuleHouse_Blocks: ; unreferenced
 	INCBIN "maps/unused/BetaCapsuleHouse.blk"
@@ -481,11 +441,11 @@ RuinsOfAlphOutside_Blocks:
 BetaRuinsOfAlphUnsolvedPuzzleRoom_Blocks: ; unreferenced
 	INCBIN "maps/unused/BetaRuinsOfAlphUnsolvedPuzzleRoom.blk"
 
-RuinsOfAlphHoOhChamber_Blocks:
 RuinsOfAlphKabutoChamber_Blocks:
 RuinsOfAlphOmanyteChamber_Blocks:
 RuinsOfAlphAerodactylChamber_Blocks:
-	INCBIN "maps/RuinsOfAlphPuzzleChamber.blk"
+RuinsOfAlphHoOhChamber_Blocks:
+	INCBIN "maps/RuinsOfAlphHoOhChamber.blk"
 
 RuinsOfAlphInnerChamber_Blocks:
 	INCBIN "maps/RuinsOfAlphInnerChamber.blk"
@@ -511,17 +471,17 @@ BetaSproutTowerCutOut3_Blocks: ; unreferenced
 RadioTower1F_Blocks:
 	INCBIN "maps/RadioTower1F.blk"
 
-RadioTower2F_Blocks:
-	INCBIN "maps/RadioTower2F.blk"
+BattleTower2F_Blocks:
+	INCBIN "maps/BattleTower2F.blk"
 
-RadioTower3F_Blocks:
-	INCBIN "maps/RadioTower3F.blk"
+BattleTower3F_Blocks:
+	INCBIN "maps/BattleTower3F.blk"
 
-RadioTower4F_Blocks:
-	INCBIN "maps/RadioTower4F.blk"
+BattleTower4F_Blocks:
+	INCBIN "maps/BattleTower4F.blk"
 
-RadioTower5F_Blocks:
-	INCBIN "maps/RadioTower5F.blk"
+BattleTower5F_Blocks:
+	INCBIN "maps/BattleTower5F.blk"
 
 NewBarkTown_Blocks:
 	INCBIN "maps/NewBarkTown.blk"
@@ -580,8 +540,8 @@ GoldenrodUndergroundSwitchRoomEntrances_Blocks:
 GoldenrodDeptStoreB1F_Blocks:
 	INCBIN "maps/GoldenrodDeptStoreB1F.blk"
 
-GoldenrodUndergroundWarehouse_Blocks:
-	INCBIN "maps/GoldenrodUndergroundWarehouse.blk"
+BattleTowerWarehouse_Blocks:
+	INCBIN "maps/BattleTowerWarehouse.blk"
 
 BetaElevator_Blocks: ; unreferenced
 	INCBIN "maps/unused/BetaElevator.blk"
@@ -622,8 +582,11 @@ BurnedTower1F_Blocks:
 BurnedTowerB1F_Blocks:
 	INCBIN "maps/BurnedTowerB1F.blk"
 
-BetaCaveTestMap_Blocks: ; unreferenced
-	INCBIN "maps/unused/BetaCaveTestMap.blk"
+BattleTower1F_Blocks:
+	INCBIN "maps/BattleTower1F.blk"
+
+
+	INCBIN "maps/unused/BetaCaveTestMap.blk", 200
 
 MountMortar1FOutside_Blocks:
 	INCBIN "maps/MountMortar1FOutside.blk"
@@ -652,26 +615,17 @@ IcePathB2FBlackthornSide_Blocks:
 IcePathB3F_Blocks:
 	INCBIN "maps/IcePathB3F.blk"
 
-WhirlIslandNW_Blocks:
-	INCBIN "maps/WhirlIslandNW.blk"
 
-WhirlIslandNE_Blocks:
-	INCBIN "maps/WhirlIslandNE.blk"
+CeladonHotel_Blocks:
+	INCBIN "maps/CeladonHotel.blk"
 
-WhirlIslandSW_Blocks:
-	INCBIN "maps/WhirlIslandSW.blk"
 
-WhirlIslandCave_Blocks:
-	INCBIN "maps/WhirlIslandCave.blk"
+GoldenrodWaterDojo_Blocks:
+	INCBIN "maps/GoldenrodWaterDojo.blk"
 
-WhirlIslandSE_Blocks:
-	INCBIN "maps/WhirlIslandSE.blk"
+UnusedWhirlIslandB1F_Blocks:
+	INCBIN "maps/unused/WhirlIslandB1F.blk"
 
-WhirlIslandB1F_Blocks:
-	INCBIN "maps/WhirlIslandB1F.blk"
-
-WhirlIslandB2F_Blocks:
-	INCBIN "maps/WhirlIslandB2F.blk"
 
 WhirlIslandLugiaChamber_Blocks:
 	INCBIN "maps/WhirlIslandLugiaChamber.blk"
@@ -681,6 +635,7 @@ SilverCaveRoom1_Blocks:
 
 SilverCaveRoom2_Blocks:
 	INCBIN "maps/SilverCaveRoom2.blk"
+
 
 SilverCaveRoom3_Blocks:
 	INCBIN "maps/SilverCaveRoom3.blk"
@@ -698,8 +653,7 @@ BetaRocketHideoutB3F_Blocks: ; unreferenced
 	INCBIN "maps/unused/BetaRocketHideoutB3F.blk"
 
 MahoganyMart1F_Blocks:
-MountMoonGiftShop_Blocks:
-	INCBIN "maps/GiftShop.blk"
+	INCBIN "maps/MahoganyMart1F.blk"
 
 TeamRocketBaseB1F_Blocks:
 	INCBIN "maps/TeamRocketBaseB1F.blk"
@@ -716,8 +670,8 @@ BetaRoute23_Blocks: ; unreferenced
 IndigoPlateauPokecenter1F_Blocks:
 	INCBIN "maps/IndigoPlateauPokecenter1F.blk"
 
-WillsRoom_Blocks:
-	INCBIN "maps/WillsRoom.blk"
+LoreleisRoom_Blocks:
+	INCBIN "maps/LoreleisRoom.blk"
 
 KogasRoom_Blocks:
 	INCBIN "maps/KogasRoom.blk"
@@ -761,11 +715,11 @@ BlackthornGym2F_Blocks:
 OlivineLighthouse1F_Blocks:
 	INCBIN "maps/OlivineLighthouse1F.blk"
 
-OlivineLighthouse2F_Blocks:
-	INCBIN "maps/OlivineLighthouse2F.blk"
+UnusedOlivineLighthouse2F_Blocks:
+	INCBIN "maps/unused/OlivineLighthouse2F.blk"
 
-OlivineLighthouse3F_Blocks:
-	INCBIN "maps/OlivineLighthouse3F.blk"
+UnusedOlivineLighthouse3F_Blocks:
+	INCBIN "maps/unused/OlivineLighthouse3F.blk"
 
 OlivineLighthouse4F_Blocks:
 	INCBIN "maps/OlivineLighthouse4F.blk"
@@ -773,9 +727,12 @@ OlivineLighthouse4F_Blocks:
 OlivineLighthouse5F_Blocks:
 	INCBIN "maps/OlivineLighthouse5F.blk"
 
-OlivineLighthouse6F_Blocks:
-	INCBIN "maps/OlivineLighthouse6F.blk"
+UnusedOlivineLighthouse6F_Blocks:
+	INCBIN "maps/unused/OlivineLighthouse6F.blk"
 
+
+CherrygroveEvolutionSpeechHouse_Blocks:
+	INCBIN "maps/CherrygroveEvolutionSpeechHouse.blk"
 
 SECTION "Map Blocks 3", ROMX
 
@@ -785,8 +742,8 @@ BetaSlowpokeWell1F_Blocks: ; unreferenced
 SlowpokeWellB1F_Blocks:
 	INCBIN "maps/SlowpokeWellB1F.blk"
 
-SlowpokeWellB2F_Blocks:
-	INCBIN "maps/SlowpokeWellB2F.blk"
+UnusedSlowpokeWellB2F_Blocks:
+	INCBIN "maps/unused/SlowpokeWellB2F.blk"
 
 IlexForest_Blocks:
 	INCBIN "maps/IlexForest.blk"
@@ -833,8 +790,8 @@ FastShipCabins_NNW_NNE_NE_Blocks:
 FastShipCabins_SW_SSW_NW_Blocks:
 	INCBIN "maps/FastShipCabins_SW_SSW_NW.blk"
 
-FastShipCabins_SE_SSE_CaptainsCabin_Blocks:
-	INCBIN "maps/FastShipCabins_SE_SSE_CaptainsCabin.blk"
+UnusedFastShipCabins_SE_SSE_CaptainsCabin_Blocks:
+	INCBIN "maps/unused/FastShipCabins_SE_SSE_CaptainsCabin.blk"
 
 OlivinePort_Blocks:
 	INCBIN "maps/OlivinePort.blk"
@@ -842,9 +799,8 @@ OlivinePort_Blocks:
 VermilionPort_Blocks:
 	INCBIN "maps/VermilionPort.blk"
 
-OlivineCafe_Blocks:
-SafariZoneMainOffice_Blocks:
-	INCBIN "maps/OlivineCafe.blk"
+UnusedSafariZoneMainOffice_Blocks:
+	INCBIN "maps/unused/OlivineCafe.blk"
 
 PlayersHouse2F_Blocks:
 	INCBIN "maps/PlayersHouse2F.blk"
@@ -864,8 +820,8 @@ SaffronGym_Blocks:
 PowerPlant_Blocks:
 	INCBIN "maps/PowerPlant.blk"
 
-PokemonFanClub_Blocks:
 SafariZoneWardensHome_Blocks:
+PokemonFanClub_Blocks:
 	INCBIN "maps/PokemonFanClub.blk"
 
 FightingDojo_Blocks:
@@ -874,8 +830,8 @@ FightingDojo_Blocks:
 SilphCo1F_Blocks:
 	INCBIN "maps/SilphCo1F.blk"
 
-ViridianGym_Blocks:
-	INCBIN "maps/ViridianGym.blk"
+UnusedViridianGym_Blocks:
+	INCBIN "maps/unused/ViridianGym.blk"
 
 TrainerHouse1F_Blocks:
 	INCBIN "maps/TrainerHouse1F.blk"
@@ -898,8 +854,6 @@ MrFujisHouse_Blocks:
 LavRadioTower1F_Blocks:
 	INCBIN "maps/LavRadioTower1F.blk"
 
-SilverCaveItemRooms_Blocks:
-	INCBIN "maps/SilverCaveItemRooms.blk"
 
 DayCare_Blocks:
 	INCBIN "maps/DayCare.blk"
@@ -916,8 +870,10 @@ CeladonGym_Blocks:
 BetaCeladonMansion1F_Blocks: ; unreferenced
 	INCBIN "maps/unused/BetaCeladonMansion1F.blk"
 
+SafariZoneMainOffice_Blocks:
 CeladonCafe_Blocks:
-	INCBIN "maps/CeladonCafe.blk"
+OlivineCafe_Blocks:
+	INCBIN "maps/OlivineCafe.blk"
 
 BetaCeladonMansion2F_Blocks: ; unreferenced
 	INCBIN "maps/unused/BetaCeladonMansion2F.blk"
@@ -928,14 +884,12 @@ RockTunnel1F_Blocks:
 RockTunnelB1F_Blocks:
 	INCBIN "maps/RockTunnelB1F.blk"
 
-DiglettsCave_Blocks:
-	INCBIN "maps/DiglettsCave.blk"
 
-MountMoon_Blocks:
-	INCBIN "maps/MountMoon.blk"
+UnusedMountMoon_Blocks:
+	INCBIN "maps/unused/MountMoon.blk"
 
-SeafoamGym_Blocks:
-	INCBIN "maps/SeafoamGym.blk"
+UnusedSeafoamGym_Blocks:
+	INCBIN "maps/unused/SeafoamGym.blk"
 
 MrPokemonsHouse_Blocks:
 	INCBIN "maps/MrPokemonsHouse.blk"
@@ -943,18 +897,16 @@ MrPokemonsHouse_Blocks:
 VictoryRoadGate_Blocks:
 	INCBIN "maps/VictoryRoadGate.blk"
 
-OlivinePortPassage_Blocks:
 VermilionPortPassage_Blocks:
-	INCBIN "maps/PortPassage.blk"
+OlivinePortPassage_Blocks:
+	INCBIN "maps/OlivinePortPassage.blk"
 
 FuchsiaGym_Blocks:
 	INCBIN "maps/FuchsiaGym.blk"
 
-SafariZoneBeta_Blocks:
-	INCBIN "maps/SafariZoneBeta.blk"
+UnusedSafariZoneBeta_Blocks:
+	INCBIN "maps/unused/SafariZoneBeta.blk"
 
-UndergroundPath_Blocks:
-	INCBIN "maps/UndergroundPath.blk"
 
 Route39Barn_Blocks:
 	INCBIN "maps/Route39Barn.blk"
@@ -965,8 +917,8 @@ VictoryRoad_Blocks:
 Route23_Blocks:
 	INCBIN "maps/Route23.blk"
 
-LancesRoom_Blocks:
-	INCBIN "maps/LancesRoom.blk"
+RivalsRoom_Blocks:
+	INCBIN "maps/RivalsRoom.blk"
 
 HallOfFame_Blocks:
 	INCBIN "maps/HallOfFame.blk"
@@ -983,8 +935,8 @@ GoldenrodFlowerShop_Blocks:
 MountMoonSquare_Blocks:
 	INCBIN "maps/MountMoonSquare.blk"
 
-EcruteakTinTowerBackEntrance_Blocks:
-	INCBIN "maps/EcruteakTinTowerBackEntrance.blk"
+UnusedEcruteakTinTowerBackEntrance_Blocks:
+	INCBIN "maps/unused/EcruteakTinTowerBackEntrance.blk"
 
 DragonsDen1F_Blocks:
 	INCBIN "maps/DragonsDen1F.blk"
@@ -995,4 +947,97 @@ DragonsDenB1F_Blocks:
 TohjoFalls_Blocks:
 	INCBIN "maps/TohjoFalls.blk"
 
-ENDSECTION
+CianwoodSafariPark_Blocks:
+	INCBIN "maps/CianwoodSafariPark.blk"
+
+ViridianForest_Blocks:
+	INCBIN "maps/ViridianForest.blk"
+
+MahoganyPokecenter1F_Blocks:
+EcruteakPokecenter1F_Blocks:
+BlackthornPokecenter1F_Blocks:
+CinnabarPokecenter1F_Blocks:
+CeruleanPokecenter1F_Blocks:
+Route10Pokecenter1F_Blocks:
+AzaleaPokecenter1F_Blocks:
+VioletPokecenter1F_Blocks:
+Route32Pokecenter1F_Blocks:
+VermilionPokecenter1F_Blocks:
+PewterPokecenter1F_Blocks:
+FuchsiaPokecenter1F_Blocks:
+LavenderPokecenter1F_Blocks:
+SilverCavePokecenter1F_Blocks:
+CeladonPokecenter1F_Blocks:
+CianwoodPokecenter1F_Blocks:
+ViridianPokecenter1F_Blocks:
+SaffronPokecenter1F_Blocks:
+CherrygrovePokecenter1F_Blocks:
+OlivinePokecenter1F_Blocks:
+	INCBIN "maps/OlivinePokecenter1F.blk"
+
+Route43Cave_Blocks:
+	INCBIN "maps/Route43Cave.blk"
+
+PewterMuseum_Blocks:
+	INCBIN "maps/PewterMuseum.blk"
+
+NewBarkHiroMeiHouse_Blocks:
+	INCBIN "maps/NewBarkHiroMeiHouse.blk"
+
+CeladonMansion1F_Blocks:
+	INCBIN "maps/CeladonMansion1F.blk"
+
+CeladonMansion2F_Blocks:
+	INCBIN "maps/CeladonMansion2F.blk"
+
+CeladonMansion3F_Blocks:
+	INCBIN "maps/CeladonMansion3F.blk"
+
+MountMoonGiftShop_Blocks:
+	INCBIN "maps/MountMoonGiftShop.blk"
+
+GoldenrodPokecenter1F_Blocks:
+	INCBIN "maps/GoldenrodPokecenter1F.blk"
+
+Route5CleanseTagHouse_Blocks:
+	INCBIN "maps/Route5CleanseTagHouse.blk"
+
+WhirlIslandNW_Blocks:
+	INCBIN "maps/WhirlIslandNW.blk"
+
+WhirlIslandB2F_Blocks:
+	INCBIN "maps/WhirlIslandB2F.blk"
+
+UndergroundPath_Blocks:
+	INCBIN "maps/UndergroundPath.blk"
+
+DiglettsCave_Blocks:
+	INCBIN "maps/DiglettsCave.blk"
+
+SilverCaveItemRooms_Blocks:
+	INCBIN "maps/SilverCaveItemRooms.blk"
+
+WhirlIslandNE_Blocks:
+	INCBIN "maps/WhirlIslandNE.blk"
+
+WhirlIslandSW_Blocks:
+	INCBIN "maps/WhirlIslandSW.blk"
+
+WhirlIslandCave_Blocks:
+	INCBIN "maps/WhirlIslandCave.blk"
+
+CianwoodPhotoStudio_Blocks:
+Route28Port_Blocks:
+	INCBIN "maps/Route28Port.blk"
+
+TinTowerApproach_Blocks:
+	INCBIN "maps/TinTowerApproach.blk"
+
+OlivineLighthouse2F_Blocks:
+	INCBIN "maps/OlivineLighthouse2F.blk"
+
+OlivineLighthouse3F_Blocks:
+	INCBIN "maps/OlivineLighthouse3F.blk"
+
+OlivineLighthouse6F_Blocks:
+	INCBIN "maps/OlivineLighthouse6F.blk"

@@ -56,28 +56,29 @@ CeladonDeptStore3FYoungsterText:
 	done
 
 CeladonDeptStore3FGameboyKid1Text:
-	text "Uh-oh! I traded my"
-	line "#MON without"
+	text "I love the demo of"
+	line "#MON SECRETS"
+	cont "and RUMOURS!"
 
-	para "removing the UP-"
-	line "GRADE from it."
+	para "Have ya played it?"
 	done
 
 CeladonDeptStore3FGameboyKid2Text:
 	text "Yeah! I'm finally"
-	line "getting a PORYGON!"
+	line "getting to try out"
 
-	para "I'm no good at the"
-	line "slots, so I could"
+	para "all those old"
+	line "rumours!"
 
-	para "never get enough"
-	line "coins…"
+	para "I can't wait to"
+	line "see what BRICK"
+	cont "TOWN is like!"
 
-	para "…Huh?"
+	para "It's gotta be"
+	line "pretty flippin"
 
-	para "The traded PORYGON"
-	line "turned into a dif-"
-	cont "ferent #MON!"
+	para "amazing, I just"
+	line "know!"
 	done
 
 CeladonDeptStore3FSuperNerdText:
@@ -111,4 +112,4 @@ CeladonDeptStore3F_MapEvents:
 	object_event  6,  4, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 1, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, CeladonDeptStore3FYoungsterScript, -1
 	object_event  9,  1, SPRITE_GAMEBOY_KID, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CeladonDeptStore3FGameboyKid1Script, -1
 	object_event 10,  1, SPRITE_GAMEBOY_KID, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, CeladonDeptStore3FGameboyKid2Script, -1
-	object_event 13,  4, SPRITE_SUPER_NERD, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CeladonDeptStore3FSuperNerdScript, -1
+	object_event 13, 3, SPRITE_SUPER_NERD, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CeladonDeptStore3FSuperNerdScript, -1

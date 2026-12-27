@@ -96,8 +96,8 @@ KantoWaterWildMons:
 	def_water_wildmons ROUTE_27
 	db 6 percent ; encounter rate
 	db 20, TENTACOOL
-	db 15, TENTACOOL
-	db 20, TENTACRUEL
+	db 15, LUVDISC
+	db 20, RELICANTH
 	end_water_wildmons
 
 	def_water_wildmons TOHJO_FALLS
@@ -109,9 +109,9 @@ KantoWaterWildMons:
 
 	def_water_wildmons ROUTE_28
 	db 2 percent ; encounter rate
-	db 40, POLIWAG
-	db 35, POLIWAG
-	db 40, POLIWHIRL
+	db 20, POLIWAG
+	db 15, POLIWAG
+	db 20, SEEL
 	end_water_wildmons
 
 	def_water_wildmons PALLET_TOWN

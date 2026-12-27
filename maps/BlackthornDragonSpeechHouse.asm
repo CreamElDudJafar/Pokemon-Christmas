@@ -25,11 +25,11 @@ BlackthornDragonSpeechHouseMagazineBookshelf: ; unreferenced
 	jumpstd MagazineBookshelfScript
 
 BlackthornDragonSpeechHouseGrannyText:
-	text "CLAIR and LANCE"
-	line "trained here to"
+	text "LANCE resigned as"
+	line "CHAMPION, to go "
 
-	para "hone their skills"
-	line "as trainers."
+	para "train in the UNOVA"
+	line "region. "
 	done
 
 BlackthornDragonSpeechHouseDratiniText:

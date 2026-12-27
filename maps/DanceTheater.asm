@@ -15,9 +15,9 @@ DanceTheater_MapScripts:
 	def_callbacks
 
 TrainerKimonoGirlNaoko:
-	trainer KIMONO_GIRL, NAOKO, EVENT_BEAT_KIMONO_GIRL_NAOKO, KimonoGirlNaokoSeenText, KimonoGirlNaokoBeatenText, 0, .Script
+	trainer KIMONO_GIRL, NAOKO, EVENT_BEAT_KIMONO_GIRL_NAOKO, KimonoGirlNaokoSeenText, KimonoGirlNaokoBeatenText, 0, TrainerKimonoGirlNaokoScript
 
-.Script:
+TrainerKimonoGirlNaokoScript:
 	endifjustbattled
 	opentext
 	writetext KimonoGirlNaokoAfterBattleText
@@ -26,9 +26,9 @@ TrainerKimonoGirlNaoko:
 	end
 
 TrainerKimonoGirlSayo:
-	trainer KIMONO_GIRL, SAYO, EVENT_BEAT_KIMONO_GIRL_SAYO, KimonoGirlSayoSeenText, KimonoGirlSayoBeatenText, 0, .Script
+	trainer KIMONO_GIRL, SAYO, EVENT_BEAT_KIMONO_GIRL_SAYO, KimonoGirlSayoSeenText, KimonoGirlSayoBeatenText, 0, TrainerKimonoGirlSayoScript
 
-.Script:
+TrainerKimonoGirlSayoScript:
 	endifjustbattled
 	opentext
 	writetext KimonoGirlSayoAfterBattleText
@@ -37,9 +37,9 @@ TrainerKimonoGirlSayo:
 	end
 
 TrainerKimonoGirlZuki:
-	trainer KIMONO_GIRL, ZUKI, EVENT_BEAT_KIMONO_GIRL_ZUKI, KimonoGirlZukiSeenText, KimonoGirlZukiBeatenText, 0, .Script
+	trainer KIMONO_GIRL, ZUKI, EVENT_BEAT_KIMONO_GIRL_ZUKI, KimonoGirlZukiSeenText, KimonoGirlZukiBeatenText, 0, TrainerKimonoGirlZukiScript
 
-.Script:
+TrainerKimonoGirlZukiScript:
 	endifjustbattled
 	opentext
 	writetext KimonoGirlZukiAfterBattleText
@@ -48,9 +48,9 @@ TrainerKimonoGirlZuki:
 	end
 
 TrainerKimonoGirlKuni:
-	trainer KIMONO_GIRL, KUNI, EVENT_BEAT_KIMONO_GIRL_KUNI, KimonoGirlKuniSeenText, KimonoGirlKuniBeatenText, 0, .Script
+	trainer KIMONO_GIRL, KUNI, EVENT_BEAT_KIMONO_GIRL_KUNI, KimonoGirlKuniSeenText, KimonoGirlKuniBeatenText, 0, TrainerKimonoGirlKuniScript
 
-.Script:
+TrainerKimonoGirlKuniScript:
 	endifjustbattled
 	opentext
 	writetext KimonoGirlKuniAfterBattleText
@@ -59,9 +59,9 @@ TrainerKimonoGirlKuni:
 	end
 
 TrainerKimonoGirlMiki:
-	trainer KIMONO_GIRL, MIKI, EVENT_BEAT_KIMONO_GIRL_MIKI, KimonoGirlMikiSeenText, KimonoGirlMikiBeatenText, 0, .Script
+	trainer KIMONO_GIRL, MIKI, EVENT_BEAT_KIMONO_GIRL_MIKI, KimonoGirlMikiSeenText, KimonoGirlMikiBeatenText, 0, TrainerKimonoGirlMikiScript
 
-.Script:
+TrainerKimonoGirlMikiScript:
 	endifjustbattled
 	opentext
 	writetext KimonoGirlMikiAfterBattleText
@@ -77,27 +77,27 @@ DanceTheaterSurfGuy:
 	checkevent EVENT_GOT_HM03_SURF
 	iftrue SurfGuyAlreadyGaveSurf
 	checkevent EVENT_BEAT_KIMONO_GIRL_NAOKO
-	iffalse .KimonoGirlsUndefeated
+	iffalse DanceTheaterSurfGuy_KimonoGirlsUndefeated
 	checkevent EVENT_BEAT_KIMONO_GIRL_SAYO
-	iffalse .KimonoGirlsUndefeated
+	iffalse DanceTheaterSurfGuy_KimonoGirlsUndefeated
 	checkevent EVENT_BEAT_KIMONO_GIRL_ZUKI
-	iffalse .KimonoGirlsUndefeated
+	iffalse DanceTheaterSurfGuy_KimonoGirlsUndefeated
 	checkevent EVENT_BEAT_KIMONO_GIRL_KUNI
-	iffalse .KimonoGirlsUndefeated
+	iffalse DanceTheaterSurfGuy_KimonoGirlsUndefeated
 	checkevent EVENT_BEAT_KIMONO_GIRL_MIKI
-	iffalse .KimonoGirlsUndefeated
-	sjump .GetSurf
+	iffalse DanceTheaterSurfGuy_KimonoGirlsUndefeated
+	sjump DanceTheaterSurfGuyScript
 
-.KimonoGirlsUndefeated:
+DanceTheaterSurfGuy_KimonoGirlsUndefeated:
 	writetext SurfGuyLadGiftText
 	waitbutton
 	closetext
 	end
 
-.GetSurf:
+DanceTheaterSurfGuyScript:
 	writetext SurfGuyLikeADanceText
 	promptbutton
-	verbosegiveitem HM_SURF
+	verbosegiveitem TM_SWIFT
 	setevent EVENT_GOT_HM03_SURF
 	writetext SurfGuySurfExplanationText
 	waitbutton
@@ -241,7 +241,7 @@ SurfGuyNeverLeftAScratchText:
 	done
 
 SurfGuyLadGiftText:
-	text "Lad! If you can"
+	text "Hmm, if you can"
 	line "defeat all the"
 
 	para "KIMONO GIRLS, I'll"
@@ -258,15 +258,15 @@ SurfGuyLikeADanceText:
 
 	para "I want you to have"
 	line "this. Don't worry"
-	cont "--take it!"
+	cont "-take it! "
 	done
 
 SurfGuySurfExplanationText:
-	text "That's SURF."
+	text "That TM teaches"
+	line "SWIFT, like the"
 
-	para "It's a move that"
-	line "lets #MON swim"
-	cont "across water."
+	para "way the your"
+	line "#MON moved!"
 	done
 
 SurfGuyElegantKimonoGirlsText:
@@ -323,22 +323,22 @@ DanceTheater_MapEvents:
 	db 0, 0 ; filler
 
 	def_warp_events
-	warp_event  5, 13, ECRUTEAK_CITY, 8
-	warp_event  6, 13, ECRUTEAK_CITY, 8
+	warp_event 5, 13, ECRUTEAK_CITY, 12
+	warp_event 6, 13, ECRUTEAK_CITY, 12
 
 	def_coord_events
 
 	def_bg_events
-	bg_event  5,  6, BGEVENT_UP, DanceTheaterFancyPanel
-	bg_event  6,  6, BGEVENT_UP, DanceTheaterFancyPanel
+	bg_event 5, 8, BGEVENT_UP, DanceTheaterFancyPanel
+	bg_event 6, 8, BGEVENT_UP, DanceTheaterFancyPanel
 
 	def_object_events
-	object_event  0,  2, SPRITE_KIMONO_GIRL, SPRITEMOVEDATA_SPINCOUNTERCLOCKWISE, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 0, TrainerKimonoGirlNaoko, -1
-	object_event  2,  1, SPRITE_KIMONO_GIRL, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 0, TrainerKimonoGirlSayo, -1
-	object_event  6,  2, SPRITE_KIMONO_GIRL, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 0, TrainerKimonoGirlZuki, -1
-	object_event  9,  1, SPRITE_KIMONO_GIRL, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 0, TrainerKimonoGirlKuni, -1
-	object_event 11,  2, SPRITE_KIMONO_GIRL, SPRITEMOVEDATA_SPINCLOCKWISE, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 0, TrainerKimonoGirlMiki, -1
+	object_event 0, 3, SPRITE_KIMONO_GIRL, SPRITEMOVEDATA_SPINCOUNTERCLOCKWISE, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 0, TrainerKimonoGirlNaoko, -1
+	object_event 2, 2, SPRITE_KIMONO_GIRL, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 0, TrainerKimonoGirlSayo, -1
+	object_event 6, 3, SPRITE_KIMONO_GIRL, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 0, TrainerKimonoGirlZuki, -1
+	object_event 9, 2, SPRITE_KIMONO_GIRL, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 0, TrainerKimonoGirlKuni, -1
+	object_event 11, 3, SPRITE_KIMONO_GIRL, SPRITEMOVEDATA_SPINCLOCKWISE, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 0, TrainerKimonoGirlMiki, -1
 	object_event  7, 10, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, DanceTheaterSurfGuy, -1
-	object_event  6,  8, SPRITE_RHYDON, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, DanceTheaterRhydon, -1
+	object_event 8, 8, SPRITE_RHYDON, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, DanceTheaterRhydon, -1
 	object_event 10, 10, SPRITE_COOLTRAINER_M, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, DanceTheaterCooltrainerMScript, -1
-	object_event  3,  6, SPRITE_GRANNY, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, DanceTheaterGrannyScript, -1
+	object_event 1, 10, SPRITE_GRANNY, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, DanceTheaterGrannyScript, -1

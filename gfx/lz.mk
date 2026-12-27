@@ -18,7 +18,7 @@ gfx/new_game/shrink2.2bpp.lz: LZFLAGS += --align 4
 
 gfx/pc/pc.2bpp.lz: LZFLAGS += --align 4
 
-gfx/player/chris_back.2bpp.lz: LZFLAGS += --align 4
+gfx/player/hiro_back.2bpp.lz: LZFLAGS += --align 4
 
 gfx/pokedex/pokedex.2bpp.lz: LZFLAGS += --prefer-alternate --align 1
 gfx/pokedex/pokedex_sgb.2bpp.lz: LZFLAGS += --prefer-alternate --align 1
@@ -34,7 +34,6 @@ gfx/pokemon/miltank/back_gold.2bpp.lz: LZFLAGS += --no-lookback-3
 
 gfx/slots/slots_1.2bpp.lz: LZFLAGS += --odd-alternate --align 4
 gfx/slots/slots_2.2bpp.lz: LZFLAGS += --align 4
-gfx/slots/slots_3.2bpp.lz: LZFLAGS += --align 4
 
 gfx/tilesets/%.lz: LZFLAGS += --align 4
 gfx/tilesets/game_corner.2bpp.lz: LZFLAGS += --odd-alternate --align 4
@@ -49,12 +48,8 @@ gfx/tilesets/radio_tower.2bpp.lz: LZFLAGS += --odd-alternate --align 4
 gfx/tilesets/ruins_of_alph.2bpp.lz: LZFLAGS += --odd-alternate --no-lookback-3 --align 4
 gfx/tilesets/tower.2bpp.lz: LZFLAGS += --odd-alternate --align 4
 
-gfx/title/hooh_gold.2bpp.lz: LZFLAGS += --align 3
 gfx/title/logo_bottom_gold.2bpp.lz: LZFLAGS += --skip-initial-byte --prefer-alternate --align 1
-gfx/title/logo_bottom_silver.2bpp.lz: LZFLAGS += --skip-initial-byte --prefer-alternate --align 1
-gfx/title/logo_top_gold.2bpp.lz: LZFLAGS += --skip-initial-byte --prefer-alternate --align 1
-gfx/title/logo_top_silver.2bpp.lz: LZFLAGS += --skip-initial-byte --prefer-alternate --align 1
-gfx/title/lugia_silver.2bpp.lz: LZFLAGS += --align 4
+gfx/title/logo_top_gold.2bpp.lz: LZFLAGS += --skip-initial-byte --prefer-alternate
 
 gfx/unown_puzzle/%.lz: LZFLAGS += --align 4
 gfx/unown_puzzle/start_cancel.2bpp.lz: LZFLAGS += --prefer-alternate --align 1

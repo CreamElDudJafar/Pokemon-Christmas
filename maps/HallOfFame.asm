@@ -1,5 +1,5 @@
 	object_const_def
-	const HALLOFFAME_LANCE
+	const HALLOFFAME_RIVAL
 
 HallOfFame_MapScripts:
 	def_scene_scripts
@@ -16,15 +16,15 @@ HallOfFameNoopScene:
 	end
 
 HallOfFameEnterScript:
-	follow HALLOFFAME_LANCE, PLAYER
-	applymovement HALLOFFAME_LANCE, HallOfFame_WalkUpWithLance
+	follow HALLOFFAME_RIVAL, PLAYER
+	applymovement HALLOFFAME_RIVAL, HallOfFame_WalkUpWithLance
 	stopfollow
 	turnobject PLAYER, RIGHT
 	opentext
 	writetext HallOfFame_LanceText
 	waitbutton
 	closetext
-	turnobject HALLOFFAME_LANCE, UP
+	turnobject HALLOFFAME_RIVAL, UP
 	applymovement PLAYER, HallOfFame_SlowlyApproachMachine
 	setscene SCENE_HALLOFFAME_NOOP
 	pause 15
@@ -39,10 +39,12 @@ HallOfFameEnterScript:
 	setmapscene SPROUT_TOWER_3F, SCENE_SPROUTTOWER3F_NOOP
 	special HealParty
 	checkevent EVENT_GOT_SS_TICKET_FROM_ELM
-	iftrue .SkipPhoneCall
+	iftrue HallOfFameEnterScript_SkipPhoneCall
 	specialphonecall SPECIALCALL_SSTICKET
-.SkipPhoneCall:
+
+HallOfFameEnterScript_SkipPhoneCall:
 	halloffame
+
 	end
 
 HallOfFame_WalkUpWithLance:
@@ -63,9 +65,9 @@ HallOfFame_SlowlyApproachMachine:
 	step_end
 
 HallOfFame_LanceText:
-	text "LANCE: It's been a"
-	line "long time since I"
-	cont "last came here."
+	text "<RIVAL>: It's been"
+	line "a long time since"
+	cont "I last came here."
 
 	para "This is where we"
 	line "honor the LEAGUE"
@@ -93,7 +95,7 @@ HallOfFame_LanceText:
 	line "succeeded through"
 
 	para "perseverance and"
-	line "determination."
+	line "determination. "
 
 	para "The new LEAGUE"
 	line "CHAMPION who has"
@@ -102,22 +104,22 @@ HallOfFame_LanceText:
 	line "of greatness!"
 
 	para "<PLAYER>, allow me"
-	line "to register you"
+	line "to register you "
 
-	para "and your partners"
-	line "as CHAMPIONS!"
+	para "and your partners "
+	line "as CHAMPIONS! "
 	done
 
 HallOfFame_MapEvents:
 	db 0, 0 ; filler
 
 	def_warp_events
-	warp_event  4, 13, LANCES_ROOM, 3
-	warp_event  5, 13, LANCES_ROOM, 4
+	warp_event  4, 13, RIVALS_ROOM, 3
+	warp_event  5, 13, RIVALS_ROOM, 4
 
 	def_coord_events
 
 	def_bg_events
 
 	def_object_events
-	object_event  4, 12, SPRITE_LANCE, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, -1
+	object_event 4, 12, SPRITE_RIVAL, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, -1

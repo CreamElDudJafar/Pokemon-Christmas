@@ -39,10 +39,10 @@ Marts:
 
 MartCherrygrove:
 	db 4 ; # items
-	db POTION
-	db ANTIDOTE
-	db PARLYZ_HEAL
-	db AWAKENING
+	db ULTRA_BALL
+	db ESPRESSO
+	db SUPER_REPEL
+	db ESCAPE_ROPE
 	db -1 ; end
 
 MartCherrygroveDex:
@@ -65,7 +65,7 @@ MartViolet:
 	db X_DEFEND
 	db X_ATTACK
 	db X_SPEED
-	db FLOWER_MAIL
+	db DIRE_HIT
 	db -1 ; end
 
 MartAzalea:
@@ -78,7 +78,7 @@ MartAzalea:
 	db REPEL
 	db ANTIDOTE
 	db PARLYZ_HEAL
-	db FLOWER_MAIL
+	db LOVE_BALL
 	db -1 ; end
 
 MartCianwood:
@@ -110,27 +110,27 @@ MartGoldenrod2F2:
 	db REVIVE
 	db FULL_HEAL
 	db POKE_DOLL
-	db FLOWER_MAIL
+	db LEVEL_BALL
 	db -1 ; end
 
 MartGoldenrod3F:
 	db 7 ; # items
-	db X_SPEED
-	db X_SPECIAL
-	db X_DEFEND
-	db X_ATTACK
-	db DIRE_HIT
-	db GUARD_SPEC
-	db X_ACCURACY
-	db -1 ; end
-
-MartGoldenrod4F:
-	db 5 ; # items
 	db PROTEIN
 	db IRON
 	db CARBOS
 	db CALCIUM
 	db HP_UP
+	db PP_UP
+	db EVERSTONE
+	db -1 ; end
+
+MartGoldenrod4F:
+	db 5 ; # items
+	db FIRE_STONE
+	db THUNDERSTONE
+	db WATER_STONE
+	db LEAF_STONE
+	db SUN_STONE
 	db -1 ; end
 
 MartGoldenrod5F1:
@@ -153,7 +153,7 @@ MartGoldenrod5F3:
 	db TM_THUNDERPUNCH
 	db TM_FIRE_PUNCH
 	db TM_ICE_PUNCH
-	db TM_ROCK_SMASH
+	db TM_FLAME_BALL
 	db -1 ; end
 
 MartGoldenrod5F4:
@@ -162,7 +162,7 @@ MartGoldenrod5F4:
 	db TM_FIRE_PUNCH
 	db TM_ICE_PUNCH
 	db TM_HEADBUTT
-	db TM_ROCK_SMASH
+	db TM_FLAME_BALL
 	db -1 ; end
 
 MartOlivine:
@@ -175,11 +175,12 @@ MartOlivine:
 	db AWAKENING
 	db ICE_HEAL
 	db SUPER_REPEL
-	db SURF_MAIL
+	db LURE_BALL
 	db -1 ; end
 
 MartEcruteak:
 	db 10 ; # items
+	db INCENSE
 	db POKE_BALL
 	db GREAT_BALL
 	db POTION
@@ -188,16 +189,15 @@ MartEcruteak:
 	db PARLYZ_HEAL
 	db AWAKENING
 	db BURN_HEAL
-	db ICE_HEAL
 	db REVIVE
 	db -1 ; end
 
 MartMahogany1:
 	db 4 ; # items
-	db TINYMUSHROOM
-	db SLOWPOKETAIL
-	db POKE_BALL
-	db POTION
+	db FIRE_STONE
+	db THUNDERSTONE
+	db WATER_STONE
+	db LEAF_STONE
 	db -1 ; end
 
 MartMahogany2:
@@ -210,7 +210,7 @@ MartMahogany2:
 	db PARLYZ_HEAL
 	db SUPER_REPEL
 	db REVIVE
-	db FLOWER_MAIL
+	db FRIEND_BALL
 	db -1 ; end
 
 MartBlackthorn:
@@ -236,7 +236,7 @@ MartViridian:
 	db PARLYZ_HEAL
 	db AWAKENING
 	db BURN_HEAL
-	db FLOWER_MAIL
+	db SMOKE_BALL
 	db -1 ; end
 
 MartPewter:
@@ -260,7 +260,7 @@ MartCerulean:
 	db X_DEFEND
 	db X_ATTACK
 	db DIRE_HIT
-	db SURF_MAIL
+	db BERRY_JUICE
 	db -1 ; end
 
 MartLavender:
@@ -324,8 +324,8 @@ MartCeladon3F:
 MartCeladon4F:
 	db 3 ; # items
 	db POKE_DOLL
-	db LOVELY_MAIL
-	db SURF_MAIL
+	db MOON_STONE
+	db SUN_STONE
 	db -1 ; end
 
 MartCeladon5F1:
@@ -356,7 +356,7 @@ MartFuchsia:
 	db HYPER_POTION
 	db FULL_HEAL
 	db MAX_REPEL
-	db FLOWER_MAIL
+	db ETHER
 	db -1 ; end
 
 MartSaffron:
@@ -368,17 +368,17 @@ MartSaffron:
 	db FULL_HEAL
 	db X_ATTACK
 	db X_DEFEND
-	db FLOWER_MAIL
+	db ELIXER
 	db -1 ; end
 
 MartMtMoon:
 	db 6 ; # items
-	db POKE_DOLL
-	db FRESH_WATER
-	db SODA_POP
-	db LEMONADE
-	db REPEL
-	db PORTRAITMAIL
+	db HEAVY_BALL
+	db LEVEL_BALL
+	db LURE_BALL
+	db FAST_BALL
+	db FRIEND_BALL
+	db MOON_BALL
 	db -1 ; end
 
 MartIndigoPlateau:

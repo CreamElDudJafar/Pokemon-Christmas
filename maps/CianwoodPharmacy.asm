@@ -10,16 +10,18 @@ CianwoodPharmacy_MapScripts:
 CianwoodPharmacyNoopScene:
 	end
 
-CianwoodPharmacist:
+CianwoodPharmacyPharmacistScript:
 	faceplayer
 	opentext
-	checkevent EVENT_GOT_SECRETPOTION_FROM_PHARMACY
-	iftrue .Mart
+	pokemart MARTTYPE_PHARMACY, MART_CIANWOOD
+	closetext
+	end
+
 	checkevent EVENT_JASMINE_EXPLAINED_AMPHYS_SICKNESS
-	iffalse .Mart
+	iffalse CianwoodPharmacist_Mart
 	writetext PharmacistGiveSecretpotionText
 	promptbutton
-	giveitem SECRETPOTION
+	giveitem BATTLE_CARD
 	writetext ReceivedSecretpotionText
 	playsound SFX_KEY_ITEM
 	waitsfx
@@ -30,7 +32,7 @@ CianwoodPharmacist:
 	closetext
 	end
 
-.Mart:
+CianwoodPharmacist_Mart:
 	pokemart MARTTYPE_PHARMACY, MART_CIANWOOD
 	closetext
 	end
@@ -84,4 +86,4 @@ CianwoodPharmacy_MapEvents:
 	bg_event  1,  1, BGEVENT_READ, CianwoodPharmacyBookshelf
 
 	def_object_events
-	object_event  2,  3, SPRITE_PHARMACIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CianwoodPharmacist, -1
+	object_event 2, 3, SPRITE_PHARMACIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CianwoodPharmacyPharmacistScript, -1

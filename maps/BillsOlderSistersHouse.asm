@@ -1,41 +1,42 @@
 	object_const_def
-	const BILLSOlderSisterSHOUSE_POKEFAN_F
-	const BILLSOlderSisterSHOUSE_YOUNGSTER
+	const BILLSOLDERSISTERSHOUSE_SURFER
+	const BILLSOLDERSISTERSHOUSE_PUKA
 
 BillsOlderSistersHouse_MapScripts:
 	def_scene_scripts
 
 	def_callbacks
 
-BillsOlderSisterScript:
-	jumptextfaceplayer BillsOlderSisterText
+BillsOlderSistersHouseSurferScript:
+	jumptextfaceplayer BillsOlderSistersHouseSurferText
 
-BillsOlderSistersHouseYoungsterScript:
-	jumptextfaceplayer BillsOlderSistersHouseYoungsterText
+BillsOlderSistersHousePukaScript:
+	jumptext BillsOlderSistersHousePukaText
 
-BillsOlderSisterText:
-	text "My grandpa is at "
-	line "my brother BILL's"
-	cont "on CERULEAN CAPE."
+BillsOlderSistersHouseSurferText:
+	text "Whoa! SURFING is"
+	line "so rad!"
+
+	para "PUKA loved it back"
+	line "in 1999!"
 	done
 
-BillsOlderSistersHouseYoungsterText:
-	text "I saw these weird,"
-	line "slow #MON on"
-	cont "CYCLING ROAD."
+BillsOlderSistersHousePukaText:
+	text "PUKA: PIKACHU!"
+	line "PIKA PIKA!"
 	done
 
 BillsOlderSistersHouse_MapEvents:
 	db 0, 0 ; filler
 
 	def_warp_events
-	warp_event  2,  7, FUCHSIA_CITY, 4
-	warp_event  3,  7, FUCHSIA_CITY, 4
+	warp_event 2, 7, ROUTE_19, 2
+	warp_event 3, 7, ROUTE_19, 2
 
 	def_coord_events
 
 	def_bg_events
 
 	def_object_events
-	object_event  2,  3, SPRITE_POKEFAN_F, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, BillsOlderSisterScript, -1
-	object_event  6,  4, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, BillsOlderSistersHouseYoungsterScript, -1
+	object_event 2, 3, SPRITE_FISHING_GURU, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, BillsOlderSistersHouseSurferScript, -1
+	object_event 5, 4, SPRITE_PIKACHU, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, BillsOlderSistersHousePukaScript, -1

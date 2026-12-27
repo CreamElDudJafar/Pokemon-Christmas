@@ -1,7 +1,7 @@
 ; Places and People will not describe these trainers.
 
 PnP_HiddenPeople:
-	db WILL
+	db LORELEI
 	db BRUNO
 	db KAREN
 	db KOGA
@@ -15,12 +15,12 @@ PnP_HiddenPeople_BeatE4:
 	db JANINE
 	db SABRINA
 	db BLAINE
-	db BLUE
+	db GIOVANNI
 	; fallthrough
 PnP_HiddenPeople_BeatKanto:
 	db RIVAL1
-	db POKEMON_PROF
-	db CAL
-	db RIVAL2
-	db RED
+	db LEAF
+	db HIRO
+	db MEI
+	db MATEO
 	db -1

@@ -19,34 +19,33 @@ GoldenrodPPSpeechHouseBookshelf2:
 GoldenrodPPSpeechHouseBookshelf1:
 	jumpstd MagazineBookshelfScript
 
-GoldenrodPPSpeechHouseRadio:
+GoldenrodPPSpeechHouseRadioScript:
 	jumpstd Radio2Script
 
 GoldenrodPPSpeechHouseFisherText:
-	text "Once while I was"
-	line "battling, my"
+	text "I'm an EEVEE"
+	line "trainer."
 
-	para "#MON couldn't"
-	line "make any moves."
+	para "I found that"
+	line "exposing my EEVEE"
 
-	para "The POWER POINTS,"
-	line "or PP, of its"
+	para "to this MOSSY ROCK"
+	line "in ILEX FOREST, it"
 
-	para "moves were all"
-	line "gone."
+	para "evolved into"
+	line "LEAFEON!"
 	done
 
 GoldenrodPPSpeechHouseLassText:
-	text "Sometimes, a"
-	line "healthy #MON"
+	text "Some #MON only"
+	line "evolve by using a"
+	cont "special stone.  "
 
-	para "may be unable to"
-	line "use its moves."
+	para "They are rare, but"
+	line "very useful!  "
 
-	para "If that happens,"
-	line "heal it at a #-"
-	cont "MON CENTER or use"
-	cont "an item."
+	para "Who knows where"
+	line "you'll find them. "
 	done
 
 GoldenrodPPSpeechHouse_MapEvents:
@@ -61,7 +60,7 @@ GoldenrodPPSpeechHouse_MapEvents:
 	def_bg_events
 	bg_event  0,  1, BGEVENT_READ, GoldenrodPPSpeechHouseBookshelf1
 	bg_event  1,  1, BGEVENT_READ, GoldenrodPPSpeechHouseBookshelf2
-	bg_event  7,  1, BGEVENT_READ, GoldenrodPPSpeechHouseRadio
+	bg_event 7, 1, BGEVENT_READ, GoldenrodPPSpeechHouseRadioScript
 
 	def_object_events
 	object_event  2,  4, SPRITE_FISHER, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 1, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, GoldenrodPPSpeechHouseFisherScript, -1

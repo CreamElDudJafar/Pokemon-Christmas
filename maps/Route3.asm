@@ -1,29 +1,23 @@
-	object_const_def
-	const ROUTE3_FISHER1
-	const ROUTE3_YOUNGSTER1
-	const ROUTE3_YOUNGSTER2
-	const ROUTE3_FISHER2
-
 Route3_MapScripts:
 	def_scene_scripts
 
 	def_callbacks
 
 TrainerFirebreatherOtis:
-	trainer FIREBREATHER, OTIS, EVENT_BEAT_FIREBREATHER_OTIS, FirebreatherOtisSeenText, FirebreatherOtisBeatenText, 0, .Script
+	trainer CUE_BALL, OTIS, EVENT_BEAT_FIREBREATHER_OTIS, FirebreatherOtisSeenText, TrainerFirebreatherOtisBeatenText, 0, TrainerFirebreatherOtisScript
 
-.Script:
+TrainerFirebreatherOtisScript:
 	endifjustbattled
 	opentext
-	writetext FirebreatherOtisAfterBattleText
+	writetext Route3RecognizesChampionText
 	waitbutton
 	closetext
 	end
 
 TrainerYoungsterWarren:
-	trainer YOUNGSTER, WARREN, EVENT_BEAT_YOUNGSTER_WARREN, YoungsterWarrenSeenText, YoungsterWarrenBeatenText, 0, .Script
+	trainer YOUNGSTER, WARREN, EVENT_BEAT_YOUNGSTER_WARREN, YoungsterWarrenSeenText, YoungsterWarrenBeatenText, 0, TrainerYoungsterWarrenScript
 
-.Script:
+TrainerYoungsterWarrenScript:
 	endifjustbattled
 	opentext
 	writetext YoungsterWarrenAfterBattleText
@@ -32,9 +26,9 @@ TrainerYoungsterWarren:
 	end
 
 TrainerYoungsterJimmy:
-	trainer YOUNGSTER, JIMMY, EVENT_BEAT_YOUNGSTER_JIMMY, YoungsterJimmySeenText, YoungsterJimmyBeatenText, 0, .Script
+	trainer YOUNGSTER, JIMMY, EVENT_BEAT_YOUNGSTER_JIMMY, YoungsterJimmySeenText, YoungsterJimmyBeatenText, 0, TrainerYoungsterJimmyScript
 
-.Script:
+TrainerYoungsterJimmyScript:
 	endifjustbattled
 	opentext
 	writetext YoungsterJimmyAfterBattleText
@@ -43,9 +37,9 @@ TrainerYoungsterJimmy:
 	end
 
 TrainerFirebreatherBurt:
-	trainer FIREBREATHER, BURT, EVENT_BEAT_FIREBREATHER_BURT, FirebreatherBurtSeenText, FirebreatherBurtBeatenText, 0, .Script
+	trainer CUE_BALL, BURT, EVENT_BEAT_FIREBREATHER_BURT, FirebreatherBurtSeenText, FirebreatherBurtBeatenText, 0, TrainerFirebreatherBurtScript
 
-.Script:
+TrainerFirebreatherBurtScript:
 	endifjustbattled
 	opentext
 	writetext FirebreatherBurtAfterBattleText
@@ -57,19 +51,19 @@ Route3MtMoonSquareSign:
 	jumptext Route3MtMoonSquareSignText
 
 FirebreatherOtisSeenText:
-	text "Ah! The weather's"
-	line "as fine as ever."
+	text "Ah! Where do ya think"
+	line "you're goin?"
 	done
 
-FirebreatherOtisBeatenText:
-	text "It's sunny, but"
-	line "I'm all wet…"
+TrainerFirebreatherOtisBeatenText:
+	text "Oh, okay, then…"
+	line "Go ahead… "
 	done
 
-FirebreatherOtisAfterBattleText:
-	text "When it rains,"
-	line "it's hard to get"
-	cont "ignition…"
+Route3RecognizesChampionText:
+	text "I didn't realize"
+	line "you were the"
+	cont "CHAMPION…  "
 	done
 
 YoungsterWarrenSeenText:
@@ -106,21 +100,21 @@ YoungsterJimmyAfterBattleText:
 	done
 
 FirebreatherBurtSeenText:
-	text "Step right up and"
-	line "take a look!"
+	text "Hey kid, what's"
+	line "the big hurry? "
 	done
 
 FirebreatherBurtBeatenText:
-	text "Yow! That's hot!"
+	text "Whoa, serious! "
 	done
 
 FirebreatherBurtAfterBattleText:
-	text "The greatest fire-"
-	line "breather in KANTO,"
-	cont "that's me."
+	text "MT. MOON isn't a"
+	line "big deal any more."
 
-	para "But not the best"
-	line "trainer…"
+	para "They even closed"
+	line "the #MON CENTER"
+	cont "here."
 	done
 
 Route3MtMoonSquareSignText:
@@ -134,7 +128,8 @@ Route3_MapEvents:
 	db 0, 0 ; filler
 
 	def_warp_events
-	warp_event 52,  1, MOUNT_MOON, 1
+	warp_event 56, 1, MOUNT_MOON, 1
+	warp_event 51, 3, ROUTE_5_CLEANSE_TAG_HOUSE, 1
 
 	def_coord_events
 
@@ -146,3 +141,7 @@ Route3_MapEvents:
 	object_event 11,  2, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 2, TrainerYoungsterWarren, -1
 	object_event 20,  4, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerYoungsterJimmy, -1
 	object_event 49,  5, SPRITE_FISHER, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerFirebreatherBurt, -1
+	object_event 13, 12, SPRITE_SCIENTIST, SPRITEMOVEDATA_00, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, -1
+	object_event 44, 4, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, -1
+	object_event 15, 13, SPRITE_ROCK, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, -1
+	object_event 10, 14, SPRITE_ROCK, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, -1

@@ -1,7 +1,7 @@
 ; These lists determine the battle music and victory music, and whether to
 ; award HAPPINESS_GYMBATTLE for winning.
 
-; Note: CHAMPION and RED are unused for battle music checks, since they are
+; Note: CHAMPION and MATEO are unused for battle music checks, since they are
 ; accounted for prior to the list check.
 
 GymLeaders:
@@ -13,12 +13,12 @@ GymLeaders:
 	db JASMINE
 	db CHUCK
 	db CLAIR
-	db WILL
+	db LORELEI
 	db BRUNO
 	db KAREN
 	db KOGA
 	db CHAMPION
-	db RED
+	db MATEO
 ; fallthrough
 KantoGymLeaders:
 	db BROCK
@@ -28,5 +28,5 @@ KantoGymLeaders:
 	db JANINE
 	db SABRINA
 	db BLAINE
-	db BLUE
+	db GIOVANNI
 	db -1

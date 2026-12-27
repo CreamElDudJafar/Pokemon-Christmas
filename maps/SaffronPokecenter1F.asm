@@ -19,13 +19,13 @@ SaffronPokecenter1FFisherScript:
 	faceplayer
 	opentext
 	checkevent EVENT_RETURNED_MACHINE_PART
-	iftrue .SolvedKantoPowerCrisis
+	iftrue SaffronPokecenter1FFisherScript_SolvedKantoPowerCrisis
 	writetext SaffronPokecenter1FFisherText
 	waitbutton
 	closetext
 	end
 
-.SolvedKantoPowerCrisis:
+SaffronPokecenter1FFisherScript_SolvedKantoPowerCrisis:
 	writetext SaffronPokecenter1FFisherReturnedMachinePartText
 	waitbutton
 	closetext
@@ -41,28 +41,30 @@ SaffronPokecenter1FTeacherText:
 	done
 
 SaffronPokecenter1FFisherText:
-	text "I just happened to"
-	line "come through ROCK"
+	text "It seems pretty "
+	line "disrespectful to "
 
-	para "TUNNEL. There was"
-	line "some commotion at"
-	cont "the POWER PLANT."
+	para "tear down a grave"
+	line "site to build a "
+	cont "RADIO TOWER. "
+
+	para "Gah! "
 	done
 
 SaffronPokecenter1FFisherReturnedMachinePartText:
-	text "Caves collapse"
-	line "easily."
+	text "Caves can collapse"
+	line "easily. "
 
 	para "Several caves have"
 	line "disappeared in the"
 
 	para "past few years,"
-	line "like the one out-"
-	cont "side CERULEAN."
+	line "but new ones open"
+	cont "up too! "
 
 	para "As a pro HIKER,"
 	line "that's common"
-	cont "knowledge."
+	cont "knowledge. "
 	done
 
 SaffronPokecenter1FYoungsterText:
@@ -80,8 +82,8 @@ SaffronPokecenter1F_MapEvents:
 	db 0, 0 ; filler
 
 	def_warp_events
-	warp_event  3,  7, SAFFRON_CITY, 4
-	warp_event  4,  7, SAFFRON_CITY, 4
+	warp_event 5, 7, SAFFRON_CITY, 4
+	warp_event 6, 7, SAFFRON_CITY, 4
 	warp_event  0,  7, POKECENTER_2F, 1
 
 	def_coord_events
@@ -89,7 +91,7 @@ SaffronPokecenter1F_MapEvents:
 	def_bg_events
 
 	def_object_events
-	object_event  3,  1, SPRITE_NURSE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, SaffronPokecenter1FNurseScript, -1
-	object_event  7,  2, SPRITE_TEACHER, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, SaffronPokecenter1FTeacherScript, -1
-	object_event  8,  6, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, SaffronPokecenter1FFisherScript, -1
+	object_event 5, 1, SPRITE_NURSE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, SaffronPokecenter1FNurseScript, -1
+	object_event 10, 3, SPRITE_TEACHER, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, SaffronPokecenter1FTeacherScript, -1
+	object_event 2, 7, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, SaffronPokecenter1FFisherScript, -1
 	object_event  1,  4, SPRITE_YOUNGSTER, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, SaffronPokecenter1FYoungsterScript, -1

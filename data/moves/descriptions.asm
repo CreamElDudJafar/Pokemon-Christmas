@@ -169,7 +169,7 @@ MoveDescriptions::
 	dw SketchDescription
 	dw TripleKickDescription
 	dw ThiefDescription
-	dw SpiderWebDescription
+	dw DracoMeteorDescription
 	dw MindReaderDescription
 	dw NightmareDescription
 	dw FlameWheelDescription
@@ -178,7 +178,7 @@ MoveDescriptions::
 	dw FlailDescription
 	dw Conversion2Description
 	dw AeroblastDescription
-	dw CottonSporeDescription
+	dw RockClimbDescription
 	dw ReversalDescription
 	dw SpiteDescription
 	dw PowderSnowDescription
@@ -249,7 +249,7 @@ MoveDescriptions::
 	dw AncientpowerDescription
 	dw ShadowBallDescription
 	dw FutureSightDescription
-	dw RockSmashDescription
+	dw FlameBallDescription
 	dw WhirlpoolDescription
 	dw BeatUpDescription
 	assert_table_length NUM_ATTACKS
@@ -939,9 +939,9 @@ ThiefDescription:
 	db   "An attack that may"
 	next "steal a held item.@"
 
-SpiderWebDescription:
-	db   "Prevents fleeing"
-	next "or switching.@"
+DracoMeteorDescription:
+	db   "A powerful Dragon"
+	next "type attack.@"
 
 MindReaderDescription:
 	db   "Ensures the next"
@@ -975,9 +975,9 @@ AeroblastDescription:
 	db   "Has a high criti-"
 	next "cal hit ratio.@"
 
-CottonSporeDescription:
-	db   "Sharply reduces"
-	next "the foe's SPEED.@"
+RockClimbDescription:
+	db   "Allows climbing"
+	next "rocky walls.   @"
 
 ReversalDescription:
 	db   "Stronger if the"
@@ -1259,9 +1259,9 @@ FutureSightDescription:
 	db   "An attack that"
 	next "hits on 3rd turn.@"
 
-RockSmashDescription:
-	db   "An attack that may"
-	next "lower DEFENSE.@"
+FlameBallDescription:
+	db   "An attack that"
+	next "melts ice blocks. @"
 
 WhirlpoolDescription:
 	db   "Traps the foe for"

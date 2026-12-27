@@ -781,6 +781,8 @@ ENDM
 	ld [wPlayerState], a
 	call UpdatePlayerSprite ; UpdateSprites
 	pop bc
+	ld hl, wPlayerPalette
+	ld [hl], 0
 	ret
 
 CheckStandingOnIce::

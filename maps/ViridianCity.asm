@@ -19,13 +19,13 @@ ViridianCityCoffeeGramps:
 	opentext
 	writetext ViridianCityCoffeeGrampsQuestionText
 	yesorno
-	iffalse .no
+	iffalse ViridianCityCoffeeGramps_no
 	writetext ViridianCityCoffeeGrampsBelievedText
 	waitbutton
 	closetext
 	end
 
-.no:
+ViridianCityCoffeeGramps_no:
 	writetext ViridianCityCoffeeGrampsDoubtedText
 	waitbutton
 	closetext
@@ -34,15 +34,15 @@ ViridianCityCoffeeGramps:
 ViridianCityGrampsNearGym:
 	faceplayer
 	opentext
-	checkevent EVENT_BLUE_IN_CINNABAR
-	iftrue .BlueReturned
+	checkevent EVENT_GIOVANNI_IN_CINNABAR
+	iftrue ViridianCityGrampsNearGym_GiovanniReturned
 	writetext ViridianCityGrampsNearGymText
 	waitbutton
 	closetext
 	end
 
-.BlueReturned:
-	writetext ViridianCityGrampsNearGymBlueReturnedText
+ViridianCityGrampsNearGym_GiovanniReturned:
+	writetext ViridianCityGrampsNearGymGiovanniReturnedText
 	waitbutton
 	closetext
 	end
@@ -51,16 +51,18 @@ ViridianCityDreamEaterFisher:
 	faceplayer
 	opentext
 	checkevent EVENT_GOT_TM42_DREAM_EATER
-	iftrue .GotDreamEater
+	iftrue ViridianCityDreamEaterFisher_GotDreamEater
 	writetext ViridianCityDreamEaterFisherText
 	promptbutton
 	verbosegiveitem TM_DREAM_EATER
-	iffalse .NoRoomForDreamEater
+	iffalse ViridianCityDreamEaterFisher_NoRoomForDreamEater
 	setevent EVENT_GOT_TM42_DREAM_EATER
-.GotDreamEater:
+
+ViridianCityDreamEaterFisher_GotDreamEater:
 	writetext ViridianCityDreamEaterFisherGotDreamEaterText
 	waitbutton
-.NoRoomForDreamEater:
+
+ViridianCityDreamEaterFisher_NoRoomForDreamEater:
 	closetext
 	end
 
@@ -115,28 +117,28 @@ ViridianCityCoffeeGrampsBelievedText:
 
 ViridianCityCoffeeGrampsDoubtedText:
 	text "What? You little"
-	line "whelp!"
+	line "whelp! "
 
-	para "If I were just a"
-	line "bit younger, I'd"
+	para "When I was your "
+	line "age, I'", "d get an "
 
-	para "show you a thing"
-	line "or two. Humph!"
+	para "ass whooping if I"
+	line "said that! "
 	done
 
 ViridianCityGrampsNearGymText:
 	text "This GYM didn't"
-	line "have a LEADER"
-	cont "until recently."
+	line "have a LEADER "
+	cont "until recently. "
 
-	para "A young man from"
-	line "PALLET became the"
+	para "I don't actually "
+	line "know who he is. "
 
-	para "LEADER, but he's"
-	line "often away."
+	para "Nobody seems to, "
+	line "really. "
 	done
 
-ViridianCityGrampsNearGymBlueReturnedText:
+ViridianCityGrampsNearGymGiovanniReturnedText:
 	text "Are you going to"
 	line "battle the LEADER?"
 
@@ -217,24 +219,24 @@ ViridianCity_MapEvents:
 	db 0, 0 ; filler
 
 	def_warp_events
-	warp_event 32,  7, VIRIDIAN_GYM, 1
-	warp_event 21,  9, VIRIDIAN_NICKNAME_SPEECH_HOUSE, 1
-	warp_event 23, 15, TRAINER_HOUSE_1F, 1
-	warp_event 29, 19, VIRIDIAN_MART, 2
-	warp_event 23, 25, VIRIDIAN_POKECENTER_1F, 1
+	warp_event 32, 6, VIRIDIAN_GYM, 1
+	warp_event 23, 10, VIRIDIAN_NICKNAME_SPEECH_HOUSE, 1
+	warp_event 23, 17, TRAINER_HOUSE_1F, 1
+	warp_event 29, 17, VIRIDIAN_MART, 2
+	warp_event 23, 23, VIRIDIAN_POKECENTER_1F, 1
 
 	def_coord_events
 
 	def_bg_events
 	bg_event 17, 17, BGEVENT_READ, ViridianCitySign
-	bg_event 27,  7, BGEVENT_READ, ViridianGymSign
+	bg_event 30, 6, BGEVENT_READ, ViridianGymSign
 	bg_event 19,  1, BGEVENT_READ, ViridianCityWelcomeSign
-	bg_event 21, 15, BGEVENT_READ, TrainerHouseSign
-	bg_event 24, 25, BGEVENT_READ, ViridianCityPokecenterSign
-	bg_event 30, 19, BGEVENT_READ, ViridianCityMartSign
+	bg_event 25, 19, BGEVENT_READ, TrainerHouseSign
+	bg_event 24, 23, BGEVENT_READ, ViridianCityPokecenterSign
+	bg_event 30, 17, BGEVENT_READ, ViridianCityMartSign
 
 	def_object_events
 	object_event 18,  5, SPRITE_GRAMPS, SPRITEMOVEDATA_WANDER, 2, 2, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ViridianCityCoffeeGramps, -1
-	object_event 30,  8, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, ViridianCityGrampsNearGym, -1
-	object_event  6, 23, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, ViridianCityDreamEaterFisher, -1
+	object_event 32, 7, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, ViridianCityGrampsNearGym, EVENT_GIOVANNI_IN_CINNABAR
+	object_event 6, 24, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, ViridianCityDreamEaterFisher, -1
 	object_event 17, 21, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WANDER, 3, 3, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, ViridianCityYoungsterScript, -1

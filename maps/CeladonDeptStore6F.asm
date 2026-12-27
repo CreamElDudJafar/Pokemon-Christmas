@@ -1,10 +1,6 @@
-DEF CELADONDEPTSTORE6F_FRESH_WATER_PRICE EQU 200
-DEF CELADONDEPTSTORE6F_SODA_POP_PRICE    EQU 300
-DEF CELADONDEPTSTORE6F_LEMONADE_PRICE    EQU 350
-
-	object_const_def
-	const CELADONDEPTSTORE6F_SUPER_NERD
-	const CELADONDEPTSTORE6F_YOUNGSTER
+DEF CELADONDEPTSTORE6F_HOT_COCOA_PRICE EQU 200
+DEF CELADONDEPTSTORE6F_COFFEE_PRICE EQU 300
+DEF CELADONDEPTSTORE6F_ESPRESSO_PRICE EQU 350
 
 CeladonDeptStore6F_MapScripts:
 	def_scene_scripts
@@ -20,63 +16,64 @@ CeladonDeptStore6FYoungsterScript:
 CeladonDeptStore6FVendingMachine:
 	opentext
 	writetext CeladonVendingText
-.Start:
+
+CeladonDeptStore6FVendingMachine_Start:
 	special PlaceMoneyTopRight
-	loadmenu .MenuHeader
+	loadmenu CeladonDeptStore6FMenuHeader1
 	verticalmenu
 	closewindow
-	ifequal 1, .FreshWater
-	ifequal 2, .SodaPop
-	ifequal 3, .Lemonade
+	ifequal 1, CeladonDeptStore6FVendingMachine_HotCocoa
+	ifequal 2, CeladonDeptStore6FVendingMachine_Coffee
+	ifequal 3, CeladonDeptStore6FVendingMachine_Espresso
 	closetext
 	end
 
-.FreshWater:
-	checkmoney YOUR_MONEY, CELADONDEPTSTORE6F_FRESH_WATER_PRICE
-	ifequal HAVE_LESS, .NotEnoughMoney
-	giveitem FRESH_WATER
-	iffalse .NotEnoughSpace
-	takemoney YOUR_MONEY, CELADONDEPTSTORE6F_FRESH_WATER_PRICE
-	getitemname STRING_BUFFER_3, FRESH_WATER
-	sjump .VendItem
+CeladonDeptStore6FVendingMachine_HotCocoa:
+	checkmoney YOUR_MONEY, CELADONDEPTSTORE6F_HOT_COCOA_PRICE
+	ifequal HAVE_LESS, CeladonDeptStore6FVendingMachine_NotEnoughMoney
+	giveitem HOT_COCOA
+	iffalse CeladonDeptStore6FVendingMachine_NotEnoughSpace
+	takemoney YOUR_MONEY, CELADONDEPTSTORE6F_HOT_COCOA_PRICE
+	getitemname STRING_BUFFER_3, HOT_COCOA
+	sjump CeladonDeptStore6FVendingMachine_VendItem
 
-.SodaPop:
-	checkmoney YOUR_MONEY, CELADONDEPTSTORE6F_SODA_POP_PRICE
-	ifequal HAVE_LESS, .NotEnoughMoney
-	giveitem SODA_POP
-	iffalse .NotEnoughSpace
-	takemoney YOUR_MONEY, CELADONDEPTSTORE6F_SODA_POP_PRICE
-	getitemname STRING_BUFFER_3, SODA_POP
-	sjump .VendItem
+CeladonDeptStore6FVendingMachine_Coffee:
+	checkmoney YOUR_MONEY, CELADONDEPTSTORE6F_COFFEE_PRICE
+	ifequal HAVE_LESS, CeladonDeptStore6FVendingMachine_NotEnoughMoney
+	giveitem COFFEE
+	iffalse CeladonDeptStore6FVendingMachine_NotEnoughSpace
+	takemoney YOUR_MONEY, CELADONDEPTSTORE6F_COFFEE_PRICE
+	getitemname STRING_BUFFER_3, COFFEE
+	sjump CeladonDeptStore6FVendingMachine_VendItem
 
-.Lemonade:
-	checkmoney YOUR_MONEY, CELADONDEPTSTORE6F_LEMONADE_PRICE
-	ifequal HAVE_LESS, .NotEnoughMoney
-	giveitem LEMONADE
-	iffalse .NotEnoughSpace
-	takemoney YOUR_MONEY, CELADONDEPTSTORE6F_LEMONADE_PRICE
-	getitemname STRING_BUFFER_3, LEMONADE
-	sjump .VendItem
+CeladonDeptStore6FVendingMachine_Espresso:
+	checkmoney YOUR_MONEY, CELADONDEPTSTORE6F_ESPRESSO_PRICE
+	ifequal HAVE_LESS, CeladonDeptStore6FVendingMachine_NotEnoughMoney
+	giveitem ESPRESSO
+	iffalse CeladonDeptStore6FVendingMachine_NotEnoughSpace
+	takemoney YOUR_MONEY, CELADONDEPTSTORE6F_ESPRESSO_PRICE
+	getitemname STRING_BUFFER_3, ESPRESSO
+	sjump CeladonDeptStore6FVendingMachine_VendItem
 
-.VendItem:
+CeladonDeptStore6FVendingMachine_VendItem:
 	pause 10
 	playsound SFX_ENTER_DOOR
 	writetext CeladonClangText
 	promptbutton
 	itemnotify
-	sjump .Start
+	sjump CeladonDeptStore6FVendingMachine_Start
 
-.NotEnoughMoney:
+CeladonDeptStore6FVendingMachine_NotEnoughMoney:
 	writetext CeladonVendingNoMoneyText
 	waitbutton
-	sjump .Start
+	sjump CeladonDeptStore6FVendingMachine_Start
 
-.NotEnoughSpace:
+CeladonDeptStore6FVendingMachine_NotEnoughSpace:
 	writetext CeladonVendingNoSpaceText
 	waitbutton
-	sjump .Start
+	sjump CeladonDeptStore6FVendingMachine_Start
 
-.MenuHeader:
+CeladonDeptStore6FMenuHeader1:
 	db MENU_BACKUP_TILES ; flags
 	menu_coords 0, 2, SCREEN_WIDTH - 1, TEXTBOX_Y - 1
 	dw .MenuData
@@ -85,9 +82,9 @@ CeladonDeptStore6FVendingMachine:
 .MenuData:
 	db STATICMENU_CURSOR ; flags
 	db 4 ; items
-	db "FRESH WATER  ¥{d:CELADONDEPTSTORE6F_FRESH_WATER_PRICE}@"
-	db "SODA POP     ¥{d:CELADONDEPTSTORE6F_SODA_POP_PRICE}@"
-	db "LEMONADE     ¥{d:CELADONDEPTSTORE6F_LEMONADE_PRICE}@"
+	db "HOT COCOA    ¥{d:CELADONDEPTSTORE6F_HOT_COCOA_PRICE}@"
+	db "COFFEE       ¥{d:CELADONDEPTSTORE6F_COFFEE_PRICE}@"
+	db "ESPRESSO     ¥{d:CELADONDEPTSTORE6F_ESPRESSO_PRICE}@"
 	db "CANCEL@"
 
 CeladonDeptStore6FDirectory:
@@ -121,19 +118,17 @@ CeladonVendingNoSpaceText:
 	done
 
 CeladonDeptStore6FSuperNerdText:
-	text "A vending machine"
-	line "with a prize rou-"
-	cont "lette…"
+	text "I missed the promo"
+	line "event this Fall."
 
-	para "You never see"
-	line "those anymore."
+	para "I wonder when the"
+	line "next one will be?"
 	done
 
 CeladonDeptStore6FYoungsterText:
-	text "Aww! There's no"
-	line "games here!"
-
-	para "I wanted to play…"
+	text "I wish they gave"
+	line "free refills on"
+	cont "the coffee."
 	done
 
 CeladonDeptStore6FDirectoryText:
@@ -159,5 +154,5 @@ CeladonDeptStore6F_MapEvents:
 	bg_event 11,  1, BGEVENT_UP, CeladonDeptStore6FVendingMachine
 
 	def_object_events
-	object_event  9,  2, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CeladonDeptStore6FSuperNerdScript, -1
-	object_event 12,  5, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WANDER, 2, 1, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CeladonDeptStore6FYoungsterScript, -1
+	object_event 4, 4, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CeladonDeptStore6FSuperNerdScript, -1
+	object_event 12, 5, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CeladonDeptStore6FYoungsterScript, -1

@@ -1,4 +1,4 @@
-; Pics are defined in gfx/pics_gold.asm and gfx/pics_silver.asm
+; Pics are defined in gfx/pics_gold.asm
 
 PokemonPicPointers::
 ; entries correspond to Pokémon species
@@ -31,10 +31,10 @@ PokemonPicPointers::
 	dba_pics RaichuFrontpic, RaichuBackpic
 	dba_pics SandshrewFrontpic, SandshrewBackpic
 	dba_pics SandslashFrontpic, SandslashBackpic
-	dba_pics NidoranFFrontpic, NidoranFBackpic
+	dba_pics NidoranfFrontpic, NidoranfBackpic
 	dba_pics NidorinaFrontpic, NidorinaBackpic
 	dba_pics NidoqueenFrontpic, NidoqueenBackpic
-	dba_pics NidoranMFrontpic, NidoranMBackpic
+	dba_pics NidoranmFrontpic, NidoranmBackpic
 	dba_pics NidorinoFrontpic, NidorinoBackpic
 	dba_pics NidokingFrontpic, NidokingBackpic
 	dba_pics ClefairyFrontpic, ClefairyBackpic
@@ -45,9 +45,9 @@ PokemonPicPointers::
 	dba_pics WigglytuffFrontpic, WigglytuffBackpic
 	dba_pics ZubatFrontpic, ZubatBackpic
 	dba_pics GolbatFrontpic, GolbatBackpic
-	dba_pics OddishFrontpic, OddishBackpic
-	dba_pics GloomFrontpic, GloomBackpic
-	dba_pics VileplumeFrontpic, VileplumeBackpic
+	dba_pics RaltsFrontpic, RaltsBackpic
+	dba_pics KirliaFrontpic, KirliaBackpic
+	dba_pics GardevoirFrontpic, GardevoirBackpic
 	dba_pics ParasFrontpic, ParasBackpic
 	dba_pics ParasectFrontpic, ParasectBackpic
 	dba_pics VenonatFrontpic, VenonatBackpic
@@ -85,7 +85,7 @@ PokemonPicPointers::
 	dba_pics SlowbroFrontpic, SlowbroBackpic
 	dba_pics MagnemiteFrontpic, MagnemiteBackpic
 	dba_pics MagnetonFrontpic, MagnetonBackpic
-	dba_pics FarfetchDFrontpic, FarfetchDBackpic
+	dba_pics FarfetchdFrontpic, FarfetchdBackpic
 	dba_pics DoduoFrontpic, DoduoBackpic
 	dba_pics DodrioFrontpic, DodrioBackpic
 	dba_pics SeelFrontpic, SeelBackpic
@@ -116,7 +116,7 @@ PokemonPicPointers::
 	dba_pics RhyhornFrontpic, RhyhornBackpic
 	dba_pics RhydonFrontpic, RhydonBackpic
 	dba_pics ChanseyFrontpic, ChanseyBackpic
-	dba_pics TangelaFrontpic, TangelaBackpic
+	dba_pics GlaceonFrontpic, GlaceonBackpic
 	dba_pics KangaskhanFrontpic, KangaskhanBackpic
 	dba_pics HorseaFrontpic, HorseaBackpic
 	dba_pics SeadraFrontpic, SeadraBackpic
@@ -124,7 +124,7 @@ PokemonPicPointers::
 	dba_pics SeakingFrontpic, SeakingBackpic
 	dba_pics StaryuFrontpic, StaryuBackpic
 	dba_pics StarmieFrontpic, StarmieBackpic
-	dba_pics MrMimeFrontpic, MrMimeBackpic
+	dba_pics MrmimeFrontpic, MrmimeBackpic
 	dba_pics ScytherFrontpic, ScytherBackpic
 	dba_pics JynxFrontpic, JynxBackpic
 	dba_pics ElectabuzzFrontpic, ElectabuzzBackpic
@@ -163,14 +163,14 @@ PokemonPicPointers::
 	dba_pics TotodileFrontpic, TotodileBackpic
 	dba_pics CroconawFrontpic, CroconawBackpic
 	dba_pics FeraligatrFrontpic, FeraligatrBackpic
-	dba_pics SentretFrontpic, SentretBackpic
-	dba_pics FurretFrontpic, FurretBackpic
+	dba_pics ZigzagoonFrontpic, ZigzagoonBackpic
+	dba_pics LinooneFrontpic, LinooneBackpic
 	dba_pics HoothootFrontpic, HoothootBackpic
 	dba_pics NoctowlFrontpic, NoctowlBackpic
 	dba_pics LedybaFrontpic, LedybaBackpic
 	dba_pics LedianFrontpic, LedianBackpic
-	dba_pics SpinarakFrontpic, SpinarakBackpic
-	dba_pics AriadosFrontpic, AriadosBackpic
+	dba_pics MamoswineFrontpic, MamoswineBackpic
+	dba_pics WeavileFrontpic, WeavileBackpic
 	dba_pics CrobatFrontpic, CrobatBackpic
 	dba_pics ChinchouFrontpic, ChinchouBackpic
 	dba_pics LanturnFrontpic, LanturnBackpic
@@ -184,18 +184,18 @@ PokemonPicPointers::
 	dba_pics MareepFrontpic, MareepBackpic
 	dba_pics FlaaffyFrontpic, FlaaffyBackpic
 	dba_pics AmpharosFrontpic, AmpharosBackpic
-	dba_pics BellossomFrontpic, BellossomBackpic
+	dba_pics GalladeFrontpic, GalladeBackpic
 	dba_pics MarillFrontpic, MarillBackpic
 	dba_pics AzumarillFrontpic, AzumarillBackpic
 	dba_pics SudowoodoFrontpic, SudowoodoBackpic
 	dba_pics PolitoedFrontpic, PolitoedBackpic
-	dba_pics HoppipFrontpic, HoppipBackpic
-	dba_pics SkiploomFrontpic, SkiploomBackpic
-	dba_pics JumpluffFrontpic, JumpluffBackpic
+	dba_pics SnoverFrontpic, SnoverBackpic
+	dba_pics AbomasnowFrontpic, AbomasnowBackpic
+	dba_pics RotomFrontpic, RotomBackpic
 	dba_pics AipomFrontpic, AipomBackpic
-	dba_pics SunkernFrontpic, SunkernBackpic
-	dba_pics SunfloraFrontpic, SunfloraBackpic
-	dba_pics YanmaFrontpic, YanmaBackpic
+	dba_pics SnoruntFrontpic, SnoruntBackpic
+	dba_pics GlalieFrontpic, GlalieBackpic
+	dba_pics FroslassFrontpic, FroslassBackpic
 	dba_pics WooperFrontpic, WooperBackpic
 	dba_pics QuagsireFrontpic, QuagsireBackpic
 	dba_pics EspeonFrontpic, EspeonBackpic
@@ -208,7 +208,7 @@ PokemonPicPointers::
 	dba_pics GirafarigFrontpic, GirafarigBackpic
 	dba_pics PinecoFrontpic, PinecoBackpic
 	dba_pics ForretressFrontpic, ForretressBackpic
-	dba_pics DunsparceFrontpic, DunsparceBackpic
+	dba_pics LeafeonFrontpic, LeafeonBackpic
 	dba_pics GligarFrontpic, GligarBackpic
 	dba_pics SteelixFrontpic, SteelixBackpic
 	dba_pics SnubbullFrontpic, SnubbullBackpic
@@ -225,8 +225,8 @@ PokemonPicPointers::
 	dba_pics SwinubFrontpic, SwinubBackpic
 	dba_pics PiloswineFrontpic, PiloswineBackpic
 	dba_pics CorsolaFrontpic, CorsolaBackpic
-	dba_pics RemoraidFrontpic, RemoraidBackpic
-	dba_pics OctilleryFrontpic, OctilleryBackpic
+	dba_pics RelicanthFrontpic, RelicanthBackpic
+	dba_pics LuvdiscFrontpic, LuvdiscBackpic
 	dba_pics DelibirdFrontpic, DelibirdBackpic
 	dba_pics MantineFrontpic, MantineBackpic
 	dba_pics SkarmoryFrontpic, SkarmoryBackpic
@@ -252,6 +252,6 @@ PokemonPicPointers::
 	dba_pics PupitarFrontpic, PupitarBackpic
 	dba_pics TyranitarFrontpic, TyranitarBackpic
 	dba_pics LugiaFrontpic, LugiaBackpic
-	dba_pics HoOhFrontpic, HoOhBackpic
+	dba_pics HoohFrontpic, HoohBackpic
 	dba_pics CelebiFrontpic, CelebiBackpic
 	assert_table_length NUM_POKEMON

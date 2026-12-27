@@ -12,7 +12,7 @@ PewterGymBrockScript:
 	faceplayer
 	opentext
 	checkflag ENGINE_BOULDERBADGE
-	iftrue .FightDone
+	iftrue PewterGymBrockScript_FightDone
 	writetext BrockIntroText
 	waitbutton
 	closetext
@@ -32,16 +32,16 @@ PewterGymBrockScript:
 	closetext
 	end
 
-.FightDone:
+PewterGymBrockScript_FightDone:
 	writetext BrockFightDoneText
 	waitbutton
 	closetext
 	end
 
 TrainerCamperJerry:
-	trainer CAMPER, JERRY, EVENT_BEAT_CAMPER_JERRY, CamperJerrySeenText, CamperJerryBeatenText, 0, .Script
+	trainer CAMPER, JERRY, EVENT_BEAT_CAMPER_JERRY, CamperJerrySeenText, CamperJerryBeatenText, 0, TrainerCamperJerryScript
 
-.Script:
+TrainerCamperJerryScript:
 	endifjustbattled
 	opentext
 	writetext CamperJerryAfterBattleText
@@ -53,13 +53,13 @@ PewterGymGuideScript:
 	faceplayer
 	opentext
 	checkevent EVENT_BEAT_BROCK
-	iftrue .PewterGymGuideWinScript
+	iftrue PewterGymGuideScript_PewterGymGuideWinScript
 	writetext PewterGymGuideText
 	waitbutton
 	closetext
 	end
 
-.PewterGymGuideWinScript:
+PewterGymGuideScript_PewterGymGuideWinScript:
 	writetext PewterGymGuideWinText
 	waitbutton
 	closetext
@@ -67,35 +67,35 @@ PewterGymGuideScript:
 
 PewterGymStatue:
 	checkflag ENGINE_BOULDERBADGE
-	iftrue .Beaten
+	iftrue PewterGymStatue_Beaten
 	jumpstd GymStatue1Script
-.Beaten:
+
+PewterGymStatue_Beaten:
 	gettrainername STRING_BUFFER_4, BROCK, BROCK1
 	jumpstd GymStatue2Script
 
 BrockIntroText:
-	text "BROCK: Wow, it's"
-	line "not often that we"
+	text "BROCK: Hey, I know"
+	line "you! We met in"
+	cont "DIGLETT'S CAVE."
 
-	para "get a challenger"
-	line "from JOHTO."
+	para "Well, let me re-"
+	line "introduce myself."
 
 	para "I'm BROCK, the"
-	line "PEWTER GYM LEADER."
+	line "PEWTER CITY GYM"
+	cont "LEADER."
 
-	para "I'm an expert on"
-	line "rock-type #MON."
+	para "I specialize in"
+	line "ROCK type, like"
+	cont "you saw. "
 
-	para "My #MON are im-"
-	line "pervious to most"
+	para "Think you have"
+	line "what it takes to"
+	cont "beat me? "
 
-	para "physical attacks."
-	line "You'll have a hard"
-
-	para "time inflicting"
-	line "any damage."
-
-	para "Come on!"
+	para "Only one way to"
+	line "find out! "
 	done
 
 BrockWinLossText:

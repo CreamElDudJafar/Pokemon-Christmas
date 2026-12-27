@@ -525,9 +525,6 @@ ConsumeTM:
 	ld a, [hl]
 	and a
 	ret z
-	dec a
-	ld [hl], a
-	ret nz
 	ld a, [wTMHMPocketScrollPosition]
 	and a
 	ret z

@@ -12,7 +12,7 @@ GoldenrodDeptStoreElevatorScript:
 	playsound SFX_ELEVATOR
 	earthquake 60
 	waitsfx
-	checkevent EVENT_GOLDENROD_UNDERGROUND_WAREHOUSE_BLOCKED_OFF
+	checkevent EVENT_BATTLE_TOWER_WAREHOUSE_BLOCKED_OFF
 	iftrue .Done
 	checkevent EVENT_GOLDENROD_DEPT_STORE_B1F_LAYOUT_1
 	iftrue .BoxLayout1

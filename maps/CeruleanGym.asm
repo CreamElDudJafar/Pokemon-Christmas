@@ -1,8 +1,8 @@
 	object_const_def
 	const CERULEANGYM_ROCKET
 	const CERULEANGYM_MISTY
-	const CERULEANGYM_SWIMMER_GIRL1
-	const CERULEANGYM_SWIMMER_GIRL2
+	const CERULEANGYM_LASS
+	const CERULEANGYM_LASS2
 	const CERULEANGYM_SWIMMER_GUY
 	const CERULEANGYM_GYM_GUIDE
 
@@ -60,7 +60,7 @@ CeruleanGymMistyScript:
 	faceplayer
 	opentext
 	checkflag ENGINE_CASCADEBADGE
-	iftrue .FightDone
+	iftrue CeruleanGymMistyScript_FightDone
 	writetext MistyIntroText
 	waitbutton
 	closetext
@@ -77,16 +77,17 @@ CeruleanGymMistyScript:
 	playsound SFX_GET_BADGE
 	waitsfx
 	setflag ENGINE_CASCADEBADGE
-.FightDone:
+
+CeruleanGymMistyScript_FightDone:
 	writetext MistyFightDoneText
 	waitbutton
 	closetext
 	end
 
 TrainerSwimmerfDiana:
-	trainer SWIMMERF, DIANA, EVENT_BEAT_SWIMMERF_DIANA, SwimmerfDianaSeenText, SwimmerfDianaBeatenText, 0, .Script
+	trainer SWIMMERF, DIANA, EVENT_BEAT_SWIMMERF_DIANA, SwimmerfDianaSeenText, SwimmerfDianaBeatenText, 0, TrainerSwimmerfDianaScript
 
-.Script:
+TrainerSwimmerfDianaScript:
 	endifjustbattled
 	opentext
 	writetext SwimmerfDianaAfterBattleText
@@ -95,9 +96,9 @@ TrainerSwimmerfDiana:
 	end
 
 TrainerSwimmerfBriana:
-	trainer SWIMMERF, BRIANA, EVENT_BEAT_SWIMMERF_BRIANA, SwimmerfBrianaSeenText, SwimmerfBrianaBeatenText, 0, .Script
+	trainer SWIMMERF, BRIANA, EVENT_BEAT_SWIMMERF_BRIANA, SwimmerfBrianaSeenText, SwimmerfBrianaBeatenText, 0, TrainerSwimmerfBrianaScript
 
-.Script:
+TrainerSwimmerfBrianaScript:
 	endifjustbattled
 	opentext
 	writetext SwimmerfBrianaAfterBattleText
@@ -106,9 +107,9 @@ TrainerSwimmerfBriana:
 	end
 
 TrainerSwimmermParker:
-	trainer SWIMMERM, PARKER, EVENT_BEAT_SWIMMERM_PARKER, SwimmermParkerSeenText, SwimmermParkerBeatenText, 0, .Script
+	trainer SWIMMERM, PARKER, EVENT_BEAT_SWIMMERM_PARKER, SwimmermParkerSeenText, SwimmermParkerBeatenText, 0, TrainerSwimmermParkerScript
 
-.Script:
+TrainerSwimmermParkerScript:
 	endifjustbattled
 	opentext
 	writetext SwimmermParkerAfterBattleText
@@ -120,20 +121,20 @@ CeruleanGymGuideScript:
 	faceplayer
 	opentext
 	checkevent EVENT_BEAT_MISTY
-	iftrue .CeruleanGymGuideWinScript
+	iftrue CeruleanGymGuideScript_CeruleanGymGuideWinScript
 	writetext CeruleanGymGuideText
 	waitbutton
 	closetext
 	end
 
-.CeruleanGymGuideWinScript:
+CeruleanGymGuideScript_CeruleanGymGuideWinScript:
 	writetext CeruleanGymGuideWinText
 	waitbutton
 	closetext
 	end
 
 CeruleanGymHiddenMachinePart:
-	hiddenitem MACHINE_PART, EVENT_FOUND_MACHINE_PART_IN_CERULEAN_GYM
+	hiddenitem BOX_OF_FUSES, EVENT_FOUND_MACHINE_PART_IN_CERULEAN_GYM
 
 CeruleanGymStatue1:
 	checkevent EVENT_TRAINERS_IN_CERULEAN_GYM
@@ -155,9 +156,10 @@ CeruleanGymStatue2:
 
 CeruleanGymStatue:
 	checkflag ENGINE_CASCADEBADGE
-	iftrue .Beaten
+	iftrue CeruleanGymStatue_Beaten
 	jumpstd GymStatue1Script
-.Beaten:
+
+CeruleanGymStatue_Beaten:
 	gettrainername STRING_BUFFER_4, MISTY, MISTY1
 	jumpstd GymStatue2Script
 
@@ -239,19 +241,22 @@ CeruleanGymNote2Text:
 	done
 
 MistyIntroText:
-	text "MISTY: I was ex-"
-	line "pecting you, you"
-	cont "pest!"
+	text "MISTY: Oh, it's"
+	line "you again."
 
-	para "You may have a"
-	line "lot of JOHTO GYM"
+	para "Well, don't think"
+	line "I'm distracted"
 
-	para "BADGES, but you'd"
-	line "better not take me"
-	cont "too lightly."
+	para "because I was just"
+	line "on a date!"
 
-	para "My water-type"
-	line "#MON are tough!"
+	para "My WATER-Type"
+	line "#MON are always"
+
+	para "ready for a"
+	line "challenge. "
+
+	para "Let's go! "
 	done
 
 MistyWinLossText:
@@ -377,7 +382,7 @@ CeruleanGym_MapEvents:
 	def_object_events
 	object_event  4, 10, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_CERULEAN_GYM_ROCKET
 	object_event  5,  3, SPRITE_MISTY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CeruleanGymMistyScript, EVENT_TRAINERS_IN_CERULEAN_GYM
-	object_event  4,  6, SPRITE_SWIMMER_GIRL, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 3, TrainerSwimmerfDiana, EVENT_TRAINERS_IN_CERULEAN_GYM
-	object_event  1,  9, SPRITE_SWIMMER_GIRL, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 1, TrainerSwimmerfBriana, EVENT_TRAINERS_IN_CERULEAN_GYM
+	object_event 2, 4, SPRITE_LASS, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 3, TrainerSwimmerfDiana, EVENT_TRAINERS_IN_CERULEAN_GYM
+	object_event 2, 10, SPRITE_LASS, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 4, TrainerSwimmerfBriana, EVENT_TRAINERS_IN_CERULEAN_GYM
 	object_event  8,  9, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerSwimmermParker, EVENT_TRAINERS_IN_CERULEAN_GYM
-	object_event  7, 13, SPRITE_GYM_GUIDE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, CeruleanGymGuideScript, EVENT_TRAINERS_IN_CERULEAN_GYM
+	object_event 3, 13, SPRITE_GYM_GUIDE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, CeruleanGymGuideScript, EVENT_TRAINERS_IN_CERULEAN_GYM

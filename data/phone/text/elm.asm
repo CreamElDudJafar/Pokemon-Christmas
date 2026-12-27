@@ -18,24 +18,24 @@ ElmPhoneSawMrPokemonText:
 	done
 
 ElmPhonePokemonStolenText:
-	text "<PLAYER>? I'm very"
-	line "upset now."
+	text "<PLAYER>? I'm sorta"
+	line "busy now."
 
-	para "We had a #MON"
-	line "stolen from here."
+	para "I've got some gift"
+	line "boxes to wrap up"
 
-	para "How could anyone"
-	line "do that?"
+	para "for my family and"
+	line "all."
 	done
 
 ElmPhoneCheckingTheEggText:
 	text "Hello, <PLAYER>?"
 
-	para "We're checking the"
-	line "EGG now. It does"
+	para "Thanks again for"
+	line "bringing me that"
+	cont "gift! "
 
-	para "appear to be a"
-	line "#MON EGG."
+	para "I love this book! "
 	done
 
 ElmPhoneAssistantText:
@@ -49,13 +49,14 @@ ElmPhoneAssistantText:
 	done
 
 ElmPhoneHowIsTheEggText:
-	text "Hello, <PLAYER>?"
+	text "Hello, <PLAYER>? "
 
-	para "How's the EGG? Has"
-	line "anything changed?"
+	para "How's it going?  "
+	line "Anything new?"
 
-	para "If anything hap-"
-	line "pens, please call."
+	para "If you get bored,"
+	line "feel free to call"
+	cont "me!"
 	done
 
 ElmPhoneEggHatchedText:
@@ -130,59 +131,61 @@ ElmPhoneDiscoveredPokerusText:
 	done
 
 ElmPhoneDisasterText:
-	text "H-hello? <PLAYER>?"
-	line "It's a disaster!"
+	text "Hello? <PLAYER>?"
+	line "It's PROF.ELM."
 
-	para "Uh, um, it's just"
-	line "terrible!"
+	para "<RIVAL> was"
+	line "looking for you."
 
-	para "What should I do?"
-	line "It… Oh, no…"
+	para "Thought I'd let you"
+	line "know!"
+	done
 
+	text "It… Oh, no…"
 	para "Please get back"
 	line "here now!"
 	done
 
 ElmPhoneEggAssistantText:
-	text "Hello, <PLAYER>? We"
-	line "discovered some-"
+	text "Hello, <PLAYER>?"
 
-	para "thing about the"
-	line "EGG!"
+	para "I have something"
+	line "else to give you!"
 
 	para "My assistant is at"
 	line "the #MON CENTER"
 
 	para "in VIOLET CITY. "
-	line "Could you talk to"
-	cont "him?"
+	line "Could you go meet"
+	cont "him there?"
 	done
 
 ElmPhoneRadioTowerRocketTakeoverText:
-	text "<PLAYER>, how are"
-	line "things going?"
+	text "Hi, <PLAYER>? "
 
-	para "I called because"
-	line "something weird is"
+	para "I need to ask a"
+	line "favor of you."
 
-	para "happening with the"
-	line "radio broadcasts."
+	para "I've heard some"
+	line "troubling news"
+	cont "about BLACKTHORN"
+	cont "CITY."
 
-	para "They were talking"
-	line "about TEAM ROCKET."
+	para "It seems some"
+	line "shady characters"
 
-	para "<PLAYER>, do you"
-	line "know anything"
-	cont "about it?"
+	para "resembling TEAM"
+	line "ROCKET have been"
 
-	para "Maybe TEAM ROCKET"
-	line "has returned. No,"
+	para "seen around the"
+	line "DRAGON'S DEN."
 
-	para "that just can't"
-	line "be true."
+	para "If you're nearby,"
+	line "could you look"
+	cont "into that for me?"
 
-	para "Sorry to bug you."
-	line "Take care!"
+	para "Thanks in advance,"
+	line "<PLAYER>! "
 	done
 
 ElmPhoneGiftText:

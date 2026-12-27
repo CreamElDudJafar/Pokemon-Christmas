@@ -23,44 +23,46 @@ LavRadioTower1FGentlemanScript:
 	faceplayer
 	opentext
 	checkflag ENGINE_EXPN_CARD
-	iftrue .GotExpnCard
+	iftrue LavRadioTower1FGentlemanScript_GotExpnCard
 	checkevent EVENT_RETURNED_MACHINE_PART
-	iftrue .ReturnedMachinePart
+	iftrue LavRadioTower1FGentlemanScript_ReturnedMachinePart
 	writetext LavRadioTower1FGentlemanText
 	waitbutton
 	closetext
 	end
 
-.ReturnedMachinePart:
+LavRadioTower1FGentlemanScript_ReturnedMachinePart:
 	writetext LavRadioTower1FGentlemanText_ReturnedMachinePart
 	promptbutton
-	getstring STRING_BUFFER_4, .expncardname
-	scall .receiveitem
+	getstring 1, LavRadioTower1FExpnCardString
+	scall LavRadioTower1FGentlemanScript_receiveitem
 	setflag ENGINE_EXPN_CARD
-.GotExpnCard:
+
+LavRadioTower1FGentlemanScript_GotExpnCard:
 	writetext LavRadioTower1FGentlemanText_GotExpnCard
 	waitbutton
 	closetext
 	end
 
-.receiveitem:
+LavRadioTower1FGentlemanScript_receiveitem:
 	jumpstd ReceiveItemScript
+
 	end
 
-.expncardname
+LavRadioTower1FExpnCardString:
 	db "EXPN CARD@"
 
 LavRadioTower1FSuperNerd2Script:
 	faceplayer
 	opentext
 	checkflag ENGINE_EXPN_CARD
-	iftrue .GotExpnCard
+	iftrue LavRadioTower1FSuperNerd2Script_GotExpnCard
 	writetext LavRadioTower1FSuperNerd2Text
 	waitbutton
 	closetext
 	end
 
-.GotExpnCard:
+LavRadioTower1FSuperNerd2Script_GotExpnCard:
 	writetext LavRadioTower1FSuperNerd2Text_GotExpnCard
 	waitbutton
 	closetext
@@ -129,20 +131,20 @@ LavRadioTower1FGentlemanText:
 	done
 
 LavRadioTower1FGentlemanText_ReturnedMachinePart:
-	text "Ah! So you're the"
-	line "<PLAYER> who solved"
+	text "Hey there!  "
 
-	para "the POWER PLANT's"
-	line "problem?"
+	para "With Christmas"
+	line "coming around, we"
+	cont "are running a"
+	cont "special. "
 
-	para "Thanks to you, I"
-	line "never lost my job."
+	para "Right now you can"
+	line "have your very own"
+	cont "EXPN CARD for"
+	cont "free! "
 
-	para "I tell you, you're"
-	line "a real lifesaver!"
-
-	para "Please take this"
-	line "as my thanks."
+	para "How's that sound? "
+	line "Here ya go! "
 	done
 
 LavRadioTower1FGentlemanText_GotExpnCard:
@@ -227,12 +229,12 @@ LavRadioTower1F_MapEvents:
 	def_coord_events
 
 	def_bg_events
-	bg_event 11,  0, BGEVENT_READ, LavRadioTower1FDirectory
-	bg_event  5,  0, BGEVENT_READ, LavRadioTower1FPokeFluteSign
+	bg_event 1, 0, BGEVENT_READ, LavRadioTower1FDirectory
+	bg_event 1, 0, BGEVENT_READ, LavRadioTower1FPokeFluteSign
 
 	def_object_events
-	object_event  6,  6, SPRITE_RECEPTIONIST, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, LavRadioTower1FReceptionistScript, -1
-	object_event 15,  1, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, LavRadioTower1FOfficerScript, -1
+	object_event 8, 7, SPRITE_RECEPTIONIST, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, LavRadioTower1FReceptionistScript, -1
+	object_event 16, 1, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, LavRadioTower1FOfficerScript, -1
 	object_event  1,  3, SPRITE_SUPER_NERD, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, LavRadioTower1FSuperNerd1Script, -1
-	object_event  9,  1, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, LavRadioTower1FGentlemanScript, -1
-	object_event 14,  6, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, LavRadioTower1FSuperNerd2Script, -1
+	object_event 8, 2, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, LavRadioTower1FGentlemanScript, -1
+	object_event 11, 3, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, LavRadioTower1FSuperNerd2Script, -1

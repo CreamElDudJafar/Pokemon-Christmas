@@ -11,9 +11,9 @@ TrainerClassDVs:
 	dn  9,  8,  8,  8 ; CHUCK
 	dn  7, 12, 13, 13 ; CLAIR
 	dn 13, 13, 13, 13 ; RIVAL1
-	dn  9,  8,  8,  8 ; POKEMON_PROF
-	dn 13, 12, 13, 13 ; WILL
-	dn 13, 12, 13, 13 ; CAL
+	dn  9,  8,  8,  8 ; LEAF
+	dn 13, 12, 13, 13 ; LORELEI
+	dn 13, 12, 13, 13 ; HIRO
 	dn 13, 12, 13, 13 ; BRUNO
 	dn  7, 15, 13, 15 ; KAREN
 	dn 13, 12, 13, 13 ; KOGA
@@ -42,15 +42,15 @@ TrainerClassDVs:
 	dn  9,  8,  8,  8 ; SWIMMERM
 	dn  7,  8,  8,  8 ; SWIMMERF
 	dn  9,  8,  8,  8 ; SAILOR
-	dn  9,  8,  8,  8 ; SUPER_NERD
-; BUG: RIVAL2 has lower DVs than RIVAL1 (see docs/bugs_and_glitches.md)
-	dn  9,  8,  8,  8 ; RIVAL2
+	dn  9,  8,  8,  8 ; OTAKU
+; BUG: MEI has lower DVs than RIVAL1 (see docs/bugs_and_glitches.md)
+	dn  9,  8,  8,  8 ; MEI
 	dn  9,  8,  8,  8 ; GUITARIST
 	dn 10,  8,  8,  8 ; HIKER
 	dn  9,  8,  8,  8 ; BIKER
 	dn  9,  8,  8,  8 ; BLAINE
 	dn  9,  8,  8,  8 ; BURGLAR
-	dn  9,  8,  8,  8 ; FIREBREATHER
+	dn  9,  8,  8,  8 ; CUE_BALL
 	dn  9,  8,  8,  8 ; JUGGLER
 	dn  9,  8,  8,  8 ; BLACKBELT_T
 	dn 13,  8, 10,  8 ; EXECUTIVEM
@@ -59,14 +59,14 @@ TrainerClassDVs:
 	dn  9,  8,  8,  8 ; CAMPER
 	dn  7, 14, 10,  8 ; EXECUTIVEF
 	dn  9,  8,  8,  8 ; SAGE
-	dn  7,  8,  8,  8 ; MEDIUM
+	dn  7,  8,  8,  8 ; CHANNELER
 	dn  9,  8,  8,  8 ; BOARDER
 	dn  9,  8,  8,  8 ; POKEFANM
 	dn  6,  8,  8, 10 ; KIMONO_GIRL
-	dn  6,  8, 10,  8 ; TWINS
+	dn  6,  8, 10,  8 ; COUPLE
 	dn  6, 13,  8,  8 ; POKEFANF
-	dn 15, 13, 13, 14 ; RED
-	dn  9, 13, 13, 13 ; BLUE
-	dn  9,  8,  8,  8 ; OFFICER
+	dn 15, 13, 13, 14 ; MATEO
+	dn  9, 13, 13, 13 ; GIOVANNI
+	dn  9,  8,  8,  8 ; FLANNERY
 	dn  7, 14, 10,  8 ; GRUNTF
 	assert_table_length NUM_TRAINER_CLASSES

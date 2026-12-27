@@ -1,10 +1,6 @@
-DEF GOLDENRODDEPTSTORE6F_FRESH_WATER_PRICE EQU 200
-DEF GOLDENRODDEPTSTORE6F_SODA_POP_PRICE    EQU 300
-DEF GOLDENRODDEPTSTORE6F_LEMONADE_PRICE    EQU 350
-
-	object_const_def
-	const GOLDENRODDEPTSTORE6F_LASS
-	const GOLDENRODDEPTSTORE6F_SUPER_NERD
+DEF GOLDENRODDEPTSTORE6F_HOT_COCOA_PRICE EQU 200
+DEF GOLDENRODDEPTSTORE6F_COFFEE_PRICE EQU 300
+DEF GOLDENRODDEPTSTORE6F_ESPRESSO_PRICE EQU 350
 
 GoldenrodDeptStore6F_MapScripts:
 	def_scene_scripts
@@ -14,63 +10,64 @@ GoldenrodDeptStore6F_MapScripts:
 GoldenrodVendingMachine:
 	opentext
 	writetext GoldenrodVendingText
-.Start:
+
+GoldenrodVendingMachine_Start:
 	special PlaceMoneyTopRight
-	loadmenu .MenuHeader
+	loadmenu GoldenrodDeptStore6FMenuHeader1
 	verticalmenu
 	closewindow
-	ifequal 1, .FreshWater
-	ifequal 2, .SodaPop
-	ifequal 3, .Lemonade
+	ifequal 1, GoldenrodVendingMachine_HotCocoa
+	ifequal 2, GoldenrodVendingMachine_Coffee
+	ifequal 3, GoldenrodVendingMachine_Espresso
 	closetext
 	end
 
-.FreshWater:
-	checkmoney YOUR_MONEY, GOLDENRODDEPTSTORE6F_FRESH_WATER_PRICE
-	ifequal HAVE_LESS, .NotEnoughMoney
-	giveitem FRESH_WATER
-	iffalse .NotEnoughSpace
-	takemoney YOUR_MONEY, GOLDENRODDEPTSTORE6F_FRESH_WATER_PRICE
-	getitemname STRING_BUFFER_3, FRESH_WATER
-	sjump .VendItem
+GoldenrodVendingMachine_HotCocoa:
+	checkmoney YOUR_MONEY, GOLDENRODDEPTSTORE6F_HOT_COCOA_PRICE
+	ifequal HAVE_LESS, GoldenrodVendingMachine_NotEnoughMoney
+	giveitem HOT_COCOA
+	iffalse GoldenrodVendingMachine_NotEnoughSpace
+	takemoney YOUR_MONEY, GOLDENRODDEPTSTORE6F_HOT_COCOA_PRICE
+	getitemname STRING_BUFFER_3, HOT_COCOA
+	sjump GoldenrodVendingMachine_VendItem
 
-.SodaPop:
-	checkmoney YOUR_MONEY, GOLDENRODDEPTSTORE6F_SODA_POP_PRICE
-	ifequal HAVE_LESS, .NotEnoughMoney
-	giveitem SODA_POP
-	iffalse .NotEnoughSpace
-	takemoney YOUR_MONEY, GOLDENRODDEPTSTORE6F_SODA_POP_PRICE
-	getitemname STRING_BUFFER_3, SODA_POP
-	sjump .VendItem
+GoldenrodVendingMachine_Coffee:
+	checkmoney YOUR_MONEY, GOLDENRODDEPTSTORE6F_COFFEE_PRICE
+	ifequal HAVE_LESS, GoldenrodVendingMachine_NotEnoughMoney
+	giveitem COFFEE
+	iffalse GoldenrodVendingMachine_NotEnoughSpace
+	takemoney YOUR_MONEY, GOLDENRODDEPTSTORE6F_COFFEE_PRICE
+	getitemname STRING_BUFFER_3, COFFEE
+	sjump GoldenrodVendingMachine_VendItem
 
-.Lemonade:
-	checkmoney YOUR_MONEY, GOLDENRODDEPTSTORE6F_LEMONADE_PRICE
-	ifequal HAVE_LESS, .NotEnoughMoney
-	giveitem LEMONADE
-	iffalse .NotEnoughSpace
-	takemoney YOUR_MONEY, GOLDENRODDEPTSTORE6F_LEMONADE_PRICE
-	getitemname STRING_BUFFER_3, LEMONADE
-	sjump .VendItem
+GoldenrodVendingMachine_Espresso:
+	checkmoney YOUR_MONEY, GOLDENRODDEPTSTORE6F_ESPRESSO_PRICE
+	ifequal HAVE_LESS, GoldenrodVendingMachine_NotEnoughMoney
+	giveitem ESPRESSO
+	iffalse GoldenrodVendingMachine_NotEnoughSpace
+	takemoney YOUR_MONEY, GOLDENRODDEPTSTORE6F_ESPRESSO_PRICE
+	getitemname STRING_BUFFER_3, ESPRESSO
+	sjump GoldenrodVendingMachine_VendItem
 
-.VendItem:
+GoldenrodVendingMachine_VendItem:
 	pause 10
 	playsound SFX_ENTER_DOOR
 	writetext GoldenrodClangText
 	promptbutton
 	itemnotify
-	sjump .Start
+	sjump GoldenrodVendingMachine_Start
 
-.NotEnoughMoney:
+GoldenrodVendingMachine_NotEnoughMoney:
 	writetext GoldenrodVendingNoMoneyText
 	waitbutton
-	sjump .Start
+	sjump GoldenrodVendingMachine_Start
 
-.NotEnoughSpace:
+GoldenrodVendingMachine_NotEnoughSpace:
 	writetext GoldenrodVendingNoSpaceText
 	waitbutton
-	sjump .Start
+	sjump GoldenrodVendingMachine_Start
 
-.MenuHeader:
+GoldenrodDeptStore6FMenuHeader1:
 	db MENU_BACKUP_TILES ; flags
 	menu_coords 0, 2, SCREEN_WIDTH - 1, TEXTBOX_Y - 1
 	dw .MenuData
@@ -79,9 +76,9 @@ GoldenrodVendingMachine:
 .MenuData:
 	db STATICMENU_CURSOR ; flags
 	db 4 ; items
-	db "FRESH WATER  ¥{d:GOLDENRODDEPTSTORE6F_FRESH_WATER_PRICE}@"
-	db "SODA POP     ¥{d:GOLDENRODDEPTSTORE6F_SODA_POP_PRICE}@"
-	db "LEMONADE     ¥{d:GOLDENRODDEPTSTORE6F_LEMONADE_PRICE}@"
+	db "HOT COCOA    ¥{d:GOLDENRODDEPTSTORE6F_HOT_COCOA_PRICE}@"
+	db "COFFEE       ¥{d:GOLDENRODDEPTSTORE6F_COFFEE_PRICE}@"
+	db "ESPRESSO     ¥{d:GOLDENRODDEPTSTORE6F_ESPRESSO_PRICE}@"
 	db "CANCEL@"
 
 GoldenrodDeptStore6FLassScript:
@@ -102,7 +99,7 @@ GoldenrodVendingText:
 	done
 
 GoldenrodClangText:
-	text "Clang! A can of"
+	text "Clang! A cup of"
 	line "@"
 	text_ram wStringBuffer3
 	text_start
@@ -167,5 +164,5 @@ GoldenrodDeptStore6F_MapEvents:
 	bg_event 11,  1, BGEVENT_UP, GoldenrodVendingMachine
 
 	def_object_events
-	object_event 10,  2, SPRITE_LASS, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, GoldenrodDeptStore6FLassScript, -1
-	object_event  8,  2, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, GoldenrodDeptStore6FSuperNerdScript, -1
+	object_event 9, 4, SPRITE_LASS, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, GoldenrodDeptStore6FLassScript, -1
+	object_event 12, 4, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, GoldenrodDeptStore6FSuperNerdScript, -1

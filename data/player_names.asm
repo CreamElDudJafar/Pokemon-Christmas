@@ -10,16 +10,9 @@ NameMenuHeader:
 	db "NEW NAME@"
 
 PlayerNameArray:
-IF DEF(_GOLD)
-	db "GOLD@"
 	db "HIRO@"
-	db "TAYLOR@"
-	db "KARL@"
-ELIF DEF(_SILVER)
-	db "SILVER@"
-	db "KAMON@"
-	db "OSCAR@"
-	db "MAX@"
-ENDC
+	db "ETHAN@"
+	db "RHETT@"
+	db "GOLD@"
 	db 2 ; title indent
 	db "NAME@" ; title

@@ -87,11 +87,7 @@ NameRival:
 	ret
 
 .DefaultName:
-IF DEF(_GOLD)
-	db "SILVER@"
-ELIF DEF(_SILVER)
-	db "GOLD@"
-ENDC
+	db "KRIS@@@"
 
 NameRater:
 	farcall _NameRater
@@ -459,3 +455,118 @@ TrainerHouse:
 	jp CloseSRAM
 
 	nop ; unused
+
+PUSHS
+SECTION "Party Specials", ROMX
+
+CheckPartyForMove:
+	ld a, [wScriptVar]
+	ld d, a
+	call CheckPartyMove
+	jr c, .found
+	ld a, 1
+	ld [wScriptVar], a
+	ret
+.found
+	ld a, 0
+	ld [wScriptVar], a
+	ret
+
+RemoveSelectedPartyMon:
+	ld a, [wCurPartyMon]
+	cp PARTY_LENGTH - 1
+	jr z, .update_count
+	call .species
+	call .party_data
+	call .ot_names
+	call .nicknames
+	jr .update_count
+
+.update_count
+	ld hl, wPartyCount
+	ld a, [hl]
+	dec [hl]
+	ld b, 0
+	ld c, a
+	add hl, bc
+	inc hl
+	ld [hl], -1
+	ret
+
+.species
+	ld hl, wPartySpecies
+	ld c, 1
+	jr .shift
+
+.party_data
+	ld hl, wPartyMons
+	ld c, PARTYMON_STRUCT_LENGTH
+	jr .shift
+
+.ot_names
+	ld hl, wPartyMonOTs
+	ld c, NAME_LENGTH
+	jr .shift
+
+.nicknames
+	ld hl, wPartyMonNicknames
+	ld c, MON_NAME_LENGTH
+	jr .shift
+
+.shift
+	push af
+	call GetPartyCopyPointers
+	call CopyRemainingPartyData
+	pop af
+	ret
+
+CopyRemainingPartyData:
+	ld a, [wCurPartyMon]
+	ld b, a
+	ld a, PARTY_LENGTH - 1
+	sub b
+.loop
+	push af
+	push bc
+	call .copy
+	pop bc
+	pop af
+	dec a
+	jr nz, .loop
+	ret
+
+.copy
+	ld a, [de]
+	inc de
+	ld [hli], a
+	dec c
+	jr nz, .copy
+	ret
+
+GetPartyCopyPointers:
+	ld b, 0
+	and a
+	jr z, .next
+	add hl, bc
+	dec a
+	jr nz, GetPartyCopyPointers
+.next
+	push hl
+	add hl, bc
+	ld d, h
+	ld e, l
+	pop hl
+	ret
+
+EvolveWithBicycle:
+	ld a, BICYCLE
+	ld [wCurItem], a
+	call EvoStoneEffect
+	ret
+
+EvolveWithNugget:
+	ld a, NUGGET
+	ld [wCurItem], a
+	call EvoStoneEffect
+	ret
+POPS

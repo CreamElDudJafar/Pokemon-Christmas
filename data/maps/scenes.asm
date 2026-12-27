@@ -18,11 +18,11 @@ MapScenes::
 	scene_var ROUTE_16_GATE,                               wRoute16GateSceneID
 	scene_var ROUTE_17_ROUTE_18_GATE,                      wRoute17Route18GateSceneID
 	scene_var INDIGO_PLATEAU_POKECENTER_1F,                wIndigoPlateauPokecenter1FSceneID
-	scene_var WILLS_ROOM,                                  wWillsRoomSceneID
+	scene_var LORELEIS_ROOM,                                  wLoreleisRoomSceneID
 	scene_var KOGAS_ROOM,                                  wKogasRoomSceneID
 	scene_var BRUNOS_ROOM,                                 wBrunosRoomSceneID
 	scene_var KARENS_ROOM,                                 wKarensRoomSceneID
-	scene_var LANCES_ROOM,                                 wLancesRoomSceneID
+	scene_var RIVALS_ROOM,                                 wRivalsRoomSceneID
 	scene_var HALL_OF_FAME,                                wHallOfFameSceneID
 	scene_var ROUTE_27,                                    wRoute27SceneID
 	scene_var NEW_BARK_TOWN,                               wNewBarkTownSceneID
@@ -37,23 +37,23 @@ MapScenes::
 	scene_var AZALEA_TOWN,                                 wAzaleaTownSceneID
 	scene_var GOLDENROD_GYM,                               wGoldenrodGymSceneID
 	scene_var GOLDENROD_MAGNET_TRAIN_STATION,              wGoldenrodMagnetTrainStationSceneID
-	scene_var OLIVINE_CITY,                                wOlivineCitySceneID
+	scene_var SLOWPOKE_WELL_B2F,                           wSlowpokeWellB2FSceneID
 	scene_var ROUTE_34,                                    wRoute34SceneID ; unused
 	scene_var ECRUTEAK_TIN_TOWER_ENTRANCE,                 wEcruteakTinTowerEntranceSceneID
-	scene_var ECRUTEAK_POKECENTER_1F,                      wEcruteakPokecenter1FSceneID
-	scene_var MAHOGANY_TOWN,                               wMahoganyTownSceneID
+	scene_var ECRUTEAK_CITY,                               wEcruteakCitySceneID
+	scene_var GOLDENROD_CITY,                              wGoldenrodCitySceneID
 	scene_var ROUTE_43_GATE,                               wRoute43GateSceneID
 	scene_var MOUNT_MOON,                                  wMountMoonSceneID
-	scene_var SPROUT_TOWER_3F,                             wSproutTower3FSceneID
+	scene_var SILVER_CAVE_ROOM_2,                          wSilverCaveRoom2SceneID
 	scene_var BURNED_TOWER_1F,                             wBurnedTower1FSceneID
 	scene_var BURNED_TOWER_B1F,                            wBurnedTowerB1FSceneID
-	scene_var RADIO_TOWER_5F,                              wRadioTower5FSceneID
+	scene_var ROUTE_28,                                    wRoute28SceneID
 	scene_var RUINS_OF_ALPH_OUTSIDE,                       wRuinsOfAlphOutsideSceneID
 	scene_var RUINS_OF_ALPH_RESEARCH_CENTER,               wRuinsOfAlphResearchCenterSceneID
 	scene_var RUINS_OF_ALPH_INNER_CHAMBER,                 wRuinsOfAlphInnerChamberSceneID
 	scene_var MAHOGANY_MART_1F,                            wMahoganyMart1FSceneID
-	scene_var TEAM_ROCKET_BASE_B1F,                        wTeamRocketBaseB1FSceneID
-	scene_var TEAM_ROCKET_BASE_B2F,                        wTeamRocketBaseB2FSceneID
+	scene_var ROUTE_42_ECRUTEAK_GATE,                      wRoute42EcruteakGateSceneID
+	scene_var PLAYERS_HOUSE_2F,                            wPlayersHouse2FSceneID
 	scene_var TEAM_ROCKET_BASE_B3F,                        wTeamRocketBaseB3FSceneID
 	scene_var GOLDENROD_UNDERGROUND_SWITCH_ROOM_ENTRANCES, wGoldenrodUndergroundSwitchRoomEntrancesSceneID
 	scene_var SILVER_CAVE_ROOM_3,                          wSilverCaveRoom3SceneID ; unused
@@ -63,5 +63,5 @@ MapScenes::
 	scene_var VERMILION_PORT,                              wVermilionPortSceneID
 	scene_var FAST_SHIP_1F,                                wFastShip1FSceneID
 	scene_var FAST_SHIP_B1F,                               wFastShipB1FSceneID
-	scene_var MOUNT_MOON_SQUARE,                           wMountMoonSquareSceneID
+	scene_var ECRUTEAK_LUGIA_SPEECH_HOUSE,                 wEcruteakLugiaSpeechHouseSceneID
 	db -1 ; end

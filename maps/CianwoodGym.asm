@@ -18,7 +18,7 @@ CianwoodGymChuckScript:
 	faceplayer
 	opentext
 	checkevent EVENT_BEAT_CHUCK
-	iftrue .FightDone
+	iftrue CianwoodGymChuckScript_FightDone
 	writetext ChuckIntroText1
 	waitbutton
 	closetext
@@ -49,9 +49,10 @@ CianwoodGymChuckScript:
 	setflag ENGINE_STORMBADGE
 	readvar VAR_BADGES
 	scall CianwoodGymActivateRockets
-.FightDone:
+
+CianwoodGymChuckScript_FightDone:
 	checkevent EVENT_GOT_TM01_DYNAMICPUNCH
-	iftrue .AlreadyGotTM
+	iftrue CianwoodGymChuckScript_AlreadyGotTM
 	setevent EVENT_BEAT_BLACKBELT_YOSHI
 	setevent EVENT_BEAT_BLACKBELT_LAO
 	setevent EVENT_BEAT_BLACKBELT_NOB
@@ -59,35 +60,36 @@ CianwoodGymChuckScript:
 	writetext ChuckExplainBadgeText
 	promptbutton
 	verbosegiveitem TM_DYNAMICPUNCH
-	iffalse .BagFull
+	iffalse CianwoodGymChuckScript_BagFull
 	setevent EVENT_GOT_TM01_DYNAMICPUNCH
 	writetext ChuckExplainTMText
 	waitbutton
 	closetext
 	end
 
-.AlreadyGotTM:
+CianwoodGymChuckScript_AlreadyGotTM:
 	writetext ChuckAfterText
 	waitbutton
-.BagFull:
+
+CianwoodGymChuckScript_BagFull:
 	closetext
 	end
 
 CianwoodGymActivateRockets:
-	ifequal 7, .RadioTowerRockets
-	ifequal 6, .GoldenrodRockets
+	ifequal 7, CianwoodGymActivateRockets_RadioTowerRockets
+	ifequal 6, CianwoodGymActivateRockets_GoldenrodRockets
 	end
 
-.GoldenrodRockets:
+CianwoodGymActivateRockets_GoldenrodRockets:
 	jumpstd GoldenrodRocketsScript
 
-.RadioTowerRockets:
+CianwoodGymActivateRockets_RadioTowerRockets:
 	jumpstd RadioTowerRocketsScript
 
-TrainerBlackbeltYoshi:
-	trainer BLACKBELT_T, YOSHI, EVENT_BEAT_BLACKBELT_YOSHI, BlackbeltYoshiSeenText, BlackbeltYoshiBeatenText, 0, .Script
+TrainerBlackbeltTYoshi:
+	trainer BLACKBELT_T, YOSHI, EVENT_BEAT_BLACKBELT_YOSHI, BlackbeltYoshiSeenText, BlackbeltYoshiBeatenText, 0, TrainerBlackbeltTYoshiScript
 
-.Script:
+TrainerBlackbeltTYoshiScript:
 	endifjustbattled
 	opentext
 	writetext BlackbeltYoshiAfterText
@@ -95,10 +97,10 @@ TrainerBlackbeltYoshi:
 	closetext
 	end
 
-TrainerBlackbeltLao:
-	trainer BLACKBELT_T, LAO, EVENT_BEAT_BLACKBELT_LAO, BlackbeltLaoSeenText, BlackbeltLaoBeatenText, 0, .Script
+TrainerBlackbeltTLao:
+	trainer BLACKBELT_T, LAO, EVENT_BEAT_BLACKBELT_LAO, BlackbeltLaoSeenText, BlackbeltLaoBeatenText, 0, TrainerBlackbeltTLaoScript
 
-.Script:
+TrainerBlackbeltTLaoScript:
 	endifjustbattled
 	opentext
 	writetext BlackbeltLaoAfterText
@@ -106,10 +108,10 @@ TrainerBlackbeltLao:
 	closetext
 	end
 
-TrainerBlackbeltNob:
-	trainer BLACKBELT_T, NOB, EVENT_BEAT_BLACKBELT_NOB, BlackbeltNobSeenText, BlackbeltNobBeatenText, 0, .Script
+TrainerBlackbeltTNob:
+	trainer BLACKBELT_T, NOB, EVENT_BEAT_BLACKBELT_NOB, BlackbeltNobSeenText, BlackbeltNobBeatenText, 0, TrainerBlackbeltTNobScript
 
-.Script:
+TrainerBlackbeltTNobScript:
 	endifjustbattled
 	opentext
 	writetext BlackbeltNobAfterText
@@ -117,10 +119,10 @@ TrainerBlackbeltNob:
 	closetext
 	end
 
-TrainerBlackbeltLung:
-	trainer BLACKBELT_T, LUNG, EVENT_BEAT_BLACKBELT_LUNG, BlackbeltLungSeenText, BlackbeltLungBeatenText, 0, .Script
+TrainerBlackbeltTLung:
+	trainer BLACKBELT_T, LUNG, EVENT_BEAT_BLACKBELT_LUNG, BlackbeltLungSeenText, BlackbeltLungBeatenText, 0, TrainerBlackbeltTLungScript
 
-.Script:
+TrainerBlackbeltTLungScript:
 	endifjustbattled
 	opentext
 	writetext BlackbeltLungAfterText
@@ -133,9 +135,10 @@ CianwoodGymBoulder:
 
 CianwoodGymStatue:
 	checkflag ENGINE_STORMBADGE
-	iftrue .Beaten
+	iftrue CianwoodGymStatue_Beaten
 	jumpstd GymStatue1Script
-.Beaten:
+
+CianwoodGymStatue_Beaten:
 	gettrainername STRING_BUFFER_4, CHUCK, CHUCK1
 	jumpstd GymStatue2Script
 
@@ -200,19 +203,17 @@ GetStormBadgeText:
 
 ChuckExplainBadgeText:
 	text "STORMBADGE makes"
-	line "all #MON up to"
+	line "it to where any"
 
-	para "L70 obey, even"
-	line "traded ones."
+	para "#MON that knows"
+	line "FLY can use it"
+	cont "outside of battle!"
 
-	para "It also lets your"
-	line "#MON use FLY"
+	para "That's pretty"
+	line "stout!"
 
-	para "when you're not in"
-	line "a battle."
-
-	para "Here, take this"
-	line "too!"
+	para "Oh, and I want you"
+	line "to take this too!"
 	done
 
 ChuckExplainTMText:
@@ -318,11 +319,11 @@ CianwoodGym_MapEvents:
 
 	def_object_events
 	object_event  4,  1, SPRITE_CHUCK, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, CianwoodGymChuckScript, -1
-	object_event  2, 12, SPRITE_BLACK_BELT, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 3, TrainerBlackbeltYoshi, -1
-	object_event  7, 12, SPRITE_BLACK_BELT, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 3, TrainerBlackbeltLao, -1
-	object_event  3,  9, SPRITE_BLACK_BELT, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 2, TrainerBlackbeltNob, -1
-	object_event  5,  5, SPRITE_BLACK_BELT, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 1, TrainerBlackbeltLung, -1
-	object_event  5,  1, SPRITE_BOULDER, SPRITEMOVEDATA_STRENGTH_BOULDER, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CianwoodGymBoulder, -1
-	object_event  3,  7, SPRITE_BOULDER, SPRITEMOVEDATA_STRENGTH_BOULDER, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CianwoodGymBoulder, -1
-	object_event  4,  7, SPRITE_BOULDER, SPRITEMOVEDATA_STRENGTH_BOULDER, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CianwoodGymBoulder, -1
-	object_event  5,  7, SPRITE_BOULDER, SPRITEMOVEDATA_STRENGTH_BOULDER, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CianwoodGymBoulder, -1
+	object_event 2, 12, SPRITE_BLACK_BELT, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 3, TrainerBlackbeltTYoshi, -1
+	object_event 7, 12, SPRITE_BLACK_BELT, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 3, TrainerBlackbeltTLao, -1
+	object_event 3, 9, SPRITE_BLACK_BELT, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 2, TrainerBlackbeltTNob, -1
+	object_event 5, 5, SPRITE_BLACK_BELT, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 1, TrainerBlackbeltTLung, -1
+	object_event 5, 1, SPRITE_BOULDER, SPRITEMOVEDATA_STRENGTH_BOULDER, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, CianwoodGymBoulder, -1
+	object_event 3, 7, SPRITE_BOULDER, SPRITEMOVEDATA_STRENGTH_BOULDER, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, CianwoodGymBoulder, -1
+	object_event 4, 7, SPRITE_BOULDER, SPRITEMOVEDATA_STRENGTH_BOULDER, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, CianwoodGymBoulder, -1
+	object_event 5, 7, SPRITE_BOULDER, SPRITEMOVEDATA_STRENGTH_BOULDER, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, CianwoodGymBoulder, -1

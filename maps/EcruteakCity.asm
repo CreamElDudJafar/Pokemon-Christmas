@@ -1,13 +1,15 @@
 	object_const_def
-	const ECRUTEAKCITY_GRAMPS1
-	const ECRUTEAKCITY_GRAMPS2
-	const ECRUTEAKCITY_LASS1
-	const ECRUTEAKCITY_LASS2
 	const ECRUTEAKCITY_FISHER
+	const ECRUTEAKCITY_GRAMPS2
 	const ECRUTEAKCITY_YOUNGSTER
+	const ECRUTEAKCITY_FISHER2
+	const ECRUTEAKCITY_LASS
+	const ECRUTEAKCITY_GRAMPS
 
 EcruteakCity_MapScripts:
 	def_scene_scripts
+	scene_const SCENE_ECRUTEAKCITY_ASK_TRAINER
+	scene_const SCENE_ECRUTEAKCITY_NOOP
 
 	def_callbacks
 	callback MAPCALLBACK_NEWMAP, EcruteakCityFlypointCallback
@@ -25,18 +27,15 @@ EcruteakCityGramps2Script:
 EcruteakCityLass1Script:
 	jumptextfaceplayer EcruteakCityLass1Text
 
-EcruteakCityLass2Script:
 	faceplayer
 	opentext
 	checkevent EVENT_RELEASED_THE_BEASTS
-	iftrue .ReleasedBeasts
-	writetext EcruteakCityLass2Text
+	iftrue EcruteakCityGiveSurfScript
+	writetext EcruteakCityMissingDaughterText
 	waitbutton
 	closetext
 	end
-
-.ReleasedBeasts:
-	writetext EcruteakCityLass2Text_ReleasedBeasts
+	writetext EcruteakCityDaughterRescuedText
 	waitbutton
 	closetext
 	end
@@ -44,15 +43,15 @@ EcruteakCityLass2Script:
 EcruteakCityFisherScript:
 	faceplayer
 	opentext
-	checkevent EVENT_JASMINE_RETURNED_TO_GYM
-	iftrue .JasmineReturned
+	checkevent EVENT_ROUTE_2_HIDDEN_REVIVE
+	iftrue EcruteakCityFisherScript_JasmineReturned
 	writetext EcruteakCityFisherText
 	waitbutton
 	closetext
 	end
 
-.JasmineReturned:
-	writetext EcruteakCityFisherText_JasmineReturned
+EcruteakCityFisherScript_JasmineReturned:
+	writetext EcruteakCityGreetingJaelText
 	waitbutton
 	closetext
 	end
@@ -81,10 +80,9 @@ EcruteakCityPokecenterSign:
 EcruteakCityMartSign:
 	jumpstd MartSignScript
 
-EcruteakCityHiddenHyperPotion:
 	hiddenitem HYPER_POTION, EVENT_ECRUTEAK_CITY_HIDDEN_HYPER_POTION
 
-UnusedMissingDaughterText: ; unreferenced
+EcruteakCityMissingDaughterText:
 	text "Oh, no. Oh, no…"
 
 	para "My daughter is"
@@ -105,80 +103,95 @@ UnusedMissingDaughterText: ; unreferenced
 	done
 
 EcruteakCityGramps1Text:
-	text "ECRUTEAK used to"
-	line "have two towers:"
+	text "My ZIGZAGOON is"
+	line "always finding "
 
-	para "one each in the"
-	line "east and west."
+	para "stray items and"
+	line "picking them up."
 	done
 
 EcruteakCityGramps2Text:
-	text "Ah, youngster."
-	line "Have you learned"
+	text "This small pond is"
+	line "actually fed by a"
+	cont "hot spring. "
 
-	para "to dance like the"
-	line "KIMONO GIRLS?"
+	para "Even during the"
+	line "winter like this,"
+	cont "it won't freeze. "
 
-	para "If you go to their"
-	line "DANCE THEATER, an"
-
-	para "odd old man will"
-	line "give you something"
-	cont "nice, I hear."
+	para "Your #MON can"
+	line "SURF across it to"
+	cont "reach TIN TOWER. "
 	done
 
 EcruteakCityLass1Text:
-	text "I'm going to prac-"
-	line "tice at the DANCE"
+	text "I'm going to ask"
+	line "REI to bless my"
+	cont "#MON."
 
-	para "THEATER. Care to"
-	line "join me?"
+	para "It makes them"
+	line "happier. "
 	done
 
-EcruteakCityLass2Text:
-	text "That used to be a"
-	line "much taller tower,"
+EcruteakCityGiveSurfScript:
+	writetext EcruteakCityDaughterRescuedText
+	promptbutton
+	verbosegiveitem HM_SURF
+	waitbutton
+	closetext
+	setevent EVENT_GOT_SURF_FROM_MISSING_GIRLS_MOTHER
+	end
 
-	para "but it burned down"
-	line "in a fire."
+EcruteakCityThankPlayerScript:
+	writetext EcruteakCityThankYouForFindingText
+	waitbutton
+	closetext
+	end
+
+EcruteakCityThankYouForFindingText:
+	text "Thanks again for"
+	line "finding my"
+	cont "daughter!"
 	done
 
-EcruteakCityLass2Text_ReleasedBeasts:
-	text "Three big #MON"
-	line "ran off in differ-"
-	cont "ent directions."
-	cont "What were they?"
+EcruteakCityDaughterRescuedText:
+	text "Thank you so much"
+	line "for finding my"
+	cont "daughter!"
+
+	para "I really owe you"
+	line "one! "
 	done
 
 EcruteakCityFisherText:
-	text "I heard a rumor"
-	line "about OLIVINE"
-	cont "LIGHTHOUSE."
+	text "Heya, JACK! "
 
-	para "The #MON that"
-	line "serves as the"
+	para "…Oh, I'm sorry. I"
+	line "thought you were"
+	cont "somebody else. "
 
-	para "beacon fell ill."
-	line "Sounds like they"
-	cont "are in trouble."
+	para "I should really"
+	line "remember to wear"
+	cont "my glasses more"
+	cont "often. "
 	done
 
-EcruteakCityFisherText_JasmineReturned:
-	text "The #MON at"
-	line "OLIVINE LIGHTHOUSE"
-	cont "has been cured."
+EcruteakCityGreetingJaelText:
+	text "Oh, hey JAEL! I"
+	line "haven't seen you"
+	cont "in months!"
 
-	para "Boats can safely"
-	line "sail out to sea at"
-	cont "night again."
+	para "…Oops, my mistake."
+	line "I thought you were"
+	cont "somebody else…"
 	done
 
 EcruteakCityYoungsterText:
-	text "I hear #MON are"
-	line "rampaging at the"
+	text "My #MON got a"
+	line "lot happier when I"
+	cont "had it blessed."
 
-	para "LAKE OF RAGE. I'd"
-	line "like to see that."
+	para "You should try it."
 	done
 
 EcruteakCitySignText:
@@ -228,36 +241,96 @@ EcruteakCity_MapEvents:
 	def_warp_events
 	warp_event 35, 26, ROUTE_42_ECRUTEAK_GATE, 1
 	warp_event 35, 27, ROUTE_42_ECRUTEAK_GATE, 2
-	warp_event 18, 11, ECRUTEAK_TIN_TOWER_ENTRANCE, 1
-	warp_event 20,  2, ECRUTEAK_TIN_TOWER_BACK_ENTRANCE, 1
-	warp_event 20,  3, ECRUTEAK_TIN_TOWER_BACK_ENTRANCE, 2
-	warp_event 23, 27, ECRUTEAK_POKECENTER_1F, 1
-	warp_event  5, 21, ECRUTEAK_LUGIA_SPEECH_HOUSE, 1
-	warp_event 23, 21, DANCE_THEATER, 1
-	warp_event 29, 21, ECRUTEAK_MART, 2
-	warp_event  6, 27, ECRUTEAK_GYM, 1
-	warp_event 13, 27, ECRUTEAK_ITEMFINDER_HOUSE, 1
-	warp_event 37,  7, TIN_TOWER_1F, 1
-	warp_event  5,  5, BURNED_TOWER_1F, 1
 	warp_event  0, 18, ROUTE_38_ECRUTEAK_GATE, 3
 	warp_event  0, 19, ROUTE_38_ECRUTEAK_GATE, 4
+	warp_event  5,  5, BURNED_TOWER_1F, 1
+	warp_event 17, 11, TIN_TOWER_APPROACH, 1
+	warp_event 18, 11, TIN_TOWER_APPROACH, 2
+	warp_event 5, 17, ECRUTEAK_LUGIA_SPEECH_HOUSE, 1
+	warp_event 6, 26, ECRUTEAK_GYM, 1
+	warp_event 13, 26, ECRUTEAK_ITEMFINDER_HOUSE, 1
+	warp_event 23, 27, ECRUTEAK_POKECENTER_1F, 1
+	warp_event 23, 21, DANCE_THEATER, 1
+	warp_event 29, 21, ECRUTEAK_MART, 2
+	warp_event 37, 9, TIN_TOWER_1F, 1
 
 	def_coord_events
+	coord_event 5, 10, SCENE_ECRUTEAKCITY_ASK_TRAINER, EcruteakCityAskTrainerScript
 
 	def_bg_events
-	bg_event 15, 21, BGEVENT_READ, EcruteakCitySign
-	bg_event 38, 10, BGEVENT_READ, TinTowerSign
-	bg_event  8, 28, BGEVENT_READ, EcruteakGymSign
-	bg_event 21, 21, BGEVENT_READ, EcruteakDanceTheaterSign
 	bg_event  2, 10, BGEVENT_READ, BurnedTowerSign
+	bg_event 15, 21, BGEVENT_READ, EcruteakCitySign
+	bg_event 21, 21, BGEVENT_READ, EcruteakDanceTheaterSign
+	bg_event 4, 26, BGEVENT_READ, EcruteakGymSign
+	bg_event 35, 9, BGEVENT_READ, TinTowerSign
 	bg_event 24, 27, BGEVENT_READ, EcruteakCityPokecenterSign
 	bg_event 30, 21, BGEVENT_READ, EcruteakCityMartSign
-	bg_event 23, 14, BGEVENT_ITEM, EcruteakCityHiddenHyperPotion
 
 	def_object_events
-	object_event 18, 15, SPRITE_GRAMPS, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, EcruteakCityGramps1Script, -1
-	object_event 20, 21, SPRITE_GRAMPS, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, EcruteakCityGramps2Script, -1
-	object_event 21, 29, SPRITE_LASS, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 2, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, EcruteakCityLass1Script, -1
-	object_event  3,  9, SPRITE_LASS, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, EcruteakCityLass2Script, -1
-	object_event  9, 22, SPRITE_FISHER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, EcruteakCityFisherScript, -1
-	object_event 10, 14, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, EcruteakCityYoungsterScript, -1
+	object_event 7, 8, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, EcruteakCityMissingDaughterScript, EVENT_RELEASED_THE_BEASTS
+	object_event 31, 22, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, EcruteakCityGramps1Script, -1
+	object_event 18, 23, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, EcruteakCityYoungsterScript, -1
+	object_event 10, 19, SPRITE_FISHER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, EcruteakCityFisherScript, -1
+	object_event 17, 15, SPRITE_LASS, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 2, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, EcruteakCityLass1Script, -1
+	object_event 22, 14, SPRITE_GRAMPS, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, EcruteakCityGramps2Script, -1
+
+EcruteakCityMissingDaughterScript:
+	faceplayer
+	opentext
+	checkevent EVENT_GOT_SURF_FROM_MISSING_GIRLS_MOTHER
+	iftrue EcruteakCityThankPlayerScript
+	checkevent EVENT_RELEASED_THE_BEASTS
+	iftrue EcruteakCityGiveSurfScript
+	writetext EcruteakCityMissingDaughterText
+	waitbutton
+	closetext
+	end
+
+EcruteakCityAskTrainerScript:
+	showemote EMOTE_SHOCK, ECRUTEAKCITY_FISHER, 15
+	applymovement ECRUTEAKCITY_FISHER, EcruteakCityFisherApproachesMovement
+	opentext
+	writetext EcruteakCityTrainerQuestionText
+	waitbutton
+	closetext
+	applymovement ECRUTEAKCITY_FISHER, EcruteakCityFisherReturnsMovement
+	setscene SCENE_ECRUTEAKCITY_NOOP
+	end
+
+EcruteakCityFisherApproachesMovement:
+	step DOWN
+	step DOWN
+	step LEFT
+	step_end
+
+EcruteakCityFisherReturnsMovement:
+	step RIGHT
+	step UP
+	step UP
+	turn_head DOWN
+	step_end
+
+EcruteakCityTrainerQuestionText:
+	text "Excuse me, are you"
+	line "a trainer?"
+
+	para "I'm really in"
+	line "trouble here, my"
+
+	para "daughter has gone"
+	line "missing and I"
+
+	para "don't know where"
+	line "she could have"
+	cont "gotten off to."
+
+	para "She's too young to"
+	line "raise #MON, so"
+
+	para "I know she is in"
+	line "danger."
+
+	para "If you find her,"
+	line "please bring her"
+	cont "back here to me!"
+	done

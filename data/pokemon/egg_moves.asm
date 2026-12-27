@@ -439,6 +439,7 @@ DratiniEggMoves:
 	db MIST
 	db HAZE
 	db SUPERSONIC
+	db DRACO_METEOR
 	db -1 ; end
 
 ChikoritaEggMoves:

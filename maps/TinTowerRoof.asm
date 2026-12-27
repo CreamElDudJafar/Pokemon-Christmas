@@ -9,16 +9,16 @@ TinTowerRoof_MapScripts:
 
 TinTowerRoofHoOhCallback:
 	checkevent EVENT_FOUGHT_HO_OH
-	iftrue .NoAppear
+	iftrue TinTowerRoofHoOhCallback_NoAppear
 	checkitem RAINBOW_WING
-	iftrue .Appear
-	sjump .NoAppear
+	iftrue TinTowerRoofHoOhCallback_Appear
+	sjump TinTowerRoofHoOhCallback_NoAppear
 
-.Appear:
+TinTowerRoofHoOhCallback_Appear:
 	appear TINTOWERROOF_HO_OH
 	endcallback
 
-.NoAppear:
+TinTowerRoofHoOhCallback_NoAppear:
 	disappear TINTOWERROOF_HO_OH
 	endcallback
 
@@ -31,7 +31,7 @@ TinTowerHoOh:
 	closetext
 	setevent EVENT_FOUGHT_HO_OH
 	checkver
-	iftrue .Silver
+	iftrue TinTowerHoOh_Silver
 	loadvar VAR_BATTLETYPE, BATTLETYPE_FORCEITEM
 	loadwildmon HO_OH, 40
 	startbattle
@@ -39,7 +39,7 @@ TinTowerHoOh:
 	reloadmapafterbattle
 	end
 
-.Silver:
+TinTowerHoOh_Silver:
 	loadvar VAR_BATTLETYPE, BATTLETYPE_FORCEITEM
 	loadwildmon HO_OH, 70
 	startbattle

@@ -10,38 +10,40 @@ Route30BerryHousePokefanMScript:
 	faceplayer
 	opentext
 	checkevent EVENT_GOT_BERRY_FROM_ROUTE_30_HOUSE
-	iftrue .GotBerry
+	iftrue Route30BerryHousePokefanMScript_GotBerry
 	writetext Route30BerrySpeechHouseMonEatBerriesText
 	promptbutton
-	verbosegiveitem BERRY
-	iffalse .NoRoom
+	verbosegiveitem CLEANSE_TAG, 1
+	iffalse Route30BerryHousePokefanMScript_NoRoom
 	setevent EVENT_GOT_BERRY_FROM_ROUTE_30_HOUSE
-.GotBerry:
+
+Route30BerryHousePokefanMScript_GotBerry:
 	writetext Route30BerrySpeechHouseCheckTreesText
 	waitbutton
-.NoRoom:
+
+Route30BerryHousePokefanMScript_NoRoom:
 	closetext
 	end
 
-Route30BerryHouseBookshelf:
+Route30BerryHouseMagazineBookshelfScript:
 	jumpstd MagazineBookshelfScript
 
 Route30BerrySpeechHouseMonEatBerriesText:
-	text "You know, #MON"
-	line "eat BERRIES."
+	text "Ever get tired of"
+	line "random battles,"
 
-	para "Well, my #MON"
-	line "got healthier by"
-	cont "eating a BERRY."
+	para "but you're always"
+	line "out of REPEL?"
 
-	para "Here. I'll share"
-	line "one with you!"
+	para "You should try"
+	line "using this CLEANSE"
+	cont "TAG! "
 	done
 
 Route30BerrySpeechHouseCheckTreesText:
-	text "Check trees for"
-	line "BERRIES. They just"
-	cont "drop right off."
+	text "Just give that to "
+	line "your lead #MON,"
+	cont "and you're set! "
 	done
 
 Route30BerryHouse_MapEvents:
@@ -54,8 +56,8 @@ Route30BerryHouse_MapEvents:
 	def_coord_events
 
 	def_bg_events
-	bg_event  0,  1, BGEVENT_READ, Route30BerryHouseBookshelf
-	bg_event  1,  1, BGEVENT_READ, Route30BerryHouseBookshelf
+	bg_event 0, 0, BGEVENT_READ, Route30BerryHouseMagazineBookshelfScript
+	bg_event 1, 0, BGEVENT_READ, Route30BerryHouseMagazineBookshelfScript
 
 	def_object_events
 	object_event  2,  3, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, Route30BerryHousePokefanMScript, -1

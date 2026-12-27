@@ -10,26 +10,26 @@ GoodRodGuru:
 	faceplayer
 	opentext
 	checkevent EVENT_GOT_GOOD_ROD
-	iftrue .AlreadyGotItem
+	iftrue GoodRodGuru_AlreadyGotItem
 	writetext OfferGoodRodText
 	yesorno
-	iffalse .DontWantIt
+	iffalse GoodRodGuru_DontWantIt
 	writetext GiveGoodRodText
 	promptbutton
-	verbosegiveitem GOOD_ROD
+	verbosegiveitem GOOD_ROD, 1
 	writetext GaveGoodRodText
 	waitbutton
 	closetext
 	setevent EVENT_GOT_GOOD_ROD
 	end
 
-.DontWantIt:
+GoodRodGuru_DontWantIt:
 	writetext DontWantGoodRodText
 	waitbutton
 	closetext
 	end
 
-.AlreadyGotItem:
+GoodRodGuru_AlreadyGotItem:
 	writetext HaveGoodRodText
 	waitbutton
 	closetext
@@ -39,23 +39,21 @@ GoodRodHouseBookshelf: ; unreferenced
 	jumpstd PictureBookshelfScript
 
 OfferGoodRodText:
-	text "OLIVINE is on the"
-	line "sea!"
+	text "They say there's a"
+	line "fine line between"
+	cont "fishing and just"
+	cont "standing there"
+	cont "like an idiot with"
+	cont "a ROD in your"
+	cont "hands."
 
-	para "And if it's on the"
-	line "sea, there are"
-	cont "bound to be fish!"
-
-	para "I've fished here"
-	line "for 30 years."
-
-	para "Would you like to"
-	line "face the sea and"
-	cont "fish?"
+	para "But I love it"
+	line "either way! Don't"
+	cont "you?!"
 	done
 
 GiveGoodRodText:
-	text "Ah, hahah!"
+	text "Roll Tide!"
 	line "We have ourselves"
 	cont "a new angler!"
 	done
@@ -69,9 +67,9 @@ GaveGoodRodText:
 	done
 
 DontWantGoodRodText:
-	text "Whaaat? You don't"
+	text "Whaat!? You don't"
 	line "like to fish!?"
-	cont "Incomprehensible!"
+	cont "Get out of JOHTO!"
 	done
 
 HaveGoodRodText:

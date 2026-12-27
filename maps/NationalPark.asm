@@ -1,17 +1,17 @@
 	object_const_def
 	const NATIONALPARK_LASS1
-	const NATIONALPARK_POKEFAN_F1
+	const NATIONALPARK_TEACHER
 	const NATIONALPARK_TEACHER1
 	const NATIONALPARK_YOUNGSTER1
 	const NATIONALPARK_YOUNGSTER2
 	const NATIONALPARK_TEACHER2
-	const NATIONALPARK_PERSIAN
+	const NATIONALPARK_BIRD
 	const NATIONALPARK_YOUNGSTER3
-	const NATIONALPARK_POKEFAN_F2
+	const NATIONALPARK_TEACHER3
 	const NATIONALPARK_POKEFAN_M
 	const NATIONALPARK_LASS2
 	const NATIONALPARK_POKE_BALL1
-	const NATIONALPARK_GAMEBOY_KID
+	const NATIONALPARK_YOUNGSTER
 	const NATIONALPARK_POKE_BALL2
 
 NationalPark_MapScripts:
@@ -29,16 +29,18 @@ NationalParkTeacher1Script:
 	faceplayer
 	opentext
 	checkevent EVENT_GOT_QUICK_CLAW
-	iftrue .GotQuickClaw
+	iftrue NationalParkTeacher1Script_GotQuickClaw
 	writetext NationalParkTeacher1Text
 	promptbutton
-	verbosegiveitem QUICK_CLAW
-	iffalse .NoRoom
+	verbosegiveitem QUICK_CLAW, 1
+	iffalse NationalParkTeacher1Script_NoRoom
 	setevent EVENT_GOT_QUICK_CLAW
-.GotQuickClaw:
+
+NationalParkTeacher1Script_GotQuickClaw:
 	writetext NationalParkTeacher1Text_GotQuickClaw
 	waitbutton
-.NoRoom:
+
+NationalParkTeacher1Script_NoRoom:
 	closetext
 	end
 
@@ -55,7 +57,7 @@ NationalParkPersian:
 	faceplayer
 	opentext
 	writetext NationalParkPersianText
-	cry PERSIAN
+	cry FARFETCH_D
 	waitbutton
 	closetext
 	end
@@ -66,96 +68,104 @@ NationalParkGameboyKidScript:
 	writetext NationalParkGameboyKidText
 	waitbutton
 	closetext
-	turnobject NATIONALPARK_GAMEBOY_KID, DOWN
+	turnobject NATIONALPARK_YOUNGSTER, DOWN
 	end
 
 TrainerSchoolboyJack1:
-	trainer SCHOOLBOY, JACK1, EVENT_BEAT_SCHOOLBOY_JACK, SchoolboyJack1SeenText, SchoolboyJack1BeatenText, 0, .Script
+	trainer SCHOOLBOY, JACK1, EVENT_BEAT_SCHOOLBOY_JACK, SchoolboyJack1SeenText, SchoolboyJack1BeatenText, 0, TrainerSchoolboyJack1Script
 
-.Script:
+TrainerSchoolboyJack1Script:
 	endifjustbattled
 	opentext
 	checkevent EVENT_JACK_READY_FOR_REMATCH
-	iftrue .Rematch
+	iftrue TrainerSchoolboyJack1_Rematch
 	checkcellnum PHONE_SCHOOLBOY_JACK
-	iftrue .NumberAccepted
+	iftrue TrainerSchoolboyJack1_NumberAccepted
 	checkevent EVENT_JACK_ASKED_FOR_PHONE_NUMBER
-	iftrue .AskAgain
+	iftrue TrainerSchoolboyJack1_AskAgain
 	writetext SchoolboyJackTradeMonText
 	promptbutton
 	setevent EVENT_JACK_ASKED_FOR_PHONE_NUMBER
-	scall .AskNumber1
-	sjump .RequestNumber
+	scall TrainerSchoolboyJack1_AskNumber1
+	sjump TrainerSchoolboyJack1_RequestNumber
 
-.AskAgain:
-	scall .AskNumber2
-.RequestNumber:
+TrainerSchoolboyJack1_AskAgain:
+	scall TrainerSchoolboyJack1_AskNumber2
+
+TrainerSchoolboyJack1_RequestNumber:
 	askforphonenumber PHONE_SCHOOLBOY_JACK
-	ifequal PHONE_CONTACTS_FULL, .PhoneFull
-	ifequal PHONE_CONTACT_REFUSED, .NumberDeclined
+	ifequal PHONE_CONTACTS_FULL, TrainerSchoolboyJack1_PhoneFull
+	ifequal PHONE_CONTACT_REFUSED, TrainerSchoolboyJack1_NumberDeclined
 	gettrainername STRING_BUFFER_3, SCHOOLBOY, JACK1
-	scall .RegisteredNumber
-	sjump .NumberAccepted
+	scall TrainerSchoolboyJack1_RegisteredNumber
+	sjump TrainerSchoolboyJack1_NumberAccepted
 
-.Rematch:
-	scall .RematchStd
+TrainerSchoolboyJack1_Rematch:
+	scall TrainerSchoolboyJack1_RematchStd
 	winlosstext SchoolboyJack1BeatenText, 0
 	checkevent EVENT_CLEARED_RADIO_TOWER
-	iftrue .LoadFight2
+	iftrue TrainerSchoolboyJack1_LoadFight2
 	checkflag ENGINE_FLYPOINT_OLIVINE
-	iftrue .LoadFight1
+	iftrue TrainerSchoolboyJack1_LoadFight1
 	loadtrainer SCHOOLBOY, JACK1
 	startbattle
 	reloadmapafterbattle
 	clearevent EVENT_JACK_READY_FOR_REMATCH
 	end
 
-.LoadFight1:
+TrainerSchoolboyJack1_LoadFight1:
 	loadtrainer SCHOOLBOY, JACK2
 	startbattle
 	reloadmapafterbattle
 	clearevent EVENT_JACK_READY_FOR_REMATCH
 	end
 
-.LoadFight2:
+TrainerSchoolboyJack1_LoadFight2:
 	loadtrainer SCHOOLBOY, JACK3
 	startbattle
 	reloadmapafterbattle
 	clearevent EVENT_JACK_READY_FOR_REMATCH
 	end
 
-.AskNumber1:
+TrainerSchoolboyJack1_AskNumber1:
 	jumpstd AskNumber1MScript
+
 	end
 
-.AskNumber2:
+TrainerSchoolboyJack1_AskNumber2:
 	jumpstd AskNumber2MScript
+
 	end
 
-.RegisteredNumber:
+TrainerSchoolboyJack1_RegisteredNumber:
 	jumpstd RegisteredNumberMScript
+
 	end
 
-.NumberAccepted:
+TrainerSchoolboyJack1_NumberAccepted:
 	jumpstd NumberAcceptedMScript
+
 	end
 
-.NumberDeclined:
+TrainerSchoolboyJack1_NumberDeclined:
 	jumpstd NumberDeclinedMScript
+
 	end
 
-.PhoneFull:
+TrainerSchoolboyJack1_PhoneFull:
 	jumpstd PhoneFullMScript
+
 	end
 
-.RematchStd:
+TrainerSchoolboyJack1_RematchStd:
 	jumpstd RematchMScript
+
 	end
 
 TrainerPokefanmWilliam:
-	trainer POKEFANM, WILLIAM, EVENT_BEAT_POKEFANM_WILLIAM, PokefanmWilliamSeenText, PokefanmWilliamBeatenText, 0, .Script
+	trainer POKEFANM, WILLIAM, EVENT_BEAT_POKEFANM_WILLIAM, PokefanmWilliamSeenText, PokefanmWilliamBeatenText, 0, TrainerPokefanmWilliamScript
 
-.Script:
+TrainerPokefanmWilliamScript:
 	endifjustbattled
 	opentext
 	writetext PokefanmWilliamAfterBattleText
@@ -164,92 +174,100 @@ TrainerPokefanmWilliam:
 	end
 
 TrainerPokefanfBeverly1:
-	trainer POKEFANF, BEVERLY1, EVENT_BEAT_POKEFANF_BEVERLY, PokefanfBeverly1SeenText, PokefanfBeverly1BeatenText, 0, .Script
+	trainer POKEFANF, BEVERLY1, EVENT_BEAT_POKEFANF_BEVERLY, PokefanfBeverly1SeenText, PokefanfBeverly1BeatenText, 0, TrainerPokefanfBeverly1Script
 
-.Script:
+TrainerPokefanfBeverly1Script:
 	endifjustbattled
 	opentext
 	checkevent EVENT_BEVERLY_READY_FOR_REMATCH
-	iftrue .Rematch
+	iftrue TrainerPokefanfBeverly1_Rematch
 	checkcellnum PHONE_POKEFAN_BEVERLY
-	iftrue .NumberAccepted
+	iftrue TrainerPokefanfBeverly1_NumberAccepted
 	checkevent EVENT_BEVERLY_ASKED_FOR_PHONE_NUMBER
-	iftrue .AskAgain
+	iftrue TrainerPokefanfBeverly1_AskAgain
 	writetext PokefanBeverlyCuteMonText
 	promptbutton
 	setevent EVENT_BEVERLY_ASKED_FOR_PHONE_NUMBER
-	scall .AskNumber1
-	sjump .RequestNumber
+	scall TrainerPokefanfBeverly1_AskNumber1
+	sjump TrainerPokefanfBeverly1_RequestNumber
 
-.AskAgain:
-	scall .AskNumber2
-.RequestNumber:
+TrainerPokefanfBeverly1_AskAgain:
+	scall TrainerPokefanfBeverly1_AskNumber2
+
+TrainerPokefanfBeverly1_RequestNumber:
 	askforphonenumber PHONE_POKEFAN_BEVERLY
-	ifequal PHONE_CONTACTS_FULL, .PhoneFull
-	ifequal PHONE_CONTACT_REFUSED, .NumberDeclined
+	ifequal PHONE_CONTACTS_FULL, TrainerPokefanfBeverly1_PhoneFull
+	ifequal PHONE_CONTACT_REFUSED, TrainerPokefanfBeverly1_NumberDeclined
 	gettrainername STRING_BUFFER_3, POKEFANF, BEVERLY1
-	scall .RegisteredNumber
-	sjump .NumberAccepted
+	scall TrainerPokefanfBeverly1_RegisteredNumber
+	sjump TrainerPokefanfBeverly1_NumberAccepted
 
-.Rematch:
-	scall .RematchStd
+TrainerPokefanfBeverly1_Rematch:
+	scall TrainerPokefanfBeverly1_RematchStd
 	winlosstext PokefanfBeverly1BeatenText, 0
 	checkevent EVENT_CLEARED_RADIO_TOWER
-	iftrue .LoadFight2
+	iftrue TrainerPokefanfBeverly1_LoadFight2
 	checkflag ENGINE_FLYPOINT_MAHOGANY
-	iftrue .LoadFight1
+	iftrue TrainerPokefanfBeverly1_LoadFight1
 	loadtrainer POKEFANF, BEVERLY1
 	startbattle
 	reloadmapafterbattle
 	clearevent EVENT_BEVERLY_READY_FOR_REMATCH
 	end
 
-.LoadFight1:
+TrainerPokefanfBeverly1_LoadFight1:
 	loadtrainer POKEFANF, BEVERLY2
 	startbattle
 	reloadmapafterbattle
 	clearevent EVENT_BEVERLY_READY_FOR_REMATCH
 	end
 
-.LoadFight2:
+TrainerPokefanfBeverly1_LoadFight2:
 	loadtrainer POKEFANF, BEVERLY3
 	startbattle
 	reloadmapafterbattle
 	clearevent EVENT_BEVERLY_READY_FOR_REMATCH
 	end
 
-.AskNumber1:
+TrainerPokefanfBeverly1_AskNumber1:
 	jumpstd AskNumber1FScript
+
 	end
 
-.AskNumber2:
+TrainerPokefanfBeverly1_AskNumber2:
 	jumpstd AskNumber2FScript
+
 	end
 
-.RegisteredNumber:
+TrainerPokefanfBeverly1_RegisteredNumber:
 	jumpstd RegisteredNumberFScript
+
 	end
 
-.NumberAccepted:
+TrainerPokefanfBeverly1_NumberAccepted:
 	jumpstd NumberAcceptedFScript
+
 	end
 
-.NumberDeclined:
+TrainerPokefanfBeverly1_NumberDeclined:
 	jumpstd NumberDeclinedFScript
+
 	end
 
-.PhoneFull:
+TrainerPokefanfBeverly1_PhoneFull:
 	jumpstd PhoneFullFScript
+
 	end
 
-.RematchStd:
+TrainerPokefanfBeverly1_RematchStd:
 	jumpstd RematchFScript
+
 	end
 
 TrainerLassKrise:
-	trainer LASS, KRISE, EVENT_BEAT_LASS_KRISE, LassKriseSeenText, LassKriseBeatenText, 0, .Script
+	trainer LASS, KRISE, EVENT_BEAT_LASS_KRISE, LassKriseSeenText, LassKriseBeatenText, 0, TrainerLassKriseScript
 
-.Script:
+TrainerLassKriseScript:
 	endifjustbattled
 	opentext
 	writetext LassKriseAfterBattleText
@@ -266,24 +284,22 @@ NationalParkBattleNoticeSign:
 NationalParkTrainerTipsSign:
 	jumptext NationalParkTrainerTipsText
 
-NationalParkParlyzHeal:
-	itemball PARLYZ_HEAL
+NationalParkDawnStone:
+	itemball DAWN_STONE
 
-NationalParkTMDig:
-	itemball TM_DIG
+NationalParkSunStone:
+	itemball SUN_STONE
 
 NationalParkHiddenFullHeal:
 	hiddenitem FULL_HEAL, EVENT_NATIONAL_PARK_HIDDEN_FULL_HEAL
 
 NationalParkLassText:
-	text "Look! Check out my"
-	line "bag!"
+	text "Look! Wild SNORUNT"
+	line "are showing up! "
 
-	para "I printed out my"
-	line "favorites from my"
-
-	para "#DEX and stuck"
-	line "them on my bag."
+	para "I'm gonna use a "
+	line "DAWN STONE on one "
+	cont "to get a FROSLASS."
 	done
 
 NationalParkPokefanFText:
@@ -322,15 +338,16 @@ NationalParkTeacher1Text_GotQuickClaw:
 	done
 
 NationalParkYoungster1Text:
-	text "I'm playing with"
-	line "stickers I printed"
-	cont "from my #DEX."
+	text "I'm building a new"
+	line "deck to duel my "
+	cont "friend here! "
 	done
 
 NationalParkYoungster2Text:
-	text "I get the other"
-	line "guy's #DEX"
-	cont "sticker if I win."
+	text "I'm using a"
+	line "HAYMAKER deck."
+
+	para "I'm so gonna win! "
 	done
 
 NationalParkTeacher2Text:
@@ -345,30 +362,30 @@ NationalParkTeacher2Text:
 	done
 
 NationalParkPersianText:
-	text "PERSIAN: Fufushaa!"
+	text "FARFETCH'D: Kwaaa!"
 	done
 
 NationalParkGameboyKidText:
-	text "I'm printing out"
-	line "my #DEX."
+	text "I got an early"
+	line "Christmas Present!"
 
-	para "You can also print"
-	line "out stuff like"
+	para "It's an ANCIENT"
+	line "MEW card!"
 
-	para "MAIL and your PC"
-	line "BOXES."
+	para "It's so cool!"
+	line "I love it!"
 	done
 
 SchoolboyJack1SeenText:
-	text "The world of"
-	line "#MON is deep."
+	text "These woods are"
+	line "lovely dark and"
+	cont "deep,"
 
-	para "There are still"
-	line "lots of things we"
-	cont "don't know."
+	para "But I have prom-"
+	line "ises to keep,"
 
-	para "But I know more"
-	line "than you do!"
+	para "and miles to go"
+	line "before I sleep."
 	done
 
 SchoolboyJack1BeatenText:
@@ -376,16 +393,14 @@ SchoolboyJack1BeatenText:
 	done
 
 SchoolboyJackTradeMonText:
-	text "There is a lot"
-	line "to learn."
+	text "I study #MON"
+	line "and poetry."
 
-	para "For example…"
+	para "Don't be hating!"
 
-	para "There are {d:NUM_TMS} kinds"
-	line "of TM."
-
-	para "Traded #MON"
-	line "level up faster."
+	para "Enjoying ROBERT"
+	line "FROST doesn't make"
+	cont "me a bad trainer!"
 	done
 
 PokefanfBeverly1SeenText:
@@ -468,11 +483,11 @@ NationalParkBattleNoticeText:
 	done
 
 NationalParkTrainerTipsText:
-	text "TRAINER TIPS"
+	text "TRAINER TIPS "
 
-	para "Print out MAIL by"
-	line "opening it then"
-	cont "pressing START."
+	para "Different types of"
+	line "#MON appear"
+	cont "with the season. "
 	done
 
 NationalPark_MapEvents:
@@ -493,17 +508,17 @@ NationalPark_MapEvents:
 	bg_event 12,  4, BGEVENT_READ, NationalParkTrainerTipsSign
 
 	def_object_events
-	object_event 15, 24, SPRITE_LASS, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, NationalParkLassScript, -1
-	object_event 14,  4, SPRITE_POKEFAN_F, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, NationalParkPokefanFScript, -1
-	object_event 27, 40, SPRITE_TEACHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, NationalParkTeacher1Script, -1
-	object_event 11, 41, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, NationalParkYoungster1Script, -1
-	object_event 10, 41, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, NationalParkYoungster2Script, -1
-	object_event 17, 41, SPRITE_TEACHER, SPRITEMOVEDATA_WANDER, 1, 2, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, NationalParkTeacher2Script, -1
-	object_event 26, 40, SPRITE_GROWLITHE, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, NationalParkPersian, -1
-	object_event 27, 23, SPRITE_YOUNGSTER, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerSchoolboyJack1, -1
-	object_event 18, 29, SPRITE_POKEFAN_F, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 2, TrainerPokefanfBeverly1, -1
+	object_event 13, 22, SPRITE_LASS, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, NationalParkLassScript, -1
+	object_event 14, 4, SPRITE_TEACHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, NationalParkPokefanFScript, -1
+	object_event 29, 40, SPRITE_TEACHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, NationalParkTeacher1Script, -1
+	object_event 23, 40, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, NationalParkYoungster1Script, -1
+	object_event 22, 40, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, NationalParkYoungster2Script, -1
+	object_event 9, 40, SPRITE_TEACHER, SPRITEMOVEDATA_WANDER, 1, 2, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, NationalParkTeacher2Script, -1
+	object_event 28, 40, SPRITE_BIRD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_OW_BROWN, OBJECTTYPE_SCRIPT, 0, NationalParkPersian, -1
+	object_event 23, 26, SPRITE_YOUNGSTER, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerSchoolboyJack1, -1
+	object_event 13, 28, SPRITE_TEACHER, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 2, TrainerPokefanfBeverly1, -1
 	object_event 16,  9, SPRITE_POKEFAN_M, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 2, TrainerPokefanmWilliam, -1
-	object_event  8, 14, SPRITE_LASS, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerLassKrise, -1
-	object_event 35, 12, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, NationalParkParlyzHeal, EVENT_NATIONAL_PARK_PARLYZ_HEAL
-	object_event 26,  6, SPRITE_GAMEBOY_KID, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, NationalParkGameboyKidScript, -1
-	object_event  1, 43, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, NationalParkTMDig, EVENT_NATIONAL_PARK_TM_DIG
+	object_event 27, 13, SPRITE_LASS, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerLassKrise, -1
+	object_event 0, 27, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, NationalParkDawnStone, EVENT_NATIONAL_PARK_PARLYZ_HEAL
+	object_event 26, 6, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, NationalParkGameboyKidScript, -1
+	object_event 35, 21, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, NationalParkSunStone, EVENT_NATIONAL_PARK_TM_DIG

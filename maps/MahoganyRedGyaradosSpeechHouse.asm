@@ -14,13 +14,13 @@ MahoganyRedGyaradosSpeechHouseTeacherScript:
 	faceplayer
 	opentext
 	checkflag ENGINE_ROCKETS_IN_RADIO_TOWER
-	iftrue .RocketsInRadioTower
+	iftrue MahoganyRedGyaradosSpeechHouseTeacherScript_RocketsInRadioTower
 	writetext MahoganyRedGyaradosSpeechHouseTeacherText
 	waitbutton
 	closetext
 	end
 
-.RocketsInRadioTower:
+MahoganyRedGyaradosSpeechHouseTeacherScript_RocketsInRadioTower:
 	writetext MahoganyRedGyaradosSpeechHouseTeacherText_RocketsInRadioTower
 	waitbutton
 	closetext
@@ -33,15 +33,15 @@ MahoganyRedGyaradosSpeechHouseUnusedBookshelf2: ; unreferenced
 	jumpstd MagazineBookshelfScript
 
 MahoganyRedGyaradosSpeechHouseBlackBeltText:
-	text "I heard that a red"
-	line "GYARADOS appeared"
-	cont "at the LAKE."
+	text "Apparently people"
+	line "are all gaga over"
 
-	para "That's odd, since"
-	line "even ordinary"
+	para "another sighting "
+	line "of a red GYARADOS."
 
-	para "GYARADOS are rare"
-	line "in that lake…"
+	para "I'm not bothered,"
+	line "I've already got "
+	cont "one! "
 	done
 
 MahoganyRedGyaradosSpeechHouseTeacherText:

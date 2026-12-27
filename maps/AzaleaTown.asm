@@ -13,13 +13,12 @@
 
 AzaleaTown_MapScripts:
 	def_scene_scripts
-	scene_script AzaleaTownNoop1Scene, SCENE_AZALEATOWN_NOOP
+	scene_script AzaleaTownNoop2Scene, SCENE_AZALEATOWN_NOOP
 	scene_script AzaleaTownNoop2Scene, SCENE_AZALEATOWN_RIVAL_BATTLE
 
 	def_callbacks
 	callback MAPCALLBACK_NEWMAP, AzaleaTownFlypointCallback
 
-AzaleaTownNoop1Scene:
 	end
 
 AzaleaTownNoop2Scene:
@@ -48,44 +47,45 @@ AzaleaTownRivalBattleScene2:
 	appear AZALEATOWN_RIVAL
 	applymovement AZALEATOWN_RIVAL, AzaleaTownRivalBattleApproachMovement2
 	turnobject PLAYER, UP
+
 AzaleaTownRivalBattleScript:
-	playmusic MUSIC_RIVAL_ENCOUNTER
+	playmusic MUSIC_LASS_ENCOUNTER
 	opentext
 	writetext AzaleaTownRivalBeforeText
 	waitbutton
 	closetext
 	setevent EVENT_RIVAL_AZALEA_TOWN
 	checkevent EVENT_GOT_TOTODILE_FROM_ELM
-	iftrue .Totodile
+	iftrue AzaleaTownRivalBattleScript_Totodile
 	checkevent EVENT_GOT_CHIKORITA_FROM_ELM
-	iftrue .Chikorita
+	iftrue AzaleaTownRivalBattleScript_Chikorita
 	winlosstext AzaleaTownRivalWinText, AzaleaTownRivalLossText
 	setlasttalked AZALEATOWN_RIVAL
-	loadtrainer RIVAL1, RIVAL1_2_TOTODILE
+	loadtrainer RIVAL1, RIVAL1_1_CYNDAQUIL
 	startbattle
 	dontrestartmapmusic
 	reloadmapafterbattle
-	sjump .AfterBattle
+	sjump AzaleaTownRivalBattleScript_AfterBattle
 
-.Totodile:
+AzaleaTownRivalBattleScript_Totodile:
 	winlosstext AzaleaTownRivalWinText, AzaleaTownRivalLossText
 	setlasttalked AZALEATOWN_RIVAL
-	loadtrainer RIVAL1, RIVAL1_2_CHIKORITA
+	loadtrainer RIVAL1, RIVAL1_1_CYNDAQUIL
 	startbattle
 	dontrestartmapmusic
 	reloadmapafterbattle
-	sjump .AfterBattle
+	sjump AzaleaTownRivalBattleScript_AfterBattle
 
-.Chikorita:
+AzaleaTownRivalBattleScript_Chikorita:
 	winlosstext AzaleaTownRivalWinText, AzaleaTownRivalLossText
 	setlasttalked AZALEATOWN_RIVAL
-	loadtrainer RIVAL1, RIVAL1_2_CYNDAQUIL
+	loadtrainer RIVAL1, RIVAL1_1_CYNDAQUIL
 	startbattle
 	dontrestartmapmusic
 	reloadmapafterbattle
-	sjump .AfterBattle
+	sjump AzaleaTownRivalBattleScript_AfterBattle
 
-.AfterBattle:
+AzaleaTownRivalBattleScript_AfterBattle:
 	playmusic MUSIC_RIVAL_AFTER
 	opentext
 	writetext AzaleaTownRivalAfterText
@@ -110,13 +110,13 @@ AzaleaTownGrampsScript:
 	faceplayer
 	opentext
 	checkevent EVENT_CLEARED_SLOWPOKE_WELL
-	iftrue .ClearedWell
+	iftrue AzaleaTownGrampsScript_ClearedWell
 	writetext AzaleaTownGrampsTextBefore
 	waitbutton
 	closetext
 	end
 
-.ClearedWell:
+AzaleaTownGrampsScript_ClearedWell:
 	writetext AzaleaTownGrampsTextAfter
 	waitbutton
 	closetext
@@ -172,7 +172,7 @@ AzaleaTownMartSign:
 	jumpstd MartSignScript
 
 WhiteApricornTree:
-	fruittree FRUITTREE_AZALEA_TOWN
+	fruittree 20
 
 AzaleaTownHiddenFullHeal:
 	hiddenitem FULL_HEAL, EVENT_AZALEA_TOWN_HIDDEN_FULL_HEAL
@@ -204,130 +204,129 @@ AzaleaTownRivalBattleExitMovement:
 	step_end
 
 AzaleaTownRivalBeforeText:
-	text "…Tell me some-"
-	line "thing."
+	text "<PLAYER>!"
+	line "Is it true?"
 
-	para "Is it true that"
-	line "TEAM ROCKET has"
-	cont "returned?"
+	para "Has TEAM ROCKET"
+	line "really returned?"
 
-	para "What? You beat"
-	line "them? Hah! Quit"
-	cont "lying."
+	para "Wow! You beat"
+	line "them? "
 
-	para "You're not joking?"
-	line "Then let's see how"
-	cont "good you are."
+	para "That's amazing! "
+
+	para "I won't be much of"
+	line "a match compared "
+
+	para "to them, but could"
+	line "we battle? "
 	done
 
 AzaleaTownRivalWinText:
-	text "… Humph! Useless"
-	line "#MON!"
+	text "Oh well, I'm not"
+	line "surprised I lost."
 
-	para "Listen, you. You"
-	line "only won because"
-
-	para "my #MON were"
-	line "weak."
+	para "I guess I'll just"
+	line "have to train my "
+	cont "#MON! "
 	done
 
 AzaleaTownRivalAfterText:
-	text "I hate the weak."
+	text "Even though I lost"
+	line "I still love to"
+	cont "battle."
 
-	para "#MON, trainers."
-	line "It doesn't matter"
-	cont "who or what."
+	para "It helps you to"
+	line "learn what you can"
+	cont "improve, ya know?"
 
-	para "I'm going to be"
-	line "strong and wipe"
-	cont "out the weak."
+	para "Maybe next time"
+	line "I'll be a better"
+	cont "match for you."
 
-	para "That goes for TEAM"
-	line "ROCKET too."
+	para "In the meantime,"
+	line "never stop your"
+	cont "training!"
 
-	para "They act big and"
-	line "tough in a group."
+	para "I'm gonna keep at"
+	line "it too."
 
-	para "But get them"
-	line "alone, and they're"
-	cont "weak."
+	para "Maybe one day,"
+	line "I'll be even"
+	cont "stronger than you"
+	cont "are!"
 
-	para "I hate them all."
+	para "See you later, "
+	line "<PLAYER>!"
 
-	para "You stay out of my"
-	line "way. A weakling"
-
-	para "like you is only a"
-	line "distraction."
+	para "Best of luck! "
 	done
 
 AzaleaTownRivalLossText:
-	text "…Humph! I knew"
-	line "you were lying."
+	text "Wow! I can't  "
+	line "believe I won!  "
 	done
 
 AzaleaTownRocket1Text:
-	text "It's unsafe to go"
-	line "in there, so I'm"
-	cont "standing guard."
+	text "What? No, there's"
+	line "no cave opening"
+	cont "behind me."
 
-	para "Aren't I a good"
-	line "Samaritan?"
+	para "You must be seeing"
+	line "things kid!"
 	done
 
 AzaleaTownRocket2Text:
 	text "Do you know about"
-	line "SLOWPOKETAIL? I"
-	cont "heard it's tasty!"
+	line "DELIBIRD?"
 
-	para "Aren't you glad I"
-	line "told you that?"
+	para "They make loads of"
+	line "gifts, they should"
+	cont "be free to take!"
 	done
 
 AzaleaTownGrampsTextBefore:
-	text "The SLOWPOKE have"
-	line "disappeared from"
-	cont "town…"
+	text "I haven't seen the"
+	line "DELIBIRD working "
+	cont "on their presents"
+	cont "lately. "
 
-	para "I heard their"
-	line "TAILS are being"
-	cont "sold somewhere."
+	para "I wonder what's "
+	line "wrong? "
 	done
 
 AzaleaTownGrampsTextAfter:
-	text "The SLOWPOKE have"
-	line "returned."
+	text "The DELIBIRD are"
+	line "back at it!"
 
-	para "Knowing them, they"
-	line "could've just been"
-
-	para "goofing off some-"
-	line "where."
+	para "Looks like we'll"
+	line "still be able to"
+	cont "have Christmas "
+	cont "after all! "
 	done
 
 AzaleaTownTeacherText:
-	text "Did you come to"
-	line "get KURT to make"
-	cont "some BALLS?"
+	text "I think <MOM>"
+	line "is really awesome!"
 
-	para "A lot of people do"
-	line "just that."
+	para "I need a t-shirt"
+	line "with <MOM> on it"
+	cont "to show it off."
 	done
 
 AzaleaTownYoungsterText:
-	text "Cut through AZALEA"
-	line "and you'll be in"
-	cont "ILEX FOREST."
+	text "I never knew there"
+	line "was an icy cave"
+	cont "behind SLOWPOKE"
+	cont "WELL. "
 
-	para "But these skinny"
-	line "trees make it"
+	para "I knew I saw"
+	line "DELIBIRD at times,"
+	cont "but never knew"
+	cont "how they got here."
 
-	para "impossible to get"
-	line "through."
-
-	para "The CHARCOAL MAN's"
-	line "#MON can CUT"
-	cont "down trees."
+	para "Now it all makes"
+	line "sense! "
 	done
 
 AzaleaTownSlowpokeText1:
@@ -399,11 +398,11 @@ AzaleaTown_MapEvents:
 
 	def_warp_events
 	warp_event 15,  9, AZALEA_POKECENTER_1F, 1
-	warp_event 21, 13, CHARCOAL_KILN, 1
+	warp_event 21, 15, CHARCOAL_KILN, 1
 	warp_event 21,  5, AZALEA_MART, 2
 	warp_event  9,  5, KURTS_HOUSE, 1
-	warp_event 10, 15, AZALEA_GYM, 1
-	warp_event 31,  7, SLOWPOKE_WELL_B1F, 1
+	warp_event 10, 16, AZALEA_GYM, 1
+	warp_event 33, 5, SLOWPOKE_WELL_B1F, 1
 	warp_event  2, 10, ILEX_FOREST_AZALEA_GATE, 3
 	warp_event  2, 11, ILEX_FOREST_AZALEA_GATE, 4
 
@@ -413,24 +412,24 @@ AzaleaTown_MapEvents:
 
 	def_bg_events
 	bg_event 19,  9, BGEVENT_READ, AzaleaTownSign
-	bg_event 10,  9, BGEVENT_READ, KurtsHouseSign
-	bg_event 14, 15, BGEVENT_READ, AzaleaGymSign
-	bg_event 29,  7, BGEVENT_READ, SlowpokeWellSign
-	bg_event 19, 13, BGEVENT_READ, CharcoalKilnSign
+	bg_event 7, 5, BGEVENT_READ, KurtsHouseSign
+	bg_event 8, 16, BGEVENT_READ, AzaleaGymSign
+	bg_event 29, 9, BGEVENT_READ, SlowpokeWellSign
+	bg_event 20, 16, BGEVENT_READ, CharcoalKilnSign
 	bg_event 16,  9, BGEVENT_READ, AzaleaTownPokecenterSign
 	bg_event 22,  5, BGEVENT_READ, AzaleaTownMartSign
-	bg_event  3,  9, BGEVENT_READ, AzaleaTownIlextForestSign
-	bg_event 31,  6, BGEVENT_ITEM, AzaleaTownHiddenFullHeal
+	bg_event 7, 9, BGEVENT_READ, AzaleaTownIlextForestSign
+	bg_event 31, 8, BGEVENT_ITEM, AzaleaTownHiddenFullHeal
 
 	def_object_events
-	object_event 31,  9, SPRITE_AZALEA_ROCKET, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, AzaleaTownRocket1Script, EVENT_AZALEA_TOWN_SLOWPOKETAIL_ROCKET
+	object_event 33, 6, SPRITE_AZALEA_ROCKET, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, AzaleaTownRocket1Script, EVENT_AZALEA_TOWN_SLOWPOKETAIL_ROCKET
 	object_event 21,  9, SPRITE_GRAMPS, SPRITEMOVEDATA_WANDER, 1, 2, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, AzaleaTownGrampsScript, -1
 	object_event 15, 13, SPRITE_TEACHER, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 2, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, AzaleaTownTeacherScript, -1
-	object_event  7,  9, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, AzaleaTownYoungsterScript, -1
-	object_event  8, 17, SPRITE_SLOWPOKE, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, AzaleaTownSlowpokeScript, EVENT_AZALEA_TOWN_SLOWPOKES
-	object_event 18,  9, SPRITE_SLOWPOKE, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, AzaleaTownSlowpokeScript, EVENT_AZALEA_TOWN_SLOWPOKES
-	object_event 29,  9, SPRITE_SLOWPOKE, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, AzaleaTownSlowpokeScript, EVENT_AZALEA_TOWN_SLOWPOKES
-	object_event 15, 15, SPRITE_SLOWPOKE, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, AzaleaTownSlowpokeScript, EVENT_AZALEA_TOWN_SLOWPOKES
-	object_event  8,  2, SPRITE_FRUIT_TREE, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, WhiteApricornTree, -1
+	object_event 26, 8, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, AzaleaTownYoungsterScript, -1
+	object_event 12, 16, SPRITE_SLOWPOKE, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, AzaleaTownSlowpokeScript, EVENT_AZALEA_TOWN_SLOWPOKES
+	object_event 18, 9, SPRITE_SLOWPOKE, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, AzaleaTownSlowpokeScript, -1
+	object_event 29, 10, SPRITE_SLOWPOKE, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, AzaleaTownSlowpokeScript, -1
+	object_event 15, 15, SPRITE_SLOWPOKE, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, AzaleaTownSlowpokeScript, -1
+	object_event 7, 2, SPRITE_FRUIT_TREE, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, WhiteApricornTree, -1
 	object_event 11, 10, SPRITE_AZALEA_ROCKET, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_RIVAL_AZALEA_TOWN
-	object_event 10, 16, SPRITE_AZALEA_ROCKET, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, AzaleaTownRocket2Script, EVENT_SLOWPOKE_WELL_ROCKETS
+	object_event 10, 17, SPRITE_AZALEA_ROCKET, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, AzaleaTownRocket2Script, EVENT_SLOWPOKE_WELL_ROCKETS

@@ -5692,7 +5692,7 @@ LinkBattleSendReceiveAction:
 
 	vc_hook Wireless_end_exchange
 	vc_patch Wireless_net_delay_1
-if DEF(_GOLD_VC) || DEF(_SILVER_VC)
+if DEF(_GOLD_VC)
 	ld b, 26
 else
 	ld b, 10
@@ -5706,7 +5706,7 @@ endc
 
 	vc_hook Wireless_start_send_zero_bytes
 	vc_patch Wireless_net_delay_2
-if DEF(_GOLD_VC) || DEF(_SILVER_VC)
+if DEF(_GOLD_VC)
 	ld b, 26
 else
 	ld b, 10
@@ -7818,7 +7818,7 @@ StartBattle:
 	ld a, $1
 	ldh [hBGMapMode], a
 	call DoBattle
-	call ExitBattle
+	call CheckPickupAfterBattle
 	pop af
 	ld [wTimeOfDayPal], a
 	scf
@@ -8604,7 +8604,7 @@ InitBattleDisplay:
 INCLUDE "engine/battle/sliding_intro.asm"
 
 InitBackPic:
-	call GetTrainerBackpic
+	call LoadPlayerBackpic
 	call CopyBackpic
 	ret
 
@@ -8679,7 +8679,7 @@ CopyBackpic:
 	ret
 
 ChrisBackpic:
-INCBIN "gfx/player/chris_back.2bpp.lz"
+INCBIN "gfx/player/hiro_back.2bpp.lz"
 
 DudeBackpic:
 INCBIN "gfx/battle/dude.2bpp.lz"
@@ -8768,3 +8768,15 @@ IsLinkBattle:
 	ld a, b
 	pop bc
 	ret
+
+CheckPickupAfterBattle:
+	push af
+	push bc
+	push de
+	push hl
+	farcall CheckPickup
+	pop hl
+	pop de
+	pop bc
+	pop af
+	jp ExitBattle

@@ -13,12 +13,6 @@ NewGame:
 	ldh [hMapEntryMethod], a
 	jp FinishContinueFunction
 
-IF DEF(_DEBUG)
-DebugRoom:
-	farcall _DebugRoom
-	ret
-ENDC
-
 ResetWRAM:
 	xor a
 	ldh [hBGMapMode], a
@@ -195,7 +189,7 @@ InitializeNPCNames:
 	ld de, wRivalName
 	call .Copy
 
-	ld hl, .Mom
+	ld hl, MomsName
 	ld de, wMomsName
 	call .Copy
 
@@ -491,80 +485,71 @@ Continue_DisplayGameTime:
 	lb bc, PRINTNUM_LEADINGZEROS | 1, 2
 	jp PrintNum
 
+SECTION "Oak Speech", ROMX
+
 OakSpeech:
-	farcall InitClock
+	farcall ChoosePlayerAndSetClock
+
 	call RotateFourPalettesLeft
 	call ClearTilemap
-
 	ld de, MUSIC_ROUTE_30
 	call PlayMusic
-
 	call RotateFourPalettesRight
 	call RotateThreePalettesRight
 	xor a
 	ld [wCurPartySpecies], a
-	ld a, POKEMON_PROF
+	ld a, MATEO
 	ld [wTrainerClass], a
 	call Intro_PrepTrainerPic
-
 	ld b, SCGB_TRAINER_OR_MON_FRONTPIC_PALS
 	call GetSGBLayout
 	call Intro_RotatePalettesLeftFrontpic
-
 	ld hl, OakText1
 	call PrintText
 	call RotateThreePalettesRight
 	call ClearTilemap
-
-	ld a, MARILL
+	ld a, GLACEON
 	ld [wCurSpecies], a
 	ld [wCurPartySpecies], a
 	call GetBaseData
-
 	hlcoord 6, 4
 	hlcoord 6, 4 ; redundant
 	call PrepMonFrontpic
-
 	xor a
 	ld [wTempMonDVs], a
 	ld [wTempMonDVs + 1], a
-
 	ld b, SCGB_TRAINER_OR_MON_FRONTPIC_PALS
 	call GetSGBLayout
 	call Intro_WipeInFrontpic
-
 	ld hl, OakText2
 	call PrintText
 	ld hl, OakText4
 	call PrintText
 	call RotateThreePalettesRight
 	call ClearTilemap
-
 	xor a
 	ld [wCurPartySpecies], a
-	ld a, POKEMON_PROF
+	ld a, MATEO
 	ld [wTrainerClass], a
 	call Intro_PrepTrainerPic
-
 	ld b, SCGB_TRAINER_OR_MON_FRONTPIC_PALS
 	call GetSGBLayout
 	call Intro_RotatePalettesLeftFrontpic
-
 	ld hl, OakText5
 	call PrintText
-	call RotateThreePalettesRight
-	call ClearTilemap
 
-	xor a
-	ld [wCurPartySpecies], a
-	ld a, CAL
-	ld [wTrainerClass], a
-	call Intro_PrepTrainerPic
+SelectIntroPortrait:
+	call ShowIntroHiroPortrait
+	ld a, [wMap1ObjectHour1]
+	bit 2, a
+	jr nz, .done
+	ld a, [wPlayerGender]
+	bit 0, a
+	jr z, .done
+	call ShowIntroMeiPortrait
+.done
 
-	ld b, SCGB_TRAINER_OR_MON_FRONTPIC_PALS
-	call GetSGBLayout
 	call Intro_RotatePalettesLeftFrontpic
-
 	ld hl, OakText6
 	call PrintText
 	call NamePlayer
@@ -579,7 +564,7 @@ OakText1:
 OakText2:
 	text_far _OakText2
 	text_asm
-	ld a, MARILL
+	ld a, GLACEON
 	call PlayMonCry
 	call WaitSFX
 	ld hl, OakText3
@@ -607,7 +592,7 @@ OakText7:
 
 NamePlayer:
 	call MovePlayerPicRight
-	ld hl, NameMenuHeader
+	call GetPlayerNameMenu
 	call ShowPlayerNamingChoices
 	ld a, [wMenuCursorY]
 	dec a
@@ -630,22 +615,15 @@ NamePlayer:
 	call WaitBGMap
 
 	xor a
-	ld [wCurPartySpecies], a
-	ld a, CAL
-	ld [wTrainerClass], a
-	call Intro_PrepTrainerPic
-
-	ld b, SCGB_TRAINER_OR_MON_FRONTPIC_PALS
-	call GetSGBLayout
+	call ShowPlayerPortrait
 	call RotateThreePalettesLeft
 
 	ld hl, wPlayerName
-	ld de, PlayerNameArray
+	call GetPlayerDefaultNames
 	call InitName
 	ret
 
 INCLUDE "data/player_names.asm"
-
 ShowPlayerNamingChoices:
 	call LoadMenuHeader
 	call VerticalMenu
@@ -703,7 +681,7 @@ ShrinkPlayer:
 	ld c, 3
 	call DelayFrames
 
-	call Intro_PlaceChrisSprite
+	call PlacePlayerSprite
 	call LoadFontsExtra
 
 	ld c, 50
@@ -836,7 +814,6 @@ Intro_PlaceChrisSprite:
 	db 10 * TILE_WIDTH + 4,  9 * TILE_WIDTH, 2
 	db 10 * TILE_WIDTH + 4, 10 * TILE_WIDTH, 3
 
-
 	const_def
 	const TITLESCREENOPTION_MAIN_MENU
 	const TITLESCREENOPTION_DELETE_SAVE_DATA
@@ -848,7 +825,8 @@ DEF NUM_TITLESCREENOPTIONS EQU const_value
 IntroSequence:
 	callfar SplashScreen
 	jr c, StartTitleScreen
-	callfar GoldSilverIntro
+	ld hl, GoldSilverIntro
+	ld a, BANK(GoldSilverIntro)
 
 	; fallthrough
 
@@ -915,11 +893,9 @@ RunTitleScreen:
 	ret
 
 ScrollTitleScreenClouds:
-IF DEF(_GOLD)
 	ldh a, [hVBlankCounter]
 	and $7
 	ret nz
-ENDC
 	ld hl, wLYOverrides + $5f
 	ld a, [hl]
 	dec a
@@ -955,11 +931,7 @@ TitleScreenTimer:
 
 ; Start a timer
 	ld hl, wTitleScreenTimer
-IF DEF(_GOLD)
 	ld de, 84 * 60 + 16
-ELIF DEF(_SILVER)
-	ld de, 73 * 60 + 36
-ENDC
 	ld [hl], e
 	inc hl
 	ld [hl], d
@@ -1071,7 +1043,6 @@ UpdateTitleTrailSprite:
 	ld a, [wTitleScreenTimer]
 	and %00000011
 	ret nz
-IF DEF(_GOLD)
 	ld bc, wSpriteAnim10
 	ld hl, SPRITEANIMSTRUCT_FRAME
 	add hl, bc
@@ -1095,14 +1066,10 @@ IF DEF(_GOLD)
 	ret z
 	ld e, a
 	ld d, [hl]
-ELIF DEF(_SILVER)
-	depixel 15, 11, 4, 0
-ENDC
 	ld a, SPRITE_ANIM_OBJ_GS_TITLE_TRAIL
 	call InitSpriteAnimStruct
 	ret
 
-IF DEF(_GOLD)
 .TitleTrailCoords:
 MACRO trail_coords
 	rept _NARG / 2
@@ -1121,7 +1088,6 @@ ENDM
 	trail_coords 11, 17, 11, 15
 	trail_coords  0,  0, 11, 15
 	trail_coords  0,  0, 11, 11
-ENDC
 
 Copyright:
 	call ClearTilemap
@@ -1141,3 +1107,185 @@ GameInit::
 	call ClearWindowData
 	farcall TryLoadSaveData
 	jp IntroSequence
+
+SECTION "Player Selection", ROMX
+
+ChoosePlayerAndSetClock:
+	call ChoosePlayer
+	farcall InitClock
+	ret
+
+ChoosePlayer:
+	ld hl, ChoosePlayerText
+	call PrintText
+	call ChoosePlayerMenu
+	ret
+
+ChoosePlayerText:
+	text_far ChoosePlayerQuestionText
+	text_end
+
+ChoosePlayerMenu:
+	ld hl, PlayerGenderMenu
+	call RunPlayerGenderMenu
+	ld a, [wMenuCursorY]
+	dec a
+	ld [wPlayerGender], a
+	ld c, 10
+	call UpdateTime + 1
+	ret
+
+PlayerGenderMenu:
+	db MENU_BACKUP_TILES ; flags
+	menu_coords 6, 4, 12, 9
+	dw PlayerGenderMenuData
+	db 1
+PlayerGenderMenuData:
+	db STATICMENU_CURSOR | STATICMENU_DISABLE_B
+	db 2 ; items
+	db "BOY@"
+	db "GIRL@"
+
+RunPlayerGenderMenu:
+	call LoadMenuHeader
+	call VerticalMenu
+	ld a, [wMenuCursorY]
+	dec a
+	call CopyNameFromMenu
+	call CloseWindow
+	ret
+
+ChoosePlayerQuestionText:
+	text "Are you a boy?"
+	line "Or are you a girl?"
+	done
+
+SECTION "Player Names and Portraits", ROMX
+
+GetPlayerNameMenu:
+	ld hl, NameMenuHeader
+	bit 2, a
+	jr nz, .done
+	ld a, [wPlayerGender]
+	bit 0, a
+	jr z, .done
+	ld hl, MeiNameMenu
+.done
+	ret
+
+MeiNameMenu:
+	db MENU_BACKUP_TILES ; flags
+	menu_coords 0, 0, 10, 11
+	dw MeiNameMenuData
+	db 1
+MeiNameMenuData:
+	db STATICMENU_CURSOR | STATICMENU_PLACE_TITLE | STATICMENU_DISABLE_B
+	db 5 ; items
+	db "NEW NAME@"
+MeiNames:
+	db "MEI@"
+	db "HILDA@"
+	db "MINAKO@"
+	db "ROXY@"
+	db 2, "NAME@"
+
+GetPlayerDefaultNames:
+	ld de, PlayerNameArray
+	bit 2, a
+	jr nz, .done
+	ld a, [wPlayerGender]
+	bit 0, a
+	jr z, .done
+	ld de, MeiNames
+.done
+	ret
+
+PlacePlayerSprite:
+	call Intro_PlaceChrisSprite
+	bit 2, a
+	jr nz, .done
+	ld a, [wPlayerGender]
+	bit 0, a
+	jr z, .done
+	call PlaceMeiSprite
+.done
+	ret
+
+ShowPlayerPortrait:
+	call ShowHiroPortrait
+	bit 2, a
+	jr nz, .done
+	ld a, [wPlayerGender]
+	bit 0, a
+	jr z, .done
+	call ShowMeiPortrait
+.done
+	ret
+
+PlaceMeiSprite:
+	ld de, MeiSpriteGFX
+	lb bc, BANK(MeiSpriteGFX), 12
+	ld hl, vTiles0
+	call Request2bpp
+	ld hl, wShadowOAM
+	ld de, Intro_PlaceChrisSprite.sprites
+	ld a, [de]
+	inc de
+	ld c, a
+.loop
+	ld a, [de]
+	inc de
+	ld [hli], a
+	ld a, [de]
+	inc de
+	ld [hli], a
+	ld a, [de]
+	inc de
+	ld [hli], a
+	xor a
+	ld [hli], a
+	dec c
+	jr nz, .loop
+	ret
+
+ShowHiroPortrait:
+	ld a, HIRO
+	ld [wTrainerClass], a
+	call Intro_PrepTrainerPic
+	ld b, SCGB_TRAINER_OR_MON_FRONTPIC_PALS
+	call GetSGBLayout
+	ret
+
+ShowMeiPortrait:
+	ld a, MEI
+	ld [wTrainerClass], a
+	call Intro_PrepTrainerPic
+	ld b, SCGB_TRAINER_OR_MON_FRONTPIC_PALS
+	call GetSGBLayout
+	ret
+
+ShowIntroHiroPortrait:
+	call RotateThreePalettesRight
+	call ClearTilemap
+	xor a
+	ld [wCurPartySpecies], a
+	ld a, HIRO
+	ld [wTrainerClass], a
+	call Intro_PrepTrainerPic
+	ld b, SCGB_TRAINER_OR_MON_FRONTPIC_PALS
+	call GetSGBLayout
+	ret
+
+ShowIntroMeiPortrait:
+	call ClearTilemap
+	xor a
+	ld [wCurPartySpecies], a
+	ld a, MEI
+	ld [wTrainerClass], a
+	call Intro_PrepTrainerPic
+	ld b, SCGB_TRAINER_OR_MON_FRONTPIC_PALS
+	call GetSGBLayout
+	ret
+
+MomsName:
+	db "RARITY@"

@@ -12,20 +12,20 @@ CatchTutorial::
 	jp hl
 
 .dw
-	dw .DudeTutorial
-	dw .DudeTutorial
-	dw .DudeTutorial
+	dw .SlackTutorial
+	dw .SlackTutorial
+	dw .SlackTutorial
 
-.DudeTutorial:
+.SlackTutorial:
 ; Back up your name to your Mom's name.
 	ld hl, wPlayerName
 	ld de, wMomsName
 	ld bc, NAME_LENGTH
 	call CopyBytes
-; Copy Dude's name to your name
-	ld hl, .Dude
+; Copy Slack's name to your name
+	ld hl, .Slack
 	ld de, wPlayerName
-	ld bc, NAME_LENGTH
+	ld bc, .SlackEnd - .Slack
 	call CopyBytes
 
 	call .LoadDudeData
@@ -74,8 +74,9 @@ CatchTutorial::
 	ld [hl], -1
 	ret
 
-.Dude:
-	db "DUDE@"
+.Slack:
+	db "SLACK@"
+.SlackEnd:
 
 .AutoInput:
 	db NO_INPUT, $ff ; end

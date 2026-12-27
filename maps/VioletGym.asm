@@ -13,7 +13,7 @@ VioletGymFalknerScript:
 	faceplayer
 	opentext
 	checkevent EVENT_BEAT_FALKNER
-	iftrue .FightDone
+	iftrue VioletGymFalknerScript_FightDone
 	writetext FalknerIntroText
 	waitbutton
 	closetext
@@ -29,9 +29,10 @@ VioletGymFalknerScript:
 	setflag ENGINE_ZEPHYRBADGE
 	readvar VAR_BADGES
 	scall VioletGymActivateRockets
-.FightDone:
+
+VioletGymFalknerScript_FightDone:
 	checkevent EVENT_GOT_TM31_MUD_SLAP
-	iftrue .SpeechAfterTM
+	iftrue VioletGymFalknerScript_SpeechAfterTM
 	setevent EVENT_BEAT_BIRD_KEEPER_ROD
 	setevent EVENT_BEAT_BIRD_KEEPER_ABE
 	setmapscene ELMS_LAB, SCENE_ELMSLAB_NOOP
@@ -39,35 +40,36 @@ VioletGymFalknerScript:
 	writetext FalknerZephyrBadgeText
 	promptbutton
 	verbosegiveitem TM_MUD_SLAP
-	iffalse .NoRoomForMudSlap
+	iffalse VioletGymFalknerScript_NoRoomForMudSlap
 	setevent EVENT_GOT_TM31_MUD_SLAP
 	writetext FalknerTMMudSlapText
 	waitbutton
 	closetext
 	end
 
-.SpeechAfterTM:
+VioletGymFalknerScript_SpeechAfterTM:
 	writetext FalknerFightDoneText
 	waitbutton
-.NoRoomForMudSlap:
+
+VioletGymFalknerScript_NoRoomForMudSlap:
 	closetext
 	end
 
 VioletGymActivateRockets:
-	ifequal 7, .RadioTowerRockets
-	ifequal 6, .GoldenrodRockets
+	ifequal 7, VioletGymActivateRockets_RadioTowerRockets
+	ifequal 6, VioletGymActivateRockets_GoldenrodRockets
 	end
 
-.GoldenrodRockets:
+VioletGymActivateRockets_GoldenrodRockets:
 	jumpstd GoldenrodRocketsScript
 
-.RadioTowerRockets:
+VioletGymActivateRockets_RadioTowerRockets:
 	jumpstd RadioTowerRocketsScript
 
 TrainerBirdKeeperRod:
-	trainer BIRD_KEEPER, ROD, EVENT_BEAT_BIRD_KEEPER_ROD, BirdKeeperRodSeenText, BirdKeeperRodBeatenText, 0, .Script
+	trainer BIRD_KEEPER, ROD, EVENT_BEAT_BIRD_KEEPER_ROD, BirdKeeperRodSeenText, BirdKeeperRodBeatenText, 0, TrainerBirdKeeperRodScript
 
-.Script:
+TrainerBirdKeeperRodScript:
 	endifjustbattled
 	opentext
 	writetext BirdKeeperRodAfterBattleText
@@ -76,9 +78,9 @@ TrainerBirdKeeperRod:
 	end
 
 TrainerBirdKeeperAbe:
-	trainer BIRD_KEEPER, ABE, EVENT_BEAT_BIRD_KEEPER_ABE, BirdKeeperAbeSeenText, BirdKeeperAbeBeatenText, 0, .Script
+	trainer BIRD_KEEPER, ABE, EVENT_BEAT_BIRD_KEEPER_ABE, BirdKeeperAbeSeenText, BirdKeeperAbeBeatenText, 0, TrainerBirdKeeperAbeScript
 
-.Script:
+TrainerBirdKeeperAbeScript:
 	endifjustbattled
 	opentext
 	writetext BirdKeeperAbeAfterBattleText
@@ -90,13 +92,13 @@ VioletGymGuideScript:
 	faceplayer
 	opentext
 	checkevent EVENT_BEAT_FALKNER
-	iftrue .VioletGymGuideWinScript
+	iftrue VioletGymGuideScript_VioletGymGuideWinScript
 	writetext VioletGymGuideText
 	waitbutton
 	closetext
 	end
 
-.VioletGymGuideWinScript:
+VioletGymGuideScript_VioletGymGuideWinScript:
 	writetext VioletGymGuideWinText
 	waitbutton
 	closetext
@@ -104,9 +106,10 @@ VioletGymGuideScript:
 
 VioletGymStatue:
 	checkflag ENGINE_ZEPHYRBADGE
-	iftrue .Beaten
+	iftrue VioletGymStatue_Beaten
 	jumpstd GymStatue1Script
-.Beaten:
+
+VioletGymStatue_Beaten:
 	gettrainername STRING_BUFFER_4, FALKNER, FALKNER1
 	jumpstd GymStatue2Script
 
@@ -173,9 +176,9 @@ FalknerTMMudSlapText:
 	para "instantly learn a"
 	line "new move."
 
-	para "Think before you"
-	line "act--a TM can be"
-	cont "used only once."
+	para "You can use them"
+	line "as many times as"
+	cont "you see fit to."
 
 	para "TM31 contains"
 	line "MUD-SLAP."
@@ -226,17 +229,19 @@ BirdKeeperRodBeatenText:
 
 BirdKeeperRodAfterBattleText:
 	text "FALKNER's skills"
-	line "are for real!"
+	line "are legit!"
 
-	para "Don't get cocky"
-	line "just because you"
-	cont "beat me!"
+	para "Don't get too"
+	line "cocky just 'cause"
+	cont "you beat me!"
 	done
 
 BirdKeeperAbeSeenText:
-	text "Let me see if you"
-	line "are good enough to"
-	cont "face FALKNER!"
+	text "So, you're gonna"
+	line "beat FALKNER?"
+
+	para "Good luck with"
+	line "that."
 	done
 
 BirdKeeperAbeBeatenText:

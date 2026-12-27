@@ -11,7 +11,7 @@ OlivineGymJasmineScript:
 	faceplayer
 	opentext
 	checkevent EVENT_BEAT_JASMINE
-	iftrue .FightDone
+	iftrue OlivineGymJasmineScript_FightDone
 	writetext Jasmine_SteelTypeIntro
 	waitbutton
 	closetext
@@ -27,57 +27,59 @@ OlivineGymJasmineScript:
 	setflag ENGINE_MINERALBADGE
 	readvar VAR_BADGES
 	scall OlivineGymActivateRockets
-.FightDone:
+
+OlivineGymJasmineScript_FightDone:
 	checkevent EVENT_GOT_TM23_IRON_TAIL
-	iftrue .GotIronTail
+	iftrue OlivineGymJasmineScript_GotIronTail
 	writetext Jasmine_BadgeSpeech
 	promptbutton
 	verbosegiveitem TM_IRON_TAIL
-	iffalse .NoRoomForIronTail
+	iffalse OlivineGymJasmineScript_NoRoomForIronTail
 	setevent EVENT_GOT_TM23_IRON_TAIL
 	writetext Jasmine_IronTailSpeech
 	waitbutton
 	closetext
 	end
 
-.GotIronTail:
+OlivineGymJasmineScript_GotIronTail:
 	writetext Jasmine_GoodLuck
 	waitbutton
-.NoRoomForIronTail:
+
+OlivineGymJasmineScript_NoRoomForIronTail:
 	closetext
 	end
 
 OlivineGymActivateRockets:
-	ifequal 7, .RadioTowerRockets
-	ifequal 6, .GoldenrodRockets
+	ifequal 7, OlivineGymActivateRockets_RadioTowerRockets
+	ifequal 6, OlivineGymActivateRockets_GoldenrodRockets
 	end
 
-.GoldenrodRockets:
+OlivineGymActivateRockets_GoldenrodRockets:
 	jumpstd GoldenrodRocketsScript
 
-.RadioTowerRockets:
+OlivineGymActivateRockets_RadioTowerRockets:
 	jumpstd RadioTowerRocketsScript
 
 OlivineGymGuideScript:
 	faceplayer
 	checkevent EVENT_BEAT_JASMINE
-	iftrue .OlivineGymGuideWinScript
+	iftrue OlivineGymGuideScript_OlivineGymGuideWinScript
 	checkevent EVENT_JASMINE_RETURNED_TO_GYM
-	iffalse .OlivineGymGuidePreScript
+	iffalse OlivineGymGuideScript_OlivineGymGuidePreScript
 	opentext
 	writetext OlivineGymGuideText
 	waitbutton
 	closetext
 	end
 
-.OlivineGymGuideWinScript:
+OlivineGymGuideScript_OlivineGymGuideWinScript:
 	opentext
 	writetext OlivineGymGuideWinText
 	waitbutton
 	closetext
 	end
 
-.OlivineGymGuidePreScript:
+OlivineGymGuideScript_OlivineGymGuidePreScript:
 	opentext
 	writetext OlivineGymGuidePreText
 	waitbutton
@@ -86,16 +88,18 @@ OlivineGymGuideScript:
 
 OlivineGymStatue:
 	checkflag ENGINE_MINERALBADGE
-	iftrue .Beaten
+	iftrue OlivineGymStatue_Beaten
 	jumpstd GymStatue1Script
-.Beaten:
+
+OlivineGymStatue_Beaten:
 	gettrainername STRING_BUFFER_4, JASMINE, JASMINE1
 	jumpstd GymStatue2Script
 
 Jasmine_SteelTypeIntro:
 	text "…Thank you for"
-	line "your help at the"
-	cont "LIGHTHOUSE…"
+	db " the"
+	line "help back on SOUTH"
+	cont "ISLE…"
 
 	para "But this is dif-"
 	line "ferent. Please"
@@ -184,15 +188,15 @@ OlivineGymGuideWinText:
 
 OlivineGymGuidePreText:
 	text "JASMINE, the GYM"
-	line "LEADER, is at the"
-	cont "LIGHTHOUSE."
+	line "LEADER, is out on"
+	cont "SOUTH ISLE now."
 
-	para "She's been tending"
-	line "to a sick #MON."
+	para "I thought she"
+	line "would be back by"
+	cont "now, though."
 
-	para "A strong trainer"
-	line "has to be compas-"
-	cont "sionate."
+	para "I hope everything"
+	line "is alright…"
 	done
 
 OlivineGym_MapEvents:

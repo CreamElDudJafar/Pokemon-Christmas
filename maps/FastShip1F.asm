@@ -32,39 +32,38 @@ FastShip1FEnterShipScript:
 	blackoutmod FAST_SHIP_CABINS_SW_SSW_NW
 	clearevent EVENT_FAST_SHIP_HAS_ARRIVED
 	checkevent EVENT_FAST_SHIP_FIRST_TIME
-	iftrue .SkipGrandpa
+	iftrue FastShip1FEnterShipScript_SkipGrandpa
 	setscene SCENE_FASTSHIP1F_MEET_GRANDPA
 	end
 
-.SkipGrandpa:
+FastShip1FEnterShipScript_SkipGrandpa:
 	setscene SCENE_FASTSHIP1F_NOOP
 	end
 
-FastShip1FSailor1Script:
 	faceplayer
 	opentext
 	checkevent EVENT_FAST_SHIP_HAS_ARRIVED
-	iftrue .Arrived
+	iftrue FastShip1FSailor1Script_Arrived
 	checkevent EVENT_FAST_SHIP_DESTINATION_OLIVINE
-	iftrue .Olivine
+	iftrue FastShip1FSailor1Script_Olivine
 	writetext FastShip1FSailor1Text_ToVermilion
 	waitbutton
 	closetext
 	end
 
-.Olivine:
+FastShip1FSailor1Script_Olivine:
 	writetext FastShip1FSailor1Text_ToOlivine
 	waitbutton
 	closetext
 	end
 
-.Arrived:
+FastShip1FSailor1Script_Arrived:
 	checkevent EVENT_FAST_SHIP_DESTINATION_OLIVINE
-	iftrue ._Olivine
+	iftrue FastShip1FSailor1Script__Olivine
 	writetext FastShip1FSailor1Text_InVermilion
 	waitbutton
 	closetext
-	scall .LetThePlayerOut
+	scall FastShip1FSailor1Script_LetThePlayerOut
 	playsound SFX_EXIT_BUILDING
 	special FadeOutToWhite
 	waitsfx
@@ -73,11 +72,11 @@ FastShip1FSailor1Script:
 	warp VERMILION_PORT, 7, 17
 	end
 
-._Olivine:
+FastShip1FSailor1Script__Olivine:
 	writetext FastShip1FSailor1Text_InOlivine
 	waitbutton
 	closetext
-	scall .LetThePlayerOut
+	scall FastShip1FSailor1Script_LetThePlayerOut
 	playsound SFX_EXIT_BUILDING
 	special FadeOutToWhite
 	waitsfx
@@ -86,41 +85,33 @@ FastShip1FSailor1Script:
 	warp OLIVINE_PORT, 7, 23
 	end
 
-.LetThePlayerOut:
+FastShip1FSailor1Script_LetThePlayerOut:
 	readvar VAR_FACING
-	ifequal RIGHT, .YouAreFacingRight
+	ifequal RIGHT, FastShip1FSailor1Script_YouAreFacingRight
 	applymovement FASTSHIP1F_SAILOR1, FastShip1F_SailorStepAsideMovement
 	applymovement PLAYER, FastShip1F_PlayerLeavesShipMovement
 	end
 
-.YouAreFacingRight:
+FastShip1FSailor1Script_YouAreFacingRight:
 	applymovement FASTSHIP1F_SAILOR1, FastShip1F_SailorStepAsideDownMovement
 	applymovement PLAYER, FastShip1F_PlayerLeavesShipRightMovement
 	end
-
-FastShip1FSailor2Script:
 	faceplayer
 	opentext
 	checkevent EVENT_FAST_SHIP_FIRST_TIME
-	iftrue .Vermilion
+	iftrue FastShip1FSailor2Script_Vermilion
 	writetext FastShip1FSailor2Text_FirstTime
 	waitbutton
 	closetext
 	end
 
-.Vermilion:
+FastShip1FSailor2Script_Vermilion:
 	writetext FastShip1FSailor2Text
 	waitbutton
 	closetext
 	end
-
-FastShip1FSailor3Script:
 	jumptextfaceplayer FastShip1FSailor3Text
-
-WorriedGrandpaSceneRight:
 	moveobject FASTSHIP1F_GENTLEMAN, 20, 6
-
-WorriedGrandpaSceneLeft:
 	appear FASTSHIP1F_GENTLEMAN
 	applymovement FASTSHIP1F_GENTLEMAN, FastShip1F_GrandpaRunsInMovement
 	playsound SFX_TACKLE
@@ -289,27 +280,42 @@ FastShip1F_MapEvents:
 	db 0, 0 ; filler
 
 	def_warp_events
-	warp_event 25,  1, FAST_SHIP_1F, -1
-	warp_event 27,  8, FAST_SHIP_CABINS_NNW_NNE_NE, 1
-	warp_event 23,  8, FAST_SHIP_CABINS_NNW_NNE_NE, 2
-	warp_event 19,  8, FAST_SHIP_CABINS_NNW_NNE_NE, 3
-	warp_event 15,  8, FAST_SHIP_CABINS_SW_SSW_NW, 1
-	warp_event 15, 15, FAST_SHIP_CABINS_SW_SSW_NW, 2
-	warp_event 19, 15, FAST_SHIP_CABINS_SW_SSW_NW, 4
-	warp_event 23, 15, FAST_SHIP_CABINS_SE_SSE_CAPTAINS_CABIN, 1
-	warp_event 27, 15, FAST_SHIP_CABINS_SE_SSE_CAPTAINS_CABIN, 3
-	warp_event  3, 13, FAST_SHIP_CABINS_SE_SSE_CAPTAINS_CABIN, 5
-	warp_event  6, 12, FAST_SHIP_B1F, 1
-	warp_event 30, 14, FAST_SHIP_B1F, 2
+	warp_event 14, 11, TEAM_ROCKET_BASE_B3F, 1
+	warp_event 15, 11, TEAM_ROCKET_BASE_B3F, 2
 
 	def_coord_events
-	coord_event 24,  6, SCENE_FASTSHIP1F_MEET_GRANDPA, WorriedGrandpaSceneLeft
-	coord_event 25,  6, SCENE_FASTSHIP1F_MEET_GRANDPA, WorriedGrandpaSceneRight
+	coord_event 17, 7, SCENE_FASTSHIP1F_NOOP, ObjectEvent
+	coord_event 19, 7, SCENE_FASTSHIP1F_NOOP, ObjectEvent
+	coord_event 10, 2, SCENE_FASTSHIP1F_NOOP, ObjectEvent
+	coord_event 11, 3, SCENE_FASTSHIP1F_NOOP, ObjectEvent
+	coord_event 12, 2, SCENE_FASTSHIP1F_NOOP, ObjectEvent
+	coord_event 13, 3, SCENE_FASTSHIP1F_NOOP, ObjectEvent
+	coord_event 14, 2, SCENE_FASTSHIP1F_NOOP, ObjectEvent
+	coord_event 15, 3, SCENE_FASTSHIP1F_NOOP, ObjectEvent
+	coord_event 16, 2, SCENE_FASTSHIP1F_NOOP, ObjectEvent
+	coord_event 17, 3, SCENE_FASTSHIP1F_NOOP, ObjectEvent
+	coord_event 18, 2, SCENE_FASTSHIP1F_NOOP, ObjectEvent
+	coord_event 19, 3, SCENE_FASTSHIP1F_NOOP, ObjectEvent
+	coord_event 10, 4, SCENE_FASTSHIP1F_NOOP, ObjectEvent
+	coord_event 12, 4, SCENE_FASTSHIP1F_NOOP, ObjectEvent
+	coord_event 14, 4, SCENE_FASTSHIP1F_NOOP, ObjectEvent
+	coord_event 16, 4, SCENE_FASTSHIP1F_NOOP, ObjectEvent
+	coord_event 18, 4, SCENE_FASTSHIP1F_NOOP, ObjectEvent
+	coord_event 11, 5, SCENE_FASTSHIP1F_NOOP, ObjectEvent
+	coord_event 13, 5, SCENE_FASTSHIP1F_NOOP, ObjectEvent
+	coord_event 15, 5, SCENE_FASTSHIP1F_NOOP, ObjectEvent
+	coord_event 17, 5, SCENE_FASTSHIP1F_NOOP, ObjectEvent
+	coord_event 19, 5, SCENE_FASTSHIP1F_NOOP, ObjectEvent
+	coord_event 10, 6, SCENE_FASTSHIP1F_NOOP, ObjectEvent
+	coord_event 12, 6, SCENE_FASTSHIP1F_NOOP, ObjectEvent
+	coord_event 14, 6, SCENE_FASTSHIP1F_NOOP, ObjectEvent
+	coord_event 16, 6, SCENE_FASTSHIP1F_NOOP, ObjectEvent
+	coord_event 18, 6, SCENE_FASTSHIP1F_NOOP, ObjectEvent
+	coord_event 11, 7, SCENE_FASTSHIP1F_NOOP, ObjectEvent
+	coord_event 13, 7, SCENE_FASTSHIP1F_NOOP, ObjectEvent
+	coord_event 15, 7, SCENE_FASTSHIP1F_NOOP, ObjectEvent
 
 	def_bg_events
+	bg_event 17, 9, BGEVENT_READ, ObjectEvent
 
 	def_object_events
-	object_event 25,  2, SPRITE_SAILOR, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, FastShip1FSailor1Script, -1
-	object_event 14,  7, SPRITE_SAILOR, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, FastShip1FSailor2Script, -1
-	object_event 22, 17, SPRITE_SAILOR, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 2, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, FastShip1FSailor3Script, -1
-	object_event 19,  6, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_FAST_SHIP_1F_GENTLEMAN

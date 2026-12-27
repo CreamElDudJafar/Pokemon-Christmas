@@ -26,7 +26,7 @@ VermilionPortLeaveShipScript:
 	applymovement PLAYER, VermilionPortLeaveFastShipMovement
 	appear VERMILIONPORT_SAILOR1
 	setscene SCENE_VERMILIONPORT_ASK_ENTER_SHIP
-	setevent EVENT_FAST_SHIP_CABINS_SE_SSE_CAPTAINS_CABIN_TWIN_1
+	setevent EVENT_CIANWOOD_SAFARI_PARK_TWIN_1
 	setevent EVENT_FAST_SHIP_CABINS_SE_SSE_GENTLEMAN
 	setevent EVENT_FAST_SHIP_PASSENGERS_FIRST_TRIP
 	clearevent EVENT_OLIVINE_PORT_PASSAGE_POKEFAN_M
@@ -78,25 +78,29 @@ VermilionPortAlreadyRodeScript:
 
 VermilionPortWalkUpToShipScript:
 	turnobject VERMILIONPORT_SAILOR2, RIGHT
-	checkevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1
-	iftrue .skip
+	opentext
+	writetext VermilionPortCantBoardText
+	waitbutton
+	closetext
+	end
+
 	checkevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_2
-	iftrue .skip
+	iftrue VermilionPortWalkUpToShipScript_skip
 	turnobject PLAYER, LEFT
 	opentext
 	readvar VAR_WEEKDAY
-	ifequal MONDAY, .NextShipWednesday
-	ifequal TUESDAY, .NextShipWednesday
-	ifequal THURSDAY, .NextShipSunday
-	ifequal FRIDAY, .NextShipSunday
-	ifequal SATURDAY, .NextShipSunday
+	ifequal MONDAY, VermilionPortWalkUpToShipScript_NextShipWednesday
+	ifequal TUESDAY, VermilionPortWalkUpToShipScript_NextShipWednesday
+	ifequal THURSDAY, VermilionPortWalkUpToShipScript_NextShipSunday
+	ifequal FRIDAY, VermilionPortWalkUpToShipScript_NextShipSunday
+	ifequal SATURDAY, VermilionPortWalkUpToShipScript_NextShipSunday
 	writetext VermilionPortAskBoardingText
 	yesorno
 	iffalse VermilionPortNotRidingMoveAwayScript
 	writetext VermilionPortAskTicketText
 	promptbutton
 	checkitem S_S_TICKET
-	iffalse .NoTicket
+	iffalse VermilionPortWalkUpToShipScript_NoTicket
 	writetext VermilionPortSSTicketText
 	waitbutton
 	closetext
@@ -104,28 +108,28 @@ VermilionPortWalkUpToShipScript:
 	applymovement PLAYER, VermilionPortApproachFastShipMovement
 	sjump VermilionPortSailorAtGangwayScript
 
-.NoTicket:
+VermilionPortWalkUpToShipScript_NoTicket:
 	writetext VermilionPortNoTicketText
 	waitbutton
 	closetext
 	applymovement PLAYER, VermilionPortCannotEnterFastShipMovement
 	end
 
-.NextShipWednesday:
+VermilionPortWalkUpToShipScript_NextShipWednesday:
 	writetext VermilionPortSailWednesdayText
 	waitbutton
 	closetext
 	applymovement PLAYER, VermilionPortCannotEnterFastShipMovement
 	end
 
-.NextShipSunday:
+VermilionPortWalkUpToShipScript_NextShipSunday:
 	writetext VermilionPortSailSundayText
 	waitbutton
 	closetext
 	applymovement PLAYER, VermilionPortCannotEnterFastShipMovement
 	end
 
-.skip:
+VermilionPortWalkUpToShipScript_skip:
 	end
 
 VermilionPortNotRidingScript:
@@ -144,21 +148,24 @@ VermilionPortNotRidingMoveAwayScript:
 VermilionPortSailorScript:
 	faceplayer
 	opentext
-	checkevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1
-	iftrue VermilionPortAlreadyRodeScript
+	writetext VermilionPortCantBoardText
+	waitbutton
+	closetext
+	end
+
 	readvar VAR_WEEKDAY
-	ifequal MONDAY, .NextShipWednesday
-	ifequal TUESDAY, .NextShipWednesday
-	ifequal THURSDAY, .NextShipSunday
-	ifequal FRIDAY, .NextShipSunday
-	ifequal SATURDAY, .NextShipSunday
+	ifequal MONDAY, VermilionPortSailorScript_NextShipWednesday
+	ifequal TUESDAY, VermilionPortSailorScript_NextShipWednesday
+	ifequal THURSDAY, VermilionPortSailorScript_NextShipSunday
+	ifequal FRIDAY, VermilionPortSailorScript_NextShipSunday
+	ifequal SATURDAY, VermilionPortSailorScript_NextShipSunday
 	writetext VermilionPortAskBoardingText
 	yesorno
 	iffalse VermilionPortNotRidingScript
 	writetext VermilionPortAskTicketText
 	promptbutton
 	checkitem S_S_TICKET
-	iffalse .NoTicket
+	iffalse VermilionPortSailorScript_NoTicket
 	writetext VermilionPortSSTicketText
 	waitbutton
 	closetext
@@ -166,19 +173,19 @@ VermilionPortSailorScript:
 	applymovement PLAYER, VermilionPortApproachFastShipRightMovement
 	sjump VermilionPortSailorAtGangwayScript
 
-.NoTicket:
+VermilionPortSailorScript_NoTicket:
 	writetext VermilionPortNoTicketText
 	waitbutton
 	closetext
 	end
 
-.NextShipWednesday:
+VermilionPortSailorScript_NextShipWednesday:
 	writetext VermilionPortSailWednesdayText
 	waitbutton
 	closetext
 	end
 
-.NextShipSunday:
+VermilionPortSailorScript_NextShipSunday:
 	writetext VermilionPortSailSundayText
 	waitbutton
 	closetext
@@ -247,7 +254,11 @@ VermilionPortAskBoardingText:
 
 VermilionPortAskTicketText:
 	text "May I see your"
-	line "S.S.TICKET, sir?"
+	line "S.S.TICKET?"
+	done
+
+VermilionPortPassengerQuestionText:
+	text "ir?"
 	done
 
 VermilionPortComeAgainText:
@@ -260,7 +271,11 @@ VermilionPortSSTicketText:
 	line "the S.S.TICKET."
 
 	para "That's it."
-	line "Thank you, sir!"
+	line "Thank you!"
+	done
+
+VermilionPortPassengerReplyText:
+	text "ir!"
 	done
 
 VermilionPortNoTicketText:
@@ -288,12 +303,11 @@ VermilionPortSailSundayText:
 	done
 
 VermilionPortSuperNerdText:
-	text "You came from"
-	line "JOHTO?"
+	text "You looking for"
+	line "the Truck?"
 
-	para "I hear many rare"
-	line "#MON live over"
-	cont "there."
+	para "Yeah, they moved"
+	line "it a while ago."
 	done
 
 VermilionPort_MapEvents:
@@ -301,15 +315,15 @@ VermilionPort_MapEvents:
 
 	def_warp_events
 	warp_event  9,  5, VERMILION_PORT_PASSAGE, 5
-	warp_event  7, 17, FAST_SHIP_1F, 1
+	warp_event 17, 35, FAST_SHIP_1F, 1
 
 	def_coord_events
-	coord_event  7, 11, SCENE_VERMILIONPORT_ASK_ENTER_SHIP, VermilionPortWalkUpToShipScript
+	coord_event 19, 35, SCENE_VERMILIONPORT_ASK_ENTER_SHIP, VermilionPortWalkUpToShipScript
 
 	def_bg_events
-	bg_event 16, 13, BGEVENT_ITEM, VermilionPortHiddenIron
+	bg_event 15, 8, BGEVENT_ITEM, VermilionPortHiddenIron
 
 	def_object_events
-	object_event  7, 17, SPRITE_SAILOR, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, VermilionPortSailorAtGangwayScript, EVENT_VERMILION_PORT_SAILOR_AT_GANGWAY
-	object_event  6, 11, SPRITE_SAILOR, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, VermilionPortSailorScript, -1
-	object_event 11, 11, SPRITE_SUPER_NERD, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 2, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, VermilionPortSuperNerdScript, -1
+	object_event 18, 35, SPRITE_SAILOR, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, VermilionPortSailorScript, EVENT_VERMILION_PORT_SAILOR_AT_GANGWAY
+	object_event 7, 12, SPRITE_SAILOR, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, VermilionPortSailorScript, -1
+	object_event 13, 10, SPRITE_SUPER_NERD, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 2, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, VermilionPortSuperNerdScript, -1

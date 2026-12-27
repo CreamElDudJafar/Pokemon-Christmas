@@ -9,18 +9,18 @@ GoldenrodFlowerShop_MapScripts:
 
 FlowerShopTeacherScript:
 	checkevent EVENT_GOT_SQUIRTBOTTLE
-	iftrue .Lalala
+	iftrue FlowerShopTeacherScript_Lalala
 	checkflag ENGINE_PLAINBADGE
-	iffalse .Lalala
+	iffalse FlowerShopTeacherScript_Lalala
 	faceplayer
 	opentext
 	writetext GoldenrodFlowerShopTeacherBetterThanWhitneyText
 	promptbutton
-	verbosegiveitem SQUIRTBOTTLE
+	verbosegiveitem LEAF_STONE, 1
 	setevent EVENT_GOT_SQUIRTBOTTLE
 	closetext
 
-.Lalala:
+FlowerShopTeacherScript_Lalala:
 	turnobject GOLDENRODFLOWERSHOP_TEACHER, LEFT
 	opentext
 	writetext GoldenrodFlowerShopTeacherLalalaHavePlentyOfWaterText
@@ -32,13 +32,13 @@ FlowerShopFloriaScript:
 	faceplayer
 	opentext
 	checkflag ENGINE_PLAINBADGE
-	iffalse .NoPlainBadge
+	iffalse FlowerShopFloriaScript_NoPlainBadge
 	writetext GoldenrodFlowerShopFloriaJumpsInSurpriseText
 	waitbutton
 	closetext
 	end
 
-.NoPlainBadge:
+FlowerShopFloriaScript_NoPlainBadge:
 	writetext GoldenrodFlowerShopFloriaMustBeAMonText
 	waitbutton
 	closetext
@@ -54,19 +54,20 @@ FlowerShopRadio: ; unreferenced
 	jumpstd Radio2Script
 
 GoldenrodFlowerShopTeacherBetterThanWhitneyText:
-	text "Oh, you're better"
-	line "than WHITNEY."
+	text "Nice, you beat"
+	line "WHITNEY! "
 
-	para "Do you know about"
-	line "that moving tree?"
+	para "Here, take this"
+	line "LEAF STONE as a"
+	cont "gift."
 
-	para "If you wet it with"
-	line "a SQUIRTBOTTLE, it"
-	cont "attacks."
+	para "That will make"
+	line "certain GRASS type"
+	cont "#MON evolve."
 
-	para "But since you"
-	line "have some BADGES,"
-	cont "you should be OK."
+	para "I'm sure a trainer"
+	line "like you will put"
+	cont "that to good use!"
 	done
 
 GoldenrodFlowerShopTeacherLalalaHavePlentyOfWaterText:
@@ -76,28 +77,30 @@ GoldenrodFlowerShopTeacherLalalaHavePlentyOfWaterText:
 	done
 
 GoldenrodFlowerShopFloriaMustBeAMonText:
-	text "When I watered"
-	line "that moving tree"
+	text "I love tending to"
+	line "these plants."
 
-	para "on ROUTE 36, it"
-	line "jumped!"
+	para "In the winter, we"
+	line "even sell these"
+	cont "Christmas trees."
+	done
 
-	para "I think it must be"
-	line "a #MON."
+GoldenrodFlowerShopOfferText:
+	text "ou know what?"
+	line "If you can beat"
 
-	para "But it would take"
-	line "someone like WHIT-"
-	cont "NEY, our GYM LEAD-"
-	cont "ER, to beat it."
+	para "WHITNEY, I'll give"
+	line "you something"
+	cont "special!"
 	done
 
 GoldenrodFlowerShopFloriaJumpsInSurpriseText:
-	text "Do you know about"
-	line "the moving tree?"
+	text "This summer there"
+	line "was a wiggly tree"
+	cont "near VIOLET."
 
-	para "If you water it,"
-	line "it jumps up in"
-	cont "surprise!"
+	para "It turned out to"
+	line "be a #MON!"
 	done
 
 GoldenrodFlowerShop_MapEvents:

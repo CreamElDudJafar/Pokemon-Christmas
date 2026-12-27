@@ -2,7 +2,7 @@
 	const OLIVINECITY_SAILOR1
 	const OLIVINECITY_STANDING_YOUNGSTER
 	const OLIVINECITY_SAILOR2
-	const OLIVINECITY_OLIVINE_RIVAL
+	const OLIVINECITY_POKE_BALL
 
 OlivineCity_MapScripts:
 	def_scene_scripts
@@ -28,9 +28,9 @@ OlivineCityRivalSceneTop:
 	special FadeOutMusic
 	pause 15
 	playsound SFX_ENTER_DOOR
-	appear OLIVINECITY_OLIVINE_RIVAL
+	appear OLIVINECITY_POKE_BALL
 	waitsfx
-	applymovement OLIVINECITY_OLIVINE_RIVAL, OlivineCityRivalApproachesTopMovement
+	applymovement OLIVINECITY_POKE_BALL, OlivineCityRivalApproachesTopMovement
 	playmusic MUSIC_RIVAL_ENCOUNTER
 	opentext
 	writetext OlivineCityRivalText
@@ -38,9 +38,9 @@ OlivineCityRivalSceneTop:
 	closetext
 	applymovement PLAYER, OlivineCityPlayerStepsAsideTopMovement
 	turnobject PLAYER, RIGHT
-	applymovement OLIVINECITY_OLIVINE_RIVAL, OlivineCityRivalLeavesTopMovement
+	applymovement OLIVINECITY_POKE_BALL, OlivineCityRivalLeavesTopMovement
 	setscene SCENE_OLIVINECITY_NOOP
-	disappear OLIVINECITY_OLIVINE_RIVAL
+	disappear OLIVINECITY_POKE_BALL
 	special RestartMapMusic
 	variablesprite SPRITE_OLIVINE_RIVAL, SPRITE_SWIMMER_GUY
 	special LoadUsedSpritesGFX
@@ -52,9 +52,9 @@ OlivineCityRivalSceneBottom:
 	special FadeOutMusic
 	pause 15
 	playsound SFX_ENTER_DOOR
-	appear OLIVINECITY_OLIVINE_RIVAL
+	appear OLIVINECITY_POKE_BALL
 	waitsfx
-	applymovement OLIVINECITY_OLIVINE_RIVAL, OlivineCityRivalApproachesBottomMovement
+	applymovement OLIVINECITY_POKE_BALL, OlivineCityRivalApproachesBottomMovement
 	playmusic MUSIC_RIVAL_ENCOUNTER
 	opentext
 	writetext OlivineCityRivalText
@@ -62,8 +62,8 @@ OlivineCityRivalSceneBottom:
 	closetext
 	applymovement PLAYER, OlivineCityPlayerStepsAsideBottomMovement
 	turnobject PLAYER, RIGHT
-	applymovement OLIVINECITY_OLIVINE_RIVAL, OlivineCityRivalLeavesBottomMovement
-	disappear OLIVINECITY_OLIVINE_RIVAL
+	applymovement OLIVINECITY_POKE_BALL, OlivineCityRivalLeavesBottomMovement
+	disappear OLIVINECITY_POKE_BALL
 	setscene SCENE_OLIVINECITY_NOOP
 	special RestartMapMusic
 	variablesprite SPRITE_OLIVINE_RIVAL, SPRITE_SWIMMER_GUY
@@ -77,13 +77,13 @@ OlivineCityStandingYoungsterScript:
 	faceplayer
 	opentext
 	random 2
-	ifequal 0, .FiftyFifty
+	ifequal 0, OlivineCityStandingYoungsterScript_FiftyFifty
 	writetext OlivineCityStandingYoungsterPokegearText
 	waitbutton
 	closetext
 	end
 
-.FiftyFifty:
+OlivineCityStandingYoungsterScript_FiftyFifty:
 	writetext OlivineCityStandingYoungsterPokedexText
 	waitbutton
 	closetext
@@ -203,21 +203,19 @@ OlivineCityRivalText:
 	done
 
 OlivineCitySailor1Text:
-	text "Dark roads are"
-	line "dangerous at"
-	cont "night."
+	text "You can take the"
+	line "SEAGALLOP FERRY to"
+	cont "SOUTH ISLE. "
 
-	para "But in the pitch-"
-	line "black of night,"
+	para "It's really quick,"
+	line "and totally free."
 
-	para "the sea is even"
-	line "more treacherous!"
+	para "SOUTH ISLE doesn't"
+	line "get snowy and cold"
+	cont "like JOHTO does."
 
-	para "Without the beacon"
-	line "of the LIGHTHOUSE"
-
-	para "to guide it, no"
-	line "ship can sail."
+	para "It's a popular"
+	line "tourist location."
 	done
 
 OlivineCityStandingYoungsterPokegearText:
@@ -236,7 +234,7 @@ OlivineCityStandingYoungsterPokedexText:
 	done
 
 OlivineCitySailor2Text:
-	text "Hello, laddie!"
+	text "Hello, kiddo! "
 	line "The sea is sweet!"
 
 	para "Sing with me! "
@@ -252,8 +250,8 @@ OlivineCitySignText:
 	done
 
 OlivineCityPortSignText:
-	text "OLIVINE PORT"
-	line "FAST SHIP PIER"
+	text "SEAGALLOP FERRY"
+	line "BOAT HOUSE "
 	done
 
 OlivineGymSignText:
@@ -271,36 +269,39 @@ OlivineLighthouseSignText:
 	cont "GLITTER LIGHTHOUSE"
 	done
 
+OlivineCityTMHyperBeam:
+	itemball TM_HYPER_BEAM
+
 OlivineCity_MapEvents:
 	db 0, 0 ; filler
 
 	def_warp_events
 	warp_event 13, 21, OLIVINE_POKECENTER_1F, 1
-	warp_event 10, 11, OLIVINE_GYM, 1
-	warp_event 25, 11, OLIVINE_TIMS_HOUSE, 1
-	warp_event  0,  0, OLIVINE_HOUSE_BETA, 1 ; inaccessible
-	warp_event 29, 11, OLIVINE_PUNISHMENT_SPEECH_HOUSE, 1
-	warp_event 13, 15, OLIVINE_GOOD_ROD_HOUSE, 1
+	warp_event 10, 10, OLIVINE_GYM, 1
+	warp_event 25, 12, OLIVINE_TIMS_HOUSE, 1
+	warp_event  0,  0, NEW_BARK_HIRO_MEI_HOUSE, 1 ; inaccessible
+	warp_event 29, 12, OLIVINE_PUNISHMENT_SPEECH_HOUSE, 1
+	warp_event 13, 14, OLIVINE_GOOD_ROD_HOUSE, 1
 	warp_event  7, 21, OLIVINE_CAFE, 1
-	warp_event 19, 17, OLIVINE_MART, 2
-	warp_event 29, 27, OLIVINE_LIGHTHOUSE_1F, 1
-	warp_event 19, 27, OLIVINE_PORT_PASSAGE, 1
-	warp_event 20, 27, OLIVINE_PORT_PASSAGE, 2
+	warp_event 23, 21, OLIVINE_MART, 2
+	warp_event 33, 23, OLIVINE_LIGHTHOUSE_1F, 1
+	warp_event 19, 29, CIANWOOD_PHOTO_STUDIO, 1
+	warp_event 20, 29, CIANWOOD_PHOTO_STUDIO, 1
 
 	def_coord_events
-	coord_event 13, 12, SCENE_OLIVINECITY_RIVAL_ENCOUNTER, OlivineCityRivalSceneTop
-	coord_event 13, 13, SCENE_OLIVINECITY_RIVAL_ENCOUNTER, OlivineCityRivalSceneBottom
+	coord_event 1, 0, SCENE_OLIVINECITY_RIVAL_ENCOUNTER, OlivineCityRivalSceneTop
+	coord_event 2, 0, SCENE_OLIVINECITY_RIVAL_ENCOUNTER, OlivineCityRivalSceneBottom
 
 	def_bg_events
-	bg_event 17, 11, BGEVENT_READ, OlivineCitySign
-	bg_event 20, 24, BGEVENT_READ, OlivineCityPortSign
-	bg_event  7, 11, BGEVENT_READ, OlivineGymSign
-	bg_event 30, 28, BGEVENT_READ, OlivineLighthouseSign
+	bg_event 17, 9, BGEVENT_READ, OlivineCitySign
+	bg_event 20, 26, BGEVENT_READ, OlivineCityPortSign
+	bg_event 8, 10, BGEVENT_READ, OlivineGymSign
+	bg_event 35, 25, BGEVENT_READ, OlivineLighthouseSign
 	bg_event 14, 21, BGEVENT_READ, OlivineCityPokecenterSign
-	bg_event 20, 17, BGEVENT_READ, OlivineCityMartSign
+	bg_event 24, 21, BGEVENT_READ, OlivineCityMartSign
 
 	def_object_events
-	object_event 26, 27, SPRITE_SAILOR, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, OlivineCitySailor1Script, -1
-	object_event 20, 13, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, OlivineCityStandingYoungsterScript, -1
+	object_event 25, 25, SPRITE_SAILOR, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, OlivineCitySailor1Script, -1
+	object_event 17, 15, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, OlivineCityStandingYoungsterScript, -1
 	object_event 17, 21, SPRITE_SAILOR, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, OlivineCitySailor2Script, -1
-	object_event 10, 11, SPRITE_OLIVINE_RIVAL, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_RIVAL_OLIVINE_CITY
+	object_event 37, 16, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, OlivineCityTMHyperBeam, EVENT_GOT_KENYA

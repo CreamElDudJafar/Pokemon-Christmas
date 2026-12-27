@@ -11,7 +11,7 @@ CeladonDeptStore4F_MapScripts:
 CeladonDeptStore4FClerkScript:
 	faceplayer
 	opentext
-	pokemart MARTTYPE_STANDARD, MART_CELADON_4F
+	pokemart MARTTYPE_STANDARD, MART_MAHOGANY_1
 	closetext
 	end
 
@@ -28,24 +28,24 @@ CeladonDeptStore4FElevatorButton:
 	jumpstd ElevatorButtonScript
 
 CeladonDeptStore4FSuperNerdText:
-	text "I'm here to buy"
-	line "SURF MAIL to send"
-	cont "to my girlfriend."
+	text "I'm here to buy "
+	line "a STONE for EEVEE."
+
+	para "But which one? "
 	done
 
 CeladonDeptStore4FYoungsterText:
 	text "This is the only"
-	line "place where you"
-
-	para "can buy LOVELY"
-	line "MAIL."
+	line "place you can buy"
+	cont "evolution stones. "
 	done
 
 CeladonDeptStore4FDirectoryText:
-	text "Express Yourself"
-	line "With Gifts!"
+	text "Evolve your old"
+	line "#MON!  "
 
-	para "4F: WISEMAN GIFTS"
+	para "4F: EVOLUTION "
+	line "STONES "
 	done
 
 CeladonDeptStore4F_MapEvents:

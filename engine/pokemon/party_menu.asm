@@ -394,8 +394,8 @@ PlacePartyMonEvoStoneCompatibility:
 	ld h, [hl]
 	ld l, a
 	ld de, wStringBuffer1
-	ld a, BANK("Evolutions and Attacks")
-	ld bc, 10
+	ld a, BANK(EvosAttacksPointers)
+	ld bc, 15
 	call FarCopyBytes
 	ld hl, wStringBuffer1
 .loop2

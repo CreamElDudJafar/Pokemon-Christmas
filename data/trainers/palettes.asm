@@ -6,8 +6,8 @@ TrainerPalettes:
 
 	table_width COLOR_SIZE * 2
 
-PlayerPalette: ; Chris uses the same colors as Cal
-INCBIN "gfx/trainers/cal.gbcpal", middle_colors
+PlayerPalette:
+INCBIN "gfx/trainers/hiro.gbcpal", middle_colors
 INCBIN "gfx/trainers/falkner.gbcpal", middle_colors
 INCBIN "gfx/trainers/whitney.gbcpal", middle_colors
 INCBIN "gfx/trainers/bugsy.gbcpal", middle_colors
@@ -17,9 +17,9 @@ INCBIN "gfx/trainers/jasmine.gbcpal", middle_colors
 INCBIN "gfx/trainers/chuck.gbcpal", middle_colors
 INCBIN "gfx/trainers/clair.gbcpal", middle_colors
 INCBIN "gfx/trainers/rival1.gbcpal", middle_colors
-INCBIN "gfx/trainers/oak.gbcpal", middle_colors
-INCBIN "gfx/trainers/will.gbcpal", middle_colors
-INCBIN "gfx/trainers/cal.gbcpal", middle_colors
+INCBIN "gfx/trainers/leaf.gbcpal", middle_colors
+INCBIN "gfx/trainers/lorelei.gbcpal", middle_colors
+INCBIN "gfx/trainers/hiro.gbcpal", middle_colors
 INCBIN "gfx/trainers/bruno.gbcpal", middle_colors
 INCBIN "gfx/trainers/karen.gbcpal", middle_colors
 INCBIN "gfx/trainers/koga.gbcpal", middle_colors
@@ -48,14 +48,14 @@ INCBIN "gfx/trainers/fisher.gbcpal", middle_colors
 INCBIN "gfx/trainers/swimmer_m.gbcpal", middle_colors
 INCBIN "gfx/trainers/swimmer_f.gbcpal", middle_colors
 INCBIN "gfx/trainers/sailor.gbcpal", middle_colors
-INCBIN "gfx/trainers/super_nerd.gbcpal", middle_colors
-INCBIN "gfx/trainers/rival2.gbcpal", middle_colors
+INCBIN "gfx/trainers/otaku.gbcpal", middle_colors
+INCBIN "gfx/trainers/mei.gbcpal", middle_colors
 INCBIN "gfx/trainers/guitarist.gbcpal", middle_colors
 INCBIN "gfx/trainers/hiker.gbcpal", middle_colors
 INCBIN "gfx/trainers/biker.gbcpal", middle_colors
 INCBIN "gfx/trainers/blaine.gbcpal", middle_colors
 INCBIN "gfx/trainers/burglar.gbcpal", middle_colors
-INCBIN "gfx/trainers/firebreather.gbcpal", middle_colors
+INCBIN "gfx/trainers/cue_ball.gbcpal", middle_colors
 INCBIN "gfx/trainers/juggler.gbcpal", middle_colors
 INCBIN "gfx/trainers/blackbelt_t.gbcpal", middle_colors
 INCBIN "gfx/trainers/executive_m.gbcpal", middle_colors
@@ -64,15 +64,15 @@ INCBIN "gfx/trainers/picnicker.gbcpal", middle_colors
 INCBIN "gfx/trainers/camper.gbcpal", middle_colors
 INCBIN "gfx/trainers/executive_f.gbcpal", middle_colors
 INCBIN "gfx/trainers/sage.gbcpal", middle_colors
-INCBIN "gfx/trainers/medium.gbcpal", middle_colors
+INCBIN "gfx/trainers/channeler.gbcpal", middle_colors
 INCBIN "gfx/trainers/boarder.gbcpal", middle_colors
 INCBIN "gfx/trainers/pokefan_m.gbcpal", middle_colors
 INCBIN "gfx/trainers/kimono_girl.gbcpal", middle_colors
-INCBIN "gfx/trainers/twins.gbcpal", middle_colors
+INCBIN "gfx/trainers/couple.gbcpal", middle_colors
 INCBIN "gfx/trainers/pokefan_f.gbcpal", middle_colors
-INCBIN "gfx/trainers/red.gbcpal", middle_colors
-INCBIN "gfx/trainers/blue.gbcpal", middle_colors
-INCBIN "gfx/trainers/officer.gbcpal", middle_colors
+INCBIN "gfx/trainers/mateo.gbcpal", middle_colors
+INCBIN "gfx/trainers/giovanni.gbcpal", middle_colors
+INCBIN "gfx/trainers/flannery.gbcpal", middle_colors
 INCBIN "gfx/trainers/grunt_f.gbcpal", middle_colors
 
 	assert_table_length NUM_TRAINER_CLASSES + 1

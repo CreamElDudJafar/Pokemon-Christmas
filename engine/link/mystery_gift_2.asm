@@ -1,6 +1,6 @@
 StageDataForMysteryGift:
 	ld de, wMysteryGiftStaging
-	ld a, GS_VERSION + 1
+	ld a, 1 ; Gold
 	ld [de], a
 	inc de ; wMysteryGiftStaging+1
 	ld a, BANK(sGameData)

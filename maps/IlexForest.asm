@@ -1,23 +1,18 @@
 	object_const_def
-	const ILEXFOREST_FARFETCHD1
-	const ILEXFOREST_FARFETCHD2
-	const ILEXFOREST_FARFETCHD3
+	const ILEXFOREST_KURT
+	const ILEXFOREST_BUG_CATCHER
+	const ILEXFOREST_YOUNGSTER
 	const ILEXFOREST_FARFETCHD4
 	const ILEXFOREST_FARFETCHD5
 	const ILEXFOREST_FARFETCHD6
-	const ILEXFOREST_FARFETCHD7
-	const ILEXFOREST_FARFETCHD8
-	const ILEXFOREST_FARFETCHD9
-	const ILEXFOREST_FARFETCHD10
-	const ILEXFOREST_YOUNGSTER
-	const ILEXFOREST_BLACK_BELT
-	const ILEXFOREST_ROCKER
+	const ILEXFOREST_LASS
+	const ILEXFOREST_BUG_CATCHER2
 	const ILEXFOREST_POKE_BALL
-
-IlexForest_MapScripts:
-	def_scene_scripts
-
-	def_callbacks
+	const ILEXFOREST_SILVER_TROPHY
+	const ILEXFOREST_YOUNGSTER2
+	const ILEXFOREST_BLACK_BELT
+	const ILEXFOREST_LASS2
+	const ILEXFOREST_POKE_BALL2
 
 IlexForestCharcoalApprenticeScript:
 	faceplayer
@@ -44,42 +39,42 @@ FarfetchdPosition1:
 	cry FARFETCH_D
 	waitbutton
 	closetext
-	applymovement ILEXFOREST_FARFETCHD1, MovementData_Farfetchd_Pos1_Pos2
-	appear ILEXFOREST_FARFETCHD2
+	applymovement ILEXFOREST_KURT, MovementData_Farfetchd_Pos1_Pos2
+	appear ILEXFOREST_BUG_CATCHER
 	pause 5
-	disappear ILEXFOREST_FARFETCHD1
+	disappear ILEXFOREST_KURT
 	end
 
 FarfetchdPosition2:
 	scall FarfetchdCryAndCheckFacing
 	ifequal DOWN, .Position2_Down
-	applymovement ILEXFOREST_FARFETCHD2, MovementData_Farfetchd_Pos2_Pos3
-	appear ILEXFOREST_FARFETCHD3
+	applymovement ILEXFOREST_BUG_CATCHER, MovementData_Farfetchd_Pos2_Pos3
+	appear ILEXFOREST_YOUNGSTER
 	pause 5
-	disappear ILEXFOREST_FARFETCHD2
+	disappear ILEXFOREST_BUG_CATCHER
 	end
 
 .Position2_Down:
-	applymovement ILEXFOREST_FARFETCHD2, MovementData_Farfetchd_Pos2_Pos8
-	appear ILEXFOREST_FARFETCHD8
+	applymovement ILEXFOREST_BUG_CATCHER, MovementData_Farfetchd_Pos2_Pos8
+	appear ILEXFOREST_BUG_CATCHER2
 	pause 5
-	disappear ILEXFOREST_FARFETCHD2
+	disappear ILEXFOREST_BUG_CATCHER
 	end
 
 FarfetchdPosition3:
 	scall FarfetchdCryAndCheckFacing
 	ifequal LEFT, .Position3_Left
-	applymovement ILEXFOREST_FARFETCHD3, MovementData_Farfetchd_Pos3_Pos4
+	applymovement ILEXFOREST_YOUNGSTER, MovementData_Farfetchd_Pos3_Pos4
 	appear ILEXFOREST_FARFETCHD4
 	pause 5
-	disappear ILEXFOREST_FARFETCHD3
+	disappear ILEXFOREST_YOUNGSTER
 	end
 
 .Position3_Left:
-	applymovement ILEXFOREST_FARFETCHD3, MovementData_Farfetchd_Pos3_Pos2
-	appear ILEXFOREST_FARFETCHD2
+	applymovement ILEXFOREST_YOUNGSTER, MovementData_Farfetchd_Pos3_Pos2
+	appear ILEXFOREST_BUG_CATCHER
 	pause 5
-	disappear ILEXFOREST_FARFETCHD3
+	disappear ILEXFOREST_YOUNGSTER
 	end
 
 FarfetchdPosition4:
@@ -93,7 +88,7 @@ FarfetchdPosition4:
 
 .Position4_Up:
 	applymovement ILEXFOREST_FARFETCHD4, MovementData_Farfetchd_Pos4_Pos3
-	appear ILEXFOREST_FARFETCHD3
+	appear ILEXFOREST_YOUNGSTER
 	pause 5
 	disappear ILEXFOREST_FARFETCHD4
 	end
@@ -111,7 +106,7 @@ FarfetchdPosition5:
 
 .Position5_Left:
 	applymovement ILEXFOREST_FARFETCHD5, MovementData_Farfetchd_Pos5_Pos7
-	appear ILEXFOREST_FARFETCHD7
+	appear ILEXFOREST_LASS
 	pause 5
 	disappear ILEXFOREST_FARFETCHD5
 	end
@@ -134,7 +129,7 @@ FarfetchdPosition6:
 	scall FarfetchdCryAndCheckFacing
 	ifequal RIGHT, .Position6_Right
 	applymovement ILEXFOREST_FARFETCHD6, MovementData_Farfetched_Pos6_Pos7
-	appear ILEXFOREST_FARFETCHD7
+	appear ILEXFOREST_LASS
 	pause 5
 	disappear ILEXFOREST_FARFETCHD6
 	end
@@ -150,24 +145,24 @@ FarfetchdPosition7:
 	scall FarfetchdCryAndCheckFacing
 	ifequal DOWN, .Position7_Down
 	ifequal LEFT, .Position7_Left
-	applymovement ILEXFOREST_FARFETCHD7, MovementData_Farfetched_Pos7_Pos8
-	appear ILEXFOREST_FARFETCHD8
+	applymovement ILEXFOREST_LASS, MovementData_Farfetched_Pos7_Pos8
+	appear ILEXFOREST_BUG_CATCHER2
 	pause 5
-	disappear ILEXFOREST_FARFETCHD7
+	disappear ILEXFOREST_LASS
 	end
 
 .Position7_Left:
-	applymovement ILEXFOREST_FARFETCHD7, MovementData_Farfetched_Pos7_Pos6
+	applymovement ILEXFOREST_LASS, MovementData_Farfetched_Pos7_Pos6
 	appear ILEXFOREST_FARFETCHD6
 	pause 5
-	disappear ILEXFOREST_FARFETCHD7
+	disappear ILEXFOREST_LASS
 	end
 
 .Position7_Down:
-	applymovement ILEXFOREST_FARFETCHD7, MovementData_Farfetched_Pos7_Pos5
+	applymovement ILEXFOREST_LASS, MovementData_Farfetched_Pos7_Pos5
 	appear ILEXFOREST_FARFETCHD5
 	pause 5
-	disappear ILEXFOREST_FARFETCHD7
+	disappear ILEXFOREST_LASS
 	end
 
 FarfetchdPosition8:
@@ -175,52 +170,52 @@ FarfetchdPosition8:
 	ifequal UP, .Position8_Up
 	ifequal LEFT, .Position8_Left
 	ifequal RIGHT, .Position8_Right
-	applymovement ILEXFOREST_FARFETCHD8, MovementData_Farfetched_Pos8_Pos9
-	appear ILEXFOREST_FARFETCHD9
+	applymovement ILEXFOREST_BUG_CATCHER2, MovementData_Farfetched_Pos8_Pos9
+	appear ILEXFOREST_POKE_BALL
 	pause 5
-	disappear ILEXFOREST_FARFETCHD8
+	disappear ILEXFOREST_BUG_CATCHER2
 	end
 
 .Position8_Right:
-	applymovement ILEXFOREST_FARFETCHD8, MovementData_Farfetched_Pos8_Pos7
-	appear ILEXFOREST_FARFETCHD7
+	applymovement ILEXFOREST_BUG_CATCHER2, MovementData_Farfetched_Pos8_Pos7
+	appear ILEXFOREST_LASS
 	pause 5
-	disappear ILEXFOREST_FARFETCHD8
+	disappear ILEXFOREST_BUG_CATCHER2
 	end
 
 .Position8_Up:
 .Position8_Left:
-	applymovement ILEXFOREST_FARFETCHD8, MovementData_Farfetched_Pos8_Pos2
-	appear ILEXFOREST_FARFETCHD2
+	applymovement ILEXFOREST_BUG_CATCHER2, MovementData_Farfetched_Pos8_Pos2
+	appear ILEXFOREST_BUG_CATCHER
 	pause 5
-	disappear ILEXFOREST_FARFETCHD8
+	disappear ILEXFOREST_BUG_CATCHER2
 	end
 
 FarfetchdPosition9:
 	scall FarfetchdCryAndCheckFacing
 	ifequal DOWN, .Position9_Down
 	ifequal RIGHT, .Position9_Right
-	applymovement ILEXFOREST_FARFETCHD9, MovementData_Farfetched_Pos9_Pos10
-	appear ILEXFOREST_FARFETCHD10
+	applymovement ILEXFOREST_POKE_BALL, MovementData_Farfetched_Pos9_Pos10
+	appear ILEXFOREST_SILVER_TROPHY
 	pause 5
-	disappear ILEXFOREST_FARFETCHD9
+	disappear ILEXFOREST_POKE_BALL
 	appear ILEXFOREST_BLACK_BELT
 	setevent EVENT_CHARCOAL_KILN_BOSS
 	setevent EVENT_HERDED_FARFETCHD
 	end
 
 .Position9_Right:
-	applymovement ILEXFOREST_FARFETCHD9, MovementData_Farfetched_Pos9_Pos8_Right
-	appear ILEXFOREST_FARFETCHD8
+	applymovement ILEXFOREST_POKE_BALL, MovementData_Farfetched_Pos9_Pos8_Right
+	appear ILEXFOREST_BUG_CATCHER2
 	pause 5
-	disappear ILEXFOREST_FARFETCHD9
+	disappear ILEXFOREST_POKE_BALL
 	end
 
 .Position9_Down:
-	applymovement ILEXFOREST_FARFETCHD9, MovementData_Farfetched_Pos9_Pos8_Down
-	appear ILEXFOREST_FARFETCHD8
+	applymovement ILEXFOREST_POKE_BALL, MovementData_Farfetched_Pos9_Pos8_Down
+	appear ILEXFOREST_BUG_CATCHER2
 	pause 5
-	disappear ILEXFOREST_FARFETCHD9
+	disappear ILEXFOREST_POKE_BALL
 	end
 
 FarfetchdPosition10:
@@ -246,7 +241,7 @@ IlexForestCharcoalMasterScript:
 	faceplayer
 	opentext
 	checkevent EVENT_GOT_HM01_CUT
-	iftrue .AlreadyGotCut
+	iftrue IlexForestCharcoalMasterScript_AlreadyGotCut
 	writetext Text_CharcoalMasterIntro
 	promptbutton
 	verbosegiveitem HM_CUT
@@ -254,56 +249,18 @@ IlexForestCharcoalMasterScript:
 	writetext Text_CharcoalMasterOutro
 	waitbutton
 	closetext
-	setevent EVENT_ILEX_FOREST_FARFETCHD_10
 	setevent EVENT_ILEX_FOREST_APPRENTICE
-	setevent EVENT_ILEX_FOREST_CHARCOAL_MASTER
-	clearevent EVENT_CHARCOAL_KILN_FARFETCH_D
-	clearevent EVENT_CHARCOAL_KILN_APPRENTICE
-	clearevent EVENT_CHARCOAL_KILN_BOSS
 	end
 
-.AlreadyGotCut:
+IlexForestCharcoalMasterScript_AlreadyGotCut:
 	writetext Text_CharcoalMasterTalkAfter
 	waitbutton
 	closetext
 	end
 
-IlexForestHeadbuttGuyScript:
-	faceplayer
-	opentext
-	checkevent EVENT_GOT_TM02_HEADBUTT
-	iftrue .AlreadyGotHeadbutt
-	writetext Text_HeadbuttIntro
-	promptbutton
-	verbosegiveitem TM_HEADBUTT
-	iffalse .BagFull
-	setevent EVENT_GOT_TM02_HEADBUTT
-.AlreadyGotHeadbutt:
-	writetext Text_HeadbuttOutro
-	waitbutton
-.BagFull:
-	closetext
-	end
-
-IlexForestRevive:
-	itemball REVIVE
-
-IlexForestHiddenEther:
-	hiddenitem ETHER, EVENT_ILEX_FOREST_HIDDEN_ETHER
-
-IlexForestHiddenSuperPotion:
-	hiddenitem SUPER_POTION, EVENT_ILEX_FOREST_HIDDEN_SUPER_POTION
-
-IlexForestHiddenFullHeal:
-	hiddenitem FULL_HEAL, EVENT_ILEX_FOREST_HIDDEN_FULL_HEAL
-
-IlexForestBoulder: ; unreferenced
-	jumpstd StrengthBoulderScript
-
 IlexForestSignpost:
 	jumptext IlexForestSignpostText
 
-IlexForestShrineScript:
 	jumptext Text_IlexForestShrine
 
 MovementData_Farfetchd_Pos1_Pos2:
@@ -573,24 +530,16 @@ Text_Kwaaaa:
 	done
 
 Text_CharcoalMasterIntro:
-	text "Ah! My FARFETCH'D!"
+	text "Hey, I heard you"
+	line "saved all those"
 
-	para "You found it for"
-	line "us, kid?"
+	para "DELIBIRD back in"
+	line "AZALEA."
 
-	para "Without it, we"
-	line "wouldn't be able"
-
-	para "to CUT trees for"
-	line "charcoal."
-
-	para "Thanks, kid!"
-
-	para "Now, how can I"
-	line "thank you…"
-
-	para "I know! Here, take"
-	line "this."
+	para "As a token of my"
+	line "appreciation, I"
+	cont "want you to have"
+	cont "this HM."
 	done
 
 Text_CharcoalMasterOutro:
@@ -608,31 +557,13 @@ Text_CharcoalMasterOutro:
 	done
 
 Text_CharcoalMasterTalkAfter:
-	text "Do you want to"
-	line "apprentice as a"
+	text "You should look "
+	line "around in the"
+	cont "forest. "
 
-	para "charcoal maker"
-	line "with me?"
-
-	para "You'll be first-"
-	line "rate in ten years!"
-	done
-
-Text_HeadbuttIntro:
-	text "What am I doing?"
-
-	para "I'm shaking trees"
-	line "using HEADBUTT."
-
-	para "It's fun. Here,"
-	line "you try it too!"
-	done
-
-Text_HeadbuttOutro:
-	text "Rattle trees with"
-	line "HEADBUTT. Some-"
-	cont "times, sleeping"
-	cont "#MON fall out."
+	para "People drop items"
+	line "here all the time"
+	cont "around here! "
 	done
 
 IlexForestSignpostText:
@@ -656,35 +587,542 @@ Text_IlexForestShrine:
 	cont "protector…"
 	done
 
+IlexForestHeadbuttGuyScript:
+	faceplayer
+	opentext
+	checkevent EVENT_GOT_TM02_HEADBUTT
+	iftrue IlexForestHeadbuttGuyScript_AlreadyGotHeadbutt
+	writetext Text_HeadbuttIntro
+	promptbutton
+	verbosegiveitem TM_HEADBUTT
+	iffalse IlexForestHeadbuttGuyScript_BagFull
+	setevent EVENT_GOT_TM02_HEADBUTT
+
+IlexForestHeadbuttGuyScript_AlreadyGotHeadbutt:
+	writetext Text_HeadbuttOutro
+	waitbutton
+
+IlexForestHeadbuttGuyScript_BagFull:
+	closetext
+	end
+
+IlexForestRevive:
+	itemball REVIVE
+	hiddenitem ETHER, EVENT_ILEX_FOREST_HIDDEN_ETHER
+
+IlexForestHiddenSuperPotion:
+	hiddenitem SUPER_POTION, EVENT_ILEX_FOREST_HIDDEN_SUPER_POTION
+
+IlexForestHiddenFullHeal:
+	hiddenitem FULL_HEAL, EVENT_ILEX_FOREST_HIDDEN_FULL_HEAL
+
+IlexForestBoulder: ; unreferenced
+	jumpstd StrengthBoulderScript
+
+Text_HeadbuttIntro:
+	text "Oh, you're a"
+	line "travelling trainer"
+	cont "aren't you?"
+
+	para "This TM should"
+	line "come in handy for"
+	cont "you! "
+	done
+
+Text_HeadbuttOutro:
+	text "TM02 is HEADBUTT. "
+
+	para "Shake those small"
+	line "trees, and #MON"
+	cont "fall out!  "
+	done
+
+IlexForestBrightpowder:
+	itemball BRIGHTPOWDER
+
+IlexForest_MapScripts:
 IlexForest_MapEvents:
 	db 0, 0 ; filler
 
 	def_warp_events
 	warp_event  1,  5, ROUTE_34_ILEX_FOREST_GATE, 3
-	warp_event  3, 42, ILEX_FOREST_AZALEA_GATE, 1
-	warp_event  3, 43, ILEX_FOREST_AZALEA_GATE, 2
+	warp_event 13, 46, ILEX_FOREST_AZALEA_GATE, 1
+	warp_event 13, 47, ILEX_FOREST_AZALEA_GATE, 2
 
 	def_coord_events
 
 	def_bg_events
 	bg_event  3, 17, BGEVENT_READ, IlexForestSignpost
-	bg_event 27,  1, BGEVENT_ITEM, IlexForestHiddenEther
-	bg_event 17,  7, BGEVENT_ITEM, IlexForestHiddenSuperPotion
-	bg_event  9, 17, BGEVENT_ITEM, IlexForestHiddenFullHeal
+	bg_event 27, 38, BGEVENT_READ, IlexForestMossRockScript
+	bg_event 26, 12, BGEVENT_ITEM, IlexForestHiddenSuperPotion
+	bg_event 7, 6, BGEVENT_ITEM, IlexForestHiddenFullHeal
 	bg_event  8, 22, BGEVENT_READ, IlexForestShrineScript
 
 	def_object_events
-	object_event 14, 31, SPRITE_BIRD, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, FarfetchdPosition1, EVENT_ILEX_FOREST_FARFETCHD_1
-	object_event 15, 25, SPRITE_BIRD, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, FarfetchdPosition2, EVENT_ILEX_FOREST_FARFETCHD_2
-	object_event 20, 24, SPRITE_BIRD, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, FarfetchdPosition3, EVENT_ILEX_FOREST_FARFETCHD_3
-	object_event 29, 22, SPRITE_BIRD, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, FarfetchdPosition4, EVENT_ILEX_FOREST_FARFETCHD_4
-	object_event 28, 31, SPRITE_BIRD, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, FarfetchdPosition5, EVENT_ILEX_FOREST_FARFETCHD_5
-	object_event 24, 35, SPRITE_BIRD, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, FarfetchdPosition6, EVENT_ILEX_FOREST_FARFETCHD_6
-	object_event 22, 31, SPRITE_BIRD, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, FarfetchdPosition7, EVENT_ILEX_FOREST_FARFETCHD_7
-	object_event 15, 29, SPRITE_BIRD, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, FarfetchdPosition8, EVENT_ILEX_FOREST_FARFETCHD_8
-	object_event 10, 35, SPRITE_BIRD, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, FarfetchdPosition9, EVENT_ILEX_FOREST_FARFETCHD_9
-	object_event  6, 28, SPRITE_BIRD, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, FarfetchdPosition10, EVENT_ILEX_FOREST_FARFETCHD_10
-	object_event  7, 28, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, IlexForestCharcoalApprenticeScript, EVENT_ILEX_FOREST_APPRENTICE
-	object_event  5, 28, SPRITE_BLACK_BELT, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, IlexForestCharcoalMasterScript, EVENT_ILEX_FOREST_CHARCOAL_MASTER
-	object_event 15, 14, SPRITE_ROCKER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, IlexForestHeadbuttGuyScript, -1
+	object_event 8, 24, SPRITE_KURT, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_BEAT_FALKNER
+	object_event 17, 29, SPRITE_BUG_CATCHER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 3, TrainerBugCatcherNick, -1
+	object_event 5, 43, SPRITE_YOUNGSTER, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 3, TrainerYoungsterJames, -1
+	object_event 29, 55, SPRITE_BIRD, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, FarfetchdPosition4, -1
+	object_event 28, 55, SPRITE_BIRD, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, FarfetchdPosition5, -1
+	object_event 27, 55, SPRITE_BIRD, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, FarfetchdPosition6, -1
+	object_event 3, 18, SPRITE_LASS, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 3, TrainerLassSarah, -1
+	object_event 26, 1, SPRITE_BUG_CATCHER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 4, TrainerBugCatcherZach, -1
+	object_event 17, 7, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, IlexForestBrightpowder, EVENT_ILEX_FOREST_FARFETCHD_1
+	object_event 8, 22, SPRITE_SILVER_TROPHY, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, PAL_OW_GREEN, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_BEAT_FALKNER
+	object_event 9, 17, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, IlexForestMoveTutorScript, -1
+	object_event 6, 28, SPRITE_BLACK_BELT, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, IlexForestCharcoalMasterScript, EVENT_ILEX_FOREST_APPRENTICE
+	object_event 8, 6, SPRITE_LASS, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 3, TrainerLassMelody, -1
 	object_event 20, 32, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, IlexForestRevive, EVENT_ILEX_FOREST_REVIVE
+
+IlexForestShrineScript:
+	opentext
+	checkevent EVENT_BEAT_SWIMMERM_GEORGE
+	iftrue IlexForestInspectShrineScript
+	checkevent EVENT_BEAT_SWIMMERM_CHARLIE
+	iffalse IlexForestInspectShrineScript
+	checkitem GS_BALL
+	iffalse IlexForestInspectShrineScript
+	writetext IlexForestShrineSignText
+	waitbutton
+	closetext
+	takeitem GS_BALL, 1
+	cry CELEBI
+	appear ILEXFOREST_SILVER_TROPHY
+	opentext
+	writetext IlexForestPlayerSurprisedText
+	waitbutton
+	closetext
+	setlasttalked -1
+	loadvar VAR_BATTLETYPE, BATTLETYPE_CANLOSE
+	loadwildmon CELEBI, 30
+	startbattle
+	disappear ILEXFOREST_SILVER_TROPHY
+	appear ILEXFOREST_KURT
+	reloadmapafterbattle
+	turnobject PLAYER, DOWN
+	opentext
+	writetext IlexForestKurtCongratulationsText
+	waitbutton
+	closetext
+	disappear ILEXFOREST_KURT
+	setevent EVENT_BEAT_SWIMMERM_GEORGE
+	end
+
+IlexForestInspectShrineScript:
+	writetext Text_IlexForestShrine
+	waitbutton
+	closetext
+	end
+
+IlexForestShrineSignText:
+	text "ILEX FOREST"
+	line "SHRINE"
+
+	para "It's in honor of"
+	line "the forest's"
+	cont "protector."
+
+	para "Hey!"
+
+	para "It looks like the"
+	line "GS BALL would fit"
+	cont "in this slot."
+
+	para "<PLAYER> put the"
+	line "GS BALL inside the"
+	cont "shrine."
+	done
+
+IlexForestPlayerSurprisedText:
+	text "<PLAYER>: !"
+	done
+
+IlexForestKurtCongratulationsText:
+	text "KURT: <PLAYER>!"
+	line "You did it!"
+
+	para "You have restored"
+	line "balance to ILEX"
+	cont "FOREST."
+
+	para "We cannot thank"
+	line "you enough for"
+	cont "setting things"
+	cont "right."
+
+	para "But I need to get"
+	line "inside from the"
+	cont "cold."
+
+	para "Take care,"
+	line "<PLAYER>!"
+
+	para "KURT used an"
+	line "ESCAPE ROPE."
+	done
+
+IlexForestMoveTutorScript:
+	faceplayer
+	setval MEGAHORN
+	callasm GetTutorMoveName
+	opentext
+	writetext IlexForestMoveTutorOfferText
+	yesorno
+	iffalse IlexForestDeclineMoveTutorScript
+	writetext IlexForestMoveTutorCostText
+	yesorno
+	iffalse IlexForestDeclineMoveTutorScript
+	checkitem HEART_SCALE
+	iffalse IlexForestChooseMoveScript
+	writetext IlexForestMoveTutorChoosePokemonText
+	promptbutton
+	waitsfx
+	special BillsGrandfather
+	iffalse IlexForestDeclineMoveTutorScript
+	ifequal NIDOKING, IlexForestLearnMoveScript
+	ifequal RAPIDASH, IlexForestLearnMoveScript
+	ifequal RHYHORN, IlexForestLearnMoveScript
+	ifequal RHYDON, IlexForestLearnMoveScript
+	ifequal GOLDEEN, IlexForestLearnMoveScript
+	ifequal SEAKING, IlexForestLearnMoveScript
+	ifequal HERACROSS, IlexForestLearnMoveScript
+	writetext IlexForestMoveTutorCannotLearnText
+
+IlexForestFinishTutorScript:
+	waitbutton
+	closetext
+	end
+
+IlexForestLearnMoveScript:
+	callasm CheckAlreadyKnowsTutorMove
+	iftrue IlexForestFinishTutorScript
+	callasm FindEmptyTutorMoveSlot
+	iftrue IlexForestReplaceMoveScript
+	playsound SFX_SLOT_MACHINE_START
+	pause 48
+	callasm TeachTutorMove
+	special FadeOutToBlack
+	special ReloadSpritesNoPalettes
+	pause 10
+	special FadeInFromBlack
+	opentext
+	writetext IlexForestMoveTutorLearnedMoveText
+	takeitem HEART_SCALE, 1
+	playsound SFX_1ST_PLACE
+	special WaitSFX
+	setevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1
+	promptbutton
+	writetext IlexForestMoveTutorFarewellText
+	waitbutton
+	closetext
+	end
+
+IlexForestDeclineMoveTutorScript:
+	writetext IlexForestMoveTutorDeclinedText
+	waitbutton
+	closetext
+	end
+
+IlexForestChooseMoveScript:
+	writetext IlexForestNoHeartScaleText
+	waitbutton
+	closetext
+	end
+
+IlexForestReplaceMoveScript:
+	writetext IlexForestMoveTutorWantsToLearnText
+	yesorno
+	iffalse IlexForestStopLearningScript
+	callasm LoadTutorMenuGFX
+	disappear ILEXFOREST_YOUNGSTER2
+	callasm ChooseTutorMoveToForget
+	callasm ReplaceTutorMove
+	special FadeOutToBlack
+	special ReloadSpritesNoPalettes
+	appear ILEXFOREST_YOUNGSTER2
+	closetext
+	faceplayer
+	pause 10
+	special FadeInFromBlack
+	opentext
+	writetext IlexForestMoveTutorForgotMoveText
+	takeitem HEART_SCALE, 1
+	playsound SFX_1ST_PLACE
+	special WaitSFX
+	promptbutton
+	writetext IlexForestMoveTutorFarewellText
+	waitbutton
+	closetext
+	end
+
+IlexForestStopLearningScript:
+	writetext IlexForestMoveTutorStopLearningText
+	yesorno
+	iffalse IlexForestReplaceMoveScript
+	writetext IlexForestMoveTutorDeclinedText
+	waitbutton
+	closetext
+	end
+
+IlexForestMoveTutorOfferText:
+	text "Hello, I am a"
+	line "MOVE TUTOR."
+
+	para "Want me to teach"
+	line "@"
+	text_ram wStringBuffer5
+	text " to"
+	cont "one of your"
+	cont "#MON?"
+	done
+
+IlexForestMoveTutorDeclinedText:
+	text "That's too bad."
+
+	para "Come back if you"
+	line "change your mind."
+	done
+
+IlexForestMoveTutorChoosePokemonText:
+	text "Choose a #MON!"
+	done
+
+IlexForestNoHeartScaleText:
+	text "I'm sorry, you"
+	line "don't have a"
+	cont "HEART SCALE…"
+	done
+
+IlexForestMoveTutorCostText:
+	text "It will cost you a"
+	line "HEART SCALE for me"
+	cont "to teach a skill."
+
+	para "Is that ok?"
+	done
+
+IlexForestMoveTutorCannotLearnText:
+	text_ram wStringBuffer3
+	text_start
+	line "cannot learn"
+	cont "@"
+	text_ram wStringBuffer5
+	text "!"
+	done
+
+IlexForestMoveTutorFarewellText:
+	text "Come back to see"
+	line "me any time!"
+	done
+
+IlexForestMoveTutorLearnedMoveText:
+	text_ram wStringBuffer3
+	text_start
+	line "learned"
+	cont "@"
+	text_ram wStringBuffer5
+	text "!"
+	done
+
+IlexForestMoveTutorForgotMoveText:
+	text_ram wStringBuffer3
+	text " forgot"
+	line "@"
+	text_ram wStringBuffer4
+	text "."
+
+	para "and…"
+
+	para "@"
+	text_ram wStringBuffer3
+	text_start
+	line "learned"
+	cont "@"
+	text_ram wStringBuffer5
+	text "!"
+	done
+
+IlexForestMoveTutorWantsToLearnText:
+	text_ram wStringBuffer3
+	text_start
+	line "wants to learn"
+	cont "@"
+	text_ram wStringBuffer5
+	text "."
+
+	para "but @"
+	text_ram wStringBuffer3
+	text_start
+	line "can't learn more"
+	cont "than four moves."
+
+	para "Forget a move to"
+	line "make room for"
+	cont "@"
+	text_ram wStringBuffer5
+	text "?"
+	done
+
+IlexForestMoveTutorStopLearningText:
+	text "Stop learning"
+	line "@"
+	text_ram wStringBuffer5
+	text "?"
+	done
+
+TrainerBugCatcherZachSeenText:
+	text "I always feel like"
+	line "somebody's watchin"
+	cont "me!"
+	done
+
+TrainerBugCatcherZachBeatenText:
+	text "These woods are"
+	line "scary!"
+	done
+
+TrainerBugCatcherZachScript:
+	endifjustbattled
+	jumptextfaceplayer IlexForestOldLegendText
+
+IlexForestOldLegendText:
+	text "I heard there is"
+	line "an old haunted"
+
+	para "house in the woods"
+	line "somewhere."
+
+	para "This guy told me"
+	line "he went there a"
+	cont "few months ago."
+	done
+
+TrainerBugCatcherNickSeenText:
+	text "The bugs won't"
+	line "come out and play!"
+
+	para "Play with me in"
+	line "their place!"
+	done
+
+TrainerBugCatcherNickBeatenText:
+	text "It's too cold!"
+	done
+
+TrainerBugCatcherNickScript:
+	endifjustbattled
+	jumptextfaceplayer IlexForestBugsWontPlayText
+
+IlexForestBugsWontPlayText:
+	text "The bugs won't"
+	line "play 'cause it's"
+	cont "too cold out!"
+	done
+
+TrainerYoungsterJamesSeenText:
+	text "Hey, check out my"
+	line "ZIGZAGOON!"
+	done
+
+TrainerYoungsterJamesBeatenText:
+	text "Hmpf, you're just"
+	line "jealous!"
+	done
+
+TrainerYoungsterJamesScript:
+	endifjustbattled
+	jumptextfaceplayer IlexForestWantsGardevoirText
+
+IlexForestWantsGardevoirText:
+	text "I wish I had a"
+	line "GARDEVOIR though…"
+
+	para "…Y'know, because"
+	line "they're good."
+
+	para "N-not because I"
+	line "think they're"
+	cont "pretty or anything"
+	cont "like that!"
+	done
+
+TrainerLassSarahSeenText:
+	text "Have you heard of"
+	line "the legendary"
+
+	para "#MON that lives"
+	line "in these woods?"
+	done
+
+TrainerLassSarahBeatenText:
+	text "I know it's here!"
+	done
+
+TrainerLassSarahScript:
+	endifjustbattled
+	jumptextfaceplayer IlexForestShrineLegendText
+
+IlexForestShrineLegendText:
+	text "I'm sure the"
+	line "legends are true!"
+
+	para "CELEBI lives in"
+	line "this forest!"
+	done
+
+TrainerLassMelodySeenText:
+	text "It's so dark in"
+	line "here! I swear it"
+	cont "makes it colder!"
+	done
+
+TrainerLassMelodyBeatenText:
+	text "Darn, even that"
+	line "battle didn't warm"
+	cont "me up…"
+	done
+
+TrainerLassMelodyScript:
+	endifjustbattled
+	jumptextfaceplayer IlexForestShouldHaveDressedWarmerText
+
+IlexForestShouldHaveDressedWarmerText:
+	text "I should've worn"
+	line "something warmer"
+	cont "today…"
+	done
+
+TrainerBugCatcherZach:
+	trainer BUG_CATCHER, BUG_CATCHER_ZACH, EVENT_BEAT_BUG_CATCHER_ZACH, TrainerBugCatcherZachSeenText, TrainerBugCatcherZachBeatenText, 0, TrainerBugCatcherZachScript
+
+TrainerBugCatcherNick:
+	trainer BUG_CATCHER, BUG_CATCHER_NICK, EVENT_BEAT_BUG_CATCHER_NICK, TrainerBugCatcherNickSeenText, TrainerBugCatcherNickBeatenText, 0, TrainerBugCatcherNickScript
+
+TrainerYoungsterJames:
+	trainer YOUNGSTER, YOUNGSTER_JAMES, EVENT_BEAT_YOUNGSTER_JAMES, TrainerYoungsterJamesSeenText, TrainerYoungsterJamesBeatenText, 0, TrainerYoungsterJamesScript
+
+TrainerLassSarah:
+	trainer LASS, LASS_SARAH, EVENT_BEAT_LASS_SARAH, TrainerLassSarahSeenText, TrainerLassSarahBeatenText, 0, TrainerLassSarahScript
+
+TrainerLassMelody:
+	trainer LASS, LASS_MELODY, EVENT_BEAT_LASS_MELODY, TrainerLassMelodySeenText, TrainerLassMelodyBeatenText, 0, TrainerLassMelodyScript
+
+IlexForestMossRockScript:
+	opentext
+	writetext IlexForestMossRockText
+	yesorno
+	iffalse IlexForestCloseMossRockScript
+	callasm EvolveWithNugget
+	reloadmap
+
+IlexForestCloseMossRockScript:
+	closetext
+	end
+
+IlexForestMossRockText:
+	text "It's a glowing,"
+	line "moss covered rock."
+
+	para "Expose a #MON"
+	line "to it?"
+	done

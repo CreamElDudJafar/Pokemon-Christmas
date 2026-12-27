@@ -6,34 +6,35 @@ Route43MahoganyGate_MapScripts:
 
 	def_callbacks
 
-Route43MahoganyGateOfficer:
-	faceplayer
-	opentext
+Route43MahoganyGateOfficerScript:
+	jumptextfaceplayer Route43MahoganyGateOfficerText
+
 	checkevent EVENT_CLEARED_ROCKET_HIDEOUT
-	iftrue .RocketsCleared
+	iftrue Route43MahoganyGateOfficer_RocketsCleared
 	writetext Route43MahoganyGateOfficerText
 	waitbutton
 	closetext
 	end
 
-.RocketsCleared:
+Route43MahoganyGateOfficer_RocketsCleared:
 	writetext Route43MahoganyGateOfficerRocketsClearedText
 	waitbutton
 	closetext
 	end
 
 Route43MahoganyGateOfficerText:
-	text "Only people headed"
-	line "up to LAKE OF RAGE"
+	text "Headed to the"
+	line "lake? "
 
-	para "have been through"
-	line "here lately."
+	para "Have a safe trip,"
+	line "and stay out of"
+	cont "trouble now! "
 	done
 
 Route43MahoganyGateOfficerRocketsClearedText:
-	text "Nobody goes up to"
-	line "LAKE OF RAGE these"
-	cont "days."
+	text "The lake should be"
+	line "solid enough to"
+	cont "skate! "
 	done
 
 Route43MahoganyGate_MapEvents:
@@ -50,4 +51,4 @@ Route43MahoganyGate_MapEvents:
 	def_bg_events
 
 	def_object_events
-	object_event  0,  4, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, Route43MahoganyGateOfficer, -1
+	object_event 0, 4, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route43MahoganyGateOfficerScript, -1

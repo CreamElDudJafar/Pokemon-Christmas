@@ -12,9 +12,9 @@ TrainerGroups:
 	dw ChuckGroup
 	dw ClairGroup
 	dw Rival1Group
-	dw PokemonProfGroup
-	dw WillGroup
-	dw PKMNTrainerGroup
+	dw LeafGroup
+	dw LoreleiGroup
+	dw HiroGroup
 	dw BrunoGroup
 	dw KarenGroup
 	dw KogaGroup
@@ -43,14 +43,14 @@ TrainerGroups:
 	dw SwimmerMGroup
 	dw SwimmerFGroup
 	dw SailorGroup
-	dw SuperNerdGroup
-	dw Rival2Group
+	dw OtakuGroup
+	dw MeiGroup
 	dw GuitaristGroup
 	dw HikerGroup
 	dw BikerGroup
 	dw BlaineGroup
 	dw BurglarGroup
-	dw FirebreatherGroup
+	dw CueBallGroup
 	dw JugglerGroup
 	dw BlackbeltGroup
 	dw ExecutiveMGroup
@@ -59,14 +59,14 @@ TrainerGroups:
 	dw CamperGroup
 	dw ExecutiveFGroup
 	dw SageGroup
-	dw MediumGroup
+	dw ChannelerGroup
 	dw BoarderGroup
 	dw PokefanMGroup
 	dw KimonoGirlGroup
-	dw TwinsGroup
+	dw CoupleGroup
 	dw PokefanFGroup
-	dw RedGroup
-	dw BlueGroup
-	dw OfficerGroup
+	dw MateoGroup
+	dw GiovanniGroup
+	dw FlanneryGroup
 	dw GruntFGroup
 	assert_table_length NUM_TRAINER_CLASSES

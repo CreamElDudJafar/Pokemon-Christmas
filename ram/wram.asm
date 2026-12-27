@@ -1193,6 +1193,7 @@ wNamedObjectType:: db
 
 	ds 1
 
+wTutorMove::
 wJumptableIndex:: db
 
 UNION
@@ -1918,7 +1919,7 @@ wCurPartyMon::
 ; index of mon's party location (0-5)
 	db
 
-	ds 1
+wTutorMoveSlot:: db
 
 wWhichHPBar::
 ; 0: Enemy
@@ -2537,7 +2538,7 @@ wHallOfFameCount:: db
 	ds 1
 wTradeFlags:: flag_array NUM_NPC_TRADES
 
-	ds 33
+	ds 32
 
 wMooMooBerries:: db
 wUndergroundSwitchPositions:: db
@@ -2557,11 +2558,11 @@ wSaffronMagnetTrainStationSceneID::               db
 wRoute16GateSceneID::                             db
 wRoute17Route18GateSceneID::                      db
 wIndigoPlateauPokecenter1FSceneID::               db
-wWillsRoomSceneID::                               db
+wLoreleisRoomSceneID::                            db
 wKogasRoomSceneID::                               db
 wBrunosRoomSceneID::                              db
 wKarensRoomSceneID::                              db
-wLancesRoomSceneID::                              db
+wRivalsRoomSceneID::                              db
 wHallOfFameSceneID::                              db
 wRoute27SceneID::                                 db
 wNewBarkTownSceneID::                             db
@@ -2576,23 +2577,23 @@ wRoute36NationalParkGateSceneID::                 db
 wAzaleaTownSceneID::                              db
 wGoldenrodGymSceneID::                            db
 wGoldenrodMagnetTrainStationSceneID::             db
-wOlivineCitySceneID::                             db
+wSlowpokeWellB2FSceneID::                         db
 wRoute34SceneID::                                 db
 wEcruteakTinTowerEntranceSceneID::                db
-wEcruteakPokecenter1FSceneID::                    db
-wMahoganyTownSceneID::                            db
+wEcruteakCitySceneID::                            db
+wGoldenrodCitySceneID::                           db
 wRoute43GateSceneID::                             db
 wMountMoonSceneID::                               db
-wSproutTower3FSceneID::                           db
+wSilverCaveRoom2SceneID::                         db
 wBurnedTower1FSceneID::                           db
 wBurnedTowerB1FSceneID::                          db
-wRadioTower5FSceneID::                            db
+wRoute28SceneID::                                 db
 wRuinsOfAlphOutsideSceneID::                      db
 wRuinsOfAlphResearchCenterSceneID::               db
 wRuinsOfAlphInnerChamberSceneID::                 db
 wMahoganyMart1FSceneID::                          db
-wTeamRocketBaseB1FSceneID::                       db
-wTeamRocketBaseB2FSceneID::                       db
+wRoute42EcruteakGateSceneID::                     db
+wPlayersHouse2FSceneID::                          db
 wTeamRocketBaseB3FSceneID::                       db
 wGoldenrodUndergroundSwitchRoomEntrancesSceneID:: db
 wSilverCaveRoom3SceneID::                         db
@@ -2602,7 +2603,7 @@ wOlivinePortSceneID::                             db
 wVermilionPortSceneID::                           db
 wFastShip1FSceneID::                              db
 wFastShipB1FSceneID::                             db
-wMountMoonSquareSceneID::                         db
+wEcruteakLugiaSpeechHouseSceneID::                db
 
 	ds 197
 
@@ -2894,11 +2895,19 @@ for n, 1, PARTY_LENGTH + 1
 wOTPartyMon{d:n}OT:: ds NAME_LENGTH
 endr
 
+UNION
 wOTPartyMonNicknames::
 ; wOTPartyMon1Nickname - wOTPartyMon6Nickname
 for n, 1, PARTY_LENGTH + 1
 wOTPartyMon{d:n}Nickname:: ds MON_NAME_LENGTH
 endr
+NEXTU
+	ds MON_NAME_LENGTH + 1
+wPlayerGender:: db
+NEXTU
+	ds PARTY_LENGTH * MON_NAME_LENGTH - 2
+wMoveCategory:: db
+ENDU
 wOTPartyDataEnd::
 
 NEXTU

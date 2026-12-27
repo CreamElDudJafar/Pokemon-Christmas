@@ -1,8 +1,8 @@
 	object_const_def
-	const CHERRYGROVECITY_GRAMPS
-	const CHERRYGROVECITY_RIVAL
-	const CHERRYGROVECITY_TEACHER
 	const CHERRYGROVECITY_YOUNGSTER
+	const CHERRYGROVECITY_OAK
+	const CHERRYGROVECITY_TEACHER
+	const CHERRYGROVECITY_YOUNGSTER2
 	const CHERRYGROVECITY_FISHER
 
 CherrygroveCity_MapScripts:
@@ -23,52 +23,57 @@ CherrygroveCityFlypointCallback:
 	setflag ENGINE_FLYPOINT_CHERRYGROVE
 	endcallback
 
-CherrygroveCityGuideGent:
 	faceplayer
 	opentext
 	writetext GuideGentIntroText
 	yesorno
-	iffalse .No
-	sjump .Yes
-.Yes:
+	iffalse CherrygroveCityDeclineTourScript
 	writetext GuideGentTourText1
 	waitbutton
 	closetext
-	playmusic MUSIC_SHOW_ME_AROUND
-	follow CHERRYGROVECITY_GRAMPS, PLAYER
-	applymovement CHERRYGROVECITY_GRAMPS, GuideGentMovement1
+	loadwildmon WOOPER, 5
+	catchtutorial 3
 	opentext
 	writetext GuideGentPokecenterText
 	waitbutton
 	closetext
-	applymovement CHERRYGROVECITY_GRAMPS, GuideGentMovement2
+	end
+
+CherrygroveCityDeclineTourScript:
+	writetext GuideGentMartText
+	waitbutton
+	closetext
+	end
+
+	closetext
+	applymovement CHERRYGROVECITY_YOUNGSTER, GuideGentMovement2
 	turnobject PLAYER, UP
 	opentext
 	writetext GuideGentMartText
 	waitbutton
 	closetext
-	applymovement CHERRYGROVECITY_GRAMPS, GuideGentMovement3
+	applymovement CHERRYGROVECITY_YOUNGSTER, GuideGentMovement3
 	turnobject PLAYER, UP
 	opentext
 	writetext GuideGentRoute30Text
 	waitbutton
 	closetext
-	applymovement CHERRYGROVECITY_GRAMPS, GuideGentMovement4
+	applymovement CHERRYGROVECITY_YOUNGSTER, GuideGentMovement4
 	turnobject PLAYER, LEFT
 	opentext
 	writetext GuideGentSeaText
 	waitbutton
 	closetext
-	applymovement CHERRYGROVECITY_GRAMPS, GuideGentMovement5
+	applymovement CHERRYGROVECITY_YOUNGSTER, GuideGentMovement5
 	turnobject PLAYER, UP
 	pause 60
-	turnobject CHERRYGROVECITY_GRAMPS, LEFT
+	turnobject CHERRYGROVECITY_YOUNGSTER, LEFT
 	turnobject PLAYER, RIGHT
 	opentext
 	writetext GuideGentGiftText
 	promptbutton
-	getstring STRING_BUFFER_4, .mapcardname
-	scall .JumpstdReceiveItem
+	getstring STRING_BUFFER_4, CherrygroveMapCardName
+	scall CherrygroveCityGuideGent_JumpstdReceiveItem
 	setflag ENGINE_MAP_CARD
 	writetext GotMapCardText
 	promptbutton
@@ -78,97 +83,93 @@ CherrygroveCityGuideGent:
 	stopfollow
 	special RestartMapMusic
 	turnobject PLAYER, UP
-	applymovement CHERRYGROVECITY_GRAMPS, GuideGentMovement6
+	applymovement CHERRYGROVECITY_YOUNGSTER, GuideGentMovement6
 	playsound SFX_ENTER_DOOR
-	disappear CHERRYGROVECITY_GRAMPS
+	disappear CHERRYGROVECITY_YOUNGSTER
 	clearevent EVENT_GUIDE_GENT_VISIBLE_IN_CHERRYGROVE
 	waitsfx
 	end
 
-.JumpstdReceiveItem:
+CherrygroveCityGuideGent_JumpstdReceiveItem:
 	jumpstd ReceiveItemScript
 	end
 
-.mapcardname
+CherrygroveMapCardName:
 	db "MAP CARD@"
-
-.No:
 	writetext GuideGentNoText
 	waitbutton
 	closetext
 	end
-
-CherrygroveRivalSceneSouth:
-	moveobject CHERRYGROVECITY_RIVAL, 39, 7
-CherrygroveRivalSceneNorth:
+	moveobject CHERRYGROVECITY_OAK, 39, 7
 	turnobject PLAYER, RIGHT
 	showemote EMOTE_SHOCK, PLAYER, 15
 	special FadeOutMusic
 	pause 15
-	appear CHERRYGROVECITY_RIVAL
-	applymovement CHERRYGROVECITY_RIVAL, CherrygroveCity_RivalWalksToYou
+	appear CHERRYGROVECITY_OAK
+	applymovement CHERRYGROVECITY_OAK, CherrygroveCity_RivalWalksToYou
 	turnobject PLAYER, RIGHT
-	playmusic MUSIC_RIVAL_ENCOUNTER
+	playmusic MUSIC_LASS_ENCOUNTER
 	opentext
 	writetext CherrygroveRivalText_Seen
 	waitbutton
 	closetext
 	checkevent EVENT_GOT_TOTODILE_FROM_ELM
-	iftrue .Totodile
+	iftrue CherrygroveRivalSceneNorth_Totodile
 	checkevent EVENT_GOT_CHIKORITA_FROM_ELM
-	iftrue .Chikorita
+	iftrue CherrygroveRivalSceneNorth_Chikorita
 	winlosstext RivalCherrygroveWinText, RivalCherrygroveLossText
-	setlasttalked CHERRYGROVECITY_RIVAL
+	setlasttalked CHERRYGROVECITY_OAK
 	loadtrainer RIVAL1, RIVAL1_1_TOTODILE
 	loadvar VAR_BATTLETYPE, BATTLETYPE_CANLOSE
 	startbattle
 	dontrestartmapmusic
 	reloadmap
-	iftrue .AfterVictorious
-	sjump .AfterYourDefeat
+	iftrue CherrygroveRivalSceneNorth_AfterVictorious
+	sjump CherrygroveRivalSceneNorth_AfterYourDefeat
 
-.Totodile:
+CherrygroveRivalSceneNorth_Totodile:
 	winlosstext RivalCherrygroveWinText, RivalCherrygroveLossText
-	setlasttalked CHERRYGROVECITY_RIVAL
+	setlasttalked CHERRYGROVECITY_OAK
 	loadtrainer RIVAL1, RIVAL1_1_CHIKORITA
 	loadvar VAR_BATTLETYPE, BATTLETYPE_CANLOSE
 	startbattle
 	dontrestartmapmusic
 	reloadmap
-	iftrue .AfterVictorious
-	sjump .AfterYourDefeat
+	iftrue CherrygroveRivalSceneNorth_AfterVictorious
+	sjump CherrygroveRivalSceneNorth_AfterYourDefeat
 
-.Chikorita:
+CherrygroveRivalSceneNorth_Chikorita:
 	winlosstext RivalCherrygroveWinText, RivalCherrygroveLossText
-	setlasttalked CHERRYGROVECITY_RIVAL
+	setlasttalked CHERRYGROVECITY_OAK
 	loadtrainer RIVAL1, RIVAL1_1_CYNDAQUIL
 	loadvar VAR_BATTLETYPE, BATTLETYPE_CANLOSE
 	startbattle
 	dontrestartmapmusic
 	reloadmap
-	iftrue .AfterVictorious
-	sjump .AfterYourDefeat
+	iftrue CherrygroveRivalSceneNorth_AfterVictorious
+	sjump CherrygroveRivalSceneNorth_AfterYourDefeat
 
-.AfterVictorious:
+CherrygroveRivalSceneNorth_AfterVictorious:
 	playmusic MUSIC_RIVAL_AFTER
 	opentext
 	writetext CherrygroveRivalText_YouWon
 	waitbutton
 	closetext
-	sjump .FinishRival
+	sjump CherrygroveRivalSceneNorth_FinishRival
 
-.AfterYourDefeat:
+CherrygroveRivalSceneNorth_AfterYourDefeat:
 	playmusic MUSIC_RIVAL_AFTER
 	opentext
 	writetext CherrygroveRivalText_YouLost
 	waitbutton
 	closetext
-.FinishRival:
+
+CherrygroveRivalSceneNorth_FinishRival:
 	playsound SFX_TACKLE
 	applymovement PLAYER, CherrygroveCity_RivalPushesYouOutOfTheWay
 	turnobject PLAYER, LEFT
-	applymovement CHERRYGROVECITY_RIVAL, CherrygroveCity_RivalExitsStageLeft
-	disappear CHERRYGROVECITY_RIVAL
+	applymovement CHERRYGROVECITY_OAK, CherrygroveCity_RivalExitsStageLeft
+	disappear CHERRYGROVECITY_OAK
 	setscene SCENE_CHERRYGROVECITY_NOOP
 	special HealParty
 	playmapmusic
@@ -178,13 +179,13 @@ CherrygroveTeacherScript:
 	faceplayer
 	opentext
 	checkflag ENGINE_MAP_CARD
-	iftrue .HaveMapCard
+	iftrue CherrygroveTeacherScript_HaveMapCard
 	writetext CherrygroveTeacherText_NoMapCard
 	waitbutton
 	closetext
 	end
 
-.HaveMapCard:
+CherrygroveTeacherScript_HaveMapCard:
 	writetext CherrygroveTeacherText_HaveMapCard
 	waitbutton
 	closetext
@@ -194,13 +195,13 @@ CherrygroveYoungsterScript:
 	faceplayer
 	opentext
 	checkflag ENGINE_POKEDEX
-	iftrue .HavePokedex
+	iftrue CherrygroveYoungsterScript_HavePokedex
 	writetext CherrygroveYoungsterText_NoPokedex
 	waitbutton
 	closetext
 	end
 
-.HavePokedex:
+CherrygroveYoungsterScript_HavePokedex:
 	writetext CherrygroveYoungsterText_HavePokedex
 	waitbutton
 	closetext
@@ -210,16 +211,18 @@ MysticWaterGuy:
 	faceplayer
 	opentext
 	checkevent EVENT_GOT_MYSTIC_WATER_IN_CHERRYGROVE
-	iftrue .After
+	iftrue MysticWaterGuy_After
 	writetext MysticWaterGuyTextBefore
 	promptbutton
-	verbosegiveitem MYSTIC_WATER
-	iffalse .Exit
+	verbosegiveitem KINGS_ROCK, 1
+	iffalse MysticWaterGuy_Exit
 	setevent EVENT_GOT_MYSTIC_WATER_IN_CHERRYGROVE
-.After:
+
+MysticWaterGuy_After:
 	writetext MysticWaterGuyTextAfter
 	waitbutton
-.Exit:
+
+MysticWaterGuy_Exit:
 	closetext
 	end
 
@@ -235,7 +238,6 @@ CherrygroveCityPokecenterSign:
 CherrygroveCityMartSign:
 	jumpstd MartSignScript
 
-GuideGentMovement1:
 	step LEFT
 	step LEFT
 	step UP
@@ -334,47 +336,49 @@ CherrygroveCity_RivalExitsStageLeft:
 	step_end
 
 GuideGentIntroText:
-	text "You're a rookie"
-	line "trainer, aren't"
-	cont "you? I can tell!"
+	text "Watching the waves"
+	line "crash on the beach"
+	cont "is so calming."
 
-	para "That's OK! Every-"
-	line "one is a rookie"
-	cont "at some point!"
-
-	para "If you'd like, I"
-	line "can teach you a"
-	cont "few things."
+	para "Do you ever just"
+	line "sit and enjoy the"
+	cont "view from the"
+	cont "beach?"
 	done
 
 GuideGentTourText1:
-	text "OK, then!"
-	line "Follow me!"
+	text "OK then!"
+	line "Watch this!"
 	done
 
 GuideGentPokecenterText:
-	text "This is a #MON"
-	line "CENTER. They heal"
+	text "You know what I'm"
+	line "talking about then"
+	cont "for sure."
 
-	para "your #MON in no"
-	line "time at all."
-
-	para "You'll be relying"
-	line "on them a lot, so"
-
-	para "you better learn"
-	line "about them."
+	para "It's a great way"
+	line "to relax and enjoy"
+	cont "the day."
 	done
 
+CherrygroveCityGuideGentScript:
+	faceplayer
+	opentext
+	writetext GuideGentIntroText
+	yesorno
+	iffalse CherrygroveCityDeclineTourScript
+	writetext GuideGentPokecenterText
+	waitbutton
+	closetext
+	end
+
 GuideGentMartText:
-	text "This is a #MON"
-	line "MART."
+	text "You're really"
+	line "missing out."
 
-	para "They sell BALLS"
-	line "for catching wild"
-
-	para "#MON and other"
-	line "useful items."
+	para "Stop and enjoy the"
+	line "little things in"
+	cont "life!"
 	done
 
 GuideGentRoute30Text:
@@ -431,66 +435,60 @@ GuideGentNoText:
 	done
 
 CherrygroveRivalText_Seen:
-	text "…"
+	text "<PLAYER>!"
 
-	para "You got a #MON"
-	line "at the LAB."
+	para "Glad I caught you!"
 
-	para "What a waste."
-	line "A wimp like you."
+	para "Remember I said I"
+	line "was going on a"
+	cont "#MON journey?"
 
-	para "…"
+	para "Well, I just got"
+	line "my first #MON"
+	cont "from my DAD."
 
-	para "Don't you get what"
-	line "I'm saying?"
+	para "We should try them"
+	line "out! "
 
-	para "Well, I too, have"
-	line "a good #MON."
-
-	para "I'll show you"
-	line "what I mean!"
+	para "Let's go! "
 	done
 
 RivalCherrygroveWinText:
-	text "Humph. Are you"
-	line "happy you won?"
+	text "I guess I need"
+	line "more training."
 	done
 
 CherrygroveRivalText_YouLost:
-	text "…"
+	text "That was a great"
+	line "battle! "
 
-	para "My name's ???."
-
-	para "I'm going to be"
-	line "the world's great-"
-	cont "est #MON"
-	cont "trainer."
+	para "We'll have to have"
+	line "a rematch some "
+	cont "time! "
 	done
 
 RivalCherrygroveLossText:
-	text "Humph. That was a"
-	line "waste of time."
+	text "Hey! I actually "
+	line "beat you! Wow! "
 	done
 
 CherrygroveRivalText_YouWon:
-	text "…"
+	text "That was a great"
+	line "battle! "
 
-	para "My name's ???."
-
-	para "I'm going to be"
-	line "the world's great-"
-	cont "est #MON"
-	cont "trainer."
+	para "We'll have to have"
+	line "a rematch some "
+	cont "time! "
 	done
 
 CherrygroveTeacherText_NoMapCard:
-	text "Did you talk to"
-	line "the old man by the"
-	cont "#MON CENTER?"
+	text "Have you been by "
+	line "the GUIDE GENT's "
+	cont "house?   "
 
 	para "He'll put a MAP of"
 	line "JOHTO on your"
-	cont "#GEAR."
+	cont "#GEAR.   "
 	done
 
 CherrygroveTeacherText_HaveMapCard:
@@ -506,26 +504,26 @@ CherrygroveYoungsterText_NoPokedex:
 	done
 
 CherrygroveYoungsterText_HavePokedex:
-	text "I battled the"
-	line "trainers on the"
-	cont "road."
+	text "In a small town"
+	line "like this, every-"
+	cont "body knows every-"
+	cont "body."
 
-	para "My #MON lost."
-	line "They're a mess! I"
-
-	para "must take them to"
-	line "a #MON CENTER."
+	para "That's how I got"
+	line "my first #MON,"
+	cont "actually. "
 	done
 
 MysticWaterGuyTextBefore:
-	text "A #MON I caught"
-	line "had an item."
+	text "A wild #MON I"
+	line "fought had this"
+	cont "item."
 
-	para "I think it's"
-	line "MYSTIC WATER."
+	para "I think it's a"
+	line "KING'S ROCK."
 
-	para "I don't need it,"
-	line "so do you want it?"
+	para "If you want it,"
+	line "it's yours."
 	done
 
 MysticWaterGuyTextAfter:
@@ -550,23 +548,177 @@ CherrygroveCity_MapEvents:
 	def_warp_events
 	warp_event 23,  3, CHERRYGROVE_MART, 2
 	warp_event 29,  3, CHERRYGROVE_POKECENTER_1F, 1
-	warp_event 17,  7, CHERRYGROVE_GYM_SPEECH_HOUSE, 1
-	warp_event 25,  9, GUIDE_GENTS_HOUSE, 1
-	warp_event 31, 11, CHERRYGROVE_EVOLUTION_SPEECH_HOUSE, 1
+	warp_event 31, 12, CHERRYGROVE_GYM_SPEECH_HOUSE, 1
+	warp_event 25, 10, GUIDE_GENTS_HOUSE, 1
+	warp_event 17, 9, CHERRYGROVE_EVOLUTION_SPEECH_HOUSE, 1
 
 	def_coord_events
-	coord_event 33,  6, SCENE_CHERRYGROVECITY_MEET_RIVAL, CherrygroveRivalSceneNorth
-	coord_event 33,  7, SCENE_CHERRYGROVECITY_MEET_RIVAL, CherrygroveRivalSceneSouth
+	coord_event 34, 6, SCENE_CHERRYGROVECITY_NOOP, CherrygroveCityOakGivesPokedexScript
+	coord_event 34, 7, SCENE_CHERRYGROVECITY_NOOP, CherrygroveCityGivePokedexScript
 
 	def_bg_events
-	bg_event 30,  8, BGEVENT_READ, CherrygroveCitySign
+	bg_event 28, 6, BGEVENT_READ, CherrygroveCitySign
 	bg_event 23,  9, BGEVENT_READ, GuideGentsHouseSign
 	bg_event 24,  3, BGEVENT_READ, CherrygroveCityMartSign
 	bg_event 30,  3, BGEVENT_READ, CherrygroveCityPokecenterSign
 
 	def_object_events
-	object_event 32,  6, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CherrygroveCityGuideGent, EVENT_GUIDE_GENT_IN_HIS_HOUSE
-	object_event 39,  6, SPRITE_RIVAL, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_RIVAL_CHERRYGROVE_CITY
-	object_event 27, 12, SPRITE_TEACHER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, CherrygroveTeacherScript, -1
+	object_event 10, 9, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CherrygroveCityGuideGentScript, -1
+	object_event 29, 6, SPRITE_OAK, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_RIVAL_CHERRYGROVE_CITY
+	object_event 26, 12, SPRITE_TEACHER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, CherrygroveTeacherScript, -1
 	object_event 23,  7, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CherrygroveYoungsterScript, -1
 	object_event  7, 12, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, MysticWaterGuy, -1
+
+CherrygroveCityOakGivesPokedexScript:
+	appear CHERRYGROVECITY_OAK
+	playmusic MUSIC_PROF_OAK
+	applymovement CHERRYGROVECITY_OAK, CherrygroveCityOakApproachesUpperPathMovement
+	opentext
+	writetext CherrygroveCityOakIntroductionText
+	playsound SFX_REGISTER_PHONE_NUMBER
+	waitsfx
+	setflag ENGINE_POKEDEX
+	writetext CherrygroveCityOakExplainsPokedexText
+	waitbutton
+	closetext
+	applymovement CHERRYGROVECITY_OAK, CherrygroveCityOakLeavesUpperPathMovement
+	disappear CHERRYGROVECITY_OAK
+	setscene SCENE_CHERRYGROVECITY_MEET_RIVAL
+	playmusic MUSIC_CHERRYGROVE_CITY
+	end
+
+	playmapmusic
+	end
+
+CherrygroveCityOakApproachesUpperPathMovement:
+	step RIGHT
+	step RIGHT
+	step RIGHT
+	step RIGHT
+	step_end
+	step DOWN
+	step RIGHT
+	step RIGHT
+	step RIGHT
+	step RIGHT
+	step RIGHT
+	step_end
+
+CherrygroveCityOakIntroductionText:
+	text "OAK: Hello! You"
+	line "must be <PLAYER>!"
+
+	para "I'm just on my way"
+	line "to visit PROF. ELM"
+
+	para "before I go back"
+	line "to KANTO."
+
+	para "Mind if I take a"
+	line "look at your"
+	cont "#DEX?"
+
+	para "What!?"
+
+	para "PROF. ELM didn't"
+	line "give you one?"
+
+	para "We'll have to fix"
+	line "that, then!"
+
+	para "<PLAYER> received"
+	line "#DEX!"
+	done
+
+CherrygroveCityOakExplainsPokedexText:
+	text "OAK: PROF. ELM"
+	line "must be busy with"
+	cont "the holidays to"
+	cont "forget something"
+	cont "like that."
+
+	para "Anyway, I must be"
+	line "going."
+
+	para "See you later,"
+	line "<PLAYER>!"
+	done
+
+CherrygroveCityGivePokedexScript:
+	appear CHERRYGROVECITY_OAK
+	playmusic MUSIC_PROF_OAK
+	applymovement CHERRYGROVECITY_OAK, CherrygroveCityOakApproachesLowerPathMovement
+	opentext
+	writetext CherrygroveCityOakIntroductionText
+	playsound SFX_REGISTER_PHONE_NUMBER
+	waitsfx
+	setflag ENGINE_POKEDEX
+	writetext CherrygroveCityOakExplainsPokedexText
+	waitbutton
+	closetext
+	applymovement CHERRYGROVECITY_OAK, CherrygroveCityOakLeavesLowerPathMovement
+	disappear CHERRYGROVECITY_OAK
+	setscene SCENE_CHERRYGROVECITY_MEET_RIVAL
+	playmusic MUSIC_CHERRYGROVE_CITY
+	end
+
+	playmapmusic
+	end
+
+CherrygroveCityOakApproachesLowerPathMovement:
+	step DOWN
+	step RIGHT
+	step RIGHT
+	step RIGHT
+	step RIGHT
+	step_end
+	step UP
+	step RIGHT
+	step RIGHT
+	step RIGHT
+	step RIGHT
+	step RIGHT
+	step_end
+
+CherrygroveCityOakLeavesUpperPathMovement:
+	step DOWN
+	step RIGHT
+	step RIGHT
+	step RIGHT
+	step RIGHT
+	step RIGHT
+	step RIGHT
+	step_end
+
+CherrygroveCityOakLeavesLowerPathMovement:
+	step UP
+	step RIGHT
+	step RIGHT
+	step RIGHT
+	step RIGHT
+	step RIGHT
+	step RIGHT
+	step_end
+	playmusic MUSIC_RIVAL_AFTER
+	opentext
+	writetext GoldenrodRivalSurprisedText
+	waitbutton
+	faceplayer
+	writetext GoldenrodRivalBeforeText
+	waitbutton
+	winlosstext GoldenrodRivalBeatenText, GoldenrodRivalWonText
+	setlasttalked 9
+	loadtrainer RIVAL1, RIVAL1_1_TOTODILE
+	loadvar VAR_BATTLETYPE, BATTLETYPE_CANLOSE
+	startbattle
+	dontrestartmapmusic
+	reloadmap
+	opentext
+	writetext GoldenrodRivalAfterText
+	waitbutton
+	closetext
+	turnobject 9, LEFT
+	playsound SFX_WARP_TO
+	disappear 9
+	end
+	end

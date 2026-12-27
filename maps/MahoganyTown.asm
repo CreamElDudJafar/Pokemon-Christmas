@@ -35,31 +35,31 @@ MahoganyTownTryARageCandyBarScript:
 	applymovement MAHOGANYTOWN_POKEFAN_M, MahoganyTownRageCandyBarMerchantReturnsMovement
 	end
 
-MahoganyTownPokefanMScript:
 	faceplayer
+
 RageCandyBarMerchantScript:
 	checkevent EVENT_CLEARED_ROCKET_HIDEOUT
-	iftrue .ClearedRocketHideout
-	scall .SellRageCandyBars
+	iftrue RageCandyBarMerchantScript_ClearedRocketHideout
+	scall RageCandyBarMerchantScript_SellRageCandyBars
 	end
 
-.ClearedRocketHideout:
+RageCandyBarMerchantScript_ClearedRocketHideout:
 	opentext
 	writetext RageCandyBarMerchantSoldOutText
 	waitbutton
 	closetext
 	end
 
-.SellRageCandyBars:
+RageCandyBarMerchantScript_SellRageCandyBars:
 	opentext
 	writetext RageCandyBarMerchantTryOneText
 	special PlaceMoneyTopRight
 	yesorno
-	iffalse .Refused
+	iffalse RageCandyBarMerchantScript_Refused
 	checkmoney YOUR_MONEY, MAHOGANYTOWN_RAGECANDYBAR_PRICE
-	ifequal HAVE_LESS, .NotEnoughMoney
-	giveitem RAGECANDYBAR
-	iffalse .NoRoom
+	ifequal HAVE_LESS, RageCandyBarMerchantScript_NotEnoughMoney
+	giveitem RAGECANDYBAR, 1
+	iffalse RageCandyBarMerchantScript_NoRoom
 	waitsfx
 	playsound SFX_TRANSACTION
 	takemoney YOUR_MONEY, MAHOGANYTOWN_RAGECANDYBAR_PRICE
@@ -69,19 +69,19 @@ RageCandyBarMerchantScript:
 	closetext
 	end
 
-.NotEnoughMoney:
+RageCandyBarMerchantScript_NotEnoughMoney:
 	writetext RageCandyBarMerchantNotEnoughMoneyText
 	waitbutton
 	closetext
 	end
 
-.Refused:
+RageCandyBarMerchantScript_Refused:
 	writetext RageCandyBarMerchantRefusedText
 	waitbutton
 	closetext
 	end
 
-.NoRoom:
+RageCandyBarMerchantScript_NoRoom:
 	writetext RageCandyBarMerchantNoRoomText
 	waitbutton
 	closetext
@@ -91,13 +91,13 @@ MahoganyTownGrampsScript:
 	faceplayer
 	opentext
 	checkevent EVENT_CLEARED_ROCKET_HIDEOUT
-	iftrue .ClearedRocketHideout
+	iftrue MahoganyTownGrampsScript_ClearedRocketHideout
 	writetext MahoganyTownGrampsText
 	waitbutton
 	closetext
 	end
 
-.ClearedRocketHideout:
+MahoganyTownGrampsScript_ClearedRocketHideout:
 	writetext MahoganyTownGrampsText_ClearedRocketHideout
 	waitbutton
 	closetext
@@ -248,22 +248,241 @@ MahoganyTown_MapEvents:
 	def_warp_events
 	warp_event 11,  7, MAHOGANY_MART_1F, 1
 	warp_event 17,  7, MAHOGANY_RED_GYARADOS_SPEECH_HOUSE, 1
-	warp_event  6, 13, MAHOGANY_GYM, 1
+	warp_event 6, 14, MAHOGANY_GYM, 1
 	warp_event 15, 13, MAHOGANY_POKECENTER_1F, 1
 	warp_event  9,  1, ROUTE_43_MAHOGANY_GATE, 3
 
 	def_coord_events
-	coord_event 19,  8, SCENE_MAHOGANYTOWN_TRY_RAGECANDYBAR, MahoganyTownTryARageCandyBarScript
-	coord_event 19,  9, SCENE_MAHOGANYTOWN_TRY_RAGECANDYBAR, MahoganyTownTryARageCandyBarScript
+	coord_event 1, 1, SCENE_MAHOGANYTOWN_TRY_RAGECANDYBAR, MahoganyTownTryARageCandyBarScript
+	coord_event 1, 2, SCENE_MAHOGANYTOWN_TRY_RAGECANDYBAR, MahoganyTownTryARageCandyBarScript
 
 	def_bg_events
-	bg_event  1,  5, BGEVENT_READ, MahoganyTownSign
+	bg_event 14, 8, BGEVENT_READ, MahoganyTownSign
 	bg_event  9,  7, BGEVENT_READ, MahoganyTownRagecandybarSign
-	bg_event  3, 13, BGEVENT_READ, MahoganyGymSign
+	bg_event 4, 14, BGEVENT_READ, MahoganyGymSign
 	bg_event 16, 13, BGEVENT_READ, MahoganyTownPokecenterSign
 
 	def_object_events
-	object_event 19,  8, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, MahoganyTownPokefanMScript, EVENT_MAHOGANY_TOWN_POKEFAN_M_BLOCKS_EAST
+	object_event 12, 2, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, MahoganyTownMoveTutorScript, EVENT_MAHOGANY_TOWN_POKEFAN_M_BLOCKS_EAST
 	object_event  6,  9, SPRITE_GRAMPS, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, MahoganyTownGrampsScript, -1
-	object_event  6, 14, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, MahoganyTownFisherScript, EVENT_MAHOGANY_TOWN_POKEFAN_M_BLOCKS_GYM
-	object_event 12,  8, SPRITE_LASS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, MahoganyTownLassScript, EVENT_MAHOGANY_MART_OWNERS
+	object_event 6, 15, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, MahoganyTownFisherScript, EVENT_LAKE_OF_RAGE_RED_GYARADOS
+	object_event 13, 13, SPRITE_LASS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, MahoganyTownLassScript, -1
+
+MahoganyTownMoveTutorScript:
+	faceplayer
+	setval 82
+	callasm GetTutorMoveName
+	opentext
+	writetext MahoganyTownMoveTutorOfferText
+	yesorno
+	iffalse MahoganyTownDeclineMoveTutorScript
+	writetext MahoganyTownMoveTutorCostText
+	yesorno
+	iffalse MahoganyTownDeclineMoveTutorScript
+	checkitem HEART_SCALE
+	iffalse MahoganyTownChooseMoveScript
+	writetext MahoganyTownMoveTutorChoosePokemonText
+	promptbutton
+	waitsfx
+	special BillsGrandfather
+	iffalse MahoganyTownDeclineMoveTutorScript
+	ifequal CHARMANDER, MahoganyTownLearnMoveScript
+	ifequal CHARMELEON, MahoganyTownLearnMoveScript
+	ifequal CHARIZARD, MahoganyTownLearnMoveScript
+	ifequal GROWLITHE, MahoganyTownLearnMoveScript
+	ifequal ARCANINE, MahoganyTownLearnMoveScript
+	ifequal GYARADOS, MahoganyTownLearnMoveScript
+	ifequal LAPRAS, MahoganyTownLearnMoveScript
+	ifequal AERODACTYL, MahoganyTownLearnMoveScript
+	ifequal DRATINI, MahoganyTownLearnMoveScript
+	ifequal DRAGONAIR, MahoganyTownLearnMoveScript
+	ifequal DRAGONITE, MahoganyTownLearnMoveScript
+	ifequal TOTODILE, MahoganyTownLearnMoveScript
+	ifequal CROCONAW, MahoganyTownLearnMoveScript
+	ifequal FERALIGATR, MahoganyTownLearnMoveScript
+	ifequal HOUNDOUR, MahoganyTownLearnMoveScript
+	ifequal HOUNDOOM, MahoganyTownLearnMoveScript
+	ifequal KINGDRA, MahoganyTownLearnMoveScript
+	writetext MahoganyTownMoveTutorCannotLearnText
+
+MahoganyTownFinishTutorScript:
+	waitbutton
+	closetext
+	end
+
+MahoganyTownLearnMoveScript:
+	callasm CheckAlreadyKnowsTutorMove
+	iftrue MahoganyTownFinishTutorScript
+	callasm FindEmptyTutorMoveSlot
+	iftrue MahoganyTownReplaceMoveScript
+	playsound SFX_SLOT_MACHINE_START
+	pause 48
+	callasm TeachTutorMove
+	special FadeOutToBlack
+	special ReloadSpritesNoPalettes
+	pause 10
+	special FadeInFromBlack
+	opentext
+	writetext MahoganyTownMoveTutorLearnedMoveText
+	takeitem HEART_SCALE, 1
+	playsound SFX_1ST_PLACE
+	special WaitSFX
+	setevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1
+	promptbutton
+	writetext MahoganyTownMoveTutorFarewellText
+	waitbutton
+	closetext
+	end
+
+MahoganyTownDeclineMoveTutorScript:
+	writetext MahoganyTownMoveTutorDeclinedText
+	waitbutton
+	closetext
+	end
+
+MahoganyTownChooseMoveScript:
+	writetext MahoganyTownNoHeartScaleText
+	waitbutton
+	closetext
+	end
+
+MahoganyTownReplaceMoveScript:
+	writetext MahoganyTownMoveTutorWantsToLearnText
+	yesorno
+	iffalse MahoganyTownStopLearningScript
+	callasm LoadTutorMenuGFX
+	disappear MAHOGANYTOWN_POKEFAN_M
+	callasm ChooseTutorMoveToForget
+	callasm ReplaceTutorMove
+	special FadeOutToBlack
+	special ReloadSpritesNoPalettes
+	appear MAHOGANYTOWN_POKEFAN_M
+	closetext
+	faceplayer
+	pause 10
+	special FadeInFromBlack
+	opentext
+	writetext MahoganyTownMoveTutorForgotMoveText
+	takeitem HEART_SCALE, 1
+	playsound SFX_1ST_PLACE
+	special WaitSFX
+	promptbutton
+	writetext MahoganyTownMoveTutorFarewellText
+	waitbutton
+	closetext
+	end
+
+MahoganyTownStopLearningScript:
+	writetext MahoganyTownMoveTutorStopLearningText
+	yesorno
+	iffalse MahoganyTownReplaceMoveScript
+	writetext MahoganyTownMoveTutorDeclinedText
+	waitbutton
+	closetext
+	end
+
+MahoganyTownMoveTutorOfferText:
+	text "Hello, I am a"
+	line "MOVE TUTOR."
+
+	para "Want me to teach"
+	line "@"
+	text_ram wStringBuffer5
+	text " to"
+	cont "one of your"
+	cont "#MON?"
+	done
+
+MahoganyTownMoveTutorDeclinedText:
+	text "That's too bad."
+
+	para "Come back if you"
+	line "change your mind."
+	done
+
+MahoganyTownMoveTutorChoosePokemonText:
+	text "Choose a #MON!"
+	done
+
+MahoganyTownNoHeartScaleText:
+	text "I'm sorry, you"
+	line "don't have a"
+	cont "HEART SCALE…"
+	done
+
+MahoganyTownMoveTutorCostText:
+	text "It will cost you a"
+	line "HEART SCALE for me"
+	cont "to teach a skill."
+
+	para "Is that ok?"
+	done
+
+MahoganyTownMoveTutorCannotLearnText:
+	text_ram wStringBuffer3
+	text_start
+	line "cannot learn"
+	cont "@"
+	text_ram wStringBuffer5
+	text "!"
+	done
+
+MahoganyTownMoveTutorFarewellText:
+	text "Come back to see"
+	line "me any time!"
+	done
+
+MahoganyTownMoveTutorLearnedMoveText:
+	text_ram wStringBuffer3
+	text_start
+	line "learned"
+	cont "@"
+	text_ram wStringBuffer5
+	text "!"
+	done
+
+MahoganyTownMoveTutorForgotMoveText:
+	text_ram wStringBuffer3
+	text " forgot"
+	line "@"
+	text_ram wStringBuffer4
+	text "."
+
+	para "and…"
+
+	para "@"
+	text_ram wStringBuffer3
+	text_start
+	line "learned"
+	cont "@"
+	text_ram wStringBuffer5
+	text "!"
+	done
+
+MahoganyTownMoveTutorWantsToLearnText:
+	text_ram wStringBuffer3
+	text_start
+	line "wants to learn"
+	cont "@"
+	text_ram wStringBuffer5
+	text "."
+
+	para "but @"
+	text_ram wStringBuffer3
+	text_start
+	line "can't learn more"
+	cont "than four moves."
+
+	para "Forget a move to"
+	line "make room for"
+	cont "@"
+	text_ram wStringBuffer5
+	text "?"
+	done
+
+MahoganyTownMoveTutorStopLearningText:
+	text "Stop learning"
+	line "@"
+	text_ram wStringBuffer5
+	text "?"
+	done

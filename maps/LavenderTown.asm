@@ -108,12 +108,14 @@ LavenderTown_MapEvents:
 
 	def_warp_events
 	warp_event  5,  5, LAVENDER_POKECENTER_1F, 1
-	warp_event  5,  9, MR_FUJIS_HOUSE, 1
-	warp_event  3, 13, LAVENDER_SPEECH_HOUSE, 1
-	warp_event  7, 13, LAVENDER_NAME_RATER, 1
+	warp_event 5, 10, MR_FUJIS_HOUSE, 1
+	warp_event 3, 14, LAVENDER_SPEECH_HOUSE, 1
+	warp_event 7, 14, LAVENDER_NAME_RATER, 1
 	warp_event  1,  5, LAVENDER_MART, 2
 	warp_event 13, 11, SOUL_HOUSE, 1
 	warp_event 14,  5, LAV_RADIO_TOWER_1F, 1
+	warp_event 9, 17, TEAM_ROCKET_BASE_B1F, 8
+	warp_event 10, 17, TEAM_ROCKET_BASE_B1F, 7
 
 	def_coord_events
 
@@ -127,6 +129,6 @@ LavenderTown_MapEvents:
 
 	def_object_events
 	object_event 12,  7, SPRITE_POKEFAN_M, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, LavenderTownPokefanMScript, -1
-	object_event  2, 15, SPRITE_TEACHER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, LavenderTownTeacherScript, -1
+	object_event 15, 15, SPRITE_TEACHER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, LavenderTownTeacherScript, -1
 	object_event 14, 12, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, LavenderTownGrampsScript, -1
-	object_event  6, 11, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 1, LavenderTownYoungsterScript, -1
+	object_event 6, 7, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 1, LavenderTownYoungsterScript, -1

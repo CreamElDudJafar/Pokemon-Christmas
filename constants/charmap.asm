@@ -127,8 +127,8 @@
 	charmap ")",         $9b
 	charmap ":",         $9c
 	charmap ";",         $9d
-	charmap "[",         $9e
-	charmap "]",         $9f
+	charmap "Ñ",         $9e
+	charmap "ñ",         $9f
 
 	charmap "a",         $a0
 	charmap "b",         $a1
@@ -163,6 +163,8 @@
 	charmap "ä",         $c3
 	charmap "ö",         $c4
 	charmap "ü",         $c5
+	charmap "[",         $ce
+	charmap "]",         $cf
 
 	charmap "'d",        $d0
 	charmap "'l",        $d1

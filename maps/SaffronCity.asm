@@ -19,16 +19,16 @@ SaffronCityFlypointCallback:
 	endcallback
 
 SaffronCityLass1Script:
-	faceplayer
-	opentext
+	jumptextfaceplayer SaffronCityLass1Text
+
 	checkevent EVENT_RETURNED_MACHINE_PART
-	iftrue .ReturnedMachinePart
+	iftrue SaffronCityLass1Script_ReturnedMachinePart
 	writetext SaffronCityLass1Text
 	waitbutton
 	closetext
 	end
 
-.ReturnedMachinePart:
+SaffronCityLass1Script_ReturnedMachinePart:
 	writetext SaffronCityLass1Text_ReturnedMachinePart
 	waitbutton
 	closetext
@@ -38,13 +38,13 @@ SaffronCityPokefanMScript:
 	faceplayer
 	opentext
 	checkevent EVENT_RETURNED_MACHINE_PART
-	iftrue .ReturnedMachinePart
+	iftrue SaffronCityPokefanMScript_ReturnedMachinePart
 	writetext SaffronCityPokefanMText
 	waitbutton
 	closetext
 	end
 
-.ReturnedMachinePart:
+SaffronCityPokefanMScript_ReturnedMachinePart:
 	writetext SaffronCityPokefanMText_ReturnedMachinePart
 	waitbutton
 	closetext
@@ -59,14 +59,14 @@ SaffronCityCooltrainerFScript:
 SaffronCityFisherScript:
 	faceplayer
 	opentext
-	checkevent EVENT_RETURNED_MACHINE_PART
-	iftrue .ReturnedMachinePart
+	checkevent EVENT_ROUTE_2_HIDDEN_REVIVE
+	iftrue SaffronCityFisherScript_ReturnedMachinePart
 	writetext SaffronCityFisherText
 	waitbutton
 	closetext
 	end
 
-.ReturnedMachinePart:
+SaffronCityFisherScript_ReturnedMachinePart:
 	writetext SaffronCityFisherText_ReturnedMachinePart
 	waitbutton
 	closetext
@@ -79,7 +79,7 @@ SaffronCityYoungster2Script:
 	jumptextfaceplayer SaffronCityYoungster2Text
 
 SaffronCityLass2Script:
-	jumptextfaceplayer SaffronCityLass2Text
+	jumptextfaceplayer SaffronCityJohtoQuestionText
 
 SaffronCitySign:
 	jumptext SaffronCitySignText
@@ -106,17 +106,18 @@ SaffronCityMartSign:
 	jumpstd MartSignScript
 
 SaffronCityLass1Text:
-	text "A little girl who"
-	line "is an expert at"
+	text "The girl here"
+	line "loves to mimic"
+	cont "people. "
 
-	para "mimicking people"
-	line "lives here."
+	para "She's finally"
+	line "calmed down with"
 
-	para "She even mimics"
-	line "the people she's"
+	para "the copying people"
+	line "while she is "
 
-	para "conversing with."
-	line "It's confusing."
+	para "talking to them,"
+	line "though. "
 	done
 
 SaffronCityLass1Text_ReturnedMachinePart:
@@ -147,83 +148,79 @@ SaffronCityPokefanMText_ReturnedMachinePart:
 	done
 
 SaffronCityCooltrainerMText:
-	text "I went to the GYM,"
-	line "raring for battles"
-	cont "against trainers…"
+	text "SABRINA is legit"
+	line "when it comes to"
+	cont "PSYCHIC #MON!"
 
-	para "It turns out, I"
-	line "stumbled into the"
+	para "I know that they"
+	line "say DARK type is"
 
-	para "unused GYM next"
-	line "door."
+	para "supposed to be"
+	line "strong against"
 
-	para "Boy, I was pretty"
-	line "embarrassed."
+	para "PSYCHICs, but I"
+	line "don't have any…"
 	done
 
 SaffronCityCooltrainerFText:
-	text "This is SILPH CO.,"
-	line "famous for #MON"
-	cont "merchandise."
+	text "SILPH CO. were the"
+	line "ones who invented"
+	cont "the MASTER BALL. "
 
-	para "In the past, TEAM"
-	line "ROCKET wanted the"
-
-	para "company because of"
-	line "that."
+	para "I heard LEAF used"
+	line "one to catch a MEW"
+	cont "a few years ago!"
 	done
 
 SaffronCityFisherText:
-	text "Chew… Chew…"
+	text "So, are you the"
+	line "JOHTO boy that's"
 
-	para "I hear there's big"
-	line "trouble brewing at"
-	cont "the POWER PLANT."
+	para "taking on the"
+	line "GYM LEADERS here?"
 
-	para "Chew… Chew…"
+	para "Get it, bro! "
 	done
 
 SaffronCityFisherText_ReturnedMachinePart:
-	text "Chew… Chew…"
+	text "Oh, you're from"
+	line "JOHTO? "
 
-	para "I hear there was"
-	line "big trouble at the"
-	cont "POWER PLANT."
+	para "That's actually"
+	line "really cool. "
 
-	para "Chew… Chew…"
-	line "Haaah, I'm full!"
+	para "I haven't met many"
+	line "JOHTO girls here. "
 	done
 
 SaffronCityYoungster1Text:
-	text "Going into an"
-	line "alley for the"
+	text "I dropped my cards"
+	line "so I'm putting"
 
-	para "first time makes"
-	line "me sorta anxious."
+	para "them all back in"
+	line "order here. "
 	done
 
 SaffronCityYoungster2Text:
-	text "There's a place"
-	line "called TRAINER"
+	text "Her name is Rio,"
+	line "and she dances on"
+	cont "the sand!"
 
-	para "HOUSE in VIRIDIAN"
-	line "where trainers"
-
-	para "gather from all"
-	line "over the place."
+	para "…Oh, sorry! I was"
+	line "listening to some"
+	cont "Duran Duran. "
 	done
 
-SaffronCityLass2Text:
-	text "Our city was"
-	line "featured on a"
-	cont "radio program."
+SaffronCityJohtoQuestionText:
+	text "You're from JOHTO?"
+	line "Great! Let me ask"
+	cont "you something."
 
-	para "It's nice to hear"
-	line "praise for your"
+	para "Is 1999 still"
+	line "the trendy phrase"
+	cont "over there?"
 
-	para "city, but it's a"
-	line "bit embarrassing"
-	cont "too."
+	para "Oh, ok nevermind…"
 	done
 
 SaffronCitySignText:
@@ -267,19 +264,19 @@ SaffronCity_MapEvents:
 	db 0, 0 ; filler
 
 	def_warp_events
-	warp_event 26,  3, FIGHTING_DOJO, 1
-	warp_event 34,  3, SAFFRON_GYM, 1
+	warp_event 28, 4, FIGHTING_DOJO, 1
+	warp_event 34, 4, SAFFRON_GYM, 1
 	warp_event 25, 11, SAFFRON_MART, 2
 	warp_event  9, 29, SAFFRON_POKECENTER_1F, 1
 	warp_event 27, 29, MR_PSYCHICS_HOUSE, 1
-	warp_event  8,  3, SAFFRON_MAGNET_TRAIN_STATION, 2
+	warp_event 5, 3, SAFFRON_MAGNET_TRAIN_STATION, 2
 	warp_event 18, 21, SILPH_CO_1F, 1
 	warp_event  9, 11, COPYCATS_HOUSE_1F, 1
-	warp_event 18,  3, ROUTE_5_SAFFRON_GATE, 3
-	warp_event  0, 24, ROUTE_7_SAFFRON_GATE, 3
-	warp_event  0, 25, ROUTE_7_SAFFRON_GATE, 4
-	warp_event 16, 33, ROUTE_6_SAFFRON_GATE, 1
-	warp_event 17, 33, ROUTE_6_SAFFRON_GATE, 2
+	warp_event 19, 1, ROUTE_5_SAFFRON_GATE, 3
+	warp_event 0, 26, ROUTE_7_SAFFRON_GATE, 3
+	warp_event 0, 27, ROUTE_7_SAFFRON_GATE, 4
+	warp_event 17, 35, ROUTE_6_SAFFRON_GATE, 1
+	warp_event 18, 35, ROUTE_6_SAFFRON_GATE, 2
 	warp_event 39, 22, ROUTE_8_SAFFRON_GATE, 1
 	warp_event 39, 23, ROUTE_8_SAFFRON_GATE, 2
 
@@ -287,20 +284,20 @@ SaffronCity_MapEvents:
 
 	def_bg_events
 	bg_event 21,  5, BGEVENT_READ, SaffronCitySign
-	bg_event 33,  5, BGEVENT_READ, SaffronGymSign
-	bg_event 25,  5, BGEVENT_READ, FightingDojoSign
-	bg_event 15, 21, BGEVENT_READ, SilphCoSign
-	bg_event 25, 29, BGEVENT_READ, MrPsychicsHouseSign
-	bg_event 11,  5, BGEVENT_READ, SaffronCityMagnetTrainStationSign
+	bg_event 32, 4, BGEVENT_READ, SaffronGymSign
+	bg_event 26, 4, BGEVENT_READ, FightingDojoSign
+	bg_event 16, 22, BGEVENT_READ, SilphCoSign
+	bg_event 26, 30, BGEVENT_READ, MrPsychicsHouseSign
+	bg_event 4, 4, BGEVENT_READ, SaffronCityMagnetTrainStationSign
 	bg_event 10, 29, BGEVENT_READ, SaffronCityPokecenterSign
 	bg_event 26, 11, BGEVENT_READ, SaffronCityMartSign
 
 	def_object_events
-	object_event  7, 14, SPRITE_LASS, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 2, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, SaffronCityLass1Script, -1
-	object_event 19, 30, SPRITE_POKEFAN_M, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 2, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, SaffronCityPokefanMScript, -1
-	object_event 32,  7, SPRITE_COOLTRAINER_M, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, SaffronCityCooltrainerMScript, -1
-	object_event 20, 24, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 2, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, SaffronCityCooltrainerFScript, -1
-	object_event 27, 12, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, SaffronCityFisherScript, -1
-	object_event 15, 19, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 1, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, SaffronCityYoungster1Script, -1
-	object_event 35, 22, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, SaffronCityYoungster2Script, -1
-	object_event 19,  8, SPRITE_LASS, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, SaffronCityLass2Script, -1
+	object_event 11, 13, SPRITE_LASS, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 2, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, SaffronCityLass1Script, -1
+	object_event 8, 6, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, SaffronCityPokefanMScript, -1
+	object_event 32, 6, SPRITE_COOLTRAINER_M, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, SaffronCityCooltrainerMScript, -1
+	object_event 22, 22, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 2, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, SaffronCityCooltrainerFScript, -1
+	object_event 22, 30, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, SaffronCityFisherScript, -1
+	object_event 25, 27, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 1, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, SaffronCityYoungster1Script, -1
+	object_event 32, 13, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, SaffronCityYoungster2Script, -1
+	object_event 6, 23, SPRITE_LASS, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, SaffronCityLass2Script, -1

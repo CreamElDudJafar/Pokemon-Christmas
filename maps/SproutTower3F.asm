@@ -20,7 +20,6 @@ SproutTower3FNoop1Scene:
 SproutTower3FNoop2Scene:
 	end
 
-SproutTower3FRivalScene:
 	turnobject PLAYER, UP
 	showemote EMOTE_SHOCK, PLAYER, 15
 	special FadeOutMusic
@@ -65,7 +64,7 @@ SageLiScript:
 	faceplayer
 	opentext
 	checkevent EVENT_GOT_HM05_FLASH
-	iftrue .GotFlash
+	iftrue SageLiScript_GotFlash
 	writetext SageLiSeenText
 	waitbutton
 	closetext
@@ -84,16 +83,16 @@ SageLiScript:
 	closetext
 	end
 
-.GotFlash:
+SageLiScript_GotFlash:
 	writetext SageLiAfterBattleText
 	waitbutton
 	closetext
 	end
 
 TrainerSageJin:
-	trainer SAGE, JIN, EVENT_BEAT_SAGE_JIN, SageJinSeenText, SageJinBeatenText, 0, .Script
+	trainer SAGE, JIN, EVENT_BEAT_SAGE_JIN, SageJinSeenText, SageJinBeatenText, 0, TrainerSageJinScript
 
-.Script:
+TrainerSageJinScript:
 	endifjustbattled
 	opentext
 	writetext SageJinAfterBattleText
@@ -102,9 +101,9 @@ TrainerSageJin:
 	end
 
 TrainerSageTroy:
-	trainer SAGE, TROY, EVENT_BEAT_SAGE_TROY, SageTroySeenText, SageTroyBeatenText, 0, .Script
+	trainer SAGE, TROY, EVENT_BEAT_SAGE_TROY, SageTroySeenText, SageTroyBeatenText, 0, TrainerSageTroyScript
 
-.Script:
+TrainerSageTroyScript:
 	endifjustbattled
 	opentext
 	writetext SageTroyAfterBattleText
@@ -113,9 +112,9 @@ TrainerSageTroy:
 	end
 
 TrainerSageNeal:
-	trainer SAGE, NEAL, EVENT_BEAT_SAGE_NEAL, SageNealSeenText, SageNealBeatenText, 0, .Script
+	trainer SAGE, NEAL, EVENT_BEAT_SAGE_NEAL, SageNealSeenText, SageNealBeatenText, 0, TrainerSageNealScript
 
-.Script:
+TrainerSageNealScript:
 	endifjustbattled
 	opentext
 	writetext SageNealAfterBattleText
@@ -126,14 +125,14 @@ TrainerSageNeal:
 SproutTower3FPainting:
 	jumptext SproutTower3FPaintingText
 
-SproutTower3FStatue:
+SproutTower3FStatueScript:
 	jumptext SproutTower3FStatueText
-
-SproutTower3FPotion:
-	itemball POTION
 
 SproutTower3FEscapeRope:
 	itemball ESCAPE_ROPE
+
+SproutTower3FNugget:
+	itemball NUGGET
 
 SproutTower3FPlayerApproachesRivalMovement:
 	step UP
@@ -156,46 +155,45 @@ SproutTowerElderLecturesRivalText:
 	line "deed skilled as a"
 	cont "trainer."
 
-	para "As promised, here"
-	line "is your HM."
+	para "You and your #-"
+	line "MON should have"
 
-	para "But let me say"
-	line "this: You should"
+	para "no problem using"
+	line "this move."
 
-	para "treat your"
-	line "#MON better."
+	para "Here is your FLASH"
+	line "HM."
 
-	para "The way you battle"
-	line "is far too harsh."
+	para "I hope you learn"
+	line "and grow from your"
+	cont "journey."
 
-	para "#MON are not"
-	line "tools of war…"
+	para "Farewell, young"
+	line "one! "
 	done
 
 SproutTowerRivalOnlyCareAboutStrongText:
-	text "…"
-	line "…Humph!"
+	text "<RIVAL>: <PLAYER>!"
+	line "How's it going? "
 
-	para "He claims to be"
-	line "the ELDER but"
-	cont "he's weak."
+	para "That was a tough"
+	line "battle with the"
+	cont "ELDER. "
 
-	para "It stands to"
-	line "reason."
+	para "He really knows"
+	line "about #MON!"
 
-	para "I'd never lose to"
-	line "fools who babble"
+	para "I'm sure you will"
+	line "do ok in your"
+	cont "battle as well. "
 
-	para "about being nice"
-	line "to #MON."
+	para "Well, I'm off to"
+	line "the #MON CENTER"
 
-	para "I only care about"
-	line "strong #MON"
-	cont "that can win."
+	para "to heal before my"
+	line "GYM battle. "
 
-	para "I really couldn't"
-	line "care less about"
-	cont "weak #MON."
+	para "See you 'round!  "
 	done
 
 SproutTowerRivalUsedEscapeRopeText:
@@ -244,13 +242,13 @@ SageLiTakeThisFlashText:
 SageLiFlashExplanationText:
 	text "FLASH illuminates"
 	line "even the darkest"
-	cont "of all places."
+	cont "of all places. "
 
-	para "But to use it out"
-	line "of battle, you"
+	para "It is perfect for"
+	line "a trainer who has"
 
-	para "need the BADGE"
-	line "from VIOLET's GYM."
+	para "defeated FALKNER"
+	line "in battle! "
 	done
 
 SageLiAfterBattleText:
@@ -294,8 +292,8 @@ SageTroyBeatenText:
 	done
 
 SageTroyAfterBattleText:
-	text "It is not far to"
-	line "the ELDER."
+	text "Go on, face the"
+	line "ELDER now. "
 	done
 
 SageNealSeenText:
@@ -334,21 +332,21 @@ SproutTower3F_MapEvents:
 	warp_event 10, 14, SPROUT_TOWER_2F, 4
 
 	def_coord_events
-	coord_event 11,  9, SCENE_SPROUTTOWER3F_RIVAL_ENCOUNTER, SproutTower3FRivalScene
+	coord_event 17, 3, SCENE_SPROUTTOWER3F_RIVAL_ENCOUNTER, ObjectEvent
 
 	def_bg_events
-	bg_event  8,  1, BGEVENT_READ, SproutTower3FStatue
-	bg_event 11,  1, BGEVENT_READ, SproutTower3FStatue
+	bg_event 8, 1, BGEVENT_READ, SproutTower3FStatueScript
+	bg_event 11, 1, BGEVENT_READ, SproutTower3FStatueScript
 	bg_event  9,  0, BGEVENT_READ, SproutTower3FPainting
 	bg_event 10,  0, BGEVENT_READ, SproutTower3FPainting
-	bg_event  5, 15, BGEVENT_READ, SproutTower3FStatue
-	bg_event 14, 15, BGEVENT_READ, SproutTower3FStatue
+	bg_event 7, 5, BGEVENT_READ, SproutTower3FStatueScript
+	bg_event 12, 5, BGEVENT_READ, SproutTower3FStatueScript
 
 	def_object_events
-	object_event  8, 13, SPRITE_SAGE, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerSageJin, -1
-	object_event  8,  8, SPRITE_SAGE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 2, TrainerSageTroy, -1
-	object_event 10,  2, SPRITE_SAGE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, SageLiScript, -1
-	object_event 11, 11, SPRITE_SAGE, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerSageNeal, -1
-	object_event  6, 14, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, SproutTower3FPotion, EVENT_SPROUT_TOWER_3F_POTION
-	object_event 14,  1, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, SproutTower3FEscapeRope, EVENT_SPROUT_TOWER_3F_ESCAPE_ROPE
-	object_event 10,  4, SPRITE_RIVAL, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_RIVAL_SPROUT_TOWER
+	object_event 8, 4, SPRITE_SAGE, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 2, TrainerSageJin, -1
+	object_event 8, 2, SPRITE_SAGE, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 2, TrainerSageTroy, -1
+	object_event 10, 1, SPRITE_SAGE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, SageLiScript, -1
+	object_event 11, 3, SPRITE_SAGE, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 2, TrainerSageNeal, -1
+	object_event 8, 8, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, SproutTower3FEscapeRope, EVENT_SPROUT_TOWER_3F_POTION
+	object_event 14, 1, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, SproutTower3FNugget, EVENT_SPROUT_TOWER_3F_ESCAPE_ROPE
+	object_event 17, 0, SPRITE_RIVAL, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_RIVAL_CHERRYGROVE_CITY

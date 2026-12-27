@@ -24,28 +24,30 @@ CianwoodCityChucksWife:
 	faceplayer
 	opentext
 	checkevent EVENT_GOT_HM02_FLY
-	iftrue .GotFly
+	iftrue CianwoodCityChucksWife_GotFly
 	writetext ChucksWifeEasierToFlyText
 	promptbutton
 	checkevent EVENT_BEAT_CHUCK
-	iftrue .BeatChuck
+	iftrue CianwoodCityChucksWife_BeatChuck
 	writetext ChucksWifeBeatChuckText
 	waitbutton
 	closetext
 	end
 
-.BeatChuck:
+CianwoodCityChucksWife_BeatChuck:
 	writetext ChucksWifeGiveHMText
 	promptbutton
 	verbosegiveitem HM_FLY
-	iffalse .Done
+	iffalse CianwoodCityChucksWife_Done
 	setevent EVENT_GOT_HM02_FLY
 	writetext ChucksWifeFlySpeechText
 	promptbutton
-.GotFly:
+
+CianwoodCityChucksWife_GotFly:
 	writetext ChucksWifeChubbyText
 	waitbutton
-.Done:
+
+CianwoodCityChucksWife_Done:
 	closetext
 	end
 
@@ -75,29 +77,6 @@ CianwoodPhotoStudioSign:
 
 CianwoodPokecenterSign:
 	jumpstd PokecenterSignScript
-
-CianwoodCityRock:
-	jumpstd SmashRockScript
-
-CianwoodCityHiddenRevive:
-	hiddenitem REVIVE, EVENT_CIANWOOD_CITY_HIDDEN_REVIVE
-
-CianwoodCityHiddenMaxEther:
-	hiddenitem MAX_ETHER, EVENT_CIANWOOD_CITY_HIDDEN_MAX_ETHER
-
-ChucksWifeEasierToFlyText:
-	text "You crossed the"
-	line "sea to get here?"
-
-	para "That must have"
-	line "been hard."
-
-	para "It would be much"
-	line "easier if your"
-
-	para "#MON knew how"
-	line "to FLY…"
-	done
 
 ChucksWifeBeatChuckText:
 	text "But you can't use"
@@ -150,16 +129,16 @@ CianwoodCityYoungsterText:
 	done
 
 CianwoodCityPokefanMText:
-	text "Boulders to the"
-	line "north of town can"
-	cont "be crushed."
+	text "Ice blocks to the"
+	line "North of town can"
+	cont "be melted."
 
-	para "They may be hiding"
-	line "something."
+	para "They could be"
+	line "hiding something."
 
-	para "Your #MON could"
-	line "use ROCK SMASH to"
-	cont "break them."
+	para "A #MON could"
+	line "use FLAME BALL to"
+	cont "melt them! "
 	done
 
 CianwoodCityLassText:
@@ -209,9 +188,11 @@ CianwoodPharmacySignText:
 	done
 
 CianwoodPhotoStudioSignText:
-	text "CIANWOOD CITY"
-	line "PHOTO STUDIO"
+	text "CLIFF EDGE GATE"
+	done
 
+CianwoodCitySnapshotSignText:
+	text_start
 	para "Take a Snapshot as"
 	line "a Keepsake!"
 	done
@@ -220,32 +201,33 @@ CianwoodCity_MapEvents:
 	db 0, 0 ; filler
 
 	def_warp_events
-	warp_event 17, 41, MANIAS_HOUSE, 1
-	warp_event  8, 43, CIANWOOD_GYM, 1
+	warp_event 15, 46, MANIAS_HOUSE, 1
+	warp_event 8, 44, CIANWOOD_GYM, 1
 	warp_event 23, 43, CIANWOOD_POKECENTER_1F, 1
-	warp_event 15, 47, CIANWOOD_PHARMACY, 1
-	warp_event  9, 31, CIANWOOD_PHOTO_STUDIO, 1
-	warp_event 15, 37, CIANWOOD_LUGIA_SPEECH_HOUSE, 1
+	warp_event 17, 40, CIANWOOD_PHARMACY, 1
+	warp_event 9, 30, OLIVINE_PORT_PASSAGE, 1
+	warp_event 15, 34, CIANWOOD_LUGIA_SPEECH_HOUSE, 1
+	warp_event 4, 27, CIANWOOD_SAFARI_ZONE, 1
 
 	def_coord_events
 
 	def_bg_events
 	bg_event 20, 34, BGEVENT_READ, CianwoodCitySign
-	bg_event  7, 45, BGEVENT_READ, CianwoodGymSign
+	bg_event 6, 44, BGEVENT_READ, CianwoodGymSign
 	bg_event 24, 43, BGEVENT_READ, CianwoodPokecenterSign
-	bg_event 19, 47, BGEVENT_READ, CianwoodPharmacySign
-	bg_event  8, 32, BGEVENT_READ, CianwoodPhotoStudioSign
-	bg_event  8, 16, BGEVENT_ITEM, CianwoodCityHiddenRevive
-	bg_event  5, 29, BGEVENT_ITEM, CianwoodCityHiddenMaxEther
+	bg_event 15, 41, BGEVENT_READ, CianwoodPharmacySign
+	bg_event 4, 28, BGEVENT_READ, CianwoodPhotoStudioSign
+	bg_event 6, 14, BGEVENT_ITEM, CianwoodCityHiddenRevive
+	bg_event 8, 18, BGEVENT_ITEM, CianwoodCityHiddenMaxEther
 
 	def_object_events
-	object_event 21, 37, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WANDER, 2, 2, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, CianwoodCityYoungster, -1
-	object_event 17, 31, SPRITE_POKEFAN_M, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CianwoodCityPokefanM, -1
-	object_event 14, 42, SPRITE_LASS, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 2, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CianwoodCityLass, -1
-	object_event  8, 16, SPRITE_ROCK, SPRITEMOVEDATA_SMASHABLE_ROCK, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CianwoodCityRock, -1
-	object_event 11, 15, SPRITE_ROCK, SPRITEMOVEDATA_SMASHABLE_ROCK, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CianwoodCityRock, -1
-	object_event  6, 24, SPRITE_ROCK, SPRITEMOVEDATA_SMASHABLE_ROCK, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CianwoodCityRock, -1
-	object_event  5, 29, SPRITE_ROCK, SPRITEMOVEDATA_SMASHABLE_ROCK, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CianwoodCityRock, -1
-	object_event 10, 27, SPRITE_ROCK, SPRITEMOVEDATA_SMASHABLE_ROCK, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CianwoodCityRock, -1
-	object_event  7, 17, SPRITE_ROCK, SPRITEMOVEDATA_SMASHABLE_ROCK, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CianwoodCityRock, -1
-	object_event 10, 46, SPRITE_POKEFAN_F, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CianwoodCityChucksWife, -1
+	object_event 9, 26, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WANDER, 2, 2, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CianwoodCityYoungster, -1
+	object_event 15, 29, SPRITE_POKEFAN_M, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CianwoodCityPokefanM, -1
+	object_event 12, 45, SPRITE_LASS, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 2, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CianwoodCityLass, -1
+	object_event 6, 14, SPRITE_ROCK, SPRITEMOVEDATA_SMASHABLE_ROCK, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CianwoodCityRock, -1
+	object_event 8, 18, SPRITE_ROCK, SPRITEMOVEDATA_SMASHABLE_ROCK, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CianwoodCityRock, -1
+	object_event 8, 15, SPRITE_ROCK, SPRITEMOVEDATA_SMASHABLE_ROCK, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CianwoodCityRock, -1
+	object_event 6, 17, SPRITE_ROCK, SPRITEMOVEDATA_SMASHABLE_ROCK, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CianwoodCityRock, -1
+	object_event 11, 16, SPRITE_ROCK, SPRITEMOVEDATA_SMASHABLE_ROCK, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CianwoodCityRock, -1
+	object_event 10, 14, SPRITE_ROCK, SPRITEMOVEDATA_SMASHABLE_ROCK, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CianwoodCityRock, -1
+	object_event 13, 38, SPRITE_POKEFAN_F, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CianwoodCityChucksWife, -1

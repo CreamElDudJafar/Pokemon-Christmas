@@ -75,7 +75,7 @@ _UnownPrinter:
 
 	ldh a, [hJoyPressed]
 	vc_patch Forbid_printing_Unown
-if DEF(_GOLD_VC) || DEF(_SILVER_VC)
+if DEF(_GOLD_VC)
 	and NO_INPUT
 else
 	and PAD_A

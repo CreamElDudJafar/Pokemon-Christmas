@@ -2,7 +2,7 @@
 	const VIOLETPOKECENTER1F_NURSE
 	const VIOLETPOKECENTER1F_SUPER_NERD
 	const VIOLETPOKECENTER1F_GENTLEMAN
-	const VIOLETPOKECENTER1F_YOUNGSTER
+	const VIOLETPOKECENTER1F_FISHING_GURU
 	const VIOLETPOKECENTER1F_ELMS_AIDE
 
 VioletPokecenter1F_MapScripts:
@@ -17,16 +17,13 @@ VioletPokecenter1F_ElmsAideScript:
 	faceplayer
 	opentext
 	checkevent EVENT_REFUSED_TO_TAKE_EGG_FROM_ELMS_AIDE
-	iftrue .SecondTimeAsking
+	iftrue VioletPokecenter1F_ElmsAideScript_SecondTimeAsking
 	writetext VioletPokecenterElmsAideFavorText
-.AskTakeEgg:
+
+VioletPokecenter1FElmConversationScript:
 	yesorno
-	iffalse .RefusedEgg
-	readvar VAR_PARTYCOUNT
-	ifequal PARTY_LENGTH, .PartyFull
-	giveegg TOGEPI, EGG_LEVEL
-	getstring STRING_BUFFER_4, .eggname
-	scall .AideGivesEgg
+	iffalse VioletPokecenter1F_ElmsAideScript_RefusedEgg
+	verbosegiveitem TM_ICE_PUNCH
 	setevent EVENT_GOT_TOGEPI_EGG_FROM_ELMS_AIDE
 	clearevent EVENT_ELMS_AIDE_IN_LAB
 	clearevent EVENT_TOGEPI_HATCHED
@@ -35,7 +32,7 @@ VioletPokecenter1F_ElmsAideScript:
 	waitbutton
 	closetext
 	readvar VAR_FACING
-	ifequal UP, .AideWalksAroundPlayer
+	ifequal 1, VioletPokecenter1F_ElmsAideScript_AideWalksAroundPlayer
 	turnobject PLAYER, DOWN
 	applymovement VIOLETPOKECENTER1F_ELMS_AIDE, MovementData_AideWalksStraightOutOfPokecenter
 	playsound SFX_EXIT_BUILDING
@@ -43,7 +40,7 @@ VioletPokecenter1F_ElmsAideScript:
 	waitsfx
 	end
 
-.AideWalksAroundPlayer:
+VioletPokecenter1F_ElmsAideScript_AideWalksAroundPlayer:
 	applymovement VIOLETPOKECENTER1F_ELMS_AIDE, MovementData_AideWalksLeftToExitPokecenter
 	turnobject PLAYER, DOWN
 	applymovement VIOLETPOKECENTER1F_ELMS_AIDE, MovementData_AideFinishesLeavingPokecenter
@@ -52,38 +49,30 @@ VioletPokecenter1F_ElmsAideScript:
 	waitsfx
 	end
 
-.eggname
 	db "EGG@"
-
-.AideGivesEgg:
 	jumpstd ReceiveTogepiEggScript
 	end
-
-.PartyFull:
 	writetext VioletCityElmsAideFullPartyText
 	waitbutton
 	closetext
 	end
 
-.RefusedEgg:
+VioletPokecenter1F_ElmsAideScript_RefusedEgg:
 	writetext VioletPokecenterElmsAideRefuseText
 	waitbutton
 	closetext
 	setevent EVENT_REFUSED_TO_TAKE_EGG_FROM_ELMS_AIDE
 	end
 
-.SecondTimeAsking:
+VioletPokecenter1F_ElmsAideScript_SecondTimeAsking:
 	writetext VioletPokecenterElmsAideAskEggText
-	sjump .AskTakeEgg
+	sjump VioletPokecenter1FElmConversationScript
 
 VioletPokecenter1FSuperNerdScript:
 	jumptextfaceplayer VioletPokecenter1FSuperNerdText
 
 VioletPokecenter1FGentlemanScript:
 	jumptextfaceplayer VioletPokecenter1FGentlemanText
-
-VioletPokecenter1FYoungsterScript:
-	jumptextfaceplayer VioletPokecenter1FYoungsterText
 
 MovementData_AideWalksStraightOutOfPokecenter:
 	step DOWN
@@ -105,36 +94,35 @@ MovementData_AideFinishesLeavingPokecenter:
 
 VioletPokecenterElmsAideFavorText:
 	text "<PLAYER>, long"
-	line "time, no see."
+	line "time, no see.  "
 
-	para "PROF.ELM asked me"
-	line "to find you."
+	para "PROF.ELM asked me "
+	line "to find you.  "
 
-	para "He has another"
-	line "favor to ask."
+	para "He wants you to  "
+	line "have this TM.  "
 
-	para "Would you take the"
-	line "#MON EGG?"
+	para "Would you like it?"
 	done
 
 VioletPokecenterElmsAideGiveEggText:
-	text "We discovered that"
-	line "a #MON will not"
+	text "That TM teaches"
+	line "ICE PUNCH!"
 
-	para "hatch until it"
-	line "grows in the EGG."
+	para "It's a kinda"
+	line "fitting move for"
+	cont "the weather,"
+	cont "don't you think?"
 
-	para "It also has to be"
-	line "with other active"
-	cont "#MON to hatch."
+	para "We figure you will"
+	line "put it to better"
+	cont "use than we would."
 
-	para "<PLAYER>, you're"
-	line "the only person"
-	cont "we can rely on."
+	para "Well, I'", "d better"
+	line "be going."
 
-	para "Please call PROF."
-	line "ELM when that EGG"
-	cont "hatches!"
+	para "Give us a call if"
+	line "anything comes up."
 	done
 
 VioletCityElmsAideFullPartyText:
@@ -148,54 +136,40 @@ VioletCityElmsAideFullPartyText:
 	done
 
 VioletPokecenterElmsAideRefuseText:
-	text "B-but… PROF.ELM"
-	line "asked for you…"
+	text "But what would we"
+	line "do with it? "
 	done
 
 VioletPokecenterElmsAideAskEggText:
 	text "<PLAYER>, will you"
-	line "take the EGG?"
+	line "take this TM?"
 	done
 
 VioletPokecenter1FSuperNerdText:
-	text "A guy named BILL"
-	line "made the #MON"
-	cont "PC storage system."
+	text "My BELLSPROUT and"
+	line "I aren't fans of "
+	cont "this weather! "
 	done
 
 VioletPokecenter1FGentlemanText:
-	text "It was around"
-	line "three years ago."
+	text "I leveled up my "
+	line "EEVEE, but no "
+	cont "GLACEON. "
 
-	para "TEAM ROCKET was up"
-	line "to no good with"
-	cont "#MON."
+	para "I thought all it"
+	line "took was for it"
+	cont "to be snowing for"
+	cont "him to evolve? "
 
-	para "But justice pre-"
-	line "vailed--a young"
-	cont "kid broke 'em up."
-	done
-
-VioletPokecenter1FYoungsterText:
-	text "#MON are smart."
-	line "They won't obey a"
-
-	para "trainer they don't"
-	line "respect."
-
-	para "Without the right"
-	line "GYM BADGES, they"
-
-	para "will just do as"
-	line "they please."
+	para "I guess not… "
 	done
 
 VioletPokecenter1F_MapEvents:
 	db 0, 0 ; filler
 
 	def_warp_events
-	warp_event  3,  7, VIOLET_CITY, 5
-	warp_event  4,  7, VIOLET_CITY, 5
+	warp_event 5, 7, VIOLET_CITY, 5
+	warp_event 6, 7, VIOLET_CITY, 5
 	warp_event  0,  7, POKECENTER_2F, 1
 
 	def_coord_events
@@ -203,8 +177,78 @@ VioletPokecenter1F_MapEvents:
 	def_bg_events
 
 	def_object_events
-	object_event  3,  1, SPRITE_NURSE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, VioletPokecenterNurse, -1
-	object_event  7,  6, SPRITE_SUPER_NERD, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, VioletPokecenter1FSuperNerdScript, -1
+	object_event 5, 1, SPRITE_NURSE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, VioletPokecenterNurse, -1
+	object_event 11, 6, SPRITE_SUPER_NERD, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, VioletPokecenter1FSuperNerdScript, -1
 	object_event  1,  4, SPRITE_GENTLEMAN, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, VioletPokecenter1FGentlemanScript, -1
-	object_event  8,  1, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, VioletPokecenter1FYoungsterScript, -1
-	object_event  4,  3, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, VioletPokecenter1F_ElmsAideScript, EVENT_ELMS_AIDE_IN_VIOLET_POKEMON_CENTER
+	object_event 8, 4, SPRITE_FISHING_GURU, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, Route32Pokecenter1FFishingGuruScript, -1
+	object_event 6, 3, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, VioletPokecenter1F_ElmsAideScript, EVENT_ELMS_AIDE_IN_VIOLET_POKEMON_CENTER
+
+Route32Pokecenter1FFishingGuruScript:
+	faceplayer
+	opentext
+	checkevent EVENT_GOT_OLD_ROD
+	iftrue Route32Pokecenter1FFishingGuruScript_GotOldRod
+	writetext Route32Pokecenter1FFishingGuruText_Question
+	yesorno
+	iffalse Route32Pokecenter1FFishingGuruScript_Refused
+	writetext Route32Pokecenter1FFishingGuruText_Yes
+	promptbutton
+	verbosegiveitem OLD_ROD, 1
+	writetext Route32Pokecenter1FFishingGuruText_GiveOldRod
+	waitbutton
+	closetext
+	setevent EVENT_GOT_OLD_ROD
+	end
+
+Route32Pokecenter1FFishingGuruScript_Refused:
+	writetext Route32Pokecenter1FFishingGuruText_No
+	waitbutton
+	closetext
+	end
+
+Route32Pokecenter1FFishingGuruScript_GotOldRod:
+	writetext Route32Pokecenter1FFishingGuruText_After
+	waitbutton
+	closetext
+	end
+
+Route32Pokecenter1FFishingGuruText_Question:
+	text "Ice fishing is"
+	line "great in winter!"
+
+	para "You saw people"
+	line "fishing? "
+
+	para "How about you? "
+
+	para "Would you like a"
+	line "ROD too? "
+	done
+
+Route32Pokecenter1FFishingGuruText_Yes:
+	text "Heh, that's good"
+	line "to hear."
+
+	para "Now you're an"
+	line "angler too!"
+	done
+
+Route32Pokecenter1FFishingGuruText_GiveOldRod:
+	text "Fishing is great!"
+
+	para "If there's water,"
+	line "be it the sea or a"
+
+	para "stream, try out"
+	line "your ROD."
+	done
+
+Route32Pokecenter1FFishingGuruText_No:
+	text "Oh. That's rather"
+	line "disappointing…"
+	done
+
+Route32Pokecenter1FFishingGuruText_After:
+	text "Yo, youngster. How"
+	line "are they biting?"
+	done

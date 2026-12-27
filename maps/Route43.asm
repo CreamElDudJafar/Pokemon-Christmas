@@ -16,18 +16,18 @@ Route43_MapScripts:
 
 Route43CheckIfRocketsScene:
 	checkevent EVENT_CLEARED_ROCKET_HIDEOUT
-	iftrue .NoRockets
+	iftrue Route43CheckIfRocketsScene_NoRockets
 	setmapscene ROUTE_43_GATE, SCENE_ROUTE43GATE_ROCKET_SHAKEDOWN
 	endcallback
 
-.NoRockets:
+Route43CheckIfRocketsScene_NoRockets:
 	setmapscene ROUTE_43_GATE, SCENE_ROUTE43GATE_NOOP
 	endcallback
 
 TrainerCamperSpencer:
-	trainer CAMPER, SPENCER, EVENT_BEAT_CAMPER_SPENCER, CamperSpencerSeenText, CamperSpencerBeatenText, 0, .Script
+	trainer CAMPER, SPENCER, EVENT_BEAT_CAMPER_SPENCER, CamperSpencerSeenText, CamperSpencerBeatenText, 0, TrainerCamperSpencerScript
 
-.Script:
+TrainerCamperSpencerScript:
 	endifjustbattled
 	opentext
 	writetext CamperSpencerAfterBattleText
@@ -36,9 +36,9 @@ TrainerCamperSpencer:
 	end
 
 TrainerPokemaniacBen:
-	trainer POKEMANIAC, BEN, EVENT_BEAT_POKEMANIAC_BEN, PokemaniacBenSeenText, PokemaniacBenBeatenText, 0, .Script
+	trainer POKEMANIAC, BEN, EVENT_BEAT_POKEMANIAC_BEN, PokemaniacBenSeenText, PokemaniacBenBeatenText, 0, TrainerPokemaniacBenScript
 
-.Script:
+TrainerPokemaniacBenScript:
 	endifjustbattled
 	opentext
 	writetext PokemaniacBenAfterBattleText
@@ -46,93 +46,101 @@ TrainerPokemaniacBen:
 	closetext
 	end
 
-TrainerPokemaniacBrent:
-	trainer POKEMANIAC, BRENT1, EVENT_BEAT_POKEMANIAC_BRENT, PokemaniacBrentSeenText, PokemaniacBrentBeatenText, 0, .Script
+TrainerPokemaniacBrent1:
+	trainer POKEMANIAC, BRENT1, EVENT_BEAT_POKEMANIAC_BRENT, PokemaniacBrentSeenText, PokemaniacBrentBeatenText, 0, TrainerPokemaniacBrent1Script
 
-.Script:
+TrainerPokemaniacBrent1Script:
 	endifjustbattled
 	opentext
 	checkevent EVENT_BRENT_READY_FOR_REMATCH
-	iftrue .WantsBattle
+	iftrue Route43BrentRematchScript
 	checkcellnum PHONE_POKEMANIAC_BRENT
-	iftrue .NumberAccepted
+	iftrue Route43NumberAcceptedMScript
 	checkevent EVENT_BRENT_ASKED_FOR_PHONE_NUMBER
-	iftrue .AskedAlready
+	iftrue Route43BrentAskAgainScript
 	writetext PokemaniacBrentAfterBattleText
 	promptbutton
 	setevent EVENT_BRENT_ASKED_FOR_PHONE_NUMBER
-	scall .AskNumber1
-	sjump .AskForNumber
+	scall Route43AskNumber1MScript
+	sjump Route43BrentRequestNumberScript
 
-.AskedAlready:
-	scall .AskNumber2
-.AskForNumber:
+Route43BrentAskAgainScript:
+	scall Route43AskNumber2MScript
+
+Route43BrentRequestNumberScript:
 	askforphonenumber PHONE_POKEMANIAC_BRENT
-	ifequal PHONE_CONTACTS_FULL, .PhoneFull
-	ifequal PHONE_CONTACT_REFUSED, .NumberDeclined
+	ifequal PHONE_CONTACTS_FULL, Route43PhoneFullMScript
+	ifequal PHONE_CONTACT_REFUSED, Route43NumberDeclinedMScript
 	gettrainername STRING_BUFFER_3, POKEMANIAC, BRENT1
-	scall .RegisteredNumber
-	sjump .NumberAccepted
+	scall Route43RegisteredNumberMScript
+	sjump Route43NumberAcceptedMScript
 
-.WantsBattle:
-	scall .Rematch
+Route43BrentRematchScript:
+	scall Route43RematchMScript
 	winlosstext PokemaniacBrentBeatenText, 0
 	checkevent EVENT_BEAT_ELITE_FOUR
-	iftrue .LoadFight2
+	iftrue Route43BrentSecondRematchScript
 	checkevent EVENT_CLEARED_ROCKET_HIDEOUT
-	iftrue .LoadFight1
+	iftrue Route43BrentFirstRematchScript
 	loadtrainer POKEMANIAC, BRENT1
 	startbattle
 	reloadmapafterbattle
 	clearevent EVENT_BRENT_READY_FOR_REMATCH
 	end
 
-.LoadFight1:
+Route43BrentFirstRematchScript:
 	loadtrainer POKEMANIAC, BRENT2
 	startbattle
 	reloadmapafterbattle
 	clearevent EVENT_BRENT_READY_FOR_REMATCH
 	end
 
-.LoadFight2:
+Route43BrentSecondRematchScript:
 	loadtrainer POKEMANIAC, BRENT3
 	startbattle
 	reloadmapafterbattle
 	clearevent EVENT_BRENT_READY_FOR_REMATCH
 	end
 
-.AskNumber1:
+Route43AskNumber1MScript:
 	jumpstd AskNumber1MScript
+
 	end
 
-.AskNumber2:
+Route43AskNumber2MScript:
 	jumpstd AskNumber2MScript
+
 	end
 
-.RegisteredNumber:
+Route43RegisteredNumberMScript:
 	jumpstd RegisteredNumberMScript
+
 	end
 
-.NumberAccepted:
+Route43NumberAcceptedMScript:
 	jumpstd NumberAcceptedMScript
+
 	end
 
-.NumberDeclined:
+Route43NumberDeclinedMScript:
 	jumpstd NumberDeclinedMScript
+
 	end
 
-.PhoneFull:
+Route43PhoneFullMScript:
 	jumpstd PhoneFullMScript
+
 	end
 
-.Rematch:
+Route43RematchMScript:
 	jumpstd RematchMScript
+
 	end
 
 TrainerPokemaniacRon:
-	trainer POKEMANIAC, RON, EVENT_BEAT_POKEMANIAC_RON, PokemaniacRonSeenText, PokemaniacRonBeatenText, 0, .Script
+	trainer POKEMANIAC, RON, EVENT_BEAT_POKEMANIAC_RON, PokemaniacRonSeenText, PokemaniacRonBeatenText, 0, TrainerPokemaniacRonScript
 
-.Script:
+TrainerPokemaniacRonScript:
 	endifjustbattled
 	opentext
 	writetext PokemaniacRonAfterBattleText
@@ -141,9 +149,9 @@ TrainerPokemaniacRon:
 	end
 
 TrainerFisherMarvin:
-	trainer FISHER, MARVIN, EVENT_BEAT_FISHER_MARVIN, FisherMarvinSeenText, FisherMarvinBeatenText, 0, .Script
+	trainer FISHER, MARVIN, EVENT_BEAT_FISHER_MARVIN, FisherMarvinSeenText, FisherMarvinBeatenText, 0, TrainerFisherMarvinScript
 
-.Script:
+TrainerFisherMarvinScript:
 	endifjustbattled
 	opentext
 	writetext FisherMarvinAfterBattleText
@@ -151,87 +159,95 @@ TrainerFisherMarvin:
 	closetext
 	end
 
-TrainerPicnickerTiffany:
-	trainer PICNICKER, TIFFANY3, EVENT_BEAT_PICNICKER_TIFFANY, PicnickerTiffanySeenText, PicnickerTiffanyBeatenText, 0, .Script
+TrainerPicnickerTiffany3:
+	trainer PICNICKER, TIFFANY3, EVENT_BEAT_PICNICKER_TIFFANY, PicnickerTiffanySeenText, PicnickerTiffanyBeatenText, 0, TrainerPicnickerTiffany3Script
 
-.Script:
+TrainerPicnickerTiffany3Script:
 	endifjustbattled
 	opentext
 	checkevent EVENT_TIFFANY_READY_FOR_REMATCH
-	iftrue .WantsBattle
+	iftrue Route43TiffanyRematchScript
 	checkcellnum PHONE_PICNICKER_TIFFANY
-	iftrue .NumberAccepted
+	iftrue Route43NumberAcceptedFScript
 	checkevent EVENT_TIFFANY_ASKED_FOR_PHONE_NUMBER
-	iftrue .AskedAlready
+	iftrue Route43TiffanyAskAgainScript
 	writetext PicnickerTiffanyWantsPicnicText
 	promptbutton
 	setevent EVENT_TIFFANY_ASKED_FOR_PHONE_NUMBER
-	scall .AskNumber1
-	sjump .AskForNumber
+	scall Route43AskNumber1FScript
+	sjump Route43TiffanyRequestNumberScript
 
-.AskedAlready:
-	scall .AskNumber2
-.AskForNumber:
+Route43TiffanyAskAgainScript:
+	scall Route43AskNumber2FScript
+
+Route43TiffanyRequestNumberScript:
 	askforphonenumber PHONE_PICNICKER_TIFFANY
-	ifequal PHONE_CONTACTS_FULL, .PhoneFull
-	ifequal PHONE_CONTACT_REFUSED, .NumberDeclined
+	ifequal PHONE_CONTACTS_FULL, Route43PhoneFullFScript
+	ifequal PHONE_CONTACT_REFUSED, Route43NumberDeclinedFScript
 	gettrainername STRING_BUFFER_3, PICNICKER, TIFFANY3
-	scall .RegisteredNumber
-	sjump .NumberAccepted
+	scall Route43RegisteredNumberFScript
+	sjump Route43NumberAcceptedFScript
 
-.WantsBattle:
-	scall .Rematch
+Route43TiffanyRematchScript:
+	scall Route43RematchFScript
 	winlosstext PicnickerTiffanyBeatenText, 0
 	checkevent EVENT_BEAT_ELITE_FOUR
-	iftrue .LoadFight2
+	iftrue Route43TiffanySecondRematchScript
 	checkevent EVENT_CLEARED_RADIO_TOWER
-	iftrue .LoadFight1
+	iftrue Route43TiffanyFirstRematchScript
 	loadtrainer PICNICKER, TIFFANY3
 	startbattle
 	reloadmapafterbattle
 	clearevent EVENT_TIFFANY_READY_FOR_REMATCH
 	end
 
-.LoadFight1:
+Route43TiffanyFirstRematchScript:
 	loadtrainer PICNICKER, TIFFANY1
 	startbattle
 	reloadmapafterbattle
 	clearevent EVENT_TIFFANY_READY_FOR_REMATCH
 	end
 
-.LoadFight2:
+Route43TiffanySecondRematchScript:
 	loadtrainer PICNICKER, TIFFANY2
 	startbattle
 	reloadmapafterbattle
 	clearevent EVENT_TIFFANY_READY_FOR_REMATCH
 	end
 
-.AskNumber1:
+Route43AskNumber1FScript:
 	jumpstd AskNumber1FScript
+
 	end
 
-.AskNumber2:
+Route43AskNumber2FScript:
 	jumpstd AskNumber2FScript
+
 	end
 
-.RegisteredNumber:
+Route43RegisteredNumberFScript:
 	jumpstd RegisteredNumberFScript
+
 	end
 
-.NumberAccepted:
+Route43NumberAcceptedFScript:
 	jumpstd NumberAcceptedFScript
+
 	end
 
-.NumberDeclined:
+Route43NumberDeclinedFScript:
 	jumpstd NumberDeclinedFScript
+
 	end
 
-.PhoneFull:
+Route43PhoneFullFScript:
 	jumpstd PhoneFullFScript
+
 	end
 
-.Rematch:
+Route43RematchFScript:
 	jumpstd RematchFScript
+
 	end
 
 Route43Sign1:
@@ -244,7 +260,7 @@ Route43TrainerTips:
 	jumptext Route43TrainerTipsText
 
 Route43FruitTree:
-	fruittree FRUITTREE_ROUTE_43
+	fruittree 8
 
 Route43MaxEther:
 	itemball MAX_ETHER
@@ -291,11 +307,10 @@ PokemaniacBrentAfterBattleText:
 
 PokemaniacRonSeenText:
 	text "Would you get"
-	line "this?"
+	line "this? "
 
-	para "Some <RIVAL> guy"
-	line "made fun of my"
-	cont "#MON!"
+	para "Some guy made fun"
+	line "of my #MON! "
 
 	para "Darn it! My #-"
 	line "MON's great!"
@@ -425,23 +440,23 @@ Route43_MapEvents:
 	def_warp_events
 	warp_event  9, 51, ROUTE_43_MAHOGANY_GATE, 1
 	warp_event 10, 51, ROUTE_43_MAHOGANY_GATE, 2
-	warp_event 17, 35, ROUTE_43_GATE, 3
-	warp_event 17, 31, ROUTE_43_GATE, 1
-	warp_event 18, 31, ROUTE_43_GATE, 2
+	warp_event 5, 39, ROUTE_43_CAVE, 1
+	warp_event 17, 42, ROUTE_43_GATE, 1
+	warp_event 18, 42, ROUTE_43_GATE, 2
 
 	def_coord_events
 
 	def_bg_events
 	bg_event 13,  3, BGEVENT_READ, Route43Sign1
 	bg_event 11, 49, BGEVENT_READ, Route43Sign2
-	bg_event 16, 38, BGEVENT_READ, Route43TrainerTips
+	bg_event 14, 38, BGEVENT_READ, Route43TrainerTips
 
 	def_object_events
 	object_event 14,  6, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerPokemaniacBen, -1
-	object_event 13, 20, SPRITE_SUPER_NERD, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerPokemaniacBrent, -1
+	object_event 13, 20, SPRITE_SUPER_NERD, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerPokemaniacBrent1, -1
 	object_event 13,  7, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 2, TrainerPokemaniacRon, -1
 	object_event  4, 16, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 4, TrainerFisherMarvin, -1
-	object_event  9, 29, SPRITE_LASS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 3, TrainerPicnickerTiffany, -1
-	object_event 15, 43, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 5, TrainerCamperSpencer, -1
+	object_event 9, 29, SPRITE_LASS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 3, TrainerPicnickerTiffany3, -1
+	object_event 7, 43, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 2, TrainerCamperSpencer, -1
 	object_event  1, 26, SPRITE_FRUIT_TREE, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route43FruitTree, -1
-	object_event 12, 32, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Route43MaxEther, EVENT_ROUTE_43_MAX_ETHER
+	object_event 11, 40, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Route43MaxEther, EVENT_ROUTE_43_MAX_ETHER

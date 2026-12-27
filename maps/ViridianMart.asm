@@ -21,17 +21,17 @@ ViridianMartCooltrainerMScript:
 	jumptextfaceplayer ViridianMartCooltrainerMText
 
 ViridianMartLassText:
-	text "The GYM LEADER"
-	line "here is totally"
-	cont "cool."
+	text "I wonder who the"
+	line "GYM LEADER here"
+	cont "is?"
 	done
 
 ViridianMartCooltrainerMText:
-	text "Have you been to"
-	line "CINNABAR?"
+	text "CEILING MEOWTH is"
+	line "watching you. "
 
-	para "It's an island way"
-	line "south of here."
+	para "You should be  "
+	line "careful.  "
 	done
 
 ViridianMart_MapEvents:

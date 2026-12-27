@@ -174,7 +174,7 @@
 	const SKETCH       ; a6
 	const TRIPLE_KICK  ; a7
 	const THIEF        ; a8
-	const SPIDER_WEB   ; a9
+	const DRACO_METEOR ; a9
 	const MIND_READER  ; aa
 	const NIGHTMARE    ; ab
 	const FLAME_WHEEL  ; ac
@@ -183,7 +183,7 @@
 	const FLAIL        ; af
 	const CONVERSION2  ; b0
 	const AEROBLAST    ; b1
-	const COTTON_SPORE ; b2
+	const ROCK_CLIMB   ; b2
 	const REVERSAL     ; b3
 	const SPITE        ; b4
 	const POWDER_SNOW  ; b5
@@ -254,7 +254,7 @@
 	const ANCIENTPOWER ; f6
 	const SHADOW_BALL  ; f7
 	const FUTURE_SIGHT ; f8
-	const ROCK_SMASH   ; f9
+	const FLAME_BALL   ; f9
 	const WHIRLPOOL    ; fa
 	const BEAT_UP      ; fb
 DEF NUM_ATTACKS EQU const_value - 1
@@ -289,3 +289,8 @@ DEF BATTLE_AFTERANIMS EQU const_value
 	const ANIM_SHAKE             ; 114
 	const ANIM_HIT_CONFUSION     ; 115
 DEF NUM_BATTLE_ANIMS EQU const_value - 1
+
+; MoveCategories indexes
+	const_def
+	const CATEGORY_PHYSICAL
+	const CATEGORY_SPECIAL

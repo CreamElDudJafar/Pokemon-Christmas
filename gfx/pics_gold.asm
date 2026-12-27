@@ -17,10 +17,75 @@ SECTION "Trainer Pic Pointers", ROMX
 INCLUDE "data/trainers/pic_pointers.asm"
 
 
+SECTION "Extra Pics 1", ROMX
+
+MateoPic:                        INCBIN "gfx/trainers/mateo.2bpp.lz"
+
+
+SECTION "Extra Pics 1 Part 2", ROMX
+
+ChampionPic:         INCBIN "gfx/trainers/champion.2bpp.lz"
+GiovanniPic:                       INCBIN "gfx/trainers/giovanni.2bpp.lz"
+
+
+SECTION "Extra Pics 2", ROMX
+
+LoreleiPic:                       INCBIN "gfx/trainers/lorelei.2bpp.lz"
+MamoswineBackpic:              INCBIN "gfx/pokemon/mamoswine/back.2bpp.lz"
+
+
+SECTION "Extra Pics 3", ROMX
+
+GlaceonFrontpic:               INCBIN "gfx/pokemon/glaceon/front_gold.2bpp.lz"
+GlaceonBackpic:                INCBIN "gfx/pokemon/glaceon/back.2bpp.lz"
+
+
+SECTION "Extra Pics 4", ROMX
+
+FisherPic:           INCBIN "gfx/trainers/fisher.2bpp.lz"
+
+
+SECTION "Extra Pics 5", ROMX
+
+SagePic:             INCBIN "gfx/trainers/sage.2bpp.lz"
+SnoruntFrontpic:               INCBIN "gfx/pokemon/snorunt/front_gold.2bpp.lz"
+SwimmerMPic:                   INCBIN "gfx/trainers/swimmer_m.2bpp.lz"
+
+
+SECTION "Extra Pics 6", ROMX
+
+LeafeonBackpic:                INCBIN "gfx/pokemon/leafeon/back.2bpp.lz"
+
+
+SECTION "Extra Pics 6 Part 2", ROMX
+
+CouplePic:                      INCBIN "gfx/trainers/couple.2bpp.lz"
+
+
+SECTION "Extra Pics 8", ROMX
+
+SnoruntBackpic:                INCBIN "gfx/pokemon/snorunt/back.2bpp.lz"
+
+
+SECTION "Extra Pics 9", ROMX
+
+GlalieFrontpic:                INCBIN "gfx/pokemon/glalie/front_gold.2bpp.lz"
+
+
+SECTION "Extra Pics 11", ROMX
+
+GlalieBackpic:                 INCBIN "gfx/pokemon/glalie/back.2bpp.lz"
+FroslassBackpic:               INCBIN "gfx/pokemon/froslass/back.2bpp.lz"
+MamoswineFrontpic:             INCBIN "gfx/pokemon/mamoswine/front_gold.2bpp.lz"
+WeavileFrontpic:               INCBIN "gfx/pokemon/weavile/front_gold.2bpp.lz"
+WeavileBackpic:                INCBIN "gfx/pokemon/weavile/back.2bpp.lz"
+FlanneryPic:                    INCBIN "gfx/trainers/flannery.2bpp.lz"
+
+
 SECTION "Pics 1", ROMX
 
 NidokingFrontpic:    INCBIN "gfx/pokemon/nidoking/front_gold.2bpp.lz"
-HoOhFrontpic:        INCBIN "gfx/pokemon/ho_oh/front_gold.2bpp.lz"
+HoohFrontpic:                  INCBIN "gfx/pokemon/ho_oh/front_gold.2bpp.lz"
 GyaradosFrontpic:    INCBIN "gfx/pokemon/gyarados/front_gold.2bpp.lz"
 MeganiumFrontpic:    INCBIN "gfx/pokemon/meganium/front_gold.2bpp.lz"
 MachampFrontpic:     INCBIN "gfx/pokemon/machamp/front_gold.2bpp.lz"
@@ -49,7 +114,6 @@ SECTION "Pics 2", ROMX
 
 KingdraFrontpic:     INCBIN "gfx/pokemon/kingdra/front_gold.2bpp.lz"
 SandslashFrontpic:   INCBIN "gfx/pokemon/sandslash/front_gold.2bpp.lz"
-JumpluffFrontpic:    INCBIN "gfx/pokemon/jumpluff/front_gold.2bpp.lz"
 SmeargleFrontpic:    INCBIN "gfx/pokemon/smeargle/front_gold.2bpp.lz"
 ExeggutorBackpic:    INCBIN "gfx/pokemon/exeggutor/back.2bpp.lz"
 MagcargoFrontpic:    INCBIN "gfx/pokemon/magcargo/front_gold.2bpp.lz"
@@ -75,7 +139,7 @@ VenomothFrontpic:    INCBIN "gfx/pokemon/venomoth/front_gold.2bpp.lz"
 BayleefFrontpic:     INCBIN "gfx/pokemon/bayleef/front.2bpp.lz"
 JugglerPic:          INCBIN "gfx/trainers/juggler.2bpp.lz"
 GuitaristPic:        INCBIN "gfx/trainers/guitarist.2bpp.lz"
-PokefanfPic:         INCBIN "gfx/trainers/pokefan_f.2bpp.lz"
+PokefanFPic:                   INCBIN "gfx/trainers/pokefan_f.2bpp.lz"
 VenomothBackpic:     INCBIN "gfx/pokemon/venomoth/back.2bpp.lz"
 NoctowlFrontpic:     INCBIN "gfx/pokemon/noctowl/front_gold.2bpp.lz"
 ClairPic:            INCBIN "gfx/trainers/clair.2bpp.lz"
@@ -88,10 +152,10 @@ LugiaBackpic:        INCBIN "gfx/pokemon/lugia/back.2bpp.lz"
 SECTION "Pics 3", ROMX
 
 GravelerFrontpic:    INCBIN "gfx/pokemon/graveler/front_gold.2bpp.lz"
-MrMimeFrontpic:      INCBIN "gfx/pokemon/mr__mime/front_gold.2bpp.lz"
+MrmimeFrontpic:                INCBIN "gfx/pokemon/mr__mime/front_gold.2bpp.lz"
 KangaskhanBackpic:   INCBIN "gfx/pokemon/kangaskhan/back.2bpp.lz"
 GligarFrontpic:      INCBIN "gfx/pokemon/gligar/front_gold.2bpp.lz"
-FarfetchDFrontpic:   INCBIN "gfx/pokemon/farfetch_d/front_gold.2bpp.lz"
+FarfetchdFrontpic:             INCBIN "gfx/pokemon/farfetch_d/front_gold.2bpp.lz"
 MagnetonFrontpic:    INCBIN "gfx/pokemon/magneton/front_gold.2bpp.lz"
 AmpharosFrontpic:    INCBIN "gfx/pokemon/ampharos/front_gold.2bpp.lz"
 ScytherFrontpic:     INCBIN "gfx/pokemon/scyther/front_gold.2bpp.lz"
@@ -100,14 +164,12 @@ JolteonFrontpic:     INCBIN "gfx/pokemon/jolteon/front_gold.2bpp.lz"
 NidorinaFrontpic:    INCBIN "gfx/pokemon/nidorina/front_gold.2bpp.lz"
 GyaradosBackpic:     INCBIN "gfx/pokemon/gyarados/back.2bpp.lz"
 RaticateFrontpic:    INCBIN "gfx/pokemon/raticate/front_gold.2bpp.lz"
-YanmaBackpic:        INCBIN "gfx/pokemon/yanma/back.2bpp.lz"
 HeracrossFrontpic:   INCBIN "gfx/pokemon/heracross/front_gold.2bpp.lz"
 SneaselFrontpic:     INCBIN "gfx/pokemon/sneasel/front.2bpp.lz"
 GolemFrontpic:       INCBIN "gfx/pokemon/golem/front_gold.2bpp.lz"
 ElekidFrontpic:      INCBIN "gfx/pokemon/elekid/front_gold.2bpp.lz"
 OmastarBackpic:      INCBIN "gfx/pokemon/omastar/back.2bpp.lz"
 ClefableBackpic:     INCBIN "gfx/pokemon/clefable/back.2bpp.lz"
-LassPic:             INCBIN "gfx/trainers/lass.2bpp.lz"
 MiltankFrontpic:     INCBIN "gfx/pokemon/miltank/front_gold.2bpp.lz"
 FeraligatrBackpic:   INCBIN "gfx/pokemon/feraligatr/back.2bpp.lz"
 MagnetonBackpic:     INCBIN "gfx/pokemon/magneton/back.2bpp.lz"
@@ -119,12 +181,10 @@ SlowkingBackpic:     INCBIN "gfx/pokemon/slowking/back.2bpp.lz"
 CharmeleonFrontpic:  INCBIN "gfx/pokemon/charmeleon/front_gold.2bpp.lz"
 WartortleFrontpic:   INCBIN "gfx/pokemon/wartortle/front_gold.2bpp.lz"
 SeelFrontpic:        INCBIN "gfx/pokemon/seel/front_gold.2bpp.lz"
-AriadosFrontpic:     INCBIN "gfx/pokemon/ariados/front.2bpp.lz"
 ElekidBackpic:       INCBIN "gfx/pokemon/elekid/back.2bpp.lz"
 QuilavaFrontpic:     INCBIN "gfx/pokemon/quilava/front_gold.2bpp.lz"
 CelebiBackpic:       INCBIN "gfx/pokemon/celebi/back.2bpp.lz"
 KrabbyBackpic:       INCBIN "gfx/pokemon/krabby/back.2bpp.lz"
-BugCatcherPic:       INCBIN "gfx/trainers/bug_catcher.2bpp.lz"
 
 
 SECTION "Pics 4", ROMX
@@ -132,19 +192,16 @@ SECTION "Pics 4", ROMX
 VenusaurBackpic:     INCBIN "gfx/pokemon/venusaur/back.2bpp.lz"
 MoltresBackpic:      INCBIN "gfx/pokemon/moltres/back.2bpp.lz"
 PonytaFrontpic:      INCBIN "gfx/pokemon/ponyta/front_gold.2bpp.lz"
-SunfloraBackpic:     INCBIN "gfx/pokemon/sunflora/back.2bpp.lz"
 DragonairFrontpic:   INCBIN "gfx/pokemon/dragonair/front_gold.2bpp.lz"
 TyranitarBackpic:    INCBIN "gfx/pokemon/tyranitar/back.2bpp.lz"
 RhydonBackpic:       INCBIN "gfx/pokemon/rhydon/back.2bpp.lz"
 SeadraBackpic:       INCBIN "gfx/pokemon/seadra/back.2bpp.lz"
-TwinsPic:            INCBIN "gfx/trainers/twins.2bpp.lz"
 PoliwhirlFrontpic:   INCBIN "gfx/pokemon/poliwhirl/front_gold.2bpp.lz"
 CroconawFrontpic:    INCBIN "gfx/pokemon/croconaw/front_gold.2bpp.lz"
 SandslashBackpic:    INCBIN "gfx/pokemon/sandslash/back.2bpp.lz"
-NidoranMBackpic:     INCBIN "gfx/pokemon/nidoran_m/back.2bpp.lz"
-TangelaFrontpic:     INCBIN "gfx/pokemon/tangela/front_gold.2bpp.lz"
+NidoranmBackpic:               INCBIN "gfx/pokemon/nidoran_m/back.2bpp.lz"
 LedybaBackpic:       INCBIN "gfx/pokemon/ledyba/back.2bpp.lz"
-FarfetchDBackpic:    INCBIN "gfx/pokemon/farfetch_d/back.2bpp.lz"
+FarfetchdBackpic:              INCBIN "gfx/pokemon/farfetch_d/back.2bpp.lz"
 CyndaquilBackpic:    INCBIN "gfx/pokemon/cyndaquil/back.2bpp.lz"
 ChanseyFrontpic:     INCBIN "gfx/pokemon/chansey/front_gold.2bpp.lz"
 MagmarBackpic:       INCBIN "gfx/pokemon/magmar/back.2bpp.lz"
@@ -159,14 +216,13 @@ TogeticFrontpic:     INCBIN "gfx/pokemon/togetic/front_gold.2bpp.lz"
 EspeonFrontpic:      INCBIN "gfx/pokemon/espeon/front_gold.2bpp.lz"
 CrobatFrontpic:      INCBIN "gfx/pokemon/crobat/front_gold.2bpp.lz"
 MankeyBackpic:       INCBIN "gfx/pokemon/mankey/back.2bpp.lz"
-GloomFrontpic:       INCBIN "gfx/pokemon/gloom/front_gold.2bpp.lz"
+
+GloomFrontpic:
+	INCBIN "gfx/pokemon/gloom/front_gold.2bpp.lz"
 HypnoBackpic:        INCBIN "gfx/pokemon/hypno/back.2bpp.lz"
 TyphlosionBackpic:   INCBIN "gfx/pokemon/typhlosion/back.2bpp.lz"
-YanmaFrontpic:       INCBIN "gfx/pokemon/yanma/front_gold.2bpp.lz"
 QuilavaBackpic:      INCBIN "gfx/pokemon/quilava/back.2bpp.lz"
-FurretFrontpic:      INCBIN "gfx/pokemon/furret/front_gold.2bpp.lz"
 SandshrewBackpic:    INCBIN "gfx/pokemon/sandshrew/back.2bpp.lz"
-BeautyPic:           INCBIN "gfx/trainers/beauty.2bpp.lz"
 SailorPic:           INCBIN "gfx/trainers/sailor.2bpp.lz"
 ZubatBackpic:        INCBIN "gfx/pokemon/zubat/back.2bpp.lz"
 UnownUFrontpic:      INCBIN "gfx/pokemon/unown_u/front.2bpp.lz"
@@ -175,18 +231,27 @@ UnownUFrontpic:      INCBIN "gfx/pokemon/unown_u/front.2bpp.lz"
 SECTION "Pics 5", ROMX
 
 ShellderBackpic:     INCBIN "gfx/pokemon/shellder/back.2bpp.lz"
-SunfloraFrontpic:    INCBIN "gfx/pokemon/sunflora/front_gold.2bpp.lz"
+
+
+SECTION "Pics 5 Part 2", ROMX
+
 BeedrillBackpic:     INCBIN "gfx/pokemon/beedrill/back.2bpp.lz"
-GruntmPic:           INCBIN "gfx/trainers/grunt_m.2bpp.lz"
-GloomBackpic:        INCBIN "gfx/pokemon/gloom/back.2bpp.lz"
+GruntMPic:                     INCBIN "gfx/trainers/grunt_m.2bpp.lz"
+
+GloomBackpic:
+	INCBIN "gfx/pokemon/gloom/back.2bpp.lz"
 CuboneBackpic:       INCBIN "gfx/pokemon/cubone/back.2bpp.lz"
 KabutopsBackpic:     INCBIN "gfx/pokemon/kabutops/back.2bpp.lz"
-BellossomFrontpic:   INCBIN "gfx/pokemon/bellossom/front_gold.2bpp.lz"
+
+BellossomFrontpic:
+	INCBIN "gfx/pokemon/bellossom/front_gold.2bpp.lz"
 GoldeenBackpic:      INCBIN "gfx/pokemon/goldeen/back.2bpp.lz"
 FlaaffyFrontpic:     INCBIN "gfx/pokemon/flaaffy/front_gold.2bpp.lz"
 ArcanineBackpic:     INCBIN "gfx/pokemon/arcanine/back.2bpp.lz"
 FlareonBackpic:      INCBIN "gfx/pokemon/flareon/back.2bpp.lz"
-VileplumeFrontpic:   INCBIN "gfx/pokemon/vileplume/front_gold.2bpp.lz"
+
+VileplumeFrontpic:
+	INCBIN "gfx/pokemon/vileplume/front_gold.2bpp.lz"
 OmanyteBackpic:      INCBIN "gfx/pokemon/omanyte/back.2bpp.lz"
 SudowoodoFrontpic:   INCBIN "gfx/pokemon/sudowoodo/front_gold.2bpp.lz"
 ScientistPic:        INCBIN "gfx/trainers/scientist.2bpp.lz"
@@ -224,13 +289,14 @@ GirafarigBackpic:    INCBIN "gfx/pokemon/girafarig/back.2bpp.lz"
 BirdKeeperPic:       INCBIN "gfx/trainers/bird_keeper.2bpp.lz"
 OnixBackpic:         INCBIN "gfx/pokemon/onix/back.2bpp.lz"
 FalknerPic:          INCBIN "gfx/trainers/falkner.2bpp.lz"
-OctilleryFrontpic:   INCBIN "gfx/pokemon/octillery/front_gold.2bpp.lz"
+
+OctilleryFrontpic:
+	INCBIN "gfx/pokemon/octillery/front_gold.2bpp.lz"
 TogeticBackpic:      INCBIN "gfx/pokemon/togetic/back.2bpp.lz"
 MiltankBackpic:      INCBIN "gfx/pokemon/miltank/back_gold.2bpp.lz"
 KarenPic:            INCBIN "gfx/trainers/karen.2bpp.lz"
 GrowlitheBackpic:    INCBIN "gfx/pokemon/growlithe/back.2bpp.lz"
 MachokeBackpic:      INCBIN "gfx/pokemon/machoke/back.2bpp.lz"
-KogaPic:             INCBIN "gfx/trainers/koga.2bpp.lz"
 RaichuBackpic:       INCBIN "gfx/pokemon/raichu/back.2bpp.lz"
 TentacruelBackpic:   INCBIN "gfx/pokemon/tentacruel/back.2bpp.lz"
 NidorinaBackpic:     INCBIN "gfx/pokemon/nidorina/back.2bpp.lz"
@@ -238,12 +304,9 @@ MagikarpFrontpic:    INCBIN "gfx/pokemon/magikarp/front_gold.2bpp.lz"
 PoliwrathBackpic:    INCBIN "gfx/pokemon/poliwrath/back.2bpp.lz"
 SeadraFrontpic:      INCBIN "gfx/pokemon/seadra/front_gold.2bpp.lz"
 WigglytuffFrontpic:  INCBIN "gfx/pokemon/wigglytuff/front_gold.2bpp.lz"
-SwimmermPic:         INCBIN "gfx/trainers/swimmer_m.2bpp.lz"
-JumpluffBackpic:     INCBIN "gfx/pokemon/jumpluff/back.2bpp.lz"
 FlaaffyBackpic:      INCBIN "gfx/pokemon/flaaffy/back.2bpp.lz"
 PinsirBackpic:       INCBIN "gfx/pokemon/pinsir/back.2bpp.lz"
 NidorinoBackpic:     INCBIN "gfx/pokemon/nidorino/back.2bpp.lz"
-CooltrainerfPic:     INCBIN "gfx/trainers/cooltrainer_f.2bpp.lz"
 UmbreonBackpic:      INCBIN "gfx/pokemon/umbreon/back.2bpp.lz"
 JynxFrontpic:        INCBIN "gfx/pokemon/jynx/front_gold.2bpp.lz"
 LedybaFrontpic:      INCBIN "gfx/pokemon/ledyba/front_gold.2bpp.lz"
@@ -255,12 +318,13 @@ GeodudeBackpic:      INCBIN "gfx/pokemon/geodude/back.2bpp.lz"
 LedianFrontpic:      INCBIN "gfx/pokemon/ledian/front_gold.2bpp.lz"
 HoundoomBackpic:     INCBIN "gfx/pokemon/houndoom/back.2bpp.lz"
 ScytherBackpic:      INCBIN "gfx/pokemon/scyther/back.2bpp.lz"
-VileplumeBackpic:    INCBIN "gfx/pokemon/vileplume/back.2bpp.lz"
+
+VileplumeBackpic:
+	INCBIN "gfx/pokemon/vileplume/back.2bpp.lz"
 DugtrioFrontpic:     INCBIN "gfx/pokemon/dugtrio/front_gold.2bpp.lz"
 ChinchouFrontpic:    INCBIN "gfx/pokemon/chinchou/front_gold.2bpp.lz"
 HitmonchanBackpic:   INCBIN "gfx/pokemon/hitmonchan/back.2bpp.lz"
 BlastoiseBackpic:    INCBIN "gfx/pokemon/blastoise/back.2bpp.lz"
-CooltrainermPic:     INCBIN "gfx/trainers/cooltrainer_m.2bpp.lz"
 MisdreavusBackpic:   INCBIN "gfx/pokemon/misdreavus/back.2bpp.lz"
 ScizorBackpic:       INCBIN "gfx/pokemon/scizor/back.2bpp.lz"
 SmeargleBackpic:     INCBIN "gfx/pokemon/smeargle/back.2bpp.lz"
@@ -274,7 +338,6 @@ KadabraBackpic:      INCBIN "gfx/pokemon/kadabra/back.2bpp.lz"
 PrimeapeBackpic:     INCBIN "gfx/pokemon/primeape/back.2bpp.lz"
 PupitarFrontpic:     INCBIN "gfx/pokemon/pupitar/front_gold.2bpp.lz"
 WartortleBackpic:    INCBIN "gfx/pokemon/wartortle/back.2bpp.lz"
-FurretBackpic:       INCBIN "gfx/pokemon/furret/back.2bpp.lz"
 ExeggcuteBackpic:    INCBIN "gfx/pokemon/exeggcute/back.2bpp.lz"
 VulpixBackpic:       INCBIN "gfx/pokemon/vulpix/back.2bpp.lz"
 RaticateBackpic:     INCBIN "gfx/pokemon/raticate/back.2bpp.lz"
@@ -285,28 +348,32 @@ SeakingBackpic:      INCBIN "gfx/pokemon/seaking/back.2bpp.lz"
 PsyduckBackpic:      INCBIN "gfx/pokemon/psyduck/back.2bpp.lz"
 PikachuBackpic:      INCBIN "gfx/pokemon/pikachu/back.2bpp.lz"
 WeepinbellFrontpic:  INCBIN "gfx/pokemon/weepinbell/front_gold.2bpp.lz"
-RemoraidBackpic:     INCBIN "gfx/pokemon/remoraid/back.2bpp.lz"
+
+RemoraidBackpic:
+	INCBIN "gfx/pokemon/remoraid/back.2bpp.lz"
 MareepBackpic:       INCBIN "gfx/pokemon/mareep/back.2bpp.lz"
 KingdraBackpic:      INCBIN "gfx/pokemon/kingdra/back.2bpp.lz"
 CamperPic:           INCBIN "gfx/trainers/camper.2bpp.lz"
 ClefairyBackpic:     INCBIN "gfx/pokemon/clefairy/back.2bpp.lz"
 VenonatBackpic:      INCBIN "gfx/pokemon/venonat/back.2bpp.lz"
 SnubbullFrontpic:    INCBIN "gfx/pokemon/snubbull/front_gold.2bpp.lz"
-PokemonProfPic:      INCBIN "gfx/trainers/oak.2bpp.lz"
 MewtwoBackpic:       INCBIN "gfx/pokemon/mewtwo/back.2bpp.lz"
-Rival1Pic:           INCBIN "gfx/trainers/rival1.2bpp.lz"
-BellossomBackpic:    INCBIN "gfx/pokemon/bellossom/back.2bpp.lz"
-SwimmerfPic:         INCBIN "gfx/trainers/swimmer_f.2bpp.lz"
-CalPic:              INCBIN "gfx/trainers/cal.2bpp.lz"
-OfficerPic:          INCBIN "gfx/trainers/officer.2bpp.lz"
+
+UnusedRival1Pic:
+	INCBIN "gfx/trainers/unused_rival1.2bpp.lz"
+
+BellossomBackpic:
+	INCBIN "gfx/pokemon/bellossom/back.2bpp.lz"
+
+
+SECTION "Pics 7 Part 2", ROMX
+
 KrabbyFrontpic:      INCBIN "gfx/pokemon/krabby/front_gold.2bpp.lz"
 IvysaurFrontpic:     INCBIN "gfx/pokemon/ivysaur/front_gold.2bpp.lz"
 MukBackpic:          INCBIN "gfx/pokemon/muk/back.2bpp.lz"
 DelibirdBackpic:     INCBIN "gfx/pokemon/delibird/back.2bpp.lz"
 LanturnFrontpic:     INCBIN "gfx/pokemon/lanturn/front_gold.2bpp.lz"
-SabrinaPic:          INCBIN "gfx/trainers/sabrina.2bpp.lz"
 MagikarpBackpic:     INCBIN "gfx/pokemon/magikarp/back.2bpp.lz"
-AriadosBackpic:      INCBIN "gfx/pokemon/ariados/back.2bpp.lz"
 TyrogueBackpic:      INCBIN "gfx/pokemon/tyrogue/back.2bpp.lz"
 WobbuffetFrontpic:   INCBIN "gfx/pokemon/wobbuffet/front_gold.2bpp.lz"
 HitmonchanFrontpic:  INCBIN "gfx/pokemon/hitmonchan/front_gold.2bpp.lz"
@@ -314,23 +381,21 @@ MurkrowBackpic:      INCBIN "gfx/pokemon/murkrow/back.2bpp.lz"
 IvysaurBackpic:      INCBIN "gfx/pokemon/ivysaur/back.2bpp.lz"
 XatuFrontpic:        INCBIN "gfx/pokemon/xatu/front_gold.2bpp.lz"
 SlowbroBackpic:      INCBIN "gfx/pokemon/slowbro/back.2bpp.lz"
-NidoranFFrontpic:    INCBIN "gfx/pokemon/nidoran_f/front_gold.2bpp.lz"
+NidoranfFrontpic:              INCBIN "gfx/pokemon/nidoran_f/front_gold.2bpp.lz"
 
 
 SECTION "Pics 8", ROMX
 
 PsyduckFrontpic:     INCBIN "gfx/pokemon/psyduck/front_gold.2bpp.lz"
 GrowlitheFrontpic:   INCBIN "gfx/pokemon/growlithe/front_gold.2bpp.lz"
-PsychicTPic:         INCBIN "gfx/trainers/psychic_t.2bpp.lz"
+PsychicPic:                    INCBIN "gfx/trainers/psychic_t.2bpp.lz"
 GolduckBackpic:      INCBIN "gfx/pokemon/golduck/back.2bpp.lz"
 WeezingBackpic:      INCBIN "gfx/pokemon/weezing/back.2bpp.lz"
 SneaselBackpic:      INCBIN "gfx/pokemon/sneasel/back.2bpp.lz"
 GrimerFrontpic:      INCBIN "gfx/pokemon/grimer/front_gold.2bpp.lz"
-DunsparceFrontpic:   INCBIN "gfx/pokemon/dunsparce/front_gold.2bpp.lz"
 PidgeotBackpic:      INCBIN "gfx/pokemon/pidgeot/back.2bpp.lz"
-GruntfPic:           INCBIN "gfx/trainers/grunt_f.2bpp.lz"
 PorygonFrontpic:     INCBIN "gfx/pokemon/porygon/front_gold.2bpp.lz"
-HoOhBackpic:         INCBIN "gfx/pokemon/ho_oh/back.2bpp.lz"
+HoohBackpic:                   INCBIN "gfx/pokemon/ho_oh/back.2bpp.lz"
 RhyhornBackpic:      INCBIN "gfx/pokemon/rhyhorn/back.2bpp.lz"
 PoliwhirlBackpic:    INCBIN "gfx/pokemon/poliwhirl/back.2bpp.lz"
 MewBackpic:          INCBIN "gfx/pokemon/mew/back.2bpp.lz"
@@ -338,7 +403,7 @@ AbraBackpic:         INCBIN "gfx/pokemon/abra/back.2bpp.lz"
 MachopBackpic:       INCBIN "gfx/pokemon/machop/back.2bpp.lz"
 DugtrioBackpic:      INCBIN "gfx/pokemon/dugtrio/back.2bpp.lz"
 AerodactylBackpic:   INCBIN "gfx/pokemon/aerodactyl/back.2bpp.lz"
-NidoranFBackpic:     INCBIN "gfx/pokemon/nidoran_f/back.2bpp.lz"
+NidoranfBackpic:               INCBIN "gfx/pokemon/nidoran_f/back.2bpp.lz"
 WeepinbellBackpic:   INCBIN "gfx/pokemon/weepinbell/back.2bpp.lz"
 AipomBackpic:        INCBIN "gfx/pokemon/aipom/back.2bpp.lz"
 GravelerBackpic:     INCBIN "gfx/pokemon/graveler/back.2bpp.lz"
@@ -353,9 +418,6 @@ GengarBackpic:       INCBIN "gfx/pokemon/gengar/back.2bpp.lz"
 RattataBackpic:      INCBIN "gfx/pokemon/rattata/back.2bpp.lz"
 CuboneFrontpic:      INCBIN "gfx/pokemon/cubone/front_gold.2bpp.lz"
 AbraFrontpic:        INCBIN "gfx/pokemon/abra/front_gold.2bpp.lz"
-YoungsterPic:        INCBIN "gfx/trainers/youngster.2bpp.lz"
-WillPic:             INCBIN "gfx/trainers/will.2bpp.lz"
-SchoolboyPic:        INCBIN "gfx/trainers/schoolboy.2bpp.lz"
 ErikaPic:            INCBIN "gfx/trainers/erika.2bpp.lz"
 HoothootBackpic:     INCBIN "gfx/pokemon/hoothoot/back.2bpp.lz"
 UmbreonFrontpic:     INCBIN "gfx/pokemon/umbreon/front_gold.2bpp.lz"
@@ -375,18 +437,21 @@ SECTION "Pics 9", ROMX
 
 PicnickerPic:        INCBIN "gfx/trainers/picnicker.2bpp.lz"
 VictreebelBackpic:   INCBIN "gfx/pokemon/victreebel/back.2bpp.lz"
-SuperNerdPic:        INCBIN "gfx/trainers/super_nerd.2bpp.lz"
+
+UnusedSuperNerdPic:
+	INCBIN "gfx/trainers/unused_super_nerd.2bpp.lz"
 LickitungBackpic:    INCBIN "gfx/pokemon/lickitung/back.2bpp.lz"
 Porygon2Backpic:     INCBIN "gfx/pokemon/porygon2/back.2bpp.lz"
 HaunterBackpic:      INCBIN "gfx/pokemon/haunter/back.2bpp.lz"
 XatuBackpic:         INCBIN "gfx/pokemon/xatu/back.2bpp.lz"
-RedPic:              INCBIN "gfx/trainers/red.2bpp.lz"
+
+UnusedRedPic:
+	INCBIN "gfx/trainers/unused_red.2bpp.lz"
 JasminePic:          INCBIN "gfx/trainers/jasmine.2bpp.lz"
 PinecoBackpic:       INCBIN "gfx/pokemon/pineco/back.2bpp.lz"
 SlugmaBackpic:       INCBIN "gfx/pokemon/slugma/back.2bpp.lz"
 SeelBackpic:         INCBIN "gfx/pokemon/seel/back.2bpp.lz"
 QuagsireBackpic:     INCBIN "gfx/pokemon/quagsire/back.2bpp.lz"
-WhitneyPic:          INCBIN "gfx/trainers/whitney.2bpp.lz"
 ShellderFrontpic:    INCBIN "gfx/pokemon/shellder/front_gold.2bpp.lz"
 JolteonBackpic:      INCBIN "gfx/pokemon/jolteon/back.2bpp.lz"
 EkansFrontpic:       INCBIN "gfx/pokemon/ekans/front_gold.2bpp.lz"
@@ -395,10 +460,11 @@ AipomFrontpic:       INCBIN "gfx/pokemon/aipom/front_gold.2bpp.lz"
 MagbyFrontpic:       INCBIN "gfx/pokemon/magby/front_gold.2bpp.lz"
 QuagsireFrontpic:    INCBIN "gfx/pokemon/quagsire/front_gold.2bpp.lz"
 GranbullBackpic:     INCBIN "gfx/pokemon/granbull/back.2bpp.lz"
-HoppipBackpic:       INCBIN "gfx/pokemon/hoppip/back.2bpp.lz"
-BluePic:             INCBIN "gfx/trainers/blue.2bpp.lz"
+UnusedBluePic:
+	INCBIN "gfx/trainers/unused_blue.2bpp.lz"
+
 GentlemanPic:        INCBIN "gfx/trainers/gentleman.2bpp.lz"
-ExecutivemPic:       INCBIN "gfx/trainers/executive_m.2bpp.lz"
+ExecutiveMPic:                 INCBIN "gfx/trainers/executive_m.2bpp.lz"
 PinecoFrontpic:      INCBIN "gfx/pokemon/pineco/front_gold.2bpp.lz"
 MagbyBackpic:        INCBIN "gfx/pokemon/magby/back.2bpp.lz"
 LaprasBackpic:       INCBIN "gfx/pokemon/lapras/back.2bpp.lz"
@@ -411,18 +477,16 @@ HoothootFrontpic:    INCBIN "gfx/pokemon/hoothoot/front_gold.2bpp.lz"
 SpearowBackpic:      INCBIN "gfx/pokemon/spearow/back.2bpp.lz"
 ChanseyBackpic:      INCBIN "gfx/pokemon/chansey/back.2bpp.lz"
 MachopFrontpic:      INCBIN "gfx/pokemon/machop/front_gold.2bpp.lz"
-SkiploomBackpic:     INCBIN "gfx/pokemon/skiploom/back.2bpp.lz"
 TotodileFrontpic:    INCBIN "gfx/pokemon/totodile/front_gold.2bpp.lz"
-Rival2Pic:           INCBIN "gfx/trainers/rival2.2bpp.lz"
+
+UnusedRival2Pic:
+	INCBIN "gfx/trainers/unused_rival2.2bpp.lz"
 CharmanderBackpic:   INCBIN "gfx/pokemon/charmander/back.2bpp.lz"
-MistyPic:            INCBIN "gfx/trainers/misty.2bpp.lz"
 BellsproutFrontpic:  INCBIN "gfx/pokemon/bellsprout/front_gold.2bpp.lz"
 SandshrewFrontpic:   INCBIN "gfx/pokemon/sandshrew/front_gold.2bpp.lz"
-BlainePic:           INCBIN "gfx/trainers/blaine.2bpp.lz"
 SlugmaFrontpic:      INCBIN "gfx/pokemon/slugma/front_gold.2bpp.lz"
 TyrogueFrontpic:     INCBIN "gfx/pokemon/tyrogue/front_gold.2bpp.lz"
 LarvitarBackpic:     INCBIN "gfx/pokemon/larvitar/back.2bpp.lz"
-SunkernBackpic:      INCBIN "gfx/pokemon/sunkern/back.2bpp.lz"
 PorygonBackpic:      INCBIN "gfx/pokemon/porygon/back.2bpp.lz"
 ClefairyFrontpic:    INCBIN "gfx/pokemon/clefairy/front_gold.2bpp.lz"
 BulbasaurBackpic:    INCBIN "gfx/pokemon/bulbasaur/back.2bpp.lz"
@@ -440,13 +504,12 @@ DoduoFrontpic:       INCBIN "gfx/pokemon/doduo/front_gold.2bpp.lz"
 OmanyteFrontpic:     INCBIN "gfx/pokemon/omanyte/front_gold.2bpp.lz"
 EeveeFrontpic:       INCBIN "gfx/pokemon/eevee/front_gold.2bpp.lz"
 VaporeonBackpic:     INCBIN "gfx/pokemon/vaporeon/back.2bpp.lz"
-ExecutivefPic:       INCBIN "gfx/trainers/executive_f.2bpp.lz"
+ExecutiveFPic:                 INCBIN "gfx/trainers/executive_f.2bpp.lz"
 PichuBackpic:        INCBIN "gfx/pokemon/pichu/back.2bpp.lz"
 CorsolaBackpic:      INCBIN "gfx/pokemon/corsola/back.2bpp.lz"
 JigglypuffFrontpic:  INCBIN "gfx/pokemon/jigglypuff/front_gold.2bpp.lz"
 TogepiBackpic:       INCBIN "gfx/pokemon/togepi/back.2bpp.lz"
 SmoochumBackpic:     INCBIN "gfx/pokemon/smoochum/back.2bpp.lz"
-DunsparceBackpic:    INCBIN "gfx/pokemon/dunsparce/back.2bpp.lz"
 BellsproutBackpic:   INCBIN "gfx/pokemon/bellsprout/back.2bpp.lz"
 MarillFrontpic:      INCBIN "gfx/pokemon/marill/front_gold.2bpp.lz"
 SmoochumFrontpic:    INCBIN "gfx/pokemon/smoochum/front_gold.2bpp.lz"
@@ -454,14 +517,14 @@ ChikoritaFrontpic:   INCBIN "gfx/pokemon/chikorita/front_gold.2bpp.lz"
 PikachuFrontpic:     INCBIN "gfx/pokemon/pikachu/front_gold.2bpp.lz"
 PidgeottoBackpic:    INCBIN "gfx/pokemon/pidgeotto/back.2bpp.lz"
 StaryuBackpic:       INCBIN "gfx/pokemon/staryu/back.2bpp.lz"
-MrMimeBackpic:       INCBIN "gfx/pokemon/mr__mime/back.2bpp.lz"
+MrmimeBackpic:                 INCBIN "gfx/pokemon/mr__mime/back.2bpp.lz"
 CaterpieBackpic:     INCBIN "gfx/pokemon/caterpie/back.2bpp.lz"
-NidoranMFrontpic:    INCBIN "gfx/pokemon/nidoran_m/front_gold.2bpp.lz"
-PrycePic:            INCBIN "gfx/trainers/pryce.2bpp.lz"
+NidoranmFrontpic:              INCBIN "gfx/pokemon/nidoran_m/front_gold.2bpp.lz"
 LanturnBackpic:      INCBIN "gfx/pokemon/lanturn/back.2bpp.lz"
-BrockPic:            INCBIN "gfx/trainers/brock.2bpp.lz"
 AmpharosBackpic:     INCBIN "gfx/pokemon/ampharos/back.2bpp.lz"
-RemoraidFrontpic:    INCBIN "gfx/pokemon/remoraid/front_gold.2bpp.lz"
+
+RemoraidFrontpic:
+	INCBIN "gfx/pokemon/remoraid/front_gold.2bpp.lz"
 DragoniteBackpic:    INCBIN "gfx/pokemon/dragonite/back.2bpp.lz"
 PidgeyFrontpic:      INCBIN "gfx/pokemon/pidgey/front_gold.2bpp.lz"
 ZubatFrontpic:       INCBIN "gfx/pokemon/zubat/front_gold.2bpp.lz"
@@ -471,10 +534,8 @@ HitmonleeBackpic:    INCBIN "gfx/pokemon/hitmonlee/back.2bpp.lz"
 ParasFrontpic:       INCBIN "gfx/pokemon/paras/front_gold.2bpp.lz"
 UrsaringBackpic:     INCBIN "gfx/pokemon/ursaring/back.2bpp.lz"
 TeddiursaBackpic:    INCBIN "gfx/pokemon/teddiursa/back.2bpp.lz"
-SagePic:             INCBIN "gfx/trainers/sage.2bpp.lz"
 KakunaBackpic:       INCBIN "gfx/pokemon/kakuna/back.2bpp.lz"
 PhanpyBackpic:       INCBIN "gfx/pokemon/phanpy/back.2bpp.lz"
-SkiploomFrontpic:    INCBIN "gfx/pokemon/skiploom/front_gold.2bpp.lz"
 CelebiFrontpic:      INCBIN "gfx/pokemon/celebi/front_gold.2bpp.lz"
 DratiniFrontpic:     INCBIN "gfx/pokemon/dratini/front_gold.2bpp.lz"
 WobbuffetBackpic:    INCBIN "gfx/pokemon/wobbuffet/back.2bpp.lz"
@@ -492,14 +553,14 @@ SpearowFrontpic:     INCBIN "gfx/pokemon/spearow/front_gold.2bpp.lz"
 
 SECTION "Pics 11", ROMX
 
-OctilleryBackpic:    INCBIN "gfx/pokemon/octillery/back.2bpp.lz"
+OctilleryBackpic:
+	INCBIN "gfx/pokemon/octillery/back.2bpp.lz"
+
 RaikouBackpic:       INCBIN "gfx/pokemon/raikou/back.2bpp.lz"
 ArticunoBackpic:     INCBIN "gfx/pokemon/articuno/back.2bpp.lz"
-HoppipFrontpic:      INCBIN "gfx/pokemon/hoppip/front_gold.2bpp.lz"
 MewFrontpic:         INCBIN "gfx/pokemon/mew/front_gold.2bpp.lz"
 RattataFrontpic:     INCBIN "gfx/pokemon/rattata/front_gold.2bpp.lz"
 HorseaBackpic:       INCBIN "gfx/pokemon/horsea/back.2bpp.lz"
-SentretBackpic:      INCBIN "gfx/pokemon/sentret/back.2bpp.lz"
 SquirtleFrontpic:    INCBIN "gfx/pokemon/squirtle/front_gold.2bpp.lz"
 WigglytuffBackpic:   INCBIN "gfx/pokemon/wigglytuff/back.2bpp.lz"
 QwilfishFrontpic:    INCBIN "gfx/pokemon/qwilfish/front_gold.2bpp.lz"
@@ -508,7 +569,6 @@ DittoBackpic:        INCBIN "gfx/pokemon/ditto/back.2bpp.lz"
 WeedleBackpic:       INCBIN "gfx/pokemon/weedle/back.2bpp.lz"
 ShuckleFrontpic:     INCBIN "gfx/pokemon/shuckle/front_gold.2bpp.lz"
 PhanpyFrontpic:      INCBIN "gfx/pokemon/phanpy/front_gold.2bpp.lz"
-SentretFrontpic:     INCBIN "gfx/pokemon/sentret/front_gold.2bpp.lz"
 PoliwagFrontpic:     INCBIN "gfx/pokemon/poliwag/front_gold.2bpp.lz"
 CleffaBackpic:       INCBIN "gfx/pokemon/cleffa/back.2bpp.lz"
 DrowzeeBackpic:      INCBIN "gfx/pokemon/drowzee/back.2bpp.lz"
@@ -522,9 +582,9 @@ KabutoFrontpic:      INCBIN "gfx/pokemon/kabuto/front_gold.2bpp.lz"
 ElectrodeBackpic:    INCBIN "gfx/pokemon/electrode/back.2bpp.lz"
 MetapodBackpic:      INCBIN "gfx/pokemon/metapod/back.2bpp.lz"
 JigglypuffBackpic:   INCBIN "gfx/pokemon/jigglypuff/back.2bpp.lz"
-OddishBackpic:       INCBIN "gfx/pokemon/oddish/back.2bpp.lz"
-SunkernFrontpic:     INCBIN "gfx/pokemon/sunkern/front_gold.2bpp.lz"
-SpinarakBackpic:     INCBIN "gfx/pokemon/spinarak/back.2bpp.lz"
+
+OddishBackpic:
+	INCBIN "gfx/pokemon/oddish/back.2bpp.lz"
 SkarmoryBackpic:     INCBIN "gfx/pokemon/skarmory/back.2bpp.lz"
 PoliwagBackpic:      INCBIN "gfx/pokemon/poliwag/back.2bpp.lz"
 SquirtleBackpic:     INCBIN "gfx/pokemon/squirtle/back.2bpp.lz"
@@ -541,9 +601,7 @@ VoltorbBackpic:      INCBIN "gfx/pokemon/voltorb/back.2bpp.lz"
 PichuFrontpic:       INCBIN "gfx/pokemon/pichu/front_gold.2bpp.lz"
 BulbasaurFrontpic:   INCBIN "gfx/pokemon/bulbasaur/front_gold.2bpp.lz"
 SwinubBackpic:       INCBIN "gfx/pokemon/swinub/back.2bpp.lz"
-TangelaBackpic:      INCBIN "gfx/pokemon/tangela/back.2bpp.lz"
 IgglybuffFrontpic:   INCBIN "gfx/pokemon/igglybuff/front_gold.2bpp.lz"
-SpinarakFrontpic:    INCBIN "gfx/pokemon/spinarak/front.2bpp.lz"
 GolemBackpic:        INCBIN "gfx/pokemon/golem/back.2bpp.lz"
 MantineBackpic:      INCBIN "gfx/pokemon/mantine/back.2bpp.lz"
 HorseaFrontpic:      INCBIN "gfx/pokemon/horsea/front_gold.2bpp.lz"
@@ -551,7 +609,9 @@ PiloswineBackpic:    INCBIN "gfx/pokemon/piloswine/back.2bpp.lz"
 KakunaFrontpic:      INCBIN "gfx/pokemon/kakuna/front_gold.2bpp.lz"
 SwinubFrontpic:      INCBIN "gfx/pokemon/swinub/front.2bpp.lz"
 NatuBackpic:         INCBIN "gfx/pokemon/natu/back.2bpp.lz"
-OddishFrontpic:      INCBIN "gfx/pokemon/oddish/front_gold.2bpp.lz"
+
+OddishFrontpic:
+	INCBIN "gfx/pokemon/oddish/front_gold.2bpp.lz"
 DiglettFrontpic:     INCBIN "gfx/pokemon/diglett/front_gold.2bpp.lz"
 DiglettBackpic:      INCBIN "gfx/pokemon/diglett/back.2bpp.lz"
 UnownCFrontpic:      INCBIN "gfx/pokemon/unown_c/front.2bpp.lz"
@@ -580,7 +640,6 @@ AerodactylFrontpic:  INCBIN "gfx/pokemon/aerodactyl/front_gold.2bpp.lz"
 TyphlosionFrontpic:  INCBIN "gfx/pokemon/typhlosion/front_gold.2bpp.lz"
 MachokeFrontpic:     INCBIN "gfx/pokemon/machoke/front_gold.2bpp.lz"
 ExeggcuteFrontpic:   INCBIN "gfx/pokemon/exeggcute/front_gold.2bpp.lz"
-FirebreatherPic:     INCBIN "gfx/trainers/firebreather.2bpp.lz"
 ScizorFrontpic:      INCBIN "gfx/pokemon/scizor/front_gold.2bpp.lz"
 ArticunoFrontpic:    INCBIN "gfx/pokemon/articuno/front_gold.2bpp.lz"
 DodrioFrontpic:      INCBIN "gfx/pokemon/dodrio/front_gold.2bpp.lz"
@@ -592,10 +651,9 @@ CloysterFrontpic:    INCBIN "gfx/pokemon/cloyster/front_gold.2bpp.lz"
 GolduckFrontpic:     INCBIN "gfx/pokemon/golduck/front_gold.2bpp.lz"
 ArcanineFrontpic:    INCBIN "gfx/pokemon/arcanine/front_gold.2bpp.lz"
 OnixFrontpic:        INCBIN "gfx/pokemon/onix/front_gold.2bpp.lz"
-ChampionPic:         INCBIN "gfx/trainers/champion.2bpp.lz"
 SlowkingFrontpic:    INCBIN "gfx/pokemon/slowking/front_gold.2bpp.lz"
 VictreebelFrontpic:  INCBIN "gfx/pokemon/victreebel/front_gold.2bpp.lz"
-BlackbeltTPic:       INCBIN "gfx/trainers/blackbelt_t.2bpp.lz"
+BlackbeltPic:                  INCBIN "gfx/trainers/blackbelt_t.2bpp.lz"
 UnownCBackpic:       INCBIN "gfx/pokemon/unown_c/back.2bpp.lz"
 
 
@@ -620,16 +678,14 @@ MewtwoFrontpic:      INCBIN "gfx/pokemon/mewtwo/front_gold.2bpp.lz"
 SlowbroFrontpic:     INCBIN "gfx/pokemon/slowbro/front_gold.2bpp.lz"
 KadabraFrontpic:     INCBIN "gfx/pokemon/kadabra/front_gold.2bpp.lz"
 SnorlaxFrontpic:     INCBIN "gfx/pokemon/snorlax/front_gold.2bpp.lz"
-MediumPic:           INCBIN "gfx/trainers/medium.2bpp.lz"
 DonphanFrontpic:     INCBIN "gfx/pokemon/donphan/front_gold.2bpp.lz"
 MantineFrontpic:     INCBIN "gfx/pokemon/mantine/front_gold.2bpp.lz"
 HitmontopFrontpic:   INCBIN "gfx/pokemon/hitmontop/front_gold.2bpp.lz"
-FisherPic:           INCBIN "gfx/trainers/fisher.2bpp.lz"
 PolitoedFrontpic:    INCBIN "gfx/pokemon/politoed/front_gold.2bpp.lz"
 ElectabuzzFrontpic:  INCBIN "gfx/pokemon/electabuzz/front_gold.2bpp.lz"
 TentacruelFrontpic:  INCBIN "gfx/pokemon/tentacruel/front_gold.2bpp.lz"
 NidokingBackpic:     INCBIN "gfx/pokemon/nidoking/back.2bpp.lz"
-PokefanmPic:         INCBIN "gfx/trainers/pokefan_m.2bpp.lz"
+PokefanMPic:                   INCBIN "gfx/trainers/pokefan_m.2bpp.lz"
 BoarderPic:          INCBIN "gfx/trainers/boarder.2bpp.lz"
 UrsaringFrontpic:    INCBIN "gfx/pokemon/ursaring/front_gold.2bpp.lz"
 MachampBackpic:      INCBIN "gfx/pokemon/machamp/back.2bpp.lz"
@@ -689,3 +745,76 @@ UnownPBackpic:       INCBIN "gfx/pokemon/unown_p/back.2bpp.lz"
 UnownIFrontpic:      INCBIN "gfx/pokemon/unown_i/front.2bpp.lz"
 UnownRBackpic:       INCBIN "gfx/pokemon/unown_r/back.2bpp.lz"
 UnownRFrontpic:      INCBIN "gfx/pokemon/unown_r/front.2bpp.lz"
+
+
+SECTION "Extra Pics 112", ROMX
+
+HiroPic:                INCBIN "gfx/trainers/hiro.2bpp.lz"
+
+
+SECTION "Extra Pics 113", ROMX
+
+RaltsFrontpic:                 INCBIN "gfx/pokemon/ralts/front_gold.2bpp.lz"
+RaltsBackpic:                  INCBIN "gfx/pokemon/ralts/back.2bpp.lz"
+KirliaFrontpic:                INCBIN "gfx/pokemon/kirlia/front_gold.2bpp.lz"
+KirliaBackpic:                 INCBIN "gfx/pokemon/kirlia/back.2bpp.lz"
+GardevoirFrontpic:             INCBIN "gfx/pokemon/gardevoir/front_gold.2bpp.lz"
+GardevoirBackpic:              INCBIN "gfx/pokemon/gardevoir/back.2bpp.lz"
+GalladeFrontpic:               INCBIN "gfx/pokemon/gallade/front_gold.2bpp.lz"
+GalladeBackpic:                INCBIN "gfx/pokemon/gallade/back.2bpp.lz"
+RelicanthFrontpic:             INCBIN "gfx/pokemon/relicanth/front_gold.2bpp.lz"
+RelicanthBackpic:              INCBIN "gfx/pokemon/relicanth/back.2bpp.lz"
+LuvdiscFrontpic:               INCBIN "gfx/pokemon/luvdisc/front_gold.2bpp.lz"
+LuvdiscBackpic:                INCBIN "gfx/pokemon/luvdisc/back.2bpp.lz"
+LeafPic:                INCBIN "gfx/trainers/leaf.2bpp.lz"
+GruntFPic:                     INCBIN "gfx/trainers/grunt_f.2bpp.lz"
+Rival1Pic:           INCBIN "gfx/trainers/rival1.2bpp.lz"
+WhitneyPic:          INCBIN "gfx/trainers/whitney.2bpp.lz"
+PrycePic:            INCBIN "gfx/trainers/pryce.2bpp.lz"
+KogaPic:             INCBIN "gfx/trainers/koga.2bpp.lz"
+BrockPic:            INCBIN "gfx/trainers/brock.2bpp.lz"
+MistyPic:            INCBIN "gfx/trainers/misty.2bpp.lz"
+
+
+SECTION "Extra Pics 114", ROMX
+
+FroslassFrontpic:              INCBIN "gfx/pokemon/froslass/front_gold.2bpp.lz"
+SnoverFrontpic:                INCBIN "gfx/pokemon/snover/front_gold.2bpp.lz"
+SnoverBackpic:                 INCBIN "gfx/pokemon/snover/back.2bpp.lz"
+AbomasnowFrontpic:             INCBIN "gfx/pokemon/abomasnow/front_gold.2bpp.lz"
+AbomasnowBackpic:              INCBIN "gfx/pokemon/abomasnow/back.2bpp.lz"
+RotomFrontpic:                 INCBIN "gfx/pokemon/rotom/front_gold.2bpp.lz"
+RotomBackpic:                  INCBIN "gfx/pokemon/rotom/back.2bpp.lz"
+LeafeonFrontpic:               INCBIN "gfx/pokemon/leafeon/front_gold.2bpp.lz"
+OtakuPic:                  INCBIN "gfx/trainers/otaku.2bpp.lz"
+YoungsterPic:        INCBIN "gfx/trainers/youngster.2bpp.lz"
+SchoolboyPic:        INCBIN "gfx/trainers/schoolboy.2bpp.lz"
+LassPic:             INCBIN "gfx/trainers/lass.2bpp.lz"
+CooltrainerMPic:               INCBIN "gfx/trainers/cooltrainer_m.2bpp.lz"
+CooltrainerFPic:               INCBIN "gfx/trainers/cooltrainer_f.2bpp.lz"
+BeautyPic:           INCBIN "gfx/trainers/beauty.2bpp.lz"
+SabrinaPic:          INCBIN "gfx/trainers/sabrina.2bpp.lz"
+BugCatcherPic:       INCBIN "gfx/trainers/bug_catcher.2bpp.lz"
+SwimmerFPic:                   INCBIN "gfx/trainers/swimmer_f.2bpp.lz"
+BlainePic:           INCBIN "gfx/trainers/blaine.2bpp.lz"
+CueBallPic:               INCBIN "gfx/trainers/cue_ball.2bpp.lz"
+
+
+SECTION "Extra Pics 114 Part 2", ROMX
+
+ZigzagoonFrontpic:             INCBIN "gfx/pokemon/zigzagoon/front_gold.2bpp.lz"
+ZigzagoonBackpic:              INCBIN "gfx/pokemon/zigzagoon/back.2bpp.lz"
+LinooneFrontpic:               INCBIN "gfx/pokemon/linoone/front_gold.2bpp.lz"
+LinooneBackpic:                INCBIN "gfx/pokemon/linoone/back.2bpp.lz"
+MeiPic:                     INCBIN "gfx/trainers/mei.2bpp.lz"
+
+
+SECTION "Extra Pics 122", ROMX
+
+ChannelerPic:                     INCBIN "gfx/trainers/channeler.2bpp.lz"
+
+
+SECTION "Unused CalPic", ROMX
+
+CalPic:
+	INCBIN "gfx/trainers/unused_cal.2bpp.lz"

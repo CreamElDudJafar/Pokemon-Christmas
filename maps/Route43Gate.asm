@@ -1,19 +1,18 @@
-DEF ROUTE43GATE_TOLL EQU 1000
-
 	object_const_def
 	const ROUTE43GATE_OFFICER
 	const ROUTE43GATE_ROCKET1
 	const ROUTE43GATE_ROCKET2
 
+DEF ROUTE43GATE_TOLL EQU 1000
+
 Route43Gate_MapScripts:
 	def_scene_scripts
-	scene_script Route43GateRocketShakedownScene, SCENE_ROUTE43GATE_ROCKET_SHAKEDOWN
+	scene_script Route43GateNoopScene, SCENE_ROUTE43GATE_ROCKET_SHAKEDOWN
 	scene_script Route43GateNoopScene,            SCENE_ROUTE43GATE_NOOP
 
 	def_callbacks
 	callback MAPCALLBACK_NEWMAP, Route43GateCheckIfRocketsCallback
 
-Route43GateRocketShakedownScene:
 	sdefer Route43GateRocketTakeoverScript
 	end
 
@@ -22,11 +21,11 @@ Route43GateNoopScene:
 
 Route43GateCheckIfRocketsCallback:
 	checkevent EVENT_CLEARED_ROCKET_HIDEOUT
-	iftrue .NoRockets
+	iftrue Route43GateCheckIfRocketsCallback_NoRockets
 	setmapscene ROUTE_43, 0 ; Route 43 does not have a scene variable
 	endcallback
 
-.NoRockets:
+Route43GateCheckIfRocketsCallback_NoRockets:
 	setmapscene ROUTE_43, 1 ; Route 43 does not have a scene variable
 	endcallback
 
@@ -110,19 +109,20 @@ OfficerScript_GuardWithSludgeBomb:
 	faceplayer
 	opentext
 	checkevent EVENT_GOT_TM36_SLUDGE_BOMB
-	iftrue .GotSludgeBomb
+	iftrue OfficerScript_GuardWithSludgeBomb_GotSludgeBomb
 	writetext OfficerText_FoundTM
 	promptbutton
 	verbosegiveitem TM_SLUDGE_BOMB
-	iffalse .NoRoomForSludgeBomb
+	iffalse OfficerScript_GuardWithSludgeBomb_NoRoomForSludgeBomb
 	setevent EVENT_GOT_TM36_SLUDGE_BOMB
 	closetext
 	end
 
-.GotSludgeBomb:
+OfficerScript_GuardWithSludgeBomb_GotSludgeBomb:
 	writetext OfficerText_AvoidGrass
 	waitbutton
-.NoRoomForSludgeBomb:
+
+OfficerScript_GuardWithSludgeBomb_NoRoomForSludgeBomb:
 	closetext
 	end
 
@@ -196,7 +196,7 @@ RocketText_TollFee:
 	text "Hold it there,"
 	line "mister!"
 
-	para "The toll is ¥{d:ROUTE43GATE_TOLL}"
+	para "The toll is ¥1000"
 	line "to go through."
 	done
 
@@ -211,26 +211,25 @@ RocketText_AllYouGot:
 
 RocketText_MakingABundle:
 	text "He-he-he. We're"
-	line "making a bundle."
+	line "stirring up some"
+	cont "trouble! "
 
-	para "Everyone wants to"
-	line "see what's going"
-
-	para "on up at LAKE OF"
-	line "RAGE."
+	para "You can't go this"
+	line "way though, it's"
+	cont "closed, see! "
 	done
 
 OfficerText_FoundTM:
-	text "I got chased from"
-	line "my post by these"
-	cont "thugs in black."
+	text "I just transferred"
+	line "here after the old"
+	cont "guy retired."
 
-	para "They left this"
-	line "behind."
+	para "He left this"
+	line "behind though."
 
-	para "It makes me uncom-"
-	line "fortable. Could"
-	cont "you take it away?"
+	para "I have no use for"
+	line "it, so why don't"
+	cont "you take it? "
 	done
 
 Text_ReceivedTM30: ; unreferenced
@@ -239,9 +238,9 @@ Text_ReceivedTM30: ; unreferenced
 	done
 
 OfficerText_AvoidGrass:
-	text "Use this gate to"
-	line "avoid walking in"
-	cont "the grass."
+	text "There's not much"
+	line "past here but the"
+	cont "old Tower."
 	done
 
 Route43Gate_MapEvents:
@@ -250,14 +249,14 @@ Route43Gate_MapEvents:
 	def_warp_events
 	warp_event  4,  0, ROUTE_43, 4
 	warp_event  5,  0, ROUTE_43, 5
-	warp_event  4,  7, ROUTE_43, 3
-	warp_event  5,  7, ROUTE_43, 3
+	warp_event 4, 7, TEAM_ROCKET_BASE_B1F, 1
+	warp_event 5, 7, TEAM_ROCKET_BASE_B1F, 1
 
 	def_coord_events
 
 	def_bg_events
 
 	def_object_events
-	object_event  0,  4, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, OfficerScript_GuardWithSludgeBomb, EVENT_LAKE_OF_RAGE_CIVILIANS
-	object_event  2,  4, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, RocketScript_MakingABundle, EVENT_ROUTE_43_GATE_ROCKETS
-	object_event  7,  4, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, RocketScript_MakingABundle, EVENT_ROUTE_43_GATE_ROCKETS
+	object_event 0, 4, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, OfficerScript_GuardWithSludgeBomb, EVENT_LAKE_OF_RAGE_CIVILIANS
+	object_event 4, 7, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, RocketScript_MakingABundle, EVENT_DECIDED_TO_HELP_LANCE
+	object_event 5, 7, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, RocketScript_MakingABundle, EVENT_DECIDED_TO_HELP_LANCE

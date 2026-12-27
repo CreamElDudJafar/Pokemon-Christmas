@@ -919,32 +919,32 @@ _PnP_Text5::
 
 _RocketRadioText1::
 	text_start
-	line "… …Ahem, we are"
+	line "BREAKING NEWS! "
 	done
 
 _RocketRadioText2::
 	text_start
-	line "TEAM ROCKET!"
+	line "TEAM ROCKET "
 	done
 
 _RocketRadioText3::
 	text_start
-	line "After three years"
+	line "Have taken over  "
 	done
 
 _RocketRadioText4::
 	text_start
-	line "of preparation, we"
+	line "the BATTLE TOWER  "
 	done
 
 _RocketRadioText5::
 	text_start
-	line "have risen again"
+	line "in CIANWOOD CITY"
 	done
 
 _RocketRadioText6::
 	text_start
-	line "from the ashes!"
+	line "as of recently!"
 	done
 
 _RocketRadioText7::
@@ -1338,19 +1338,14 @@ _DayCareManIntroText::
 
 _DayCareManIntroEggText::
 	text "I'm the DAY-CARE"
-	line "MAN. Do you know"
-	cont "about EGGS?"
-
-	para "I was raising"
-	line "#MON with my"
-	cont "wife, you see."
-
-	para "We were shocked to"
-	line "find an EGG!"
-
-	para "How incredible is"
-	line "that?"
-
+	line "MAN. How's that"
+	cont "EGG doing?"
+	para "We told PROF. ELM"
+	line "about that EGG,"
+	para "and he was pretty"
+	line "excited by that!"
+	para "You should keep"
+	line "him up to date."
 	para "So, want me to"
 	line "raise a #MON?"
 	done
@@ -1365,21 +1360,17 @@ _DayCareLadyIntroText::
 
 _DayCareLadyIntroEggText::
 	text "I'm the DAY-CARE"
-	line "LADY. Do you know"
-	cont "about EGGS?"
-
-	para "My husband and I"
-	line "were raising some"
-	cont "#MON, you see."
-
-	para "We were shocked to"
-	line "find an EGG!"
-
-	para "How incredible"
-	line "could that be?"
-
-	para "Should I raise a"
-	line "#MON for you?"
+	line "LADY. How's that"
+	cont "EGG doing?"
+	para "We told PROF. ELM"
+	line "about that EGG,"
+	para "and he was pretty"
+	line "excited by that!"
+	para "You should keep"
+	line "him informed on"
+	cont "the EGG. "
+	para "So, should I raise"
+	line "a #MON for you?"
 	done
 
 _WhatShouldIRaiseText::
@@ -1684,8 +1675,8 @@ _GoForItMonText::
 	done
 
 _YourFoesWeakGetmMonText::
-	text "Your foe's weak!"
-	line "Get'm, @"
+	text "Get after it,"
+	line "@"
 	text_ram wBattleMonNickname
 	text "!"
 	done

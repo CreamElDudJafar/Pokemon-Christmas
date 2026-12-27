@@ -17,28 +17,28 @@ IndigoPlateauPokecenter1FNoopScene:
 	end
 
 IndigoPlateauPokecenter1FPrepareElite4Callback:
-	setmapscene WILLS_ROOM, SCENE_WILLSROOM_LOCK_DOOR
+	setmapscene LORELEIS_ROOM, SCENE_LORELEISROOM_LOCK_DOOR
 	setmapscene KOGAS_ROOM, SCENE_KOGASROOM_LOCK_DOOR
 	setmapscene BRUNOS_ROOM, SCENE_BRUNOSROOM_LOCK_DOOR
 	setmapscene KARENS_ROOM, SCENE_KARENSROOM_LOCK_DOOR
-	setmapscene LANCES_ROOM, SCENE_LANCESROOM_LOCK_DOOR
+	setmapscene RIVALS_ROOM, SCENE_RIVALSROOM_LOCK_DOOR
 	setmapscene HALL_OF_FAME, SCENE_HALLOFFAME_ENTER
-	clearevent EVENT_WILLS_ROOM_ENTRANCE_CLOSED
-	clearevent EVENT_WILLS_ROOM_EXIT_OPEN
+	clearevent EVENT_LORELEIS_ROOM_ENTRANCE_CLOSED
+	clearevent EVENT_LORELEIS_ROOM_EXIT_OPEN
 	clearevent EVENT_KOGAS_ROOM_ENTRANCE_CLOSED
 	clearevent EVENT_KOGAS_ROOM_EXIT_OPEN
 	clearevent EVENT_BRUNOS_ROOM_ENTRANCE_CLOSED
 	clearevent EVENT_BRUNOS_ROOM_EXIT_OPEN
 	clearevent EVENT_KARENS_ROOM_ENTRANCE_CLOSED
 	clearevent EVENT_KARENS_ROOM_EXIT_OPEN
-	clearevent EVENT_LANCES_ROOM_ENTRANCE_CLOSED
-	clearevent EVENT_LANCES_ROOM_EXIT_OPEN
-	clearevent EVENT_BEAT_ELITE_4_WILL
+	clearevent EVENT_RIVALS_ROOM_ENTRANCE_CLOSED
+	clearevent EVENT_RIVALS_ROOM_EXIT_OPEN
+	clearevent EVENT_BEAT_ELITE_4_LORELEI
 	clearevent EVENT_BEAT_ELITE_4_KOGA
 	clearevent EVENT_BEAT_ELITE_4_BRUNO
 	clearevent EVENT_BEAT_ELITE_4_KAREN
 	clearevent EVENT_BEAT_CHAMPION_LANCE
-	setevent EVENT_LANCES_ROOM_OAK_AND_MARY
+	setevent EVENT_RIVALS_ROOM_OAK_AND_MARY
 	endcallback
 
 PlateauRivalBattle1:
@@ -82,6 +82,7 @@ PlateauRivalBattle2:
 	applymovement INDIGOPLATEAUPOKECENTER1F_RIVAL, PlateauRivalMovement2
 	playmusic MUSIC_RIVAL_ENCOUNTER
 	turnobject PLAYER, LEFT
+
 PlateauRivalBattleCommon:
 	opentext
 	writetext PlateauRivalText1
@@ -89,31 +90,30 @@ PlateauRivalBattleCommon:
 	closetext
 	setevent EVENT_INDIGO_PLATEAU_POKECENTER_RIVAL
 	checkevent EVENT_GOT_TOTODILE_FROM_ELM
-	iftrue .Totodile
+	iftrue PlateauRivalBattleCommon_Totodile
 	checkevent EVENT_GOT_CHIKORITA_FROM_ELM
-	iftrue .Chikorita
-	; Cyndaquil
-	winlosstext PlateauRivalWinText, PlateauRivalLoseText
+	iftrue PlateauRivalBattleCommon_Chikorita
+	winlosstext PlateauRivalBattleCommonBeatenText, PlateauRivalLoseText
 	setlasttalked INDIGOPLATEAUPOKECENTER1F_RIVAL
-	loadtrainer RIVAL2, RIVAL2_2_TOTODILE
+	loadtrainer RIVAL1, RIVAL1_3_CHIKORITA
 	startbattle
 	dontrestartmapmusic
 	reloadmapafterbattle
 	sjump PlateauRivalPostBattle
 
-.Totodile:
-	winlosstext PlateauRivalWinText, PlateauRivalLoseText
+PlateauRivalBattleCommon_Totodile:
+	winlosstext PlateauRivalBattleCommonBeatenText, PlateauRivalLoseText
 	setlasttalked INDIGOPLATEAUPOKECENTER1F_RIVAL
-	loadtrainer RIVAL2, RIVAL2_2_CHIKORITA
+	loadtrainer RIVAL1, RIVAL1_3_CHIKORITA
 	startbattle
 	dontrestartmapmusic
 	reloadmapafterbattle
 	sjump PlateauRivalPostBattle
 
-.Chikorita:
-	winlosstext PlateauRivalWinText, PlateauRivalLoseText
+PlateauRivalBattleCommon_Chikorita:
+	winlosstext PlateauRivalBattleCommonBeatenText, PlateauRivalLoseText
 	setlasttalked INDIGOPLATEAUPOKECENTER1F_RIVAL
-	loadtrainer RIVAL2, RIVAL2_2_CYNDAQUIL
+	loadtrainer RIVAL1, RIVAL1_3_CHIKORITA
 	startbattle
 	dontrestartmapmusic
 	reloadmapafterbattle
@@ -131,6 +131,7 @@ PlateauRivalPostBattle:
 	setscene SCENE_INDIGOPLATEAUPOKECENTER1F_RIVAL_BATTLE
 	playmapmusic
 	setflag ENGINE_INDIGO_PLATEAU_RIVAL_FIGHT
+
 PlateauRivalScriptDone:
 	end
 
@@ -151,7 +152,7 @@ TeleportGuyScript:
 	opentext
 	writetext TeleportGuyText1
 	yesorno
-	iffalse .No
+	iffalse TeleportGuyScript_No
 	writetext TeleportGuyYesText
 	waitbutton
 	closetext
@@ -161,7 +162,7 @@ TeleportGuyScript:
 	warp NEW_BARK_TOWN, 13, 6
 	end
 
-.No:
+TeleportGuyScript_No:
 	writetext TeleportGuyNoText
 	waitbutton
 	closetext
@@ -216,7 +217,7 @@ IndigoPlateauPokecenter1FCooltrainerMText:
 	done
 
 PlateauRivalText1:
-	text "Hold it."
+	text "Hey, <PLAYER>!"
 
 	para "You're going to"
 	line "take the #MON"
@@ -224,45 +225,40 @@ PlateauRivalText1:
 	para "LEAGUE challenge"
 	line "now?"
 
-	para "That's not going"
-	line "to happen."
+	para "That's legit! "
 
-	para "My super-well-"
-	line "trained #MON"
+	para "Would it be ok if"
+	line "we battle first? "
 
-	para "are going to pound"
-	line "you."
+	para "My #MON and I"
+	line "have been training"
+	cont "hard! "
 
-	para "<PLAYER>!"
-	line "I challenge you!"
+	para "Let's go! "
 	done
 
-PlateauRivalWinText:
-	text "…"
-
-	para "OK--I lost…"
+PlateauRivalBattleCommonBeatenText:
+	text "Oh… I lost…  "
 	done
 
 PlateauRivalText2:
-	text "…Darn… I still"
-	line "can't win…"
+	text "Oh well, I guess"
+	line "I need to train"
+	cont "some more."
 
-	para "I… I have to think"
-	line "more about my"
-	cont "#MON…"
-
-	para "Humph! Try not to"
-	line "lose!"
+	para "One day, I'll be"
+	line "strong enough to"
+	cont "beat you! "
 	done
 
 PlateauRivalLoseText:
-	text "…"
+	text "Yay! I won!"
 
-	para "Whew…"
-	line "With my partners,"
+	para "That was a great"
+	line "battle there,"
+	cont "<PLAYER>."
 
-	para "I'm going to be"
-	line "the CHAMPION!"
+	para "See you!"
 	done
 
 TeleportGuyText1:
@@ -305,9 +301,9 @@ IndigoPlateauPokecenter1F_MapEvents:
 
 	def_warp_events
 	warp_event  5, 13, ROUTE_23, 1
-	warp_event  6, 13, ROUTE_23, 2
+	warp_event 6, 13, ROUTE_23, 1
 	warp_event  0, 13, POKECENTER_2F, 1
-	warp_event 14,  3, WILLS_ROOM, 1
+	warp_event 17, 0, LORELEIS_ROOM, 1
 
 	def_coord_events
 	coord_event 16,  4, SCENE_INDIGOPLATEAUPOKECENTER1F_RIVAL_BATTLE, PlateauRivalBattle1
@@ -316,8 +312,8 @@ IndigoPlateauPokecenter1F_MapEvents:
 	def_bg_events
 
 	def_object_events
-	object_event  3,  7, SPRITE_NURSE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, IndigoPlateauPokecenter1FNurseScript, -1
-	object_event 11,  7, SPRITE_CLERK, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, IndigoPlateauPokecenter1FClerkScript, -1
+	object_event 5, 7, SPRITE_NURSE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, IndigoPlateauPokecenter1FNurseScript, -1
+	object_event 12, 7, SPRITE_CLERK, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, IndigoPlateauPokecenter1FClerkScript, -1
 	object_event 11, 11, SPRITE_COOLTRAINER_M, SPRITEMOVEDATA_WANDER, 2, 2, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, IndigoPlateauPokecenter1FCooltrainerMScript, -1
 	object_event 16,  9, SPRITE_RIVAL, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_INDIGO_PLATEAU_POKECENTER_RIVAL
 	object_event  1,  9, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, TeleportGuyScript, EVENT_TELEPORT_GUY

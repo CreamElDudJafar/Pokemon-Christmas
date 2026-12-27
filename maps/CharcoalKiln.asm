@@ -12,21 +12,21 @@ CharcoalKilnBoss:
 	faceplayer
 	opentext
 	checkevent EVENT_GOT_HM01_CUT
-	iftrue .GotCut
+	iftrue CharcoalKilnBoss_GotCut
 	checkevent EVENT_CLEARED_SLOWPOKE_WELL
-	iftrue .SavedSlowpoke
+	iftrue CharcoalKilnBoss_SavedSlowpoke
 	writetext CharcoalKilnBossText1
 	waitbutton
 	closetext
 	end
 
-.SavedSlowpoke:
-	writetext CharcoalKilnBossText2
+CharcoalKilnBoss_SavedSlowpoke:
+	writetext CharcoalKilnBoss_SavedSlowpokeText
 	waitbutton
 	closetext
 	end
 
-.GotCut:
+CharcoalKilnBoss_GotCut:
 	writetext CharcoalKilnBossText3
 	waitbutton
 	closetext
@@ -36,27 +36,28 @@ CharcoalKilnApprentice:
 	faceplayer
 	opentext
 	checkevent EVENT_GOT_CHARCOAL_IN_CHARCOAL_KILN
-	iftrue .YoureTheCoolest
+	iftrue CharcoalKilnApprentice_YoureTheCoolest
 	checkevent EVENT_GOT_HM01_CUT
-	iftrue .Thanks
-	writetext CharcoalKilnApprenticeText1
+	iftrue CharcoalKilnApprentice_Thanks
+	writetext CharcoalKilnTooColdOutsideText
 	waitbutton
 	closetext
 	end
 
-.Thanks:
+CharcoalKilnApprentice_Thanks:
 	writetext CharcoalKilnApprenticeText2
 	promptbutton
-	verbosegiveitem CHARCOAL
-	iffalse .Done
+	verbosegiveitem CHARCOAL, 1
+	iffalse CharcoalKilnApprentice_Done
 	setevent EVENT_GOT_CHARCOAL_IN_CHARCOAL_KILN
 	closetext
 	end
 
-.YoureTheCoolest:
+CharcoalKilnApprentice_YoureTheCoolest:
 	writetext CharcoalKilnApprenticeText3
 	waitbutton
-.Done:
+
+CharcoalKilnApprentice_Done:
 	closetext
 	end
 
@@ -72,74 +73,81 @@ CharcoalKilnFarfetchd:
 CharcoalKilnBookshelf:
 	jumpstd MagazineBookshelfScript
 
-CharcoalKilnRadio:
+CharcoalKilnRadioScript:
 	jumpstd Radio2Script
 
 CharcoalKilnBossText1:
-	text "All the SLOWPOKE"
-	line "have disappeared"
-	cont "from the town."
+	text "What's that guy in"
+	line "black doing by the"
+	cont "cave?"
 
-	para "The forest's pro-"
-	line "tector may be"
-	cont "angry with us…"
+	para "I don't like the"
+	line "look of him."
 
-	para "It may be a bad"
-	line "omen. We should"
-	cont "stay in."
+	para "I bet he's up to"
+	line "no good, somehow."
+
+	para "You might wanna"
+	line "look into it."
 	done
 
-CharcoalKilnBossText2:
-	text "The SLOWPOKE have"
-	line "returned…"
+CharcoalKilnBoss_SavedSlowpokeText:
+	text "Wow… "
 
-	para "But my APPRENTICE"
-	line "hasn't come back"
-	cont "from ILEX FOREST."
+	para "They were stealing"
+	line "from the DELIBIRD?"
 
-	para "Where in the world"
-	line "is that lazy guy?"
+	para "That's terrible! "
+
+	para "I can't believe   "
+	line "someone would want"
+	cont "to pull that mess."
 	done
 
 CharcoalKilnBossText3:
 	text "You chased off"
-	line "TEAM ROCKET and"
+	line "TEAM ROCKET? "
 
-	para "went to ILEX"
-	line "FOREST alone?"
+	para "That's legit! "
 
-	para "That takes guts!"
-	line "I like that. Come"
-	cont "train with us."
+	para "That kind of skill"
+	line "is Legen-"
+
+	para "…wait for it…"
+
+	para "…wait for it…"
+
+	para "-dary! "
 	done
 
-CharcoalKilnApprenticeText1:
-	text "Where have all the"
-	line "SLOWPOKE gone?"
+CharcoalKilnTooColdOutsideText:
+	text "Man, it's too"
+	line "cold out for me."
 
-	para "Are they out play-"
-	line "ing somewhere?"
+	para "I don't want to go"
+	line "cut firewood"
+	cont "today…"
 	done
 
 CharcoalKilnApprenticeText2:
-	text "I'm sorry--I for-"
-	line "got to thank you."
+	text "Hey dude! "
+	line "Happy Christmas! "
 
-	para "This is CHARCOAL"
-	line "that I made."
+	para "This is CHARCOAL "
+	line "that I made.  "
 
-	para "Fire-type #MON"
-	line "would be happy to"
-	cont "hold that."
+	para "Fire-type #MON "
+	line "would be happy to "
+	cont "hold that. "
 	done
 
 CharcoalKilnApprenticeText3:
-	text "The SLOWPOKE came"
-	line "back, and you even"
-	cont "found FARFETCH'D."
+	text "FARFETCH'D doesn't"
+	line "like CUTTING in"
+	cont "the cold."
 
-	para "You're the cool-"
-	line "est, man!"
+	para "And winter is when"
+	line "we sell the most."
 	done
 
 FarfetchdText:
@@ -158,7 +166,7 @@ CharcoalKiln_MapEvents:
 	def_bg_events
 	bg_event  0,  1, BGEVENT_READ, CharcoalKilnBookshelf
 	bg_event  1,  1, BGEVENT_READ, CharcoalKilnBookshelf
-	bg_event  7,  1, BGEVENT_READ, CharcoalKilnRadio
+	bg_event 7, 1, BGEVENT_READ, CharcoalKilnRadioScript
 
 	def_object_events
 	object_event  2,  3, SPRITE_BLACK_BELT, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CharcoalKilnBoss, EVENT_CHARCOAL_KILN_BOSS

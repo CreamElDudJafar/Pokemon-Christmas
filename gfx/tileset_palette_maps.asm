@@ -8,94 +8,90 @@ MACRO tilepal
 	endr
 ENDM
 
-TilesetKantoPalMap:
-INCLUDE "gfx/tilesets/kanto_palette_map.asm"
 
-Tileset0PalMap:
-TilesetJohtoPalMap:
+SECTION "Tileset Palette Maps", ROMX
+
+Tileset0PalMap::
+TilesetJohtoPalMap::
 INCLUDE "gfx/tilesets/johto_palette_map.asm"
 
-TilesetJohtoModernPalMap:
+TilesetJohtoModernPalMap::
 INCLUDE "gfx/tilesets/johto_modern_palette_map.asm"
 
-TilesetHousePalMap:
+TilesetKantoPalMap::
+INCLUDE "gfx/tilesets/kanto_palette_map.asm"
+
+TilesetHousePalMap::
 INCLUDE "gfx/tilesets/house_palette_map.asm"
 
-TilesetPlayersHousePalMap:
+TilesetPlayersHousePalMap::
 INCLUDE "gfx/tilesets/players_house_palette_map.asm"
 
-TilesetPokecenterPalMap:
+TilesetPokecenterPalMap::
 INCLUDE "gfx/tilesets/pokecenter_palette_map.asm"
 
-TilesetGatePalMap:
+TilesetGatePalMap::
 INCLUDE "gfx/tilesets/gate_palette_map.asm"
 
-TilesetPortPalMap:
+TilesetPortPalMap::
 INCLUDE "gfx/tilesets/port_palette_map.asm"
 
-TilesetLabPalMap:
+TilesetLabPalMap::
 INCLUDE "gfx/tilesets/lab_palette_map.asm"
 
-TilesetFacilityPalMap:
+TilesetFacilityPalMap::
 INCLUDE "gfx/tilesets/facility_palette_map.asm"
 
-TilesetMartPalMap:
+TilesetMartPalMap::
 INCLUDE "gfx/tilesets/mart_palette_map.asm"
 
-TilesetMansionPalMap:
+TilesetMansionPalMap::
 INCLUDE "gfx/tilesets/mansion_palette_map.asm"
 
-TilesetGameCornerPalMap:
+TilesetGameCornerPalMap::
 INCLUDE "gfx/tilesets/game_corner_palette_map.asm"
 
-TilesetEliteFourRoomPalMap:
+TilesetEliteFourRoomPalMap::
 INCLUDE "gfx/tilesets/elite_four_room_palette_map.asm"
 
-TilesetTraditionalHousePalMap:
+TilesetTraditionalHousePalMap::
 INCLUDE "gfx/tilesets/traditional_house_palette_map.asm"
 
-TilesetTowerPalMap:
-INCLUDE "gfx/tilesets/tower_palette_map.asm"
-
-TilesetCavePalMap:
-TilesetDarkCavePalMap:
-INCLUDE "gfx/tilesets/cave_palette_map.asm"
-
-TilesetParkPalMap:
-INCLUDE "gfx/tilesets/park_palette_map.asm"
-
-TilesetRuinsOfAlphPalMap:
-INCLUDE "gfx/tilesets/ruins_of_alph_palette_map.asm"
-
-TilesetRadioTowerPalMap:
-INCLUDE "gfx/tilesets/radio_tower_palette_map.asm"
-
-TilesetTrainStationPalMap:
+TilesetTrainStationPalMap::
 INCLUDE "gfx/tilesets/train_station_palette_map.asm"
 
-TilesetUndergroundPalMap:
-INCLUDE "gfx/tilesets/underground_palette_map.asm"
-
-TilesetChampionsRoomPalMap:
+TilesetChampionsRoomPalMap::
 INCLUDE "gfx/tilesets/champions_room_palette_map.asm"
 
-TilesetLighthousePalMap:
+TilesetLighthousePalMap::
 INCLUDE "gfx/tilesets/lighthouse_palette_map.asm"
 
-TilesetPlayersRoomPalMap:
+TilesetPlayersRoomPalMap::
 INCLUDE "gfx/tilesets/players_room_palette_map.asm"
 
-UnusedMuseumPalMap: ; unreferenced
-INCLUDE "gfx/tilesets/unused_museum_palette_map.asm"
+TilesetTowerPalMap::
+INCLUDE "gfx/tilesets/tower_palette_map.asm"
 
-TilesetIcePathPalMap:
+TilesetCavePalMap::
+INCLUDE "gfx/tilesets/cave_palette_map.asm"
+
+TilesetParkPalMap::
+INCLUDE "gfx/tilesets/park_palette_map.asm"
+
+TilesetRuinsOfAlphPalMap::
+INCLUDE "gfx/tilesets/ruins_of_alph_palette_map.asm"
+
+TilesetRadioTowerPalMap::
+INCLUDE "gfx/tilesets/radio_tower_palette_map.asm"
+
+TilesetUndergroundPalMap::
+INCLUDE "gfx/tilesets/underground_palette_map.asm"
+
+TilesetIcePathPalMap::
 INCLUDE "gfx/tilesets/ice_path_palette_map.asm"
 
-TilesetForestPalMap:
-INCLUDE "gfx/tilesets/forest_palette_map.asm"
+TilesetDarkCavePalMap::
+INCLUDE "gfx/tilesets/dark_cave_palette_map.asm"
 
-MapGroupPalettes:
-; entries correspond to MAPGROUP_* constants
-rept NUM_MAP_GROUPS
-	db PAL_BG_ROOF
-endr
+TilesetForestPalMap::
+INCLUDE "gfx/tilesets/forest_palette_map.asm"

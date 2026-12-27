@@ -22,32 +22,22 @@ TitleScreen:
 	call ByteFill
 	farcall ClearSpriteAnims
 
-; Decompress lower part of title screen
-	ld hl, TitleScreenGFX1
+	ld hl, ChristmasLogo
 	ld de, vTiles2
-	ld a, BANK(TitleScreenGFX1)
+	ld a, BANK(ChristmasLogo)
 	call FarDecompress
-
-; Decompress upper part of title screen
-	ld hl, TitleScreenGFX2
+	ld hl, TitleUpper
 	ld de, vTiles1
-	ld a, BANK(TitleScreenGFX2)
+	ld a, BANK(TitleUpper)
 	call FarDecompress
-
-; Decompress Ho-Oh/Lugia sprite
-	ld hl, TitleScreenGFX4
+	ld hl, TitleMascot
 	ld de, vTiles0
-	ld a, BANK(TitleScreenGFX4)
+	ld a, BANK(TitleMascot)
 	call FarDecompress
-
-; Ho-Oh/Lugia title trail.
-; This should only copy 4 tiles; there are 4 extra whitespace tiles in Gold
-; before Ho-Oh gfx, but Silver reads the first 64 bytes of the compressed
-; Lugia gfx and writes them to VRAM (but never displays them on screen).
-	ld hl, TitleScreenGFX3
+	ld hl, TitleTrail
 	ld de, vTiles1 tile $78
 	ld bc, 8 tiles
-	ld a, BANK(TitleScreenGFX3)
+	ld a, BANK(TitleTrail)
 	call FarCopyBytes
 
 	call FillTitleScreenPals
@@ -102,41 +92,24 @@ LoadTitleScreenPals:
 	jr nz, .sgb
 	ld a, %11011000
 	ldh [rBGP], a
-IF DEF(_GOLD)
 	ld a, %11111111
 	ldh [rOBP0], a
 	ld a, %11111000
 	ldh [rOBP1], a
-ELIF DEF(_SILVER)
-	ld a, %11110000
-	ldh [rOBP0], a
-	ld a, %11110000
-	ldh [rOBP1], a
-ENDC
 	ret
 
 .sgb
 	ld a, %11100100
 	ldh [rBGP], a
-IF DEF(_GOLD)
 	ld a, %11111111
 	ldh [rOBP0], a
 	ld a, %11100100
 	ldh [rOBP1], a
-ELIF DEF(_SILVER)
-	ld a, %11110000
-	ldh [rOBP0], a
-	ld a, %11100000
-	ldh [rOBP1], a
-ENDC
 	ret
 
 .cgb
 	ld a, %11100100
 	call DmgToCgbBGPals
-IF DEF(_SILVER)
-	ld a, %11100000
-ENDC
 	call DmgToCgbObjPal0
 	ret
 

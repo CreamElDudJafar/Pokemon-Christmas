@@ -21,26 +21,25 @@ OlivineMartLassScript:
 	jumptextfaceplayer OlivineMartLassText
 
 OlivineMartCooltrainerFText:
-	text "Do your #MON"
-	line "already know the"
+	text "I have a PIKACHU"
+	line "that knows how to"
+	cont "SURF!"
 
-	para "move for carrying"
-	line "people on water?"
+	para "I've had him since"
+	line "1999."
 	done
 
 OlivineMartLassText:
-	text "My BUTTERFREE came"
-	line "from my boyfriend"
-	cont "overseas."
+	text "You can take the"
+	line "SEAGALLOP FERRY to"
+	cont "SOUTH ISLE. "
 
-	para "It carried some"
-	line "MAIL from him."
+	para "I'm planning to go"
+	line "for the LEGEND"
+	cont "FESTIVAL later. "
 
-	para "Want to know what"
-	line "it says?"
-
-	para "Let's see… Nope!"
-	line "It's a secret!"
+	para "It's always a lot"
+	line "of fun each year. "
 	done
 
 OlivineMart_MapEvents:

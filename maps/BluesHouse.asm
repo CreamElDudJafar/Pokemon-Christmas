@@ -10,23 +10,23 @@ DaisyScript:
 	faceplayer
 	opentext
 	readvar VAR_HOUR
-	ifequal 15, .ThreePM
+	ifequal 15, DaisyScript_ThreePM
 	writetext DaisyHelloText
 	waitbutton
 	closetext
 	end
 
-.ThreePM:
+DaisyScript_ThreePM:
 	checkflag ENGINE_DAISYS_GROOMING
-	iftrue .AlreadyGroomedMon
+	iftrue DaisyScript_AlreadyGroomedMon
 	writetext DaisyOfferGroomingText
 	yesorno
-	iffalse .Refused
+	iffalse DaisyScript_Refused
 	writetext DaisyWhichMonText
 	waitbutton
 	special DaisysGrooming
-	ifequal $0, .Refused
-	ifequal $1, .CantGroomEgg
+	ifequal 0, DaisyScript_Refused
+	ifequal 1, DaisyScript_CantGroomEgg
 	setflag ENGINE_DAISYS_GROOMING
 	writetext DaisyAlrightText
 	waitbutton
@@ -45,36 +45,36 @@ DaisyScript:
 	closetext
 	end
 
-.AlreadyGroomedMon:
+DaisyScript_AlreadyGroomedMon:
 	writetext DaisyAlreadyGroomedText
 	waitbutton
 	closetext
 	end
 
-.Refused:
+DaisyScript_Refused:
 	writetext DaisyRefusedText
 	waitbutton
 	closetext
 	end
 
-.CantGroomEgg:
+DaisyScript_CantGroomEgg:
 	writetext DaisyCantGroomEggText
 	waitbutton
 	closetext
 	end
 
 DaisyHelloText:
-	text "DAISY: Hi! My kid"
-	line "brother is the GYM"
+	text "DAISY: Hi! My"
+	line "brother is off"
+	cont "training in HOENN."
 
-	para "LEADER in VIRIDIAN"
-	line "CITY."
+	para "After RED became"
+	line "the CHAMPION, BLUE"
 
-	para "But he goes out"
-	line "of town so often,"
+	para "decided to go on"
+	line "another journey."
 
-	para "it causes problems"
-	line "for the trainers."
+	para "I hope he's OK."
 	done
 
 DaisyOfferGroomingText:
@@ -105,6 +105,8 @@ DaisyAlrightText:
 
 GroomedMonLooksContentText:
 	text_ram wStringBuffer3
+
+BluesHousePokemonContentText:
 	text " looks"
 	line "content."
 	done

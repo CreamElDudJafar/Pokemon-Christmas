@@ -11,9 +11,9 @@ Route13_MapScripts:
 	def_callbacks
 
 TrainerPokefanmAlex:
-	trainer POKEFANM, ALEX, EVENT_BEAT_POKEFANM_ALEX, PokefanmAlexSeenText, PokefanmAlexBeatenText, 0, .Script
+	trainer POKEFANM, ALEX, EVENT_BEAT_POKEFANM_ALEX, PokefanmAlexSeenText, PokefanmAlexBeatenText, 0, TrainerPokefanmAlexScript
 
-.Script:
+TrainerPokefanmAlexScript:
 	endifjustbattled
 	opentext
 	writetext PokefanmAlexAfterBattleText
@@ -22,9 +22,9 @@ TrainerPokefanmAlex:
 	end
 
 TrainerPokefanmJoshua:
-	trainer POKEFANM, JOSHUA, EVENT_BEAT_POKEFANM_JOSHUA, PokefanmJoshuaSeenText, PokefanmJoshuaBeatenText, 0, .Script
+	trainer POKEFANM, JOSHUA, EVENT_BEAT_POKEFANM_JOSHUA, PokefanmJoshuaSeenText, TrainerPokefanmJoshuaText, 0, TrainerPokefanmJoshuaScript
 
-.Script:
+TrainerPokefanmJoshuaScript:
 	endifjustbattled
 	opentext
 	writetext PokefanmJoshuaAfterBattleText
@@ -33,9 +33,9 @@ TrainerPokefanmJoshua:
 	end
 
 TrainerBirdKeeperPerry:
-	trainer BIRD_KEEPER, PERRY, EVENT_BEAT_BIRD_KEEPER_PERRY, BirdKeeperPerrySeenText, BirdKeeperPerryBeatenText, 0, .Script
+	trainer BIRD_KEEPER, PERRY, EVENT_BEAT_BIRD_KEEPER_PERRY, BirdKeeperPerrySeenText, BirdKeeperPerryBeatenText, 0, TrainerBirdKeeperPerryScript
 
-.Script:
+TrainerBirdKeeperPerryScript:
 	endifjustbattled
 	opentext
 	writetext BirdKeeperPerryAfterBattleText
@@ -44,9 +44,9 @@ TrainerBirdKeeperPerry:
 	end
 
 TrainerBirdKeeperBret:
-	trainer BIRD_KEEPER, BRET, EVENT_BEAT_BIRD_KEEPER_BRET, BirdKeeperBretSeenText, BirdKeeperBretBeatenText, 0, .Script
+	trainer BIRD_KEEPER, BRET, EVENT_BEAT_BIRD_KEEPER_BRET, BirdKeeperBretSeenText, BirdKeeperBretBeatenText, 0, TrainerBirdKeeperBretScript
 
-.Script:
+TrainerBirdKeeperBretScript:
 	endifjustbattled
 	opentext
 	writetext BirdKeeperBretAfterBattleText
@@ -55,9 +55,9 @@ TrainerBirdKeeperBret:
 	end
 
 TrainerHikerKenny:
-	trainer HIKER, KENNY, EVENT_BEAT_HIKER_KENNY, HikerKennySeenText, HikerKennyBeatenText, 0, .Script
+	trainer HIKER, KENNY, EVENT_BEAT_HIKER_KENNY, HikerKennySeenText, HikerKennyBeatenText, 0, TrainerHikerKennyScript
 
-.Script:
+TrainerHikerKennyScript:
 	endifjustbattled
 	opentext
 	writetext HikerKennyAfterBattleText
@@ -93,7 +93,7 @@ PokefanmAlexAfterBattleText:
 	cont "a king?"
 	done
 
-PokefanmJoshuaSeenText:
+UnusedPokefanmJoshuaSeenText:
 	text "Nihihi! Would you"
 	line "like to battle my"
 	cont "PIKACHU gang?"
@@ -104,11 +104,10 @@ PokefanmJoshuaBeatenText:
 	done
 
 PokefanmJoshuaAfterBattleText:
-	text "You look like you"
-	line "have many #MON,"
-
-	para "but PIKACHU is"
-	line "still the best."
+	text "Hey, don't hate"
+	line "on me just because"
+	cont "my mane 6 #MON"
+	cont "are all PONYTA!"
 	done
 
 BirdKeeperPerrySeenText:
@@ -208,3 +207,18 @@ Route13_MapEvents:
 	object_event 32,  8, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerPokefanmJoshua, -1
 	object_event 14, 10, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 4, TrainerHikerKenny, -1
 	object_event 25,  6, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 4, TrainerPokefanmAlex, -1
+
+PokefanmJoshuaSeenText:
+	text "I used to wonder"
+	line "what friendship"
+	cont "could be…"
+
+	para "Until my #MON"
+	line "shared its magic"
+	cont "with me!"
+	done
+
+TrainerPokefanmJoshuaText:
+	text "Oh no! My little"
+	line "PONYTAS!"
+	done

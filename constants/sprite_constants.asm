@@ -8,7 +8,7 @@
 	const SPRITE_RIVAL ; 04
 	const SPRITE_OAK ; 05
 	const SPRITE_RED ; 06
-	const SPRITE_BLUE ; 07
+	const SPRITE_GIOVANNI ; 07
 	const SPRITE_BILL ; 08
 	const SPRITE_ELDER ; 09
 	const SPRITE_JANINE ; 0a
@@ -18,7 +18,7 @@
 	const SPRITE_REDS_MOM ; 0e
 	const SPRITE_DAISY ; 0f
 	const SPRITE_ELM ; 10
-	const SPRITE_WILL ; 11
+	const SPRITE_LORELEI ; 11
 	const SPRITE_FALKNER ; 12
 	const SPRITE_WHITNEY ; 13
 	const SPRITE_BUGSY ; 14
@@ -89,13 +89,13 @@
 	const SPRITE_POKEDEX ; 55
 	const SPRITE_PAPER ; 56
 	const SPRITE_VIRTUAL_BOY ; 57
-	const SPRITE_OLD_LINK_RECEPTIONIST ; 58
+	const SPRITE_MEI_BIKE ; 58
 	const SPRITE_ROCK ; 59
 	const SPRITE_BOULDER ; 5a
 	const SPRITE_SNES ; 5b
 	const SPRITE_FAMICOM ; 5c
 	const SPRITE_FRUIT_TREE ; 5d
-	const SPRITE_GOLD_TROPHY ; 5e
+	const SPRITE_MEI ; 5e
 	const SPRITE_SILVER_TROPHY ; 5f
 DEF NUM_OVERWORLD_SPRITES EQU const_value - 1
 
@@ -160,3 +160,4 @@ DEF SPRITE_VARS EQU const_value
 	const SPRITE_FUCHSIA_GYM_4 ; fa
 	const SPRITE_COPYCAT ; fb
 	const SPRITE_JANINE_IMPERSONATOR ; fc
+	const SPRITE_NEIGHBOR ; fd

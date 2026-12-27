@@ -1,7 +1,7 @@
 	object_const_def
 	const ROUTE31_FISHER
 	const ROUTE31_YOUNGSTER
-	const ROUTE31_BUG_CATCHER
+	const ROUTE31_RIVAL
 	const ROUTE31_COOLTRAINER_M
 	const ROUTE31_FRUIT_TREE
 	const ROUTE31_POKE_BALL1
@@ -14,153 +14,155 @@ Route31_MapScripts:
 	callback MAPCALLBACK_NEWMAP, Route31CheckMomCallCallback
 
 Route31CheckMomCallCallback:
-	checkevent EVENT_TALKED_TO_MOM_AFTER_MYSTERY_EGG_QUEST
-	iffalse .DoMomCall
 	endcallback
 
-.DoMomCall:
+	checkevent EVENT_TALKED_TO_MOM_AFTER_MYSTERY_EGG_QUEST
+	iffalse Route31CheckMomCallCallback_DoMomCall
+	endcallback
+
+Route31CheckMomCallCallback_DoMomCall:
 	specialphonecall SPECIALCALL_WORRIED
 	endcallback
 
-TrainerBugCatcherWade1:
-	trainer BUG_CATCHER, WADE1, EVENT_BEAT_BUG_CATCHER_WADE, BugCatcherWade1SeenText, BugCatcherWade1BeatenText, 0, .Script
+TrainerRival1Chikorita:
+	trainer RIVAL1, RIVAL1_1_CHIKORITA, EVENT_BEAT_BUG_CATCHER_WADE, BugCatcherWade1SeenText, BugCatcherWade1BeatenText, 0, TrainerRival1ChikoritaScript
 
-.Script:
 	endifjustbattled
 	opentext
 	checkevent EVENT_WADE_READY_FOR_REMATCH
-	iftrue .WadeRematch
+	iftrue TrainerBugCatcherWade1_WadeRematch
 	checkcellnum PHONE_BUG_CATCHER_WADE
-	iftrue .AcceptedNumberSTD
+	iftrue TrainerBugCatcherWade1_AcceptedNumberSTD
 	checkevent EVENT_WADE_ASKED_FOR_PHONE_NUMBER
-	iftrue .AskAgain
+	iftrue TrainerBugCatcherWade1_AskAgain
 	writetext BugCatcherWade1AfterText
 	waitbutton
 	setevent EVENT_WADE_ASKED_FOR_PHONE_NUMBER
-	scall .AskPhoneNumberSTD
-	sjump .Continue
+	scall TrainerBugCatcherWade1_AskPhoneNumberSTD
+	sjump TrainerBugCatcherWade1_Continue
 
-.AskAgain:
-	scall .AskAgainSTD
-.Continue:
+TrainerBugCatcherWade1_AskAgain:
+	scall TrainerBugCatcherWade1_AskAgainSTD
+
+TrainerBugCatcherWade1_Continue:
 	askforphonenumber PHONE_BUG_CATCHER_WADE
-	ifequal PHONE_CONTACTS_FULL, .PhoneFullSTD
-	ifequal PHONE_CONTACT_REFUSED, .DeclinedNumberSTD
+	ifequal PHONE_CONTACTS_FULL, TrainerBugCatcherWade1_PhoneFullSTD
+	ifequal PHONE_CONTACT_REFUSED, TrainerBugCatcherWade1_DeclinedNumberSTD
 	gettrainername STRING_BUFFER_3, BUG_CATCHER, WADE1
-	scall .RegisterNumberSTD
-	sjump .AcceptedNumberSTD
+	scall TrainerBugCatcherWade1_RegisterNumberSTD
+	sjump TrainerBugCatcherWade1_AcceptedNumberSTD
 
-.WadeRematch:
-	scall .RematchSTD
+TrainerBugCatcherWade1_WadeRematch:
+	scall TrainerBugCatcherWade1_RematchSTD
 	winlosstext BugCatcherWade1BeatenText, 0
 	checkflag ENGINE_FLYPOINT_MAHOGANY
-	iftrue .LoadFight2
+	iftrue TrainerBugCatcherWade1_LoadFight2
 	checkflag ENGINE_FLYPOINT_GOLDENROD
-	iftrue .LoadFight1
+	iftrue TrainerBugCatcherWade1_LoadFight1
 	loadtrainer BUG_CATCHER, WADE1
 	startbattle
 	reloadmapafterbattle
 	clearevent EVENT_WADE_READY_FOR_REMATCH
 	end
 
-.LoadFight1:
+TrainerBugCatcherWade1_LoadFight1:
 	loadtrainer BUG_CATCHER, WADE2
 	startbattle
 	reloadmapafterbattle
 	clearevent EVENT_WADE_READY_FOR_REMATCH
 	end
 
-.LoadFight2:
+TrainerBugCatcherWade1_LoadFight2:
 	loadtrainer BUG_CATCHER, WADE3
 	startbattle
 	reloadmapafterbattle
 	clearevent EVENT_WADE_READY_FOR_REMATCH
 	end
 
-.AskPhoneNumberSTD:
+TrainerBugCatcherWade1_AskPhoneNumberSTD:
 	jumpstd AskNumber1MScript
 	end
 
-.AskAgainSTD:
+TrainerBugCatcherWade1_AskAgainSTD:
 	jumpstd AskNumber2MScript
 	end
 
-.RegisterNumberSTD:
+TrainerBugCatcherWade1_RegisterNumberSTD:
 	jumpstd RegisteredNumberMScript
 	end
 
-.AcceptedNumberSTD:
+TrainerBugCatcherWade1_AcceptedNumberSTD:
 	jumpstd NumberAcceptedMScript
 	end
 
-.DeclinedNumberSTD:
+TrainerBugCatcherWade1_DeclinedNumberSTD:
 	jumpstd NumberDeclinedMScript
 	end
 
-.PhoneFullSTD:
+TrainerBugCatcherWade1_PhoneFullSTD:
 	jumpstd PhoneFullMScript
 	end
 
-.RematchSTD:
+TrainerBugCatcherWade1_RematchSTD:
 	jumpstd RematchMScript
 	end
 
-
 Route31MailRecipientScript:
-	faceplayer
-	opentext
+	jumptextfaceplayer Text_Route31SleepyMan
+
 	checkevent EVENT_GOT_TM50_NIGHTMARE
-	iftrue .DescribeNightmare
+	iftrue Route31MailRecipientScript_DescribeNightmare
 	checkevent EVENT_GOT_KENYA
-	iftrue .TryGiveKenya
+	iftrue Route31MailRecipientScript_TryGiveKenya
 	writetext Text_Route31SleepyMan
 	waitbutton
 	closetext
 	end
 
-.TryGiveKenya:
+Route31MailRecipientScript_TryGiveKenya:
 	writetext Text_Route31SleepyManGotMail
 	promptbutton
 	checkpokemail ReceivedSpearowMailText
-	ifequal POKEMAIL_WRONG_MAIL, .WrongMail
-	ifequal POKEMAIL_REFUSED, .Refused
-	ifequal POKEMAIL_NO_MAIL, .NoMail
-	ifequal POKEMAIL_LAST_MON, .LastMon
-	; POKEMAIL_CORRECT
+	ifequal POKEMAIL_WRONG_MAIL, Route31MailRecipientScript_WrongMail
+	ifequal POKEMAIL_REFUSED, Route31MailRecipientScript_Refused
+	ifequal POKEMAIL_NO_MAIL, Route31MailRecipientScript_NoMail
+	ifequal POKEMAIL_LAST_MON, Route31MailRecipientScript_LastMon
 	writetext Text_Route31HandOverMailMon
 	promptbutton
 	writetext Text_Route31ReadingMail
 	promptbutton
 	setevent EVENT_GAVE_KENYA
 	verbosegiveitem TM_NIGHTMARE
-	iffalse .NoRoomForItems
+	iffalse Route31MailRecipientScript_NoRoomForItems
 	setevent EVENT_GOT_TM50_NIGHTMARE
-.DescribeNightmare:
+
+Route31MailRecipientScript_DescribeNightmare:
 	writetext Text_Route31DescribeNightmare
 	waitbutton
-.NoRoomForItems:
+
+Route31MailRecipientScript_NoRoomForItems:
 	closetext
 	end
 
-.WrongMail:
+Route31MailRecipientScript_WrongMail:
 	writetext Text_Route31WrongMail
 	waitbutton
 	closetext
 	end
 
-.NoMail:
+Route31MailRecipientScript_NoMail:
 	writetext Text_Route31MissingMail
 	waitbutton
 	closetext
 	end
 
-.Refused:
+Route31MailRecipientScript_Refused:
 	writetext Text_Route31DeclinedToHandOverMail
 	waitbutton
 	closetext
 	end
 
-.LastMon:
+Route31MailRecipientScript_LastMon:
 	writetext Text_Route31CantTakeLastMon
 	waitbutton
 	closetext
@@ -183,7 +185,7 @@ Route31CooltrainerMScript:
 	jumptextfaceplayer Route31CooltrainerMText
 
 Route31FruitTree:
-	fruittree FRUITTREE_ROUTE_31
+	fruittree 7
 
 Route31Antidote:
 	itemball ANTIDOTE
@@ -200,9 +202,11 @@ Route31CooltrainerMText:
 	done
 
 BugCatcherWade1SeenText:
-	text "I caught a bunch"
-	line "of #MON. Let me"
-	cont "battle with you!"
+	text "Heya, <PLAYER>! "
+
+	para "Now that I have a"
+	line "#MON, we can"
+	cont "battle! "
 	done
 
 BugCatcherWade1BeatenText:
@@ -352,14 +356,53 @@ Route31_MapEvents:
 	def_coord_events
 
 	def_bg_events
-	bg_event  7,  5, BGEVENT_READ, Route31Sign
+	bg_event 9, 7, BGEVENT_READ, Route31Sign
 	bg_event 31,  5, BGEVENT_READ, DarkCaveSign
 
 	def_object_events
 	object_event 17,  7, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route31MailRecipientScript, -1
-	object_event  9,  5, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route31YoungsterScript, -1
-	object_event 18, 15, SPRITE_BUG_CATCHER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 3, TrainerBugCatcherWade1, -1
+	object_event 16, 14, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route31YoungsterScript, -1
+	object_event 6, 6, SPRITE_RIVAL, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 1, TrainerRival1Chikorita, EVENT_BEAT_BUG_CATCHER_WADE
 	object_event 33,  8, SPRITE_COOLTRAINER_M, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route31CooltrainerMScript, -1
 	object_event 16,  7, SPRITE_FRUIT_TREE, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route31FruitTree, -1
 	object_event 29,  5, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Route31Antidote, EVENT_ROUTE_31_ANTIDOTE
 	object_event 21, 13, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Route31PokeBall, EVENT_ROUTE_31_POKE_BALL
+
+TrainerRival1ChikoritaScript:
+	faceplayer
+	opentext
+	writetext Route31RivalNeedsHealingText
+	waitbutton
+	closetext
+	applymovement ROUTE31_RIVAL, Route31RivalStepsLeftMovement
+	playsound SFX_ENTER_DOOR
+	disappear ROUTE31_RIVAL
+	end
+
+Route31RivalStepsLeftMovement:
+	step LEFT
+	step LEFT
+	step_end
+
+Route31RivalNeedsHealingText:
+	text "<RIVAL>: I need to"
+	line "go heal my #MON"
+	cont "after that battle!"
+
+	para "See you around,"
+	line "<PLAYER>!"
+	done
+
+TrainerLassConnie1Text:
+	text "Ugh, that guy and"
+	line "his RATTATA."
+
+	para "Even if I was"
+	line "single, a RATTATA"
+	cont "pickup line is"
+	cont "lame!"
+
+	para "Anyways, let's"
+	line "battle. I need a"
+	cont "distraction!"
+	done

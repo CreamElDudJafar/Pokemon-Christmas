@@ -4,22 +4,32 @@ EggPic::
 INCBIN "gfx/pokemon/egg/egg.2bpp.lz"
 
 
-SECTION "Title Screen", ROMX
+SECTION "Christmas Logo", ROMX
 
-IF DEF(_GOLD)
-TitleScreenGFX1::
+ChristmasLogo:
 INCBIN "gfx/title/logo_bottom_gold.2bpp.lz"
-TitleScreenGFX2::
+
+SECTION "Title Upper", ROMX
+
+TitleUpper:
 INCBIN "gfx/title/logo_top_gold.2bpp.lz"
 
-ELIF DEF(_SILVER)
-TitleScreenGFX1::
-INCBIN "gfx/title/logo_bottom_silver.2bpp.lz"
-TitleScreenGFX2::
-INCBIN "gfx/title/logo_top_silver.2bpp.lz"
-ENDC
+SECTION "Title Old Lower", ROMX
 
-TitleScreenTilemap::
+GfxTitleOldLower:
+INCBIN "gfx/title/unused_logo_bottom_gold.2bpp.lz"
+
+SECTION "Title Trail", ROMX
+
+TitleTrail:
+INCBIN "gfx/title/title_trail_gold.2bpp"
+
+TitleMascot:
+INCBIN "gfx/title/hooh_gold.2bpp.lz"
+
+SECTION "Title Screen Tilemap", ROMX
+
+TitleScreenTilemap:
 INCBIN "gfx/title/logo.tilemap"
 
 
@@ -39,30 +49,6 @@ SECTION "Copyright", ROMX
 
 CopyrightGFX::
 INCBIN "gfx/splash/copyright.2bpp"
-
-
-SECTION "Title Screen 2", ROMX
-
-IF DEF(_GOLD)
-TitleScreenGFX3::
-INCBIN "gfx/title/title_trail_gold.2bpp"
-TitleScreenGFX4::
-INCBIN "gfx/title/hooh_gold.2bpp.lz"
-
-ELIF DEF(_SILVER)
-TitleScreenGFX3::
-INCBIN "gfx/title/title_trail_silver.2bpp"
-TitleScreenGFX4::
-INCBIN "gfx/title/lugia_silver.2bpp.lz"
-ENDC
-
-
-SECTION "Shrink Pics", ROMX
-
-Shrink1Pic::
-INCBIN "gfx/new_game/shrink1.2bpp.lz"
-Shrink2Pic::
-INCBIN "gfx/new_game/shrink2.2bpp.lz"
 
 
 SECTION "Pokégear GFX", ROMX

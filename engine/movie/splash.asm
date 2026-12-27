@@ -211,7 +211,7 @@ GameFreakPresents_PlaceGameFreak:
 	ret
 
 .game_freak
-	db $80, $81, $82, $83, $8d, $84, $85, $83, $81, $86
+	db $8d, $8d, $80, $81, $82, $83, $84, $8d, $8d, $8d
 	db "@"
 
 GameFreakPresents_PlacePresents:
@@ -335,7 +335,7 @@ GameFreakPresents_Sparkle:
 	db $30, $04
 	db $38, $03
 	db $34, $02
-	db $3c, $04
+	db $3c, $00
 
 GameFreakLogoGFX:
 INCBIN "gfx/splash/gamefreak_presents.1bpp"

@@ -1,5 +1,5 @@
 	object_const_def
-	const UNIONCAVE1F_POKEFAN_M1
+	const UNIONCAVE1F_NEIGHBOR
 	const UNIONCAVE1F_SUPER_NERD
 	const UNIONCAVE1F_POKEFAN_M2
 	const UNIONCAVE1F_FISHER1
@@ -15,9 +15,8 @@ UnionCave1F_MapScripts:
 	def_callbacks
 
 TrainerPokemaniacLarry:
-	trainer POKEMANIAC, LARRY, EVENT_BEAT_POKEMANIAC_LARRY, PokemaniacLarrySeenText, PokemaniacLarryBeatenText, 0, .Script
+	trainer POKEMANIAC, LARRY, EVENT_BEAT_POKEMANIAC_LARRY, PokemaniacLarrySeenText, PokemaniacLarryBeatenText, 0, TrainerPokemaniacLarryScript
 
-.Script:
 	endifjustbattled
 	opentext
 	writetext PokemaniacLarryAfterBattleText
@@ -26,9 +25,9 @@ TrainerPokemaniacLarry:
 	end
 
 TrainerHikerRussell:
-	trainer HIKER, RUSSELL, EVENT_BEAT_HIKER_RUSSELL, HikerRussellSeenText, HikerRussellBeatenText, 0, .Script
+	trainer HIKER, RUSSELL, EVENT_BEAT_HIKER_RUSSELL, HikerRussellSeenText, HikerRussellBeatenText, 0, TrainerHikerRussellScript
 
-.Script:
+TrainerHikerRussellScript:
 	endifjustbattled
 	opentext
 	writetext HikerRussellAfterBattleText
@@ -36,10 +35,9 @@ TrainerHikerRussell:
 	closetext
 	end
 
-TrainerHikerDaniel:
-	trainer HIKER, DANIEL, EVENT_BEAT_HIKER_DANIEL, HikerDanielSeenText, HikerDanielBeatenText, 0, .Script
+	trainer HIKER, DANIEL, EVENT_BEAT_HIKER_DANIEL, HikerDanielSeenText, HikerDanielBeatenText, 0, TrainerHikerDaniel_Script
 
-.Script:
+TrainerHikerDaniel_Script:
 	endifjustbattled
 	opentext
 	writetext HikerDanielAfterBattleText
@@ -48,9 +46,9 @@ TrainerHikerDaniel:
 	end
 
 TrainerFirebreatherBill:
-	trainer FIREBREATHER, BILL, EVENT_BEAT_FIREBREATHER_BILL, FirebreatherBillSeenText, FirebreatherBillBeatenText, 0, .Script
+	trainer CUE_BALL, BILL, EVENT_BEAT_FIREBREATHER_BILL, FirebreatherBillSeenText, FirebreatherBillBeatenText, 0, TrainerFirebreatherBillScript
 
-.Script:
+TrainerFirebreatherBillScript:
 	endifjustbattled
 	opentext
 	writetext FirebreatherBillAfterBattleText
@@ -59,9 +57,9 @@ TrainerFirebreatherBill:
 	end
 
 TrainerFirebreatherRay:
-	trainer FIREBREATHER, RAY, EVENT_BEAT_FIREBREATHER_RAY, FirebreatherRaySeenText, FirebreatherRayBeatenText, 0, .Script
+	trainer CUE_BALL, RAY, EVENT_BEAT_FIREBREATHER_RAY, FirebreatherRaySeenText, FirebreatherRayBeatenText, 0, TrainerFirebreatherRayScript
 
-.Script:
+TrainerFirebreatherRayScript:
 	endifjustbattled
 	opentext
 	writetext FirebreatherRayAfterBattleText
@@ -146,51 +144,49 @@ HikerDanielBeatenText:
 
 HikerDanielAfterBattleText:
 	text "I was conned into"
-	line "buying a SLOWPOKE-"
-	cont "TAIL."
+	line "buying a bootleg"
+	cont "NINTENDO 3DS. "
 
-	para "I feel sorry for"
-	line "the poor #MON."
+	para "I feel like a jerk"
+	line "now. "
 	done
 
 FirebreatherBillSeenText:
-	text "ZUBAT's SUPERSONIC"
-	line "keeps confusing"
-	cont "my #MON."
+	text "Ya know what I"
+	line "love most about"
+	cont "exploring caves"
+	cont "like this?"
 
-	para "I'm seriously"
-	line "upset about that!"
+	para "ALL THE ZUBATS!"
 	done
 
 FirebreatherBillBeatenText:
-	text "I flamed out!"
+	text "Oh, dang it! "
 	done
 
 FirebreatherBillAfterBattleText:
-	text "On weekends, you"
-	line "can hear strange"
+	text "Yep, like I said."
 
-	para "roars from deep in"
-	line "the cave."
+	para "ALL THE ZUBATS!"
 	done
 
 FirebreatherRaySeenText:
-	text "If it's light, a"
-	line "cave isn't scary."
+	text "I'm a boss at "
+	line "raising #MON! "
 
-	para "If you're strong,"
-	line "#MON aren't"
-	cont "scary."
+	para "Let's see what a"
+	line "kid like you can "
+	cont "do! "
 	done
 
 FirebreatherRayBeatenText:
-	text "FLASH!"
+	text "Whoah!"
 	done
 
 FirebreatherRayAfterBattleText:
-	text "It's my #MON's"
-	line "fire that lights"
-	cont "up this cave."
+	text "You seem pretty"
+	line "good at #MON"
+	cont "yourself, kid!"
 	done
 
 UnionCave1FUnusedSignText:
@@ -211,12 +207,162 @@ UnionCave1F_MapEvents:
 	def_bg_events
 
 	def_object_events
-	object_event  4,  4, SPRITE_POKEFAN_M, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 1, TrainerHikerDaniel, -1
-	object_event  4, 21, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 2, TrainerPokemaniacLarry, -1
+	object_event 11, 27, SPRITE_NEIGHBOR, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_RIVAL_CHERRYGROVE_CITY
+	object_event 17, 27, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 1, TrainerPokemaniacLarry, -1
 	object_event 15,  8, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 3, TrainerHikerRussell, -1
-	object_event 16, 31, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 4, TrainerFirebreatherRay, -1
+	object_event 4, 4, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 4, TrainerFirebreatherRay, -1
 	object_event 15, 15, SPRITE_FISHER, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 2, TrainerFirebreatherBill, -1
 	object_event 17, 21, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, UnionCave1FGreatBall, EVENT_UNION_CAVE_1F_GREAT_BALL
 	object_event  4,  2, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, UnionCave1FPotion, EVENT_UNION_CAVE_1F_POTION
 	object_event  4, 17, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, UnionCave1FXAttack, EVENT_UNION_CAVE_1F_X_ATTACK
 	object_event 12, 33, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, UnionCave1FAwakening, EVENT_UNION_CAVE_1F_AWAKENING
+
+TrainerPokemaniacLarryScript:
+	checkevent EVENT_SECURITY_CAMERA_5
+	iftrue UnionCave1FOtherChallengerScript
+	appear UNIONCAVE1F_NEIGHBOR
+	applymovement UNIONCAVE1F_NEIGHBOR, UnionCave1FNeighborApproachesMovement
+	turnobject PLAYER, LEFT
+	opentext
+	checkevent EVENT_ROUTE_2_HIDDEN_REVIVE
+	iftrue UnionCave1FHiroBattleScript
+	writetext UnionCave1FMeiGreetingText
+	loadtrainer MEI, MEI1
+	winlosstext UnionCave1FMeiBeatenText, UnionCave1FMeiWonText
+	loadvar VAR_BATTLETYPE, BATTLETYPE_CANLOSE
+	startbattle
+	reloadmap
+	opentext
+	writetext UnionCave1FMeiFarewellText
+	waitbutton
+	sjump UnionCave1FCloseBattleScript
+
+UnionCave1FHiroBattleScript:
+	writetext UnionCave1FHiroGreetingText
+	loadtrainer HIRO, HIRO1
+	winlosstext UnionCave1FHiroBeatenText, UnionCave1FHiroWonText
+	loadvar VAR_BATTLETYPE, BATTLETYPE_CANLOSE
+	startbattle
+	reloadmap
+	opentext
+	writetext UnionCave1FHiroFarewellText
+	waitbutton
+
+UnionCave1FCloseBattleScript:
+	closetext
+	applymovement PLAYER, UnionCave1FPlayerFacesNeighborMovement
+	applymovement UNIONCAVE1F_NEIGHBOR, UnionCave1FNeighborLeavesMovement
+	disappear UNIONCAVE1F_NEIGHBOR
+	special WaitSFX
+	playsound SFX_EXIT_BUILDING
+	setevent EVENT_SECURITY_CAMERA_5
+	end
+
+UnionCave1FOtherChallengerScript:
+	jumptextfaceplayer UnionCave1FOtherChallengerText
+
+UnionCave1FNeighborApproachesMovement:
+	step RIGHT
+	step RIGHT
+	step RIGHT
+	step RIGHT
+	step_end
+
+UnionCave1FPlayerFacesNeighborMovement:
+	step DOWN
+	step RIGHT
+	turn_head LEFT
+	step_end
+
+UnionCave1FNeighborLeavesMovement:
+	step RIGHT
+	step DOWN
+	step DOWN
+	step RIGHT
+	step DOWN
+	step DOWN
+	step_end
+
+UnionCave1FMeiGreetingText:
+	text "MEI: Hi, <PLAYER>!"
+	line "Didn't think I'd"
+	cont "run into you here."
+
+	para "I know! We should"
+	line "have a battle!"
+
+	para "I want to show you"
+	line "my new #MON."
+	done
+
+UnionCave1FMeiBeatenText:
+	text "I guess I wasn't"
+	line "ready for that!"
+	done
+
+UnionCave1FMeiWonText:
+	text "Sorry, I guess you"
+	line "wern't ready for"
+	cont "that!"
+	done
+
+UnionCave1FMeiFarewellText:
+	text "MEI: That was fun,"
+	line "<PLAYER>!"
+
+	para "We should do this"
+	line "again some time."
+
+	para "Well, I'd better"
+	line "be going."
+
+	para "See ya, <PLAYER>!"
+	done
+
+UnionCave1FHiroGreetingText:
+	text "HIRO: Hey there,"
+	line "<PLAYER>."
+
+	para "Fancy seeing you"
+	line "here!"
+
+	para "Since we're here,"
+	line "how about we have"
+	cont "a battle?"
+
+	para "You can check out"
+	line "my new #MON!"
+	done
+
+UnionCave1FHiroBeatenText:
+	text "Ha! I just got"
+	line "owned."
+	done
+
+UnionCave1FHiroWonText:
+	text "Oh hey! I won!"
+	done
+
+UnionCave1FHiroFarewellText:
+	text "HIRO: That was"
+	line "legit!"
+
+	para "We'll have to do"
+	line "this again some"
+	cont "time."
+
+	para "Anyway, I'm off to"
+	line "AZALEA TOWN for"
+	cont "some of KURT's"
+	cont "#BALLS."
+
+	para "See ya, <PLAYER>!"
+	done
+
+UnionCave1FOtherChallengerText:
+	text "Looks like you"
+	line "have another"
+
+	para "collecting rival,"
+	line "not just me!"
+	done

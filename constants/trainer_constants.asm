@@ -26,6 +26,7 @@ DEF NUM_NONTRAINER_PHONECONTACTS EQU const_value - 1
 
 	trainerclass FALKNER ; 1
 	const FALKNER1
+	const FALKNER_SIM
 
 	trainerclass WHITNEY ; 2
 	const WHITNEY1
@@ -65,15 +66,18 @@ DEF NUM_NONTRAINER_PHONECONTACTS EQU const_value - 1
 	const RIVAL1_5_CYNDAQUIL
 	const RIVAL1_5_TOTODILE
 
-	trainerclass POKEMON_PROF ; a
+	trainerclass LEAF ; a
+	const LEAF1
+	const LEAF_SIM
 
-	trainerclass WILL ; b
-	const WILL1
+	trainerclass LORELEI ; b
+	const LORELEI1
 
-	trainerclass CAL ; c
-	const CAL1 ; unused
-	const CAL2
-	const CAL3
+	trainerclass HIRO ; c
+	const HIRO1
+	const HIRO2
+	const HIRO3
+	const HIRO4
 
 	trainerclass BRUNO ; d
 	const BRUNO1
@@ -102,6 +106,10 @@ DEF NUM_NONTRAINER_PHONECONTACTS EQU const_value - 1
 	const JED
 	const MARC
 	const RICH
+	const SCIENTIST_SIM
+	const SCIENTIST_JIM
+	const SCIENTIST_TED
+	const SCIENTIST_DWIGHT
 
 	trainerclass ERIKA ; 15
 	const ERIKA1
@@ -119,6 +127,7 @@ DEF NUM_NONTRAINER_PHONECONTACTS EQU const_value - 1
 	const JIMMY
 	const OWEN
 	const JASON
+	const YOUNGSTER_JAMES
 
 	trainerclass SCHOOLBOY ; 17
 	const JACK1
@@ -177,6 +186,10 @@ DEF NUM_NONTRAINER_PHONECONTACTS EQU const_value - 1
 	const CONNIE3 ; unused
 	const DANA2
 	const DANA3
+	const LASS_SAEKO
+	const LASS_DEBBIE
+	const LASS_SARAH
+	const LASS_MELODY
 
 	trainerclass JANINE ; 1a
 	const JANINE1
@@ -289,6 +302,9 @@ DEF NUM_NONTRAINER_PHONECONTACTS EQU const_value - 1
 	const GRUNTM_29
 	const GRUNTM_30 ; unused
 	const GRUNTM_31
+	const GRUNTM_32
+	const GRUNTM_33
+	const GRUNTM_SCOUT
 
 	trainerclass GENTLEMAN ; 20
 	const PRESTON
@@ -296,10 +312,18 @@ DEF NUM_NONTRAINER_PHONECONTACTS EQU const_value - 1
 	const GREGORY
 	const VIRGIL ; unused
 	const ALFRED
+	const GENTLEMAN_HUGH
+	const GENTLEMAN_GRANT
+	const GENTLEMAN_HOLMES
+	const GENTLEMAN_JACK
 
 	trainerclass SKIER ; 21
 	const ROXANNE
 	const CLARISSA
+	const SKIER_DEANA
+	const SKIER_TRISHA
+	const SKIER_MARTINA
+	const SKIER_LEANN
 
 	trainerclass TEACHER ; 22
 	const COLETTE
@@ -324,6 +348,8 @@ DEF NUM_NONTRAINER_PHONECONTACTS EQU const_value - 1
 	const DOUG
 	const ARNIE2
 	const ARNIE3
+	const BUG_CATCHER_ZACH
+	const BUG_CATCHER_NICK
 
 	trainerclass FISHER ; 25
 	const JUSTIN
@@ -407,7 +433,7 @@ DEF NUM_NONTRAINER_PHONECONTACTS EQU const_value - 1
 	const HUEY2
 	const HUEY3
 
-	trainerclass SUPER_NERD ; 29
+	trainerclass OTAKU ; 29
 	const ERIC_UNUSED
 	const ERIC
 	const GREGG ; unused
@@ -421,17 +447,18 @@ DEF NUM_NONTRAINER_PHONECONTACTS EQU const_value - 1
 	const RUSS ; unused
 	const NORTON ; unused
 
-	trainerclass RIVAL2 ; 2a
-	const RIVAL2_1_CHIKORITA
-	const RIVAL2_1_CYNDAQUIL
-	const RIVAL2_1_TOTODILE
-	const RIVAL2_2_CHIKORITA
-	const RIVAL2_2_CYNDAQUIL
-	const RIVAL2_2_TOTODILE
+	trainerclass MEI ; 2a
+	const MEI1
+	const MEI2
+	const MEI3
+	const MEI4
+	const MEI5
+	const MEI6
 
 	trainerclass GUITARIST ; 2b
 	const CLYDE
 	const VINCENT
+	const GUITARIST_C_C_
 
 	trainerclass HIKER ; 2c
 	const ANTHONY1
@@ -473,8 +500,13 @@ DEF NUM_NONTRAINER_PHONECONTACTS EQU const_value - 1
 	const DUNCAN
 	const EDDIE
 	const COREY
+	const BURGLAR_CHAD
+	const BURGLAR_RYAN
+	const BURGLAR_SCOTT
+	const BURGLAR_RICK
+	const BURGLAR_DARRYL
 
-	trainerclass FIREBREATHER ; 30
+	trainerclass CUE_BALL ; 30
 	const OTIS
 	const DICK
 	const NED
@@ -483,6 +515,9 @@ DEF NUM_NONTRAINER_PHONECONTACTS EQU const_value - 1
 	const WALT
 	const RAY
 	const LYLE
+	const CUE_BALL_BT
+	const CUE_BALL_TAD
+	const CUE_BALL_LIAM
 
 	trainerclass JUGGLER ; 31
 	const IRWIN1
@@ -507,6 +542,7 @@ DEF NUM_NONTRAINER_PHONECONTACTS EQU const_value - 1
 	const EXECUTIVEM_2
 	const EXECUTIVEM_3
 	const EXECUTIVEM_4
+	const EXECUTIVEM_ADMIN
 
 	trainerclass PSYCHIC_T ; 34
 	const NATHAN
@@ -569,6 +605,7 @@ DEF NUM_NONTRAINER_PHONECONTACTS EQU const_value - 1
 	trainerclass EXECUTIVEF ; 37
 	const EXECUTIVEF_1
 	const EXECUTIVEF_2
+	const EXECUTIVEF_ADMIN
 
 	trainerclass SAGE ; 38
 	const CHOW
@@ -580,8 +617,10 @@ DEF NUM_NONTRAINER_PHONECONTACTS EQU const_value - 1
 	const EDMOND
 	const NEAL
 	const LI
+	const SAGE_RYUUKI
+	const SAGE_RYUUKI11
 
-	trainerclass MEDIUM ; 39
+	trainerclass CHANNELER ; 39
 	const MARTHA
 	const GRACE
 	const BETHANY ; unused
@@ -594,6 +633,9 @@ DEF NUM_NONTRAINER_PHONECONTACTS EQU const_value - 1
 	const RONALD
 	const BRAD
 	const DOUGLAS
+	const BOARDER_GEORGE
+	const BOARDER_ALAN
+	const BOARDER_JOE
 
 	trainerclass POKEFANM ; 3b
 	const WILLIAM
@@ -617,7 +659,7 @@ DEF NUM_NONTRAINER_PHONECONTACTS EQU const_value - 1
 	const KUNI
 	const MIKI
 
-	trainerclass TWINS ; 3d
+	trainerclass COUPLE ; 3d
 	const AMYANDMAY1
 	const ANNANDANNE1
 	const ANNANDANNE2
@@ -634,15 +676,16 @@ DEF NUM_NONTRAINER_PHONECONTACTS EQU const_value - 1
 	const BEVERLY3
 	const GEORGIA
 
-	trainerclass RED ; 3f
-	const RED1
+	trainerclass MATEO ; 3f
+	const MATEO1
+	const MATEO2
 
-	trainerclass BLUE ; 40
-	const BLUE1
+	trainerclass GIOVANNI ; 40
+	const GIOVANNI1
 
-	trainerclass OFFICER ; 41
-	const KEITH
-	const DIRK
+	trainerclass FLANNERY ; 41
+	const FLANNERY1
+	const FLANNERY2
 
 	trainerclass GRUNTF ; 42
 	const GRUNTF_1
@@ -650,5 +693,8 @@ DEF NUM_NONTRAINER_PHONECONTACTS EQU const_value - 1
 	const GRUNTF_3
 	const GRUNTF_4
 	const GRUNTF_5
+	const GRUNTF_SIM
+	const GRUNTF_7
+	const GRUNTF_8
 
 DEF NUM_TRAINER_CLASSES EQU __trainer_class__ - 1

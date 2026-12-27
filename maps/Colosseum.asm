@@ -19,12 +19,12 @@ ColosseumNoop1Scene:
 
 ColosseumSetWhichChrisCallback:
 	special CableClubCheckWhichChris
-	iffalse .Chris2
+	iffalse ColosseumSetWhichChrisCallback_Chris2
 	disappear COLOSSEUM_CHRIS2
 	appear COLOSSEUM_CHRIS1
 	endcallback
 
-.Chris2:
+ColosseumSetWhichChrisCallback_Chris2:
 	disappear COLOSSEUM_CHRIS1
 	appear COLOSSEUM_CHRIS2
 	endcallback
@@ -38,18 +38,6 @@ ColosseumConsoleScript:
 	special Colosseum
 	newloadmap MAPSETUP_LINKRETURN
 	end
-
-CableClubFriendScript:
-	opentext
-	writetext .FriendReadyText
-	waitbutton
-	closetext
-	end
-
-.FriendReadyText:
-	text "Your friend is"
-	line "ready."
-	done
 
 Colosseum_MapEvents:
 	db 0, 0 ; filler

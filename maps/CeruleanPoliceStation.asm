@@ -23,13 +23,15 @@ CeruleanDiglett:
 	end
 
 CeruleanPoliceStationFishingGuruText:
-	text "I heard that some"
-	line "shady character is"
-	cont "skulking about."
+	text "Hide your kids!"
+	line "Hide your wife!"
 
-	para "I won't stand for"
-	line "it if he turns out"
-	cont "to be a thief."
+	para "And hide your"
+	line "#MON, because"
+
+	para "they're robbin'"
+	line "everybody out"
+	cont "here!"
 	done
 
 CeruleanPoliceStationPokefanFText:
@@ -38,7 +40,7 @@ CeruleanPoliceStationPokefanFText:
 	done
 
 CeruleanDiglettText:
-	text "DIGLETT: Dug dug."
+	text "DIGLETT: Dig dug."
 	done
 
 CeruleanPoliceStation_MapEvents:

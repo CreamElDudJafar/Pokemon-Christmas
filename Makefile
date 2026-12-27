@@ -1,46 +1,9 @@
-roms := \
-	pokegold.gbc \
-	pokesilver.gbc \
-	pokegold_debug.gbc \
-	pokesilver_debug.gbc
-patches := \
-	pokegold.patch \
-	pokesilver.patch
+roms := pokegold.gbc pokegold_debug.gbc
 
-rom_obj := \
-	audio.o \
-	home.o \
-	main.o \
-	ram.o \
-	data/text/common.o \
-	data/maps/map_data.o \
-	data/pokemon/egg_moves.o \
-	data/pokemon/evos_attacks.o \
-	engine/movie/credits.o \
-	engine/overworld/events.o \
-	gfx/misc.o \
-	gfx/sprites.o \
-	gfx/tilesets.o
+rom_obj := home.o main.o ram.o
 
-# Distinguish asm files which are game-exclusive for building (*_[gold|silver].asm)
-gs_excl_asm := \
-	data/pokemon/dex_entries \
-	gfx/pics
-
-gold_excl_obj         := $(addsuffix _gold.o,$(gs_excl_asm))
-silver_excl_obj       := $(addsuffix _silver.o,$(gs_excl_asm))
-gold_debug_excl_obj   := $(addsuffix _gold_debug.o,$(gs_excl_asm))
-silver_debug_excl_obj := $(addsuffix _silver_debug.o,$(gs_excl_asm))
-gold_vc_excl_obj      := $(addsuffix _gold_vc.o,$(gs_excl_asm))
-silver_vc_excl_obj    := $(addsuffix _silver_vc.o,$(gs_excl_asm))
-
-pokegold_obj          := $(rom_obj:.o=_gold.o) $(gold_excl_obj)
-pokesilver_obj        := $(rom_obj:.o=_silver.o) $(silver_excl_obj)
-pokegold_debug_obj    := $(rom_obj:.o=_gold_debug.o) $(gold_debug_excl_obj)
-pokesilver_debug_obj  := $(rom_obj:.o=_silver_debug.o) $(silver_debug_excl_obj)
-pokegold_vc_obj       := $(rom_obj:.o=_gold_vc.o) $(gold_vc_excl_obj)
-pokesilver_vc_obj     := $(rom_obj:.o=_silver_vc.o) $(silver_vc_excl_obj)
-
+pokegold_obj := $(rom_obj:.o=_gold.o)
+pokegold_debug_obj := $(rom_obj:.o=_gold_debug.o)
 
 ### Build tools
 
@@ -68,26 +31,11 @@ RGBGFXFLAGS  ?= -Weverything
 .SECONDEXPANSION:
 .PRECIOUS:
 .SECONDARY:
-.PHONY: \
-	all \
-	gold \
-	silver \
-	gold_debug \
-	silver_debug \
-	gold_vc \
-	silver_vc \
-	clean \
-	tidy \
-	compare \
-	tools
+.PHONY: all gold gold_debug clean tidy compare tools edited
 
 all: $(roms)
 gold:         pokegold.gbc
-silver:       pokesilver.gbc
 gold_debug:   pokegold_debug.gbc
-silver_debug: pokesilver_debug.gbc
-gold_vc:      pokegold.patch
-silver_vc:    pokesilver.patch
 
 clean: tidy
 	find gfx \
@@ -99,107 +47,68 @@ clean: tidy
 	     -delete
 
 tidy:
-	$(RM) $(roms) \
-	      $(roms:.gbc=.sym) \
-	      $(roms:.gbc=.map) \
-	      $(patches) \
-	      $(patches:.patch=_vc.gbc) \
-	      $(patches:.patch=_vc.sym) \
-	      $(patches:.patch=_vc.map) \
-	      $(patches:%.patch=vc/%.constants.sym) \
-	      $(pokegold_obj) \
-	      $(pokesilver_obj) \
-	      $(pokegold_vc_obj) \
-	      $(pokesilver_vc_obj) \
-	      $(pokegold_debug_obj) \
-	      $(pokesilver_debug_obj) \
-	      rgbdscheck.o
+	$(RM) $(roms) $(roms:.gbc=.map) $(roms:.gbc=.sym) \
+	      $(pokegold_obj) $(pokegold_debug_obj) rgbdscheck.o
 	$(MAKE) clean -C tools/
 
-compare: $(roms) $(patches)
+compare: $(roms)
 	@$(SHA1) -c roms.sha1
 
 tools:
 	$(MAKE) -C tools/
 
-
 RGBASMFLAGS += -Q8 -P includes.asm
-# Create a sym/map for debug purposes if `make` run with `DEBUG=1`
 ifeq ($(DEBUG),1)
 RGBASMFLAGS += -E
 endif
 
 $(pokegold_obj):         RGBASMFLAGS += -D _GOLD
-$(pokesilver_obj):       RGBASMFLAGS += -D _SILVER
 $(pokegold_debug_obj):   RGBASMFLAGS += -D _GOLD -D _DEBUG
-$(pokesilver_debug_obj): RGBASMFLAGS += -D _SILVER -D _DEBUG
-$(pokegold_vc_obj):      RGBASMFLAGS += -D _GOLD -D _GOLD_VC
-$(pokesilver_vc_obj):    RGBASMFLAGS += -D _SILVER -D _SILVER_VC
-
-%.patch: %_vc.gbc %.gbc vc/%.patch.template
-# Ignore the checksums added by tools/stadium at the end of the ROM
-	tools/make_patch --ignore 0x1ffdf8:0x208 $*_vc.sym $^ $@
 
 rgbdscheck.o: rgbdscheck.asm
 	$(RGBASM) -o $@ $<
 
-# Build tools when building the rom.
-# This has to happen before the rules are processed, since that's when scan_includes is run.
 ifeq (,$(filter clean tidy tools,$(MAKECMDGOALS)))
-
 $(info $(shell $(MAKE) -C tools))
-
-# The dep rules have to be explicit or else missing files won't be reported.
-# As a side effect, they're evaluated immediately instead of when the rule is invoked.
-# It doesn't look like $(shell) can be deferred so there might not be a better way.
 preinclude_deps := includes.asm $(shell tools/scan_includes includes.asm)
 define DEP
-$1: $2 $$(shell tools/scan_includes $2) $(preinclude_deps) | rgbdscheck.o
+$1: $2 $$(shell tools/scan_includes $2) $(preinclude_deps) Makefile | rgbdscheck.o
 	$$(RGBASM) $$(RGBASMFLAGS) -o $$@ $$<
 endef
-
-# Dependencies for shared objects (drop _gold and _silver from asm file basenames)
-$(foreach obj, $(filter-out $(gold_excl_obj), $(pokegold_obj)), \
-	$(eval $(call DEP,$(obj),$(obj:_gold.o=.asm))))
-$(foreach obj, $(filter-out $(silver_excl_obj), $(pokesilver_obj)), \
-	$(eval $(call DEP,$(obj),$(obj:_silver.o=.asm))))
-$(foreach obj, $(filter-out $(gold_debug_excl_obj), $(pokegold_debug_obj)), \
-	$(eval $(call DEP,$(obj),$(obj:_gold_debug.o=.asm))))
-$(foreach obj, $(filter-out $(silver_debug_excl_obj), $(pokesilver_debug_obj)), \
-	$(eval $(call DEP,$(obj),$(obj:_silver_debug.o=.asm))))
-$(foreach obj, $(filter-out $(gold_vc_excl_obj), $(pokegold_vc_obj)), \
-	$(eval $(call DEP,$(obj),$(obj:_gold_vc.o=.asm))))
-$(foreach obj, $(filter-out $(silver_vc_excl_obj), $(pokesilver_vc_obj)), \
-	$(eval $(call DEP,$(obj),$(obj:_silver_vc.o=.asm))))
-
-# Dependencies for game-exclusive objects (keep _gold and _silver in asm file basenames)
-$(foreach obj, $(gold_excl_obj) $(silver_excl_obj), \
-	$(eval $(call DEP,$(obj),$(obj:.o=.asm))))
-$(foreach obj, $(gold_debug_excl_obj), \
-	$(eval $(call DEP,$(obj),$(obj:_gold_debug.o=_gold.asm))))
-$(foreach obj, $(silver_debug_excl_obj), \
-	$(eval $(call DEP,$(obj),$(obj:_silver_debug.o=_silver.asm))))
-$(foreach obj, $(gold_vc_excl_obj), \
-	$(eval $(call DEP,$(obj),$(obj:_gold_vc.o=_gold.asm))))
-$(foreach obj, $(silver_vc_excl_obj), \
-	$(eval $(call DEP,$(obj),$(obj:_silver_vc.o=_silver.asm))))
-
+$(foreach obj,$(pokegold_obj),$(eval $(call DEP,$(obj),$(obj:_gold.o=.asm))))
+$(foreach obj,$(pokegold_debug_obj),$(eval $(call DEP,$(obj),$(obj:_gold_debug.o=.asm))))
 endif
 
-
-RGBFIXFLAGS += -cjsv -k 01 -l 0x33 -m MBC3+TIMER+RAM+BATTERY -r 3 -p 0
+RGBFIXFLAGS += -Cjsv -k 01 -l 0x33 -m MBC3+TIMER+RAM+BATTERY -r 3 -p 0
 pokegold.gbc:         RGBFIXFLAGS += -t POKEMON_GLD -i AAUE
-pokesilver.gbc:       RGBFIXFLAGS += -t POKEMON_SLV -i AAXE
 pokegold_debug.gbc:   RGBFIXFLAGS += -t POKEMON_GLD -i AAUE
-pokesilver_debug.gbc: RGBFIXFLAGS += -t POKEMON_SLV -i AAXE
-pokegold_vc.gbc:      RGBFIXFLAGS += -t POKEMON_GLD -i AAUE
-pokesilver_vc.gbc:    RGBFIXFLAGS += -t POKEMON_SLV -i AAXE
 
 %.gbc: $$(%_obj) layout.link
 	$(RGBLINK) $(RGBLINKFLAGS) -l layout.link -n $*.sym -m $*.map -o $@ $(filter %.o,$^)
 	$(RGBFIX) $(RGBFIXFLAGS) $@
 	tools/stadium $@
 
+edited: pokegold.gbc
+
+new_species_fronts := \
+	gfx/pokemon/abomasnow/front_gold.png \
+	gfx/pokemon/froslass/front_gold.png \
+	gfx/pokemon/gallade/front_gold.png \
+	gfx/pokemon/gardevoir/front_gold.png \
+	gfx/pokemon/glaceon/front_gold.png \
+	gfx/pokemon/glalie/front_gold.png \
+	gfx/pokemon/kirlia/front_gold.png \
+	gfx/pokemon/leafeon/front_gold.png \
+	gfx/pokemon/linoone/front_gold.png \
+	gfx/pokemon/luvdisc/front_gold.png \
+	gfx/pokemon/mamoswine/front_gold.png \
+	gfx/pokemon/ralts/front_gold.png \
+	gfx/pokemon/relicanth/front_gold.png \
+	gfx/pokemon/rotom/front_gold.png \
+	gfx/pokemon/snorunt/front_gold.png \
+	gfx/pokemon/snover/front_gold.png \
+	gfx/pokemon/weavile/front_gold.png \
+	gfx/pokemon/zigzagoon/front_gold.png
 
 ### LZ compression rules
 
@@ -225,29 +134,24 @@ endef
 $(foreach pic, $(wildcard gfx/pokemon/*/front.png),\
 	$(eval $(call PIC,$(pic:/front.png=))))
 
-define PIC_GS
+define PIC_GOLD
 $1/back.2bpp: RGBGFXFLAGS += --columns
 $1/back.2bpp: $1/back.png $1/normal.gbcpal
 	$$(RGBGFX) $$(RGBGFXFLAGS) --colors gbc:$$(word 2,$$^) -o $$@ $$<
 $1/front_gold.2bpp: RGBGFXFLAGS += --columns
 $1/front_gold.2bpp: $1/front_gold.png $1/normal.gbcpal
 	$$(RGBGFX) $$(RGBGFXFLAGS) --colors gbc:$$(word 2,$$^) -o $$@ $$<
-$1/front_silver.2bpp: RGBGFXFLAGS += --columns
-$1/front_silver.2bpp: $1/front_silver.png $1/normal.gbcpal
-	$$(RGBGFX) $$(RGBGFXFLAGS) --colors gbc:$$(word 2,$$^) -o $$@ $$<
-$1/normal.gbcpal: $1/front_gold.gbcpal $1/front_silver.gbcpal $1/back.gbcpal
+$1/normal.gbcpal: $1/front_gold.gbcpal $1/back.gbcpal
 	tools/gbcpal $$(tools/gbcpal) $$@ $$^
 endef
-$(foreach pic, $(wildcard gfx/pokemon/*/front_gold.png),\
-	$(eval $(call PIC_GS,$(pic:/front_gold.png=))))
+$(foreach pic, $(filter-out $(new_species_fronts),$(wildcard gfx/pokemon/*/front_gold.png)),\
+	$(eval $(call PIC_GOLD,$(pic:/front_gold.png=))))
 
 gfx/trainers/%.2bpp: RGBGFXFLAGS += --columns
 gfx/trainers/%.2bpp: gfx/trainers/%.png gfx/trainers/%.gbcpal
 	$(RGBGFX) $(RGBGFXFLAGS) --colors gbc:$(word 2,$^) -o $@ $<
 
-# A few back sprites have different compression settings for Gold and Silver
 gfx/pokemon/%/back_gold.2bpp: gfx/pokemon/%/back.2bpp ; cp -f $^ $@
-gfx/pokemon/%/back_silver.2bpp: gfx/pokemon/%/back.2bpp ; cp -f $^ $@
 
 # Egg does not have a back sprite, so it only uses egg.gbcpal
 gfx/pokemon/egg/egg.2bpp: gfx/pokemon/egg/egg.png gfx/pokemon/egg/egg.gbcpal
@@ -302,9 +206,7 @@ gfx/mystery_gift/mystery_gift.2bpp: tools/gfx += --trim-whitespace
 gfx/mystery_gift/question_mark.1bpp: tools/gfx += --remove-whitespace
 
 gfx/title/logo_bottom_gold.2bpp: tools/gfx += --trim-whitespace
-gfx/title/logo_bottom_silver.2bpp: tools/gfx += --trim-whitespace
 gfx/title/hooh_gold.2bpp: tools/gfx += --interleave --png=$<
-gfx/title/lugia_silver.2bpp: tools/gfx += --interleave --png=$<
 
 gfx/trade/ball.2bpp: tools/gfx += --remove-whitespace
 gfx/trade/game_boy.2bpp: tools/gfx += --remove-duplicates --preserve=0x23,0x27
@@ -349,9 +251,7 @@ gfx/battle/dude.2bpp: RGBGFXFLAGS += --columns
 gfx/font/unused_bold_font.1bpp: tools/gfx += --trim-whitespace
 
 gfx/sgb/gold_border.2bpp: tools/gfx += --trim-whitespace
-gfx/sgb/silver_border.2bpp: tools/gfx += --trim-whitespace
 gfx/sgb/gold_border.sgb.tilemap: gfx/sgb/gold_border.bin ; tr < $< -d '\000' > $@
-gfx/sgb/silver_border.sgb.tilemap: gfx/sgb/silver_border.bin ; tr < $< -d '\000' > $@
 
 
 ### Catch-all graphics rules
@@ -383,3 +283,161 @@ gfx/sgb/silver_border.sgb.tilemap: gfx/sgb/silver_border.bin ; tr < $< -d '\000'
 %.bin: ;
 %.blk: ;
 %.rle: ;
+
+edited_pics := \
+	gfx/pokemon/abomasnow/back.2bpp \
+	gfx/pokemon/abomasnow/front_gold.2bpp \
+	gfx/pokemon/froslass/back.2bpp \
+	gfx/pokemon/froslass/front_gold.2bpp \
+	gfx/pokemon/gallade/back.2bpp \
+	gfx/pokemon/gallade/front_gold.2bpp \
+	gfx/pokemon/gardevoir/back.2bpp \
+	gfx/pokemon/gardevoir/front_gold.2bpp \
+	gfx/pokemon/glaceon/back.2bpp \
+	gfx/pokemon/glaceon/front_gold.2bpp \
+	gfx/pokemon/glalie/back.2bpp \
+	gfx/pokemon/glalie/front_gold.2bpp \
+	gfx/pokemon/kirlia/back.2bpp \
+	gfx/pokemon/kirlia/front_gold.2bpp \
+	gfx/pokemon/leafeon/back.2bpp \
+	gfx/pokemon/leafeon/front_gold.2bpp \
+	gfx/pokemon/linoone/back.2bpp \
+	gfx/pokemon/linoone/front_gold.2bpp \
+	gfx/pokemon/luvdisc/back.2bpp \
+	gfx/pokemon/luvdisc/front_gold.2bpp \
+	gfx/pokemon/mamoswine/back.2bpp \
+	gfx/pokemon/mamoswine/front_gold.2bpp \
+	gfx/pokemon/ralts/back.2bpp \
+	gfx/pokemon/ralts/front_gold.2bpp \
+	gfx/pokemon/relicanth/back.2bpp \
+	gfx/pokemon/relicanth/front_gold.2bpp \
+	gfx/pokemon/rotom/back.2bpp \
+	gfx/pokemon/rotom/front_gold.2bpp \
+	gfx/pokemon/snorunt/back.2bpp \
+	gfx/pokemon/snorunt/front_gold.2bpp \
+	gfx/pokemon/snover/back.2bpp \
+	gfx/pokemon/snover/front_gold.2bpp \
+	gfx/pokemon/weavile/back.2bpp \
+	gfx/pokemon/weavile/front_gold.2bpp \
+	gfx/pokemon/zigzagoon/back.2bpp \
+	gfx/pokemon/zigzagoon/front_gold.2bpp \
+	gfx/trainers/beauty.2bpp \
+	gfx/trainers/blaine.2bpp \
+	gfx/trainers/giovanni.2bpp \
+	gfx/trainers/brock.2bpp \
+	gfx/trainers/bug_catcher.2bpp \
+	gfx/trainers/hiro.2bpp \
+	gfx/trainers/champion.2bpp \
+	gfx/trainers/cooltrainer_f.2bpp \
+	gfx/trainers/cooltrainer_m.2bpp \
+	gfx/trainers/cue_ball.2bpp \
+	gfx/trainers/fisher.2bpp \
+	gfx/trainers/grunt_f.2bpp \
+	gfx/trainers/koga.2bpp \
+	gfx/trainers/lass.2bpp \
+	gfx/trainers/channeler.2bpp \
+	gfx/trainers/misty.2bpp \
+	gfx/trainers/leaf.2bpp \
+	gfx/trainers/flannery.2bpp \
+	gfx/trainers/pryce.2bpp \
+	gfx/trainers/mateo.2bpp \
+	gfx/trainers/rival1.2bpp \
+	gfx/trainers/mei.2bpp \
+	gfx/trainers/sabrina.2bpp \
+	gfx/trainers/sage.2bpp \
+	gfx/trainers/schoolboy.2bpp \
+	gfx/trainers/otaku.2bpp \
+	gfx/trainers/swimmer_f.2bpp \
+	gfx/trainers/swimmer_m.2bpp \
+	gfx/trainers/couple.2bpp \
+	gfx/trainers/whitney.2bpp \
+	gfx/trainers/lorelei.2bpp \
+	gfx/trainers/youngster.2bpp
+
+edited_pals := \
+	gfx/pokemon/abomasnow/front_gold.gbcpal \
+	gfx/pokemon/froslass/front_gold.gbcpal \
+	gfx/pokemon/gallade/front_gold.gbcpal \
+	gfx/pokemon/gardevoir/front_gold.gbcpal \
+	gfx/pokemon/glaceon/front_gold.gbcpal \
+	gfx/pokemon/glalie/front_gold.gbcpal \
+	gfx/pokemon/kirlia/front_gold.gbcpal \
+	gfx/pokemon/leafeon/front_gold.gbcpal \
+	gfx/pokemon/linoone/front_gold.gbcpal \
+	gfx/pokemon/luvdisc/front_gold.gbcpal \
+	gfx/pokemon/mamoswine/front_gold.gbcpal \
+	gfx/pokemon/ralts/front_gold.gbcpal \
+	gfx/pokemon/relicanth/front_gold.gbcpal \
+	gfx/pokemon/rotom/front_gold.gbcpal \
+	gfx/pokemon/snorunt/front_gold.gbcpal \
+	gfx/pokemon/snover/front_gold.gbcpal \
+	gfx/pokemon/weavile/front_gold.gbcpal \
+	gfx/pokemon/zigzagoon/front_gold.gbcpal \
+	gfx/trainers/beauty.gbcpal \
+	gfx/trainers/blaine.gbcpal \
+	gfx/trainers/giovanni.gbcpal \
+	gfx/trainers/brock.gbcpal \
+	gfx/trainers/bug_catcher.gbcpal \
+	gfx/trainers/hiro.gbcpal \
+	gfx/trainers/champion.gbcpal \
+	gfx/trainers/cooltrainer_f.gbcpal \
+	gfx/trainers/cooltrainer_m.gbcpal \
+	gfx/trainers/cue_ball.gbcpal \
+	gfx/trainers/fisher.gbcpal \
+	gfx/trainers/grunt_f.gbcpal \
+	gfx/trainers/koga.gbcpal \
+	gfx/trainers/lass.gbcpal \
+	gfx/trainers/channeler.gbcpal \
+	gfx/trainers/misty.gbcpal \
+	gfx/trainers/leaf.gbcpal \
+	gfx/trainers/flannery.gbcpal \
+	gfx/trainers/pryce.gbcpal \
+	gfx/trainers/mateo.gbcpal \
+	gfx/trainers/rival1.gbcpal \
+	gfx/trainers/mei.gbcpal \
+	gfx/trainers/sabrina.gbcpal \
+	gfx/trainers/sage.gbcpal \
+	gfx/trainers/schoolboy.gbcpal \
+	gfx/trainers/otaku.gbcpal \
+	gfx/trainers/swimmer_f.gbcpal \
+	gfx/trainers/swimmer_m.gbcpal \
+	gfx/trainers/couple.gbcpal \
+	gfx/trainers/whitney.gbcpal \
+	gfx/trainers/lorelei.gbcpal \
+	gfx/trainers/youngster.gbcpal
+
+$(edited_pics): %.2bpp: %.png
+	$(RGBGFX) --colors embedded --columns -o $@ $<
+$(edited_pals): %.gbcpal: %.png
+	$(RGBGFX) --colors embedded -p $@ $<
+
+gfx/player/%.2bpp: RGBGFXFLAGS += --columns
+gfx/overworld/rod.2bpp: RGBGFXFLAGS += -x 1
+gfx/sprites/paper.2bpp gfx/sprites/poke_ball.2bpp: RGBGFXFLAGS += -x 20
+
+gfx/tilesets/%.2bpp: gfx/tilesets/%.png gfx/tilesets/%_bank1.png
+	$(RGBGFX) --colors dmg $(RGBGFXFLAGS) -o $@.part1 $<
+	$(RGBGFX) --colors dmg $(RGBGFXFLAGS) -o $@.part2 $(word 2,$^)
+	cat $@.part1 $@.part2 > $@
+	$(RM) $@.part1 $@.part2
+
+gfx/trainer_card/%_card.2bpp: gfx/trainer_card/%_card.png gfx/trainer_card/%_card_frame.png
+	$(RGBGFX) --colors dmg $(RGBGFXFLAGS) -o $@.part1 $<
+	$(RGBGFX) --colors dmg $(RGBGFXFLAGS) -o $@.part2 $(word 2,$^)
+	cat $@.part1 $@.part2 > $@
+	$(RM) $@.part1 $@.part2
+
+gfx/title/logo_bottom_gold.2bpp: gfx/title/logo_bottom_gold.png gfx/title/logo_bottom_extra.png
+	$(RGBGFX) --colors dmg $(RGBGFXFLAGS) -o $@.part1 $<
+	$(RGBGFX) --colors dmg $(RGBGFXFLAGS) -o $@.part2 $(word 2,$^)
+	cat $@.part1 $@.part2 > $@
+	$(RM) $@.part1 $@.part2
+
+
+gfx/%.2bpp.lz: gfx/%.2bpp gfx/%.2bpp.original
+	tools/lzcompress -u $(word 2,$^) $@.check
+	@if cmp -s $< $@.check; then cp $(word 2,$^) $@; else tools/lzcompress $< $@; fi
+	@$(RM) $@.check
+
+gfx/title/unused_logo_bottom_gold.2bpp: RGBGFXFLAGS += -x 8
+gfx/title/unused_logo_bottom_gold.2bpp.lz: LZFLAGS = -mr

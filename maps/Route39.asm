@@ -1,14 +1,3 @@
-	object_const_def
-	const ROUTE39_SAILOR
-	const ROUTE39_POKEFAN_M
-	const ROUTE39_POKEFAN_F
-	const ROUTE39_MILTANK1
-	const ROUTE39_MILTANK2
-	const ROUTE39_MILTANK3
-	const ROUTE39_MILTANK4
-	const ROUTE39_PSYCHIC_NORMAN
-	const ROUTE39_FRUIT_TREE
-
 Route39_MapScripts:
 	def_scene_scripts
 
@@ -22,93 +11,101 @@ Route39Miltank:
 	closetext
 	end
 
-TrainerPokefanmDerek:
-	trainer POKEFANM, DEREK1, EVENT_BEAT_POKEFANM_DEREK, PokefanmDerekSeenText, PokefanmDerekBeatenText, 0, .Script
+TrainerPokefanmDerek1:
+	trainer POKEFANM, DEREK1, EVENT_BEAT_POKEFANM_DEREK, PokefanmDerekSeenText, PokefanmDerekBeatenText, 0, TrainerPokefanmDerek1Script
 
-.Script:
+TrainerPokefanmDerek1Script:
 	endifjustbattled
 	opentext
 	checkevent EVENT_DEREK_READY_FOR_REMATCH
-	iftrue .WantsBattle
+	iftrue Route39DerekRematchScript
 	checkcellnum PHONE_POKEFANM_DEREK
-	iftrue .NumberAccepted
+	iftrue Route39NumberAcceptedMScript
 	checkevent EVENT_DEREK_ASKED_FOR_PHONE_NUMBER
-	iftrue .AskedAlready
+	iftrue Route39DerekAskAgainScript
 	writetext PokefanMDerekText_NotBragging
 	promptbutton
 	setevent EVENT_DEREK_ASKED_FOR_PHONE_NUMBER
-	scall .AskNumber1
-	sjump .AskForNumber
+	scall Route39AskNumber1MScript
+	sjump Route39DerekRequestNumberScript
 
-.AskedAlready:
-	scall .AskNumber2
-.AskForNumber:
+Route39DerekAskAgainScript:
+	scall Route39AskNumber2MScript
+
+Route39DerekRequestNumberScript:
 	askforphonenumber PHONE_POKEFANM_DEREK
-	ifequal PHONE_CONTACTS_FULL, .PhoneFull
-	ifequal PHONE_CONTACT_REFUSED, .NumberDeclined
+	ifequal PHONE_CONTACTS_FULL, Route39PhoneFullMScript
+	ifequal PHONE_CONTACT_REFUSED, Route39NumberDeclinedMScript
 	gettrainername STRING_BUFFER_3, POKEFANM, DEREK1
-	scall .RegisteredNumber
-	sjump .NumberAccepted
+	scall Route39RegisteredNumberMScript
+	sjump Route39NumberAcceptedMScript
 
-.WantsBattle:
-	scall .Rematch
+Route39DerekRematchScript:
+	scall Route39RematchMScript
 	winlosstext PokefanmDerekBeatenText, 0
 	checkevent EVENT_BEAT_ELITE_FOUR
-	iftrue .LoadFight2
+	iftrue Route39DerekSecondRematchScript
 	checkflag ENGINE_FLYPOINT_LAKE_OF_RAGE
-	iftrue .LoadFight1
+	iftrue Route39DerekFirstRematchScript
 	loadtrainer POKEFANM, DEREK1
 	startbattle
 	reloadmapafterbattle
 	clearevent EVENT_DEREK_READY_FOR_REMATCH
 	end
 
-.LoadFight1:
+Route39DerekFirstRematchScript:
 	loadtrainer POKEFANM, DEREK2
 	startbattle
 	reloadmapafterbattle
 	clearevent EVENT_DEREK_READY_FOR_REMATCH
 	end
 
-.LoadFight2:
+Route39DerekSecondRematchScript:
 	loadtrainer POKEFANM, DEREK3
 	startbattle
 	reloadmapafterbattle
 	clearevent EVENT_DEREK_READY_FOR_REMATCH
 	end
 
-.AskNumber1:
+Route39AskNumber1MScript:
 	jumpstd AskNumber1MScript
+
 	end
 
-.AskNumber2:
+Route39AskNumber2MScript:
 	jumpstd AskNumber2MScript
+
 	end
 
-.RegisteredNumber:
+Route39RegisteredNumberMScript:
 	jumpstd RegisteredNumberMScript
+
 	end
 
-.NumberAccepted:
+Route39NumberAcceptedMScript:
 	jumpstd NumberAcceptedMScript
+
 	end
 
-.NumberDeclined:
+Route39NumberDeclinedMScript:
 	jumpstd NumberDeclinedMScript
+
 	end
 
-.PhoneFull:
+Route39PhoneFullMScript:
 	jumpstd PhoneFullMScript
+
 	end
 
-.Rematch:
+Route39RematchMScript:
 	jumpstd RematchMScript
+
 	end
 
 TrainerPokefanfRuth:
-	trainer POKEFANF, RUTH, EVENT_BEAT_POKEFANF_RUTH, PokefanfRuthSeenText, PokefanfRuthBeatenText, 0, .Script
+	trainer POKEFANF, RUTH, EVENT_BEAT_POKEFANF_RUTH, PokefanfRuthSeenText, PokefanfRuthBeatenText, 0, TrainerPokefanfRuthScript
 
-.Script:
+TrainerPokefanfRuthScript:
 	endifjustbattled
 	opentext
 	writetext PokefanfRuthAfterBattleText
@@ -117,9 +114,9 @@ TrainerPokefanfRuth:
 	end
 
 TrainerSailorEugene:
-	trainer SAILOR, EUGENE, EVENT_BEAT_SAILOR_EUGENE, SailorEugeneSeenText, SailorEugeneBeatenText, 0, .Script
+	trainer SAILOR, EUGENE, EVENT_BEAT_SAILOR_EUGENE, SailorEugeneSeenText, SailorEugeneBeatenText, 0, TrainerSailorEugeneScript
 
-.Script:
+TrainerSailorEugeneScript:
 	endifjustbattled
 	opentext
 	writetext SailorEugeneAfterBattleText
@@ -127,10 +124,10 @@ TrainerSailorEugene:
 	closetext
 	end
 
-TrainerPsychicNorman:
-	trainer PSYCHIC_T, NORMAN, EVENT_BEAT_PSYCHIC_NORMAN, PsychicNormanSeenText, PsychicNormanBeatenText, 0, .Script
+TrainerPsychicTNorman:
+	trainer PSYCHIC_T, NORMAN, EVENT_BEAT_PSYCHIC_NORMAN, PsychicNormanSeenText, PsychicNormanBeatenText, 0, TrainerPsychicTNormanScript
 
-.Script:
+TrainerPsychicTNormanScript:
 	endifjustbattled
 	opentext
 	writetext PsychicNormanAfterBattleText
@@ -144,14 +141,11 @@ Route39Sign:
 MoomooFarmSign:
 	jumptext MoomooFarmSignText
 
-Route39TrainerTips:
+Route39TrainerTipsScript:
 	jumptext Route39TrainerTipsText
 
 Route39FruitTree:
 	fruittree FRUITTREE_ROUTE_39
-
-Route39HiddenNugget:
-	hiddenitem NUGGET, EVENT_ROUTE_39_HIDDEN_NUGGET
 
 Route39MiltankText:
 	text "MILTANK: Mooo!"
@@ -279,23 +273,23 @@ Route39_MapEvents:
 
 	def_warp_events
 	warp_event  1,  3, ROUTE_39_BARN, 1
-	warp_event  5,  3, ROUTE_39_FARMHOUSE, 1
+	warp_event 6, 3, ROUTE_39_FARMHOUSE, 1
 
 	def_coord_events
 
 	def_bg_events
-	bg_event  5, 31, BGEVENT_READ, Route39TrainerTips
+	bg_event 5, 31, BGEVENT_READ, Route39TrainerTipsScript
 	bg_event  9,  5, BGEVENT_READ, MoomooFarmSign
 	bg_event 15,  7, BGEVENT_READ, Route39Sign
-	bg_event  5, 13, BGEVENT_ITEM, Route39HiddenNugget
+	bg_event 16, 18, BGEVENT_READ, RockClimbScript
 
 	def_object_events
 	object_event 13, 29, SPRITE_SAILOR, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 5, TrainerSailorEugene, -1
-	object_event 11, 19, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 4, TrainerPokefanmDerek, -1
+	object_event 11, 19, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 4, TrainerPokefanmDerek1, -1
 	object_event 13, 22, SPRITE_POKEFAN_F, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 5, TrainerPokefanfRuth, -1
-	object_event  3, 12, SPRITE_TAUROS, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route39Miltank, -1
-	object_event  6, 11, SPRITE_TAUROS, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route39Miltank, -1
-	object_event  4, 15, SPRITE_TAUROS, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route39Miltank, -1
-	object_event  8, 13, SPRITE_TAUROS, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route39Miltank, -1
-	object_event 13,  6, SPRITE_YOUNGSTER, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerPsychicNorman, -1
-	object_event  9,  3, SPRITE_FRUIT_TREE, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route39FruitTree, -1
+	object_event 2, 12, SPRITE_TAUROS, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route39Miltank, -1
+	object_event 7, 10, SPRITE_TAUROS, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route39Miltank, -1
+	object_event 4, 14, SPRITE_TAUROS, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route39Miltank, -1
+	object_event 6, 12, SPRITE_TAUROS, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route39Miltank, -1
+	object_event 13, 6, SPRITE_YOUNGSTER, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerPsychicTNorman, -1
+	object_event 7, 15, SPRITE_TAUROS, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route39Miltank, -1

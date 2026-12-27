@@ -35,14 +35,16 @@ LavenderMartPokefanMText:
 	done
 
 LavenderMartRockerText:
-	text "I heard about a"
-	line "craftsman who"
+	text "Hey! Did you hear?"
 
-	para "makes custom #"
-	line "BALLS in the JOHTO"
+	para "TOTALLY TORCHIC is"
+	line "all the rage in"
+	cont "HOENN!"
 
-	para "town of AZALEA. I"
-	line "wish I had some."
+	para "You haven't heard?"
+
+	para "That's insane,"
+	line "man! "
 	done
 
 LavenderMart_MapEvents:

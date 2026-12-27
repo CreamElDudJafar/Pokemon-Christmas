@@ -282,7 +282,7 @@ AnthonyPhoneCallerScript:
 .DunsparceSwarm:
 	checkflag ENGINE_SWARM
 	iftrue Phone_GenericCall_Male
-	getmonname STRING_BUFFER_4, DUNSPARCE
+	getmonname STRING_BUFFER_4, LEAFEON
 	getstring STRING_BUFFER_5, PhoneDarkCaveText
 	swarm DARK_CAVE_VIOLET_ENTRANCE
 	sjump PhoneScript_SwarmCave
@@ -384,7 +384,7 @@ ArniePhoneCallerScript:
 .YanmaSwarm:
 	checkflag ENGINE_SWARM
 	iftrue Phone_GenericCall_Male
-	getmonname STRING_BUFFER_4, YANMA
+	getmonname STRING_BUFFER_4, FROSLASS
 	getstring STRING_BUFFER_5, PhoneRoute35Text
 	swarm ROUTE_35
 	sjump PhoneScript_SwarmGrass
@@ -594,7 +594,7 @@ WiltonPhoneCallerScript:
 .RemoraidSwarm:
 	checkflag ENGINE_SWARM
 	iftrue Phone_GenericCall_Male
-	getmonname STRING_BUFFER_4, REMORAID
+	getmonname STRING_BUFFER_4, RELICANTH
 	getstring STRING_BUFFER_5, PhoneRoute44Text
 	setval FISHSWARM_REMORAID
 	special ActivateFishingSwarm

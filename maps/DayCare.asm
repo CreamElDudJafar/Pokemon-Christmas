@@ -10,35 +10,32 @@ DayCare_MapScripts:
 
 DayCareEggCheckCallback:
 	checkflag ENGINE_DAY_CARE_MAN_HAS_EGG
-	iftrue .PutDayCareManOutside
+	iftrue DayCareEggCheckCallback_PutDayCareManOutside
 	clearevent EVENT_DAY_CARE_MAN_IN_DAY_CARE
 	setevent EVENT_DAY_CARE_MAN_ON_ROUTE_34
 	endcallback
 
-.PutDayCareManOutside:
+DayCareEggCheckCallback_PutDayCareManOutside:
 	setevent EVENT_DAY_CARE_MAN_IN_DAY_CARE
 	clearevent EVENT_DAY_CARE_MAN_ON_ROUTE_34
 	endcallback
 
-DayCareManScript_Inside:
 	faceplayer
 	opentext
 	special DayCareMan
 	waitbutton
 	closetext
 	end
-
-DayCareLadyScript:
 	faceplayer
 	opentext
 	checkflag ENGINE_DAY_CARE_MAN_HAS_EGG
-	iftrue .HusbandWasLookingForYou
+	iftrue DayCareGrampsScript
 	special DayCareLady
 	waitbutton
 	closetext
 	end
 
-.HusbandWasLookingForYou:
+DayCareGrampsScript:
 	writetext Text_GrampsLookingForYou
 	waitbutton
 	closetext
@@ -64,9 +61,69 @@ DayCare_MapEvents:
 	def_coord_events
 
 	def_bg_events
-	bg_event  0,  1, BGEVENT_READ, DayCareBookshelf
-	bg_event  1,  1, BGEVENT_READ, DayCareBookshelf
+	bg_event 0, 0, BGEVENT_READ, DayCareBookshelf
+	bg_event 1, 0, BGEVENT_READ, DayCareBookshelf
 
 	def_object_events
-	object_event  2,  3, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, DayCareManScript_Inside, EVENT_DAY_CARE_MAN_IN_DAY_CARE
-	object_event  5,  3, SPRITE_GRANNY, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, DayCareLadyScript, -1
+	object_event 2, 3, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, DayCareEggOfferScript, EVENT_DAY_CARE_MAN_IN_DAY_CARE
+	object_event 5, 3, SPRITE_GRANNY, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, DayCareEggCheckScript, -1
+
+DayCareEggOfferScript:
+	faceplayer
+	opentext
+	checkevent EVENT_GOT_TM08_ROCK_SMASH
+	iffalse DayCareGiveEggScript
+	special DayCareMan
+	waitbutton
+	closetext
+	end
+
+DayCareGiveEggScript:
+	writetext DayCareFoundEggText
+	promptbutton
+	readvar VAR_PARTYCOUNT
+	ifequal PARTY_LENGTH, DayCarePartyFullScript
+	giveegg TOGEPI, 5
+	closetext
+	setevent EVENT_GOT_TM08_ROCK_SMASH
+	end
+
+DayCarePartyFullScript:
+	writetext DayCareNoRoomForEggText
+	waitbutton
+	closetext
+	end
+
+DayCareFoundEggText:
+	text "We were raising"
+	line "some #MON and"
+
+	para "we were shocked to"
+	line "find an EGG!"
+
+	para "The trainer didn't"
+	line "want it, but you"
+	cont "can have it!"
+
+	para "<PLAYER> received"
+	line "an EGG!@"
+	sound_dex_fanfare_50_79
+	text_start
+	done
+
+DayCareNoRoomForEggText:
+	text "You have no room"
+	line "for this!"
+	done
+
+DayCareEggCheckScript:
+	faceplayer
+	opentext
+	checkevent EVENT_GOT_TM08_ROCK_SMASH
+	iffalse DayCareGiveEggScript
+	checkflag ENGINE_DAY_CARE_MAN_HAS_EGG
+	iftrue DayCareGrampsScript
+	special DayCareLady
+	waitbutton
+	closetext
+	end

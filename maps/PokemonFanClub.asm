@@ -15,35 +15,37 @@ PokemonFanClubChairmanScript:
 	faceplayer
 	opentext
 	checkevent EVENT_LISTENED_TO_FAN_CLUB_PRESIDENT
-	iftrue .HeardSpeech
+	iftrue PokemonFanClubChairmanScript_HeardSpeech
 	checkevent EVENT_LISTENED_TO_FAN_CLUB_PRESIDENT_BUT_BAG_WAS_FULL
-	iftrue .HeardSpeechButBagFull
+	iftrue PokemonFanClubChairmanScript_HeardSpeechButBagFull
 	writetext PokemonFanClubChairmanDidYouVisitToHearAboutMyMonText
 	yesorno
-	iffalse .NotListening
+	iffalse PokemonFanClubChairmanScript_NotListening
 	writetext PokemonFanClubChairmanRapidashText
 	promptbutton
-.HeardSpeechButBagFull:
+
+PokemonFanClubChairmanScript_HeardSpeechButBagFull:
 	writetext PokemonFanClubChairmanIWantYouToHaveThisText
 	promptbutton
-	verbosegiveitem RARE_CANDY
-	iffalse .BagFull
+	verbosegiveitem RARE_CANDY, 1
+	iffalse PokemonFanClubEndConversationScript
 	setevent EVENT_LISTENED_TO_FAN_CLUB_PRESIDENT
 	writetext PokemonFanClubChairmanItsARareCandyText
 	waitbutton
 	closetext
 	end
 
-.HeardSpeech:
+PokemonFanClubChairmanScript_HeardSpeech:
 	writetext PokemonFanClubChairmanMoreTalesToTellText
 	waitbutton
 	closetext
 	end
 
-.NotListening:
+PokemonFanClubChairmanScript_NotListening:
 	writetext PokemonFanClubChairmanHowDisappointingText
 	waitbutton
-.BagFull:
+
+PokemonFanClubEndConversationScript:
 	closetext
 	end
 
@@ -51,32 +53,32 @@ PokemonFanClubReceptionistScript:
 	jumptextfaceplayer PokemonFanClubReceptionistText
 
 PokemonFanClubClefairyGuyScript:
-	faceplayer
-	opentext
+	jumptextfaceplayer PokemonFanClubClefairyGuyClefairyIsSoAdorableText
+
 	checkevent EVENT_GOT_LOST_ITEM_FROM_FAN_CLUB
-	iftrue .GotLostItem
+	iftrue PokemonFanClubClefairyGuyScript_GotLostItem
 	checkevent EVENT_RETURNED_MACHINE_PART
-	iftrue .FoundClefairyDoll
+	iftrue PokemonFanClubClefairyGuyScript_FoundClefairyDoll
 	writetext PokemonFanClubClefairyGuyClefairyIsSoAdorableText
 	waitbutton
 	closetext
 	end
 
-.FoundClefairyDoll:
+PokemonFanClubClefairyGuyScript_FoundClefairyDoll:
 	writetext PokemonFanClubClefairyGuyMakingDoWithADollIFoundText
 	checkevent EVENT_MET_COPYCAT_FOUND_OUT_ABOUT_LOST_ITEM
-	iftrue .MetCopycat
+	iftrue PokemonFanClubClefairyGuyScript_MetCopycat
 	waitbutton
 	closetext
 	end
 
-.MetCopycat:
+PokemonFanClubClefairyGuyScript_MetCopycat:
 	promptbutton
 	writetext PokemonFanClubClefairyGuyTakeThisDollBackToGirlText
 	promptbutton
 	waitsfx
-	giveitem LOST_ITEM
-	iffalse .NoRoom
+	giveitem PAL_PAD
+	iffalse PokemonFanClubClefairyGuyScript_NoRoom
 	disappear POKEMONFANCLUB_FAIRY
 	writetext PokemonFanClubPlayerReceivedDollText
 	playsound SFX_KEY_ITEM
@@ -86,13 +88,13 @@ PokemonFanClubClefairyGuyScript:
 	closetext
 	end
 
-.GotLostItem:
+PokemonFanClubClefairyGuyScript_GotLostItem:
 	writetext PokemonFanClubClefairyGuyGoingToGetARealClefairyText
 	waitbutton
 	closetext
 	end
 
-.NoRoom:
+PokemonFanClubClefairyGuyScript_NoRoom:
 	writetext PokemonFanClubClefairyGuyPackIsJammedFullText
 	waitbutton
 	closetext
@@ -102,7 +104,7 @@ PokemonFanClubTeacherScript:
 	jumptextfaceplayer PokemonFanClubTeacherText
 
 PokemonFanClubClefairyDollScript:
-	jumptext PokemonFanClubClefairyDollText
+	jumptextfaceplayer PokemonFanClubClefairyDollText
 
 PokemonFanClubBayleefScript:
 	opentext
@@ -271,12 +273,9 @@ PokemonFanClubTeacherText:
 	done
 
 PokemonFanClubClefairyDollText:
-	text "It's a CLEFAIRY!"
-	line "Huh?"
-
-	para "Oh, right. It's a"
-	line "CLEFAIRY #"
-	cont "DOLL."
+	text "It's a CLEFAIRY"
+	line "that is wearing a"
+	cont "PINK BOW."
 	done
 
 PokemonFanClubBayleefText:
@@ -312,5 +311,5 @@ PokemonFanClub_MapEvents:
 	object_event  4,  1, SPRITE_RECEPTIONIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, PokemonFanClubReceptionistScript, -1
 	object_event  2,  3, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, PokemonFanClubClefairyGuyScript, -1
 	object_event  7,  2, SPRITE_TEACHER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, PokemonFanClubTeacherScript, -1
-	object_event  2,  4, SPRITE_FAIRY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, PokemonFanClubClefairyDollScript, EVENT_VERMILION_FAN_CLUB_DOLL
+	object_event 2, 4, SPRITE_FAIRY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, PokemonFanClubClefairyDollScript, -1
 	object_event  7,  3, SPRITE_ODDISH, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, PokemonFanClubBayleefScript, -1

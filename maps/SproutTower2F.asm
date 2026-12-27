@@ -9,9 +9,9 @@ SproutTower2F_MapScripts:
 	def_callbacks
 
 TrainerSageNico:
-	trainer SAGE, NICO, EVENT_BEAT_SAGE_NICO, SageNicoSeenText, SageNicoBeatenText, 0, .Script
+	trainer SAGE, NICO, EVENT_BEAT_SAGE_NICO, SageNicoSeenText, SageNicoBeatenText, 0, TrainerSageNicoScript
 
-.Script:
+TrainerSageNicoScript:
 	endifjustbattled
 	opentext
 	writetext SageNicoAfterBattleText
@@ -20,9 +20,9 @@ TrainerSageNico:
 	end
 
 TrainerSageEdmond:
-	trainer SAGE, EDMOND, EVENT_BEAT_SAGE_EDMOND, SageEdmondSeenText, SageEdmondBeatenText, 0, .Script
+	trainer SAGE, EDMOND, EVENT_BEAT_SAGE_EDMOND, SageEdmondSeenText, SageEdmondBeatenText, 0, TrainerSageEdmondScript
 
-.Script:
+TrainerSageEdmondScript:
 	endifjustbattled
 	opentext
 	writetext SageEdmondAfterBattleText
@@ -30,11 +30,11 @@ TrainerSageEdmond:
 	closetext
 	end
 
-SproutTower2FStatue:
+SproutTower2FStatueScript:
 	jumptext SproutTower2FStatueText
 
-SproutTower2FXDefend:
-	itemball X_DEFEND
+SproutTower2FSmokeBall:
+	itemball SMOKE_BALL
 
 SageNicoSeenText:
 	text "However hard we"
@@ -94,9 +94,9 @@ SproutTower2F_MapEvents:
 	def_coord_events
 
 	def_bg_events
-	bg_event 12, 15, BGEVENT_READ, SproutTower2FStatue
+	bg_event 12, 15, BGEVENT_READ, SproutTower2FStatueScript
 
 	def_object_events
-	object_event 14,  4, SPRITE_SAGE, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 2, TrainerSageNico, -1
-	object_event  3, 15, SPRITE_SAGE, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 4, TrainerSageEdmond, -1
-	object_event  3,  1, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, SproutTower2FXDefend, EVENT_SPROUT_TOWER_2F_X_DEFEND
+	object_event 14, 4, SPRITE_SAGE, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 2, TrainerSageNico, EVENT_RIVAL_CHERRYGROVE_CITY
+	object_event 3, 15, SPRITE_SAGE, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 4, TrainerSageEdmond, EVENT_RIVAL_CHERRYGROVE_CITY
+	object_event 3, 1, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, SproutTower2FSmokeBall, EVENT_SPROUT_TOWER_2F_X_DEFEND

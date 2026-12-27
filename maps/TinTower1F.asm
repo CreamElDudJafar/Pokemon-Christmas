@@ -44,8 +44,8 @@ TinTower1F_MapEvents:
 	db 0, 0 ; filler
 
 	def_warp_events
-	warp_event  9, 15, ECRUTEAK_CITY, 12
-	warp_event 10, 15, ECRUTEAK_CITY, 12
+	warp_event 9, 15, ECRUTEAK_CITY, 14
+	warp_event 10, 15, ECRUTEAK_CITY, 14
 	warp_event 10,  2, TIN_TOWER_2F, 2
 
 	def_coord_events
@@ -53,4 +53,4 @@ TinTower1F_MapEvents:
 	def_bg_events
 
 	def_object_events
-	object_event 10,  2, SPRITE_SAGE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, TinTowerSageScript, EVENT_TEAM_ROCKET_DISBANDED
+	object_event 10, 2, SPRITE_SAGE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, TinTowerSageScript, EVENT_GOT_SILVER_WING

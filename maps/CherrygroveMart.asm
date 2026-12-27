@@ -10,13 +10,13 @@ CherrygroveMart_MapScripts:
 
 CherrygroveMartClerkScript:
 	opentext
-	checkevent EVENT_GAVE_MYSTERY_EGG_TO_ELM
-	iftrue .PokeBallsInStock
-	pokemart MARTTYPE_STANDARD, MART_CHERRYGROVE
+	pokemart MARTTYPE_STANDARD, MART_CHERRYGROVE_DEX
 	closetext
 	end
 
-.PokeBallsInStock:
+	pokemart MARTTYPE_STANDARD, MART_CHERRYGROVE
+	closetext
+	end
 	pokemart MARTTYPE_STANDARD, MART_CHERRYGROVE_DEX
 	closetext
 	end
@@ -24,14 +24,14 @@ CherrygroveMartClerkScript:
 CherrygroveMartCooltrainerMScript:
 	faceplayer
 	opentext
-	checkevent EVENT_GAVE_MYSTERY_EGG_TO_ELM
-	iftrue .PokeBallsInStock
+	checkevent EVENT_ROUTE_2_HIDDEN_REVIVE
+	iftrue CherrygroveMartCooltrainerMScript_PokeBallsInStock
 	writetext CherrygroveMartCooltrainerMText
 	waitbutton
 	closetext
 	end
 
-.PokeBallsInStock:
+CherrygroveMartCooltrainerMScript_PokeBallsInStock:
 	writetext CherrygroveMartCooltrainerMText_PokeBallsInStock
 	waitbutton
 	closetext
@@ -41,32 +41,33 @@ CherrygroveMartYoungsterScript:
 	jumptextfaceplayer CherrygroveMartYoungsterText
 
 CherrygroveMartCooltrainerMText:
-	text "They're fresh out"
-	line "of # BALLS!"
+	text "Hey man, how's it"
+	line "going?"
 
-	para "When will they get"
-	line "more of them?"
+	para "Pretty sweet new"
+	line "#MON you got"
+	cont "there! "
 	done
 
 CherrygroveMartCooltrainerMText_PokeBallsInStock:
-	text "# BALLS are in"
-	line "stock! Now I can"
-	cont "catch #MON!"
+	text "Hey, <PLAYER>."
+
+	line "Lookin' good, as"
+	cont "always!"
+
+	para "Nice #MON!"
 	done
 
 CherrygroveMartYoungsterText:
-	text "When I was walking"
-	line "in the grass, a"
+	text "This store doesn't"
+	line "have the best"
+	cont "selection, but it"
+	cont "works."
 
-	para "bug #MON poi-"
-	line "soned my #MON!"
-
-	para "I just kept going,"
-	line "but then my"
-	cont "#MON fainted."
-
-	para "You should keep an"
-	line "ANTIDOTE with you."
+	para "I do wish that"
+	line "they had a better"
+	cont "variety of #"
+	cont "BALLs to choose."
 	done
 
 CherrygroveMart_MapEvents:

@@ -21,18 +21,18 @@ SaffronMartCooltrainerFScript:
 	jumptextfaceplayer SaffronMartCooltrainerFText
 
 SaffronMartCooltrainerMText:
-	text "There's a big"
-	line "RADIO TOWER in"
-	cont "LAVENDER."
+	text "Wow, they have a"
+	line "lot of cans of"
+	cont "SPAM!"
 	done
 
 SaffronMartCooltrainerFText:
-	text "I want to become"
-	line "stronger, but I'm"
-	cont "not good yet…"
+	text "Brr! I came in to"
+	line "get warm! "
 
-	para "Could you show me"
-	line "how sometime?"
+	para "Even with my UGG"
+	line "boots and North-"
+	cont "Face, its cold! "
 	done
 
 SaffronMart_MapEvents:

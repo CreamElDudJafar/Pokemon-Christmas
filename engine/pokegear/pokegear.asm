@@ -132,16 +132,7 @@ Pokegear_LoadGFX:
 	call GetWorldMapLocation
 	cp LANDMARK_FAST_SHIP
 	jr z, .ssaqua
-	ld hl, ChrisSpriteGFX
-	ld de, vTiles0 tile $10
-	ld bc, 4 tiles
-	ld a, BANK(ChrisSpriteGFX)
-	call FarCopyBytes
-	ld hl, ChrisSpriteGFX + 12 tiles
-	ld de, vTiles0 tile $14
-	ld bc, 4 tiles
-	ld a, BANK(ChrisSpriteGFX)
-	call FarCopyBytes
+	farcall SelectPlayerTiles
 	ret
 
 .ssaqua
@@ -2678,15 +2669,13 @@ TownMapMon:
 TownMapPlayerIcon:
 ; Draw the player icon at town map location in a
 	push af
-	ld de, ChrisSpriteGFX
-; Standing icon
+	call GetStandingTiles
 	ld hl, vTiles0 tile $10
-	lb bc, BANK(ChrisSpriteGFX), 4
+	call GetPlayerTileBank
 	call Request2bpp
-; Walking icon
-	ld de, ChrisSpriteGFX + 12 tiles
+	call GetWalkingTiles
 	ld hl, vTiles0 tile $14
-	lb bc, BANK(ChrisSpriteGFX), 4
+	call GetPlayerTileBank
 	ld a, BANK(ChrisSpriteGFX) ; does nothing
 	call Request2bpp
 ; Animation/palette

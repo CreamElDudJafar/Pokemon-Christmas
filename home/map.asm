@@ -146,12 +146,9 @@ LoadMetatiles::
 	ld e, l
 	ld d, h
 	; Set hl to the address of the current metatile data ([wTilesetBlocksAddress] + (a) tiles).
-	; This is buggy; it wraps around past 128 blocks.
-	; To fix, uncomment the line below.
-	add a ; Comment or delete this line to fix the above bug.
 	ld l, a
 	ld h, 0
-	; add hl, hl
+	add hl, hl
 	add hl, hl
 	add hl, hl
 	add hl, hl
@@ -1516,12 +1513,8 @@ ObjectEventText::
 	text_far _ObjectEventText
 	text_end
 
-BGEvent:: ; unreferenced
-	jumptext BGEventText
-
-BGEventText::
-	text_far _BGEventText
-	text_end
+RockClimbScript::
+	farsjump UseRockClimb
 
 CoordinatesEvent:: ; unreferenced
 	jumptext CoordinatesEventText
@@ -1727,28 +1720,7 @@ ClearBGMapBuffer:: ; unreferenced
 	ret
 
 LoadTilesetGFX::
-	ld hl, wTilesetAddress
-	ld a, [hli]
-	ld h, [hl]
-	ld l, a
-	ld de, vTiles2
-	ld a, [wTilesetBank]
-	call FarDecompress
-
-; These tilesets support dynamic per-mapgroup roof tiles.
-	ld a, [wMapTileset]
-	cp TILESET_JOHTO
-	jr z, .load_roof
-	cp TILESET_JOHTO_MODERN
-	jr z, .load_roof
-	jr .skip_roof
-
-.load_roof
-	farcall LoadMapGroupRoof
-
-.skip_roof
-	xor a
-	ldh [hTileAnimFrame], a
+	farcall LoadChristmasTileset
 	ret
 
 BufferScreen::

@@ -10,55 +10,55 @@ HiddenPowerGuy:
 	faceplayer
 	opentext
 	checkevent EVENT_GOT_TM10_HIDDEN_POWER
-	iftrue .AlreadyGotItem
+	iftrue HiddenPowerGuy_AlreadyGotItem
 	writetext HiddenPowerGuyText1
 	promptbutton
-	verbosegiveitem TM_HIDDEN_POWER
-	iffalse .Done
+	verbosegiveitem TM_BLIZZARD
+	iffalse HiddenPowerGuy_Done
 	setevent EVENT_GOT_TM10_HIDDEN_POWER
 	writetext HiddenPowerGuyText2
 	waitbutton
 	closetext
 	end
-.AlreadyGotItem:
+
+HiddenPowerGuy_AlreadyGotItem:
 	writetext HiddenPowerGuyText3
 	waitbutton
-.Done:
+
+HiddenPowerGuy_Done:
 	closetext
 	end
 
-HiddenPowerHouseBookshelf:
+LakeOfRageHiddenPowerHouseDifficultBookshelfScript:
 	jumpstd DifficultBookshelfScript
 
 HiddenPowerGuyText1:
-	text "…You have strayed"
-	line "far…"
+	text "The world is"
+	line "covered in a"
+	cont "blanket of snow."
 
-	para "Here I have medi-"
-	line "tated. Inside me,"
+	para "In times like"
+	line "these, no #MON"
+	cont "skill is better"
+	cont "suited than this."
 
-	para "a new power has"
-	line "been awakened."
-
-	para "Let me share my"
-	line "power with your"
-
-	para "#MON."
-	line "Take this, child."
+	para "I want you to have"
+	line "this TM, and use"
+	cont "it."
 	done
 
 HiddenPowerGuyText2:
-	text "Do you see it? It"
-	line "is HIDDEN POWER!"
+	text "That TM teaches"
+	line "BLIZZARD. "
 
-	para "It draws out the"
-	line "power of #MON"
-	cont "for attacking."
+	para "Your #MON will"
+	line "be as powerful as"
+	cont "the winter wind. "
 
-	para "Remember this: its"
-	line "type and power de-"
-	cont "pend on the #-"
-	cont "MON using it."
+	para "They will blow"
+	line "away your opponent"
+	cont "like winter blows"
+	cont "away the autumn. "
 	done
 
 HiddenPowerGuyText3:
@@ -75,8 +75,8 @@ LakeOfRageHiddenPowerHouse_MapEvents:
 	def_coord_events
 
 	def_bg_events
-	bg_event  0,  1, BGEVENT_READ, HiddenPowerHouseBookshelf
-	bg_event  1,  1, BGEVENT_READ, HiddenPowerHouseBookshelf
+	bg_event 0, 1, BGEVENT_READ, LakeOfRageHiddenPowerHouseDifficultBookshelfScript
+	bg_event 1, 1, BGEVENT_READ, LakeOfRageHiddenPowerHouseDifficultBookshelfScript
 
 	def_object_events
 	object_event  2,  3, SPRITE_FISHER, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, HiddenPowerGuy, -1

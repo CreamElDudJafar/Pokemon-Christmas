@@ -7,57 +7,60 @@ Route35GoldenrodGate_MapScripts:
 
 	def_callbacks
 
-RandyScript:
-	faceplayer
-	opentext
+Route35GoldenrodGateRandyAskTakeThisMonToMyFriendScript:
+	jumptextfaceplayer Route35GoldenrodGateRandyAskTakeThisMonToMyFriendText
+
 	checkevent EVENT_GOT_HP_UP_FROM_RANDY
-	iftrue .gothpup
+	iftrue RandyScript_gothpup
 	checkevent EVENT_GAVE_KENYA
-	iftrue .questcomplete
+	iftrue RandyScript_questcomplete
 	checkevent EVENT_GOT_KENYA
-	iftrue .alreadyhavekenya
+	iftrue RandyScript_alreadyhavekenya
 	writetext Route35GoldenrodGateRandyAskTakeThisMonToMyFriendText
 	yesorno
-	iffalse .refused
+	iffalse RandyScript_refused
 	writetext Route35GoldenrodGateRandyThanksText
 	promptbutton
 	waitsfx
 	readvar VAR_PARTYCOUNT
-	ifequal PARTY_LENGTH, .partyfull
+	ifequal PARTY_LENGTH, RandyScript_partyfull
 	writetext Route35GoldenrodGatePlayerReceivedAMonWithMailText
 	playsound SFX_KEY_ITEM
 	waitsfx
 	givepoke SPEAROW, 10, NO_ITEM, GiftSpearowName, GiftSpearowOTName
 	givepokemail GiftSpearowMail
 	setevent EVENT_GOT_KENYA
-.alreadyhavekenya
+
+RandyScript_alreadyhavekenya:
 	writetext Route35GoldenrodGateRandyWeirdTreeBlockingRoadText
 	waitbutton
 	closetext
 	end
 
-.partyfull
+RandyScript_partyfull:
 	writetext Route35GoldenrodGateRandyCantCarryAnotherMonText
 	waitbutton
 	closetext
 	end
 
-.refused
+RandyScript_refused:
 	writetext Route35GoldenrodGateRandyOhNeverMindThenText
 	waitbutton
 	closetext
 	end
 
-.questcomplete
+RandyScript_questcomplete:
 	writetext Route35GoldenrodGateRandySomethingForYourTroubleText
 	promptbutton
 	verbosegiveitem HP_UP
-	iffalse .bagfull
+	iffalse RandyScript_bagfull
 	setevent EVENT_GOT_HP_UP_FROM_RANDY
-.gothpup
+
+RandyScript_gothpup:
 	writetext Route35GoldenrodGateRandyMyPalWasSnoozingRightText
 	waitbutton
-.bagfull
+
+RandyScript_bagfull:
 	closetext
 	end
 
@@ -76,28 +79,28 @@ Route35GoldenrodGatePokefanFScript:
 	faceplayer
 	opentext
 	checkevent EVENT_FOUGHT_SUDOWOODO
-	iftrue .FoughtSudowoodo
+	iftrue Route35GoldenrodGatePokefanFScript_FoughtSudowoodo
 	writetext Route35GoldenrodGatePokefanFText
 	waitbutton
 	closetext
 	end
 
-.FoughtSudowoodo
+Route35GoldenrodGatePokefanFScript_FoughtSudowoodo:
 	writetext Route35GoldenrodGatePokefanFText_FoughtSudowoodo
 	waitbutton
 	closetext
 	end
 
 Route35GoldenrodGateRandyAskTakeThisMonToMyFriendText:
-	text "Excuse me, guy!"
-	line "Can you do a guy"
-	cont "a favor?"
+	text "I wish we got the"
+	line "holidays off."
 
-	para "Can you take this"
-	line "#MON with MAIL"
-	cont "to my friend?"
+	para "Sitting in this"
+	line "gatehouse all day"
 
-	para "He's on ROUTE 31."
+	para "is pretty boring"
+	line "if I do say so"
+	cont "myself!"
 	done
 
 Route35GoldenrodGateRandyThanksText:
@@ -123,7 +126,7 @@ Route35GoldenrodGateRandyWeirdTreeBlockingRoadText:
 	cont "ROUTE 31!"
 
 	para "Oh, yeah. There"
-	line "was a weird tree"
+	line "was an ice block"
 	cont "blocking the road."
 
 	para "I wonder if it's"
@@ -156,23 +159,25 @@ Route35GoldenrodGateRandyMyPalWasSnoozingRightText:
 	done
 
 Route35GoldenrodGatePokefanFText:
-	text "A strange tree is"
+	text "A block of ice is"
 	line "blocking the road."
 
-	para "It wriggles around"
-	line "if you talk to it."
+	para "It's a real pain"
+	line "in the neck to"
+	cont "travelers."
 
-	para "I heard it became"
-	line "wild when someone"
+	para "Maybe a #MON"
+	line "would be able to"
+	cont "melt it with a"
+	cont "move? "
 
-	para "watered it with a"
-	line "SQUIRTBOTTLE."
+	para "I hope so! "
 	done
 
 Route35GoldenrodGatePokefanFText_FoughtSudowoodo:
-	text "I like the #MON"
-	line "Lullaby they play"
-	cont "on the radio."
+	text "I like Christmas"
+	line "music they play"
+	cont "on the radio. "
 	done
 
 Route35GoldenrodGate_MapEvents:
@@ -189,5 +194,5 @@ Route35GoldenrodGate_MapEvents:
 	def_bg_events
 
 	def_object_events
-	object_event  0,  4, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, RandyScript, -1
+	object_event 0, 4, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route35GoldenrodGateRandyAskTakeThisMonToMyFriendScript, -1
 	object_event  6,  4, SPRITE_POKEFAN_F, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 1, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, Route35GoldenrodGatePokefanFScript, -1

@@ -6,7 +6,6 @@ PlayersNeighborsHouse_MapScripts:
 
 	def_callbacks
 
-PlayersNeighborsDaughterScript:
 	jumptextfaceplayer PlayersNeighborsDaughterText
 
 PlayersNeighborsHouseBookshelfScript:
@@ -14,9 +13,9 @@ PlayersNeighborsHouseBookshelfScript:
 
 PlayersNeighborsHouseRadioScript:
 	checkevent EVENT_GOT_A_POKEMON_FROM_ELM
-	iftrue .NormalRadio
+	iftrue PlayersNeighborsHouseRadioScript_NormalRadio
 	checkevent EVENT_LISTENED_TO_INITIAL_RADIO
-	iftrue .AbbreviatedRadio
+	iftrue PlayersNeighborsHouseRadioScript_AbbreviatedRadio
 	playmusic MUSIC_POKEMON_TALK
 	opentext
 	writetext PlayerNeighborRadioText1
@@ -31,9 +30,11 @@ PlayersNeighborsHouseRadioScript:
 	closetext
 	setevent EVENT_LISTENED_TO_INITIAL_RADIO
 	end
-.NormalRadio:
+
+PlayersNeighborsHouseRadioScript_NormalRadio:
 	jumpstd Radio1Script
-.AbbreviatedRadio:
+
+PlayersNeighborsHouseRadioScript_AbbreviatedRadio:
 	opentext
 	writetext PlayerNeighborRadioText4
 	pause 45
@@ -41,22 +42,18 @@ PlayersNeighborsHouseRadioScript:
 	end
 
 PlayersNeighborsDaughterText:
-	text "PIKACHU is an"
-	line "evolved #MON."
+	text "I'm afraid it's a "
+	line "bit too cold out "
+	cont "to suit me. "
 
-	para "I was amazed by"
-	line "PROF.ELM's find-"
-	cont "ings."
+	para "I'm happy to stay"
+	line "in here drinking a"
+	cont "good cup of hot "
+	cont "cocoa though. "
 
-	para "He's so famous for"
-	line "his research on"
-	cont "#MON evolution."
-
-	para "…sigh…"
-
-	para "I wish I could be"
-	line "a researcher like"
-	cont "him…"
+	para "Christmas time is "
+	line "wonderful, don't "
+	cont "you agree? "
 	done
 
 PlayerNeighborRadioText1:
@@ -89,9 +86,67 @@ PlayersNeighborsHouse_MapEvents:
 	def_coord_events
 
 	def_bg_events
-	bg_event  0,  1, BGEVENT_READ, PlayersNeighborsHouseBookshelfScript
-	bg_event  1,  1, BGEVENT_READ, PlayersNeighborsHouseBookshelfScript
+	bg_event 0, 0, BGEVENT_READ, PlayersNeighborsHouseBookshelfScript
+	bg_event 1, 0, BGEVENT_READ, PlayersNeighborsHouseBookshelfScript
 	bg_event  7,  1, BGEVENT_READ, PlayersNeighborsHouseRadioScript
 
 	def_object_events
-	object_event  2,  3, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, PlayersNeighborsDaughterScript, -1
+	object_event 2, 3, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, PlayersNeighborsHouseNeighborScript, -1
+
+PlayersNeighborsHouseNeighborScript:
+	faceplayer
+	opentext
+	checkevent EVENT_TURNED_OFF_SECURITY_CAMERAS
+	iftrue PlayersNeighborsHouseGiveHotCocoaScript
+	writetext PlayersNeighborsHouseDislikesColdText
+	promptbutton
+	verbosegiveitem HOT_COCOA, 1
+	iffalse PlayersNeighborsHouseNoRoomScript
+	writetext PlayersNeighborsHouseHotCocoaText
+	setevent EVENT_TURNED_OFF_SECURITY_CAMERAS
+	waitbutton
+	closetext
+	end
+
+PlayersNeighborsHouseGiveHotCocoaScript:
+	writetext PlayersNeighborsHouseHotCocoaText
+	waitbutton
+	closetext
+	end
+
+PlayersNeighborsHouseNoRoomScript:
+	writetext PlayersNeighborsHouseNoRoomText
+	waitbutton
+	closetext
+	end
+
+PlayersNeighborsHouseDislikesColdText:
+	text "I really don't"
+	line "like the cold"
+	cont "very much."
+
+	para "I'm in here having"
+	line "a cup of HOT COCOA"
+	cont "to warm up."
+
+	para "Here, I'll share"
+	line "one with you!"
+	done
+
+PlayersNeighborsHouseHotCocoaText:
+	text "HOT COCOA doesn't"
+	line "only taste good,"
+
+	para "it also heals a"
+	line "#MON's HP!"
+
+	para "Isn't that handy?"
+	done
+
+PlayersNeighborsHouseNoRoomText:
+	text "Oh, I'm sorry."
+
+	para "I guess you can't"
+	line "carry this right"
+	cont "now."
+	done

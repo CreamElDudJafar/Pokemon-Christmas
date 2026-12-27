@@ -1,13 +1,13 @@
 	object_const_def
 	const CELADONCITY_FISHER
 	const CELADONCITY_POLIWAG
-	const CELADONCITY_TEACHER1
+	const CELADONCITY_YOUNGSTER
 	const CELADONCITY_GRAMPS1
 	const CELADONCITY_GRAMPS2
 	const CELADONCITY_YOUNGSTER1
-	const CELADONCITY_YOUNGSTER2
-	const CELADONCITY_TEACHER2
 	const CELADONCITY_LASS
+	const CELADONCITY_TEACHER2
+	const CELADONCITY_LASS2
 
 CeladonCity_MapScripts:
 	def_scene_scripts
@@ -30,13 +30,11 @@ CeladonCityPoliwrath:
 	closetext
 	end
 
-CeladonCityTeacher1Script:
 	jumptextfaceplayer CeladonCityTeacher1Text
 
 CeladonCityGramps1Script:
 	jumptextfaceplayer CeladonCityGramps1Text
 
-CeladonCityGramps2Script:
 	jumptextfaceplayer CeladonCityGramps2Text
 
 CeladonCityYoungster1Script:
@@ -89,14 +87,14 @@ CeladonCityPoliwrathText:
 	done
 
 CeladonCityTeacher1Text:
-	text "I lost at the slot"
-	line "machines again…"
+	text "Being in cram"
+	line "school sucks."
 
-	para "We girls also play"
-	line "the slots now."
+	para "I hope next year I"
+	line "can pass the exam"
+	cont "to get into KEIO!"
 
-	para "You should check"
-	line "them out too."
+	para "But I doubt it… "
 	done
 
 CeladonCityGramps1Text:
@@ -132,13 +130,17 @@ CeladonCityYoungster1Text:
 	done
 
 CeladonCityYoungster2Text:
-	text "They're holding an"
-	line "eating contest at"
-	cont "the restaurant."
+	text "These guys just"
+	line "opened a new"
 
-	para "Just watching them"
-	line "go at it makes me"
-	cont "feel bloated…"
+	para "restaurant over"
+	line "there."
+
+	para "It's called SLACK"
+	line "JACK's."
+
+	para "It's pretty fun,"
+	line "apprently!"
 	done
 
 CeladonCityTeacher2Text:
@@ -159,11 +161,11 @@ CeladonCityTeacher2Text:
 	done
 
 CeladonCityLassText:
-	text "Looking at the"
-	line "ground while I was"
+	text "I'm thinking of"
+	line "going to play the"
+	cont "slots."
 
-	para "walking made me"
-	line "dizzy."
+	para "Care to join me?"
 	done
 
 CeladonCitySignText:
@@ -194,8 +196,9 @@ CeladonCityMansionSignText:
 
 CeladonCityGameCornerSignText:
 	text "The Playground for"
-	line "Everybody--CELADON"
-	cont "GAME CORNER"
+	line "Everybody! "
+
+	para "ROCKET GAME CORNER"
 	done
 
 CeladonCityTrainerTipsText:
@@ -217,35 +220,77 @@ CeladonCity_MapEvents:
 	db 0, 0 ; filler
 
 	def_warp_events
-	warp_event  4,  9, CELADON_DEPT_STORE_1F, 1
-	warp_event 16,  9, CELADON_MANSION_1F, 1
-	warp_event 16,  3, CELADON_MANSION_1F, 3
-	warp_event 17,  3, CELADON_MANSION_1F, 3
+	warp_event 7, 9, CELADON_DEPT_STORE_1F, 1
+	warp_event 20, 9, CELADON_MANSION_1F, 1
+	warp_event 33, 29, CELADON_HOTEL, 1
+	warp_event 21, 3, CELADON_MANSION_1F, 3
 	warp_event 29,  9, CELADON_POKECENTER_1F, 1
 	warp_event 18, 19, CELADON_GAME_CORNER, 1
 	warp_event 23, 19, CELADON_GAME_CORNER_PRIZE_ROOM, 1
-	warp_event 10, 29, CELADON_GYM, 1
-	warp_event 25, 29, CELADON_CAFE, 1
+	warp_event 8, 30, CELADON_GYM, 1
+	warp_event 25, 9, CELADON_CAFE, 1
 
 	def_coord_events
 
 	def_bg_events
 	bg_event 23, 21, BGEVENT_READ, CeladonCitySign
-	bg_event 11, 31, BGEVENT_READ, CeladonGymSign
-	bg_event  6,  9, BGEVENT_READ, CeladonCityDeptStoreSign
-	bg_event 13,  9, BGEVENT_READ, CeladonCityMansionSign
+	bg_event 6, 30, BGEVENT_READ, CeladonGymSign
+	bg_event 8, 9, BGEVENT_READ, CeladonCityDeptStoreSign
+	bg_event 17, 9, BGEVENT_READ, CeladonCityMansionSign
 	bg_event 19, 21, BGEVENT_READ, CeladonCityGameCornerSign
 	bg_event 29, 21, BGEVENT_READ, CeladonCityTrainerTips
 	bg_event 30,  9, BGEVENT_READ, CeladonCityPokecenterSign
 	bg_event 37, 21, BGEVENT_ITEM, CeladonCityHiddenPpUp
 
 	def_object_events
-	object_event 26, 11, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, CeladonCityFisherScript, -1
-	object_event 27, 11, SPRITE_POLIWAG, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, CeladonCityPoliwrath, -1
-	object_event 20, 24, SPRITE_TEACHER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 2, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CeladonCityTeacher1Script, -1
-	object_event 14, 16, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, CeladonCityGramps1Script, -1
-	object_event  8, 31, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CeladonCityGramps2Script, -1
-	object_event 18, 13, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 2, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, CeladonCityYoungster1Script, -1
-	object_event 24, 33, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, CeladonCityYoungster2Script, -1
-	object_event  6, 14, SPRITE_TEACHER, SPRITEMOVEDATA_WANDER, 2, 2, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, CeladonCityTeacher2Script, -1
-	object_event  7, 22, SPRITE_LASS, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 2, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CeladonCityLassScript, -1
+	object_event 25, 30, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, CeladonCityFisherScript, -1
+	object_event 26, 30, SPRITE_POLIWAG, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, CeladonCityPoliwrath, -1
+	object_event 21, 14, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CeladonCityTeacherScript, -1
+	object_event 13, 17, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, CeladonCityGramps1Script, -1
+	object_event 10, 30, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, CeladonCityDancerScript, -1
+	object_event 8, 20, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 2, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, CeladonCityYoungster1Script, -1
+	object_event 29, 12, SPRITE_LASS, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 2, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, CeladonCityYoungster2Script, -1
+	object_event 4, 12, SPRITE_TEACHER, SPRITEMOVEDATA_WANDER, 2, 2, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, CeladonCityTeacher2Script, -1
+	object_event 22, 23, SPRITE_LASS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CeladonCityLassScript, -1
+
+CeladonCityDancerScript:
+	opentext
+	writetext CeladonCitySexyLadyText
+	waitbutton
+	showemote EMOTE_SHOCK, CELADONCITY_GRAMPS2, 15
+	closetext
+	faceplayer
+	opentext
+	writetext CeladonCityGangnamStyleText
+	waitbutton
+	closetext
+	end
+
+CeladonCitySexyLadyText:
+	text "Heyyyyy Sexy Lady!"
+	done
+
+CeladonCityGangnamStyleText:
+	text "…"
+
+	para "…"
+
+	para "…Oppa Gangnam"
+	line "Style?"
+	done
+
+CeladonCityTeacherScript:
+	faceplayer
+	opentext
+	writetext CeladonCityTeacher1Text
+	waitbutton
+	closetext
+	end
+
+CeladonCitySameDressText:
+	text "What! You wore the"
+	line "same dress as me?"
+
+	para "One of us is going"
+	line "to have to change…"
+	done

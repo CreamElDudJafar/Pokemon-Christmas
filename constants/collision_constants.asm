@@ -25,6 +25,7 @@ DEF COLL_1F                EQU $1f ; garbage
 DEF COLL_WATER_21          EQU $21 ; unused
 DEF COLL_ICE               EQU $23
 DEF COLL_WHIRLPOOL         EQU $24
+DEF COLL_26                EQU $26
 DEF COLL_BUOY              EQU $27
 DEF COLL_CUT_28            EQU $28 ; garbage
 DEF COLL_WATER             EQU $29

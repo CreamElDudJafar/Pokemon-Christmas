@@ -4,7 +4,7 @@
 	const MAINMENU_CONTINUE ; 1
 	const MAINMENU_MYSTERY  ; 2
 
-	; MainMenu.Strings and MainMenu.Jumptable indexes
+	; MainMenu_Strings and MainMenu_Jumptable indexes
 	const_def
 	const MAINMENUITEM_CONTINUE     ; 0
 	const MAINMENUITEM_NEW_GAME     ; 1
@@ -13,6 +13,8 @@
 IF DEF(_DEBUG)
 	const MAINMENUITEM_DEBUG_ROOM   ; 4
 ENDC
+
+SECTION "Main Menu", ROMX
 
 MainMenu:
 	ld de, MUSIC_NONE
@@ -33,38 +35,40 @@ MainMenu:
 	call MainMenu_GetWhichMenu
 	ld [wWhichIndexSet], a
 	call MainMenu_PrintCurrentTimeAndDay
-	ld hl, .MenuHeader
+	ld hl, MainMenu_Header
 	call LoadMenuHeader
 	call MainMenuJoypadLoop
 	call CloseWindow
 	jr c, .quit
 	call ClearTilemap
 	ld a, [wMenuSelection]
-	ld hl, .Jumptable
+	ld hl, MainMenu_Jumptable
 	rst JumpTable
 	jr .loop
 
 .quit
 	jp StartTitleScreen
 
-.MenuHeader:
+SECTION "Main Menu Data", ROMX
+
+MainMenu_Header:
 	db MENU_BACKUP_TILES ; flags
 IF DEF(_DEBUG)
 	menu_coords 0, 0, 14, 9
 ELSE
 	menu_coords 0, 0, 14, 7
 ENDC
-	dw .MenuData
+	dw MainMenu_Data
 	db 1 ; default option
 
-.MenuData:
+MainMenu_Data:
 	db STATICMENU_CURSOR ; flags
 	db 0 ; items
 	dw MainMenuItems
 	dw PlaceMenuStrings
-	dw .Strings
+	dw MainMenu_Strings
 
-.Strings:
+MainMenu_Strings:
 ; entries correspond to MAINMENUITEM_* constants
 	db "CONTINUE@"
 	db "NEW GAME@"
@@ -74,7 +78,7 @@ IF DEF(_DEBUG)
 	db "DEBUG ROOM@"
 ENDC
 
-.Jumptable:
+MainMenu_Jumptable:
 ; entries correspond to MAINMENUITEM_* constants
 	dw Continue
 	dw NewGame
@@ -113,6 +117,14 @@ IF DEF(_DEBUG)
 	db MAINMENUITEM_DEBUG_ROOM
 ENDC
 	db -1
+
+IF DEF(_DEBUG)
+DebugRoom:
+	farcall _DebugRoom
+	ret
+ENDC
+
+SECTION "Main Menu Options", ROMX
 
 MainMenu_GetWhichMenu:
 	nop

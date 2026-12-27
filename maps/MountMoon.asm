@@ -1,5 +1,6 @@
 	object_const_def
 	const MOUNTMOON_RIVAL
+	const MOUNTMOON_POKEFAN_M
 
 MountMoon_MapScripts:
 	def_scene_scripts
@@ -16,166 +17,218 @@ MountMoonNoopScene:
 	end
 
 MountMoonRivalBattleScript:
-	turnobject PLAYER, RIGHT
+	turnobject PLAYER, UP
 	showemote EMOTE_SHOCK, PLAYER, 15
 	special FadeOutMusic
 	pause 15
-	applymovement MOUNTMOON_RIVAL, MountMoonRivalMovementBefore
-	playmusic MUSIC_RIVAL_ENCOUNTER
+	applymovement MOUNTMOON_RIVAL, MountMoonRivalBattleScriptMovement
+	playmusic MUSIC_LASS_ENCOUNTER
 	opentext
 	writetext MountMoonRivalTextBefore
 	waitbutton
 	closetext
 	checkevent EVENT_GOT_TOTODILE_FROM_ELM
-	iftrue .Totodile
+	iftrue MountMoonRivalBattleScript_Totodile
 	checkevent EVENT_GOT_CHIKORITA_FROM_ELM
-	iftrue .Chikorita
+	iftrue MountMoonRivalBattleScript_Chikorita
 	winlosstext MountMoonRivalTextWin, MountMoonRivalTextLoss
 	setlasttalked MOUNTMOON_RIVAL
-	loadtrainer RIVAL2, RIVAL2_1_TOTODILE
+	loadtrainer RIVAL1, RIVAL1_2_TOTODILE
 	startbattle
 	dontrestartmapmusic
 	reloadmapafterbattle
-	sjump .FinishBattle
+	sjump MountMoonRivalBattleScript_FinishBattle
 
-.Totodile:
+MountMoonRivalBattleScript_Totodile:
 	winlosstext MountMoonRivalTextWin, MountMoonRivalTextLoss
 	setlasttalked MOUNTMOON_RIVAL
-	loadtrainer RIVAL2, RIVAL2_1_CHIKORITA
+	loadtrainer RIVAL1, RIVAL1_2_TOTODILE
 	startbattle
 	dontrestartmapmusic
 	reloadmapafterbattle
-	sjump .FinishBattle
+	sjump MountMoonRivalBattleScript_FinishBattle
 
-.Chikorita:
+MountMoonRivalBattleScript_Chikorita:
 	winlosstext MountMoonRivalTextWin, MountMoonRivalTextLoss
 	setlasttalked MOUNTMOON_RIVAL
-	loadtrainer RIVAL2, RIVAL2_1_CYNDAQUIL
+	loadtrainer RIVAL1, RIVAL1_2_TOTODILE
 	startbattle
 	dontrestartmapmusic
 	reloadmapafterbattle
-	sjump .FinishBattle
+	sjump MountMoonRivalBattleScript_FinishBattle
 
-.FinishBattle:
+MountMoonRivalBattleScript_FinishBattle:
 	playmusic MUSIC_RIVAL_AFTER
 	opentext
 	writetext MountMoonRivalTextAfter
 	waitbutton
 	closetext
 	turnobject PLAYER, UP
-	turnobject PLAYER, RIGHT
-	applymovement MOUNTMOON_RIVAL, MountMoonRivalMovementAfter
+	turnobject PLAYER, UP
+	applymovement MOUNTMOON_RIVAL, MountMoonRivalWalksNortheastMovement
 	disappear MOUNTMOON_RIVAL
 	setscene SCENE_MOUNTMOON_NOOP
 	setevent EVENT_BEAT_RIVAL_IN_MT_MOON
 	playmapmusic
 	end
 
-MountMoonRivalMovementBefore:
-	step LEFT
-	step LEFT
-	step LEFT
+MountMoonRivalBattleScriptMovement:
+	step DOWN
+	step DOWN
+	step DOWN
 	step_end
 
-MountMoonRivalMovementAfter:
+MountMoonRivalWalksNortheastMovement:
+	step UP
+	step UP
+	step UP
+	step UP
 	step RIGHT
 	step RIGHT
-	step DOWN
-	step DOWN
-	step DOWN
-	step DOWN
-	step DOWN
+	step RIGHT
 	step_end
 
 MountMoonRivalTextBefore:
-	text "<……> <……> <……>"
+	text "<PLAYER>! How's it"
+	line "going? "
 
-	para "It's been a while,"
-	line "<PLAYER>."
+	para "Wow, look at all"
+	line "those BADGES! "
 
-	para "…Since I lost to"
-	line "you, I thought"
+	para "You seem to be"
+	line "doing pretty well"
+	cont "here in KANTO. "
 
-	para "about what I was"
-	line "lacking with my"
-	cont "#MON…"
-
-	para "And we came up"
-	line "with an answer."
-
-	para "<PLAYER>, now we'll"
-	line "show you!"
+	para "Since we're both"
+	line "here, how about we"
+	cont "have a battle? "
 	done
 
 MountMoonRivalTextWin:
-	text "<……> <……> <……>"
+	text "Hmm, guess I need"
+	line "more training"
+	cont "still. "
 
-	para "I thought I raised"
-	line "my #MON to be"
+	para "But that's okay"
+	line "though! "
 
-	para "the best they"
-	line "could be…"
-
-	para "…But it still "
-	line "wasn't enough…"
+	para "I'm not giving up"
+	line "just yet! "
 	done
 
 MountMoonRivalTextAfter:
-	text "<……> <……> <……>"
+	text "Looks like you"
+	line "won, <PLAYER>!"
 
-	para "…You won, fair"
-	line "and square."
+	para "I've still got a"
+	line "long way to go as"
+	cont "a trainer."
 
-	para "I admit it. But"
-	line "this isn't the"
-	cont "end."
+	para "But I'm not a"
+	line "quitter!"
 
-	para "I'm going to be"
-	line "the greatest #-"
-	cont "MON trainer ever."
+	para "I'll keep training"
+	line "and one day I'll"
+	cont "be as strong as"
+	cont "you are!"
 
-	para "Because these guys"
-	line "are behind me."
-
-	para "…Listen, <PLAYER>."
-
-	para "One of these days"
-	line "I'm going to prove"
-
-	para "how good I am by"
-	line "beating you."
+	para "See you later,"
+	line "<PLAYER>!"
 	done
 
 MountMoonRivalTextLoss:
-	text "<……> <……> <……>"
+	text "Whew, that was a"
+	line "great battle!"
 
-	para "I've repaid my"
-	line "debt to you."
+	para "Well, I'm off to"
+	line "PEWTER CITY to"
 
-	para "With my #MON,"
-	line "I'm going to beat"
+	para "have the MUSEUM"
+	line "check out this"
+	cont "fossil I found."
 
-	para "the CHAMPION and"
-	line "become the world's"
-	cont "greatest trainer."
+	para "See ya!"
 	done
 
 MountMoon_MapEvents:
 	db 0, 0 ; filler
 
 	def_warp_events
-	warp_event  3,  3, ROUTE_3, 1
-	warp_event 15, 15, ROUTE_4, 1
-	warp_event 13,  3, MOUNT_MOON, 7
-	warp_event 15, 11, MOUNT_MOON, 8
-	warp_event 25,  5, MOUNT_MOON_SQUARE, 1
-	warp_event 25, 15, MOUNT_MOON_SQUARE, 2
-	warp_event 25,  3, MOUNT_MOON, 3
-	warp_event 25, 13, MOUNT_MOON, 4
+	warp_event 3, 33, ROUTE_3, 1
+	warp_event 37, 29, ROUTE_4, 1
+	warp_event 5, 25, MOUNT_MOON, 7
+	warp_event 29, 17, MOUNT_MOON, 8
+	warp_event 3, 5, MOUNT_MOON_SQUARE, 1
+	warp_event 19, 5, MOUNT_MOON_SQUARE, 2
+	warp_event 3, 3, MOUNT_MOON, 3
+	warp_event 19, 3, MOUNT_MOON, 4
 
 	def_coord_events
+	coord_event 13, 17, SCENE_MOUNTMOON_NOOP, MountMoonCheckMovementScript
 
 	def_bg_events
 
 	def_object_events
-	object_event  7,  3, SPRITE_RIVAL, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_MT_MOON_RIVAL
+	object_event 3, 29, SPRITE_RIVAL, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_MT_MOON_RIVAL
+	object_event 12, 14, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, MountMoonLuckyDayScript, -1
+
+MountMoonCheckMovementScript:
+	readvar VAR_MOVEMENT
+	ifequal 1, MountMoonNoopScript
+	applymovement PLAYER, MountMoonPlayerStepsDownMovement
+	end
+
+MountMoonNoopScript:
+	end
+
+MountMoonPlayerStepsDownMovement:
+	step DOWN
+	step_end
+
+MountMoonLuckyDayScript:
+	faceplayer
+	opentext
+	checkevent EVENT_GOT_BLACKGLASSES_IN_DARK_CAVE
+	iftrue MountMoonFossilResearchScript
+	writetext MountMoonLuckyDayText
+	promptbutton
+	verbosegiveitem OLD_AMBER, 1
+	iffalse MountMoonEndConversationScript
+	setevent EVENT_GOT_BLACKGLASSES_IN_DARK_CAVE
+	writetext MountMoonFossilResearchText
+	waitbutton
+	closetext
+	end
+
+MountMoonFossilResearchScript:
+	writetext MountMoonFossilResearchText
+	waitbutton
+	closetext
+	end
+
+MountMoonEndConversationScript:
+	closetext
+	end
+
+MountMoonLuckyDayText:
+	text "Hey kid! Today is"
+	line "your lucky day!"
+
+	para "I found a lot of"
+	line "fossilized amber"
+	cont "here, but I can't"
+	cont "carry all of it."
+
+	para "So, here you go!"
+	line "Have some OLD"
+	cont "AMBER!"
+	done
+
+MountMoonFossilResearchText:
+	text "I've heard that"
+	line "scientists can"
+
+	para "sometimes clone"
+	line "#MON from old"
+	cont "fossils like this."
+	done

@@ -56,7 +56,7 @@ MomPhoneInTown:
 	getstring STRING_BUFFER_4, .text_slowpoke_well
 	sjump MomPhoneLandmark
 .text_slowpoke_well
-	db "SLOWPOKE WELL@"
+	db "DELIBIRD CAVE@"
 
 .goldenrod
 	getstring STRING_BUFFER_4, .text_radio_tower

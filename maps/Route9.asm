@@ -12,9 +12,9 @@ Route9_MapScripts:
 	def_callbacks
 
 TrainerCamperDean:
-	trainer CAMPER, DEAN, EVENT_BEAT_CAMPER_DEAN, CamperDeanSeenText, CamperDeanBeatenText, 0, .Script
+	trainer CAMPER, DEAN, EVENT_BEAT_CAMPER_DEAN, CamperDeanSeenText, CamperDeanBeatenText, 0, TrainerCamperDeanScript
 
-.Script:
+TrainerCamperDeanScript:
 	endifjustbattled
 	opentext
 	writetext CamperDeanAfterBattleText
@@ -23,9 +23,9 @@ TrainerCamperDean:
 	end
 
 TrainerPicnickerHeidi:
-	trainer PICNICKER, HEIDI, EVENT_BEAT_PICNICKER_HEIDI, PicnickerHeidiSeenText, PicnickerHeidiBeatenText, 0, .Script
+	trainer PICNICKER, HEIDI, EVENT_BEAT_PICNICKER_HEIDI, PicnickerHeidiSeenText, PicnickerHeidiBeatenText, 0, TrainerPicnickerHeidiScript
 
-.Script:
+TrainerPicnickerHeidiScript:
 	endifjustbattled
 	opentext
 	writetext PicnickerHeidiAfterBattleText
@@ -34,9 +34,9 @@ TrainerPicnickerHeidi:
 	end
 
 TrainerCamperSid:
-	trainer CAMPER, SID, EVENT_BEAT_CAMPER_SID, CamperSidSeenText, CamperSidBeatenText, 0, .Script
+	trainer CAMPER, SID, EVENT_BEAT_CAMPER_SID, CamperSidSeenText, CamperSidBeatenText, 0, TrainerCamperSidScript
 
-.Script:
+TrainerCamperSidScript:
 	endifjustbattled
 	opentext
 	writetext CamperSidAfterBattleText
@@ -45,9 +45,9 @@ TrainerCamperSid:
 	end
 
 TrainerPicnickerEdna:
-	trainer PICNICKER, EDNA, EVENT_BEAT_PICNICKER_EDNA, PicnickerEdnaSeenText, PicnickerEdnaBeatenText, 0, .Script
+	trainer PICNICKER, EDNA, EVENT_BEAT_PICNICKER_EDNA, PicnickerEdnaSeenText, PicnickerEdnaBeatenText, 0, TrainerPicnickerEdnaScript
 
-.Script:
+TrainerPicnickerEdnaScript:
 	endifjustbattled
 	opentext
 	writetext PicnickerEdnaAfterBattleText
@@ -56,9 +56,9 @@ TrainerPicnickerEdna:
 	end
 
 TrainerHikerTim:
-	trainer HIKER, TIM, EVENT_BEAT_HIKER_TIM, HikerTimSeenText, HikerTimBeatenText, 0, .Script
+	trainer HIKER, TIM, EVENT_BEAT_HIKER_TIM, HikerTimSeenText, HikerTimBeatenText, 0, TrainerHikerTimScript
 
-.Script:
+TrainerHikerTimScript:
 	endifjustbattled
 	opentext
 	writetext HikerTimAfterBattleText
@@ -67,9 +67,9 @@ TrainerHikerTim:
 	end
 
 TrainerHikerSidney:
-	trainer HIKER, SIDNEY, EVENT_BEAT_HIKER_SIDNEY, HikerSidneySeenText, HikerSidneyBeatenText, 0, .Script
+	trainer HIKER, SIDNEY, EVENT_BEAT_HIKER_SIDNEY, HikerSidneySeenText, HikerSidneyBeatenText, 0, TrainerHikerSidneyScript
 
-.Script:
+TrainerHikerSidneyScript:
 	endifjustbattled
 	opentext
 	writetext HikerSidneyAfterBattleText
@@ -159,12 +159,12 @@ PicnickerEdnaAfterBattleText:
 	done
 
 HikerTimSeenText:
-	text "She'll be coming"
-	line "'round MT.SILVER"
-	cont "when she comes…"
+	text "Here comes SANTA"
+	line "CLAUS! Here comes"
+	cont "SANTA CLAUS!"
 
-	para "MT.SILVER is in"
-	line "JOHTO, right?"
+	para "Right down SANTA"
+	line "CLAUS lane! "
 	done
 
 HikerTimBeatenText:
@@ -207,7 +207,7 @@ Route9_MapEvents:
 	db 0, 0 ; filler
 
 	def_warp_events
-	warp_event 48, 15, ROCK_TUNNEL_1F, 1
+	warp_event 47, 15, ROCK_TUNNEL_1F, 1
 
 	def_coord_events
 

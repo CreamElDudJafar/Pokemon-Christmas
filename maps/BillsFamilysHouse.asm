@@ -12,38 +12,38 @@ BillScript:
 	faceplayer
 	opentext
 	checkevent EVENT_GOT_EEVEE
-	iftrue .GotEevee
+	iftrue BillScript_GotEevee
 	writetext BillTakeThisEeveeText
 	yesorno
-	iffalse .Refused
+	iffalse BillScript_Refused
 	writetext BillImCountingOnYouText
 	promptbutton
 	waitsfx
 	readvar VAR_PARTYCOUNT
-	ifequal PARTY_LENGTH, .NoRoom
+	ifequal PARTY_LENGTH, BillScript_NoRoom
 	writetext ReceivedEeveeText
 	playsound SFX_CAUGHT_MON
 	waitsfx
-	givepoke EEVEE, 20
+	givepoke EEVEE, 20, NO_ITEM, 0
 	setevent EVENT_GOT_EEVEE
 	writetext BillEeveeMayEvolveText
 	waitbutton
 	closetext
 	end
 
-.NoRoom:
+BillScript_NoRoom:
 	writetext BillPartyFullText
 	waitbutton
 	closetext
 	end
 
-.Refused:
+BillScript_Refused:
 	writetext BillNoEeveeText
 	waitbutton
 	closetext
 	end
 
-.GotEevee:
+BillScript_GotEevee:
 	writetext BillPopWontWorkText
 	waitbutton
 	closetext
@@ -53,13 +53,13 @@ BillsMomScript:
 	faceplayer
 	opentext
 	checkevent EVENT_MET_BILL
-	iffalse .HaventMetBill
+	iffalse BillsMomScript_HaventMetBill
 	writetext BillsMomText_BeforeEcruteak
 	waitbutton
 	closetext
 	end
 
-.HaventMetBill:
+BillsMomScript_HaventMetBill:
 	writetext BillsMomText_AfterEcruteak
 	waitbutton
 	closetext
@@ -69,33 +69,34 @@ BillsYoungerSisterScript:
 	faceplayer
 	opentext
 	checkcellnum PHONE_BILL
-	iftrue .GotBillsNumber
+	iftrue BillsYoungerSisterScript_GotBillsNumber
 	writetext BillsYoungerSisterUsefulNumberText
 	askforphonenumber PHONE_BILL
-	ifequal PHONE_CONTACTS_FULL, .NoRoom
-	ifequal PHONE_CONTACT_REFUSED, .Refused
+	ifequal PHONE_CONTACTS_FULL, BillsYoungerSisterScript_NoRoom
+	ifequal PHONE_CONTACT_REFUSED, BillsYoungerSisterScript_Refused
 	waitsfx
 	addcellnum PHONE_BILL
 	writetext RecordedBillsNumberText
 	playsound SFX_REGISTER_PHONE_NUMBER
 	waitsfx
 	promptbutton
-.GotBillsNumber:
+
+BillsYoungerSisterScript_GotBillsNumber:
 	writetext BillsYoungerSisterStorageSystemText
 	waitbutton
 	closetext
 	end
 
-.Refused:
+BillsYoungerSisterScript_Refused:
 	writetext BillsYoungerSisterRefusedNumberText
 	waitbutton
 	closetext
 	end
 
-.NoRoom:
+BillsYoungerSisterScript_NoRoom:
 	writetext BillsYoungerSisterPhoneFullText
 	promptbutton
-	sjump .Refused
+	sjump BillsYoungerSisterScript_Refused
 
 BillsHouseBookshelf1:
 	jumpstd PictureBookshelfScript
@@ -111,19 +112,19 @@ BillTakeThisEeveeText:
 	line "Do us a favor and"
 	cont "take this EEVEE."
 
-	para "It came over when"
-	line "I was adjusting"
-	cont "the TIME CAPSULE."
+	para "It just showed up"
+	line "one day, and never"
+	cont "left. "
 
 	para "Someone has to"
 	line "take care of it,"
 
 	para "but I don't like"
-	line "being outside."
+	line "being outside. "
 
 	para "Can I count on you"
-	line "to play with it,"
-	cont "<PLAYER>?"
+	line "to play with it"
+	cont "for me, <PLAYER>?"
 	done
 
 BillImCountingOnYouText:
@@ -176,16 +177,16 @@ BillsMomText_BeforeEcruteak:
 	line "#MON? My son"
 	cont "BILL is an expert."
 
-	para "He had to leave"
-	line "for the #MON"
+	para "He invented the"
+	line "#MON STORAGE"
 
-	para "CENTER in ECRUTEAK"
-	line "CITY."
+	para "SYSTEM for PC,"
+	line "you know."
 	done
 
 BillsMomText_AfterEcruteak:
-	text "I am so glad to"
-	line "see my son again."
+	text "I wonder what the"
+	line "ICE SHARD does?"
 	done
 
 BillsYoungerSisterUsefulNumberText:
@@ -239,6 +240,6 @@ BillsFamilysHouse_MapEvents:
 	bg_event  7,  1, BGEVENT_READ, BillsHouseRadio
 
 	def_object_events
-	object_event  2,  3, SPRITE_BILL, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, BillScript, EVENT_MET_BILL
+	object_event 2, 3, SPRITE_BILL, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, BillScript, -1
 	object_event  5,  3, SPRITE_POKEFAN_F, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, BillsMomScript, -1
 	object_event  5,  4, SPRITE_TWIN, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, BillsYoungerSisterScript, -1

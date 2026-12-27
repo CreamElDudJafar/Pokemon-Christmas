@@ -330,11 +330,11 @@ IrwinRocketTakeoverRumorText:
 	text "<PLAYER>, did you"
 	line "know?"
 
-	para "I hear GOLDENROD's"
-	line "RADIO TOWER was"
+	para "I hear OLIVINE's"
+	line "BATTLE TOWER was"
 
 	para "taken over by TEAM"
-	line "ROCKET."
+	line "ROCKET. "
 
 	para "But what exactly"
 	line "is TEAM ROCKET?"
@@ -347,9 +347,9 @@ GinaRocketTakeoverRumorText:
 	para "TEAM ROCKET has"
 	line "taken over the"
 
-	para "RADIO TOWER in"
-	line "GOLDENROD CITY."
+	para "BATTLE TOWER in"
+	line "OLIVINE CITY."
 
 	para "I wonder if the"
-	line "workers are OK…"
+	line "trainers are OK…"
 	done

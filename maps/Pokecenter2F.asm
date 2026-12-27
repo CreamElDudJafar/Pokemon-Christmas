@@ -1,8 +1,10 @@
 	object_const_def
-	const POKECENTER2F_TRADE_RECEPTIONIST
-	const POKECENTER2F_BATTLE_RECEPTIONIST
-	const POKECENTER2F_TIME_CAPSULE_RECEPTIONIST
-	const POKECENTER2F_OFFICER
+	const POKECENTER2F_BEAUTY
+	const POKECENTER2F_BEAUTY2
+	const POKECENTER2F_BEAUTY3
+	const POKECENTER2F_GENTLEMAN
+	const POKECENTER2F_RED
+	const POKECENTER2F_COOLTRAINER_M
 
 Pokecenter2F_MapScripts:
 	def_scene_scripts
@@ -15,12 +17,13 @@ Pokecenter2F_MapScripts:
 
 Pokecenter2FCheckMysteryGiftScene:
 	special CheckMysteryGift
-	ifequal $0, .done
+	ifequal 0, Pokecenter2FCheckMysteryGiftScene_done
 	clearevent EVENT_MYSTERY_GIFT_DELIVERY_GUY
 	checkevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_2
-	iftrue .done
+	iftrue Pokecenter2FCheckMysteryGiftScene_done
 	sdefer Pokecenter2F_AppearMysteryGiftDeliveryGuy
-.done
+
+Pokecenter2FCheckMysteryGiftScene_done:
 	end
 
 Pokecenter2FLeaveTradeCenterScene:
@@ -36,7 +39,7 @@ Pokecenter2FLeaveTimeCapsuleScene:
 	end
 
 Pokecenter2F_AppearMysteryGiftDeliveryGuy:
-	appear POKECENTER2F_OFFICER
+	appear POKECENTER2F_GENTLEMAN
 	setevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_2
 	end
 
@@ -56,29 +59,28 @@ Script_BattleRoomClosed:
 	closetext
 	end
 
-LinkReceptionistScript_Trade:
 	checkevent EVENT_GAVE_MYSTERY_EGG_TO_ELM
 	iffalse Script_TradeCenterClosed
 	special SetBitsForLinkTradeRequest
 	opentext
 	writetext Text_TradeReceptionistIntro
 	yesorno
-	iffalse .AbortLink
+	iffalse LinkReceptionistScript_Trade_AbortLink
 	writetext Text_PleaseWait
 	special WaitForLinkedFriend
-	iffalse .FriendNotReady
+	iffalse LinkReceptionistScript_Trade_FriendNotReady
 	writetext Text_MustSaveGame
 	yesorno
-	iffalse .DidNotSave
+	iffalse LinkReceptionistScript_Trade_DidNotSave
 	special TryQuickSave
-	iffalse .DidNotSave
+	iffalse LinkReceptionistScript_Trade_DidNotSave
 	writetext Text_PleaseWait
 	special CheckLinkTimeout_Receptionist
-	iffalse .LinkTimedOut
+	iffalse LinkReceptionistScript_Trade_LinkTimedOut
 	readmem wOtherPlayerLinkMode
-	iffalse .LinkedToFirstGen
+	iffalse LinkReceptionistScript_Trade_LinkedToFirstGen
 	special CheckBothSelectedSameRoom
-	iffalse .IncompatibleRooms
+	iffalse LinkReceptionistScript_Trade_IncompatibleRooms
 	writetext Text_PleaseComeIn
 	waitbutton
 	closetext
@@ -87,59 +89,58 @@ LinkReceptionistScript_Trade:
 	warpcheck
 	end
 
-.FriendNotReady:
+LinkReceptionistScript_Trade_FriendNotReady:
 	special WaitForOtherPlayerToExit
 	writetext YourFriendIsNotReadyText
 	closetext
 	end
 
-.LinkedToFirstGen:
+LinkReceptionistScript_Trade_LinkedToFirstGen:
 	special FailedLinkToPast
 	writetext Text_CantLinkToThePast
 	special CloseLink
 	closetext
 	end
 
-.IncompatibleRooms:
+LinkReceptionistScript_Trade_IncompatibleRooms:
 	writetext Text_IncompatibleRooms
 	special CloseLink
 	closetext
 	end
 
-.LinkTimedOut:
+LinkReceptionistScript_Trade_LinkTimedOut:
 	writetext Text_LinkTimedOut
-	sjump .AbortLink
+	sjump LinkReceptionistScript_Trade_AbortLink
 
-.DidNotSave:
+LinkReceptionistScript_Trade_DidNotSave:
 	writetext Text_PleaseComeAgain
-.AbortLink:
+
+LinkReceptionistScript_Trade_AbortLink:
 	special WaitForOtherPlayerToExit
 	closetext
 	end
-
-LinkReceptionistScript_Battle:
 	checkevent EVENT_GAVE_MYSTERY_EGG_TO_ELM
 	iffalse Script_BattleRoomClosed
 	special SetBitsForBattleRequest
 	opentext
 	writetext Text_BattleReceptionistIntro
 	yesorno
-	iffalse .AbortLink
+	iffalse LinkReceptionistScript_Battle_AbortLink
 	writetext Text_PleaseWait
 	special WaitForLinkedFriend
-	iffalse .FriendNotReady
+	iffalse LinkReceptionistScript_Battle_FriendNotReady
 	writetext Text_MustSaveGame
 	yesorno
-	iffalse .DidNotSave
+	iffalse LinkReceptionistScript_Battle_DidNotSave
 	special TryQuickSave
-	iffalse .DidNotSave
+	iffalse LinkReceptionistScript_Battle_DidNotSave
 	writetext Text_PleaseWait
 	special CheckLinkTimeout_Receptionist
-	iffalse .LinkTimedOut
+	iffalse LinkReceptionistScript_Battle_LinkTimedOut
 	readmem wOtherPlayerLinkMode
-	iffalse .LinkedToFirstGen
+	iffalse LinkReceptionistScript_Battle_LinkedToFirstGen
 	special CheckBothSelectedSameRoom
-	iffalse .IncompatibleRooms
+	iffalse LinkReceptionistScript_Battle_IncompatibleRooms
 	writetext Text_PleaseComeIn
 	waitbutton
 	closetext
@@ -148,32 +149,33 @@ LinkReceptionistScript_Battle:
 	warpcheck
 	end
 
-.FriendNotReady:
+LinkReceptionistScript_Battle_FriendNotReady:
 	special WaitForOtherPlayerToExit
 	writetext YourFriendIsNotReadyText
 	closetext
 	end
 
-.LinkedToFirstGen:
+LinkReceptionistScript_Battle_LinkedToFirstGen:
 	special FailedLinkToPast
 	writetext Text_CantLinkToThePast
 	special CloseLink
 	closetext
 	end
 
-.IncompatibleRooms:
+LinkReceptionistScript_Battle_IncompatibleRooms:
 	writetext Text_IncompatibleRooms
 	special CloseLink
 	closetext
 	end
 
-.LinkTimedOut:
+LinkReceptionistScript_Battle_LinkTimedOut:
 	writetext Text_LinkTimedOut
-	sjump .AbortLink
+	sjump LinkReceptionistScript_Battle_AbortLink
 
-.DidNotSave:
+LinkReceptionistScript_Battle_DidNotSave:
 	writetext Text_PleaseComeAgain
-.AbortLink:
+
+LinkReceptionistScript_Battle_AbortLink:
 	special WaitForOtherPlayerToExit
 	closetext
 	end
@@ -196,82 +198,83 @@ LinkReceptionistScript_TimeCapsule:
 	opentext
 	writetext Text_TimeCapsuleReceptionistIntro
 	yesorno
-	iffalse .Cancel
+	iffalse LinkReceptionistScript_TimeCapsule_Cancel
 	special CheckTimeCapsuleCompatibility
-	ifequal $1, .MonTooNew
-	ifequal $2, .MonMoveTooNew
-	ifequal $3, .MonHasMail
+	ifequal 1, LinkReceptionistScript_TimeCapsule_MonTooNew
+	ifequal 2, LinkReceptionistScript_TimeCapsule_MonMoveTooNew
+	ifequal 3, LinkReceptionistScript_TimeCapsule_MonHasMail
 	writetext Text_PleaseWait
 	special WaitForLinkedFriend
-	iffalse .FriendNotReady
+	iffalse LinkReceptionistScript_TimeCapsule_FriendNotReady
 	writetext Text_MustSaveGame
 	yesorno
-	iffalse .DidNotSave
+	iffalse LinkReceptionistScript_TimeCapsule_DidNotSave
 	special TryQuickSave
-	iffalse .DidNotSave
+	iffalse LinkReceptionistScript_TimeCapsule_DidNotSave
 	writetext Text_PleaseWait
 	special CheckLinkTimeout_Receptionist
-	iffalse .LinkTimedOut
+	iffalse LinkReceptionistScript_TimeCapsule_LinkTimedOut
 	readmem wOtherPlayerLinkMode
-	iffalse .OK
+	iffalse LinkReceptionistScript_TimeCapsule_OK
 	special CheckBothSelectedSameRoom
 	writetext Text_IncompatibleRooms
 	special CloseLink
 	closetext
 	end
 
-.OK:
+LinkReceptionistScript_TimeCapsule_OK:
 	special EnterTimeCapsule
 	writetext Text_PleaseComeIn
 	waitbutton
 	closetext
 	readvar VAR_FACING
-	ifequal LEFT, .FacingLeft
-	ifequal RIGHT, .FacingRight
+	ifequal LEFT, LinkReceptionistScript_TimeCapsule_FacingLeft
+	ifequal RIGHT, LinkReceptionistScript_TimeCapsule_FacingRight
 	applymovementlasttalked Pokecenter2FMovementData_ReceptionistStepsLeftLooksDown
 	applymovement PLAYER, Pokecenter2FMovementData_PlayerTakesTwoStepsUp
 	warpcheck
 	end
 
-.FriendNotReady:
+LinkReceptionistScript_TimeCapsule_FriendNotReady:
 	special WaitForOtherPlayerToExit
 	writetext YourFriendIsNotReadyText
 	closetext
 	end
 
-.LinkTimedOut:
+LinkReceptionistScript_TimeCapsule_LinkTimedOut:
 	writetext Text_LinkTimedOut
-	sjump .Cancel
+	sjump LinkReceptionistScript_TimeCapsule_Cancel
 
-.DidNotSave:
+LinkReceptionistScript_TimeCapsule_DidNotSave:
 	writetext Text_PleaseComeAgain
-.Cancel:
+
+LinkReceptionistScript_TimeCapsule_Cancel:
 	special WaitForOtherPlayerToExit
 	closetext
 	end
 
-.MonTooNew:
+LinkReceptionistScript_TimeCapsule_MonTooNew:
 	writetext Text_RejectNewMon
 	closetext
 	end
 
-.MonMoveTooNew:
+LinkReceptionistScript_TimeCapsule_MonMoveTooNew:
 	writetext Text_RejectMonWithNewMove
 	closetext
 	end
 
-.MonHasMail:
+LinkReceptionistScript_TimeCapsule_MonHasMail:
 	writetext Text_RejectMonWithMail
 	closetext
 	end
 
-.FacingLeft:
+LinkReceptionistScript_TimeCapsule_FacingLeft:
 	applymovementlasttalked Pokecenter2FMovementData_ReceptionistStepsLeftLooksDown
 	applymovement PLAYER, Pokecenter2FMovementData_PlayerWalksLeftAndUp
 	warpcheck
 	end
 
-.FacingRight:
+LinkReceptionistScript_TimeCapsule_FacingRight:
 	applymovementlasttalked Pokecenter2FMovementData_ReceptionistStepsRightLooksDown
 	applymovement PLAYER, Pokecenter2FMovementData_PlayerWalksRightAndUp
 	warpcheck
@@ -279,33 +282,33 @@ LinkReceptionistScript_TimeCapsule:
 
 Script_LeftCableTradeCenter:
 	special WaitForOtherPlayerToExit
-	applymovement POKECENTER2F_TRADE_RECEPTIONIST, Pokecenter2FMovementData_ReceptionistStepsRightLooksDown_3
+	applymovement POKECENTER2F_BEAUTY, Pokecenter2FMovementData_ReceptionistStepsRightLooksDown_3
 	applymovement PLAYER, Pokecenter2FMovementData_PlayerTakesThreeStepsDown
-	applymovement POKECENTER2F_TRADE_RECEPTIONIST, Pokecenter2FMovementData_ReceptionistStepsRightAndDown
+	applymovement POKECENTER2F_BEAUTY, Pokecenter2FMovementData_ReceptionistStepsRightAndDown
 	setscene SCENE_POKECENTER2F_CHECK_MYSTERY_GIFT
 	setmapscene TRADE_CENTER, SCENE_TRADECENTER_INITIALIZE
 	end
 
 Script_LeftCableColosseum:
 	special WaitForOtherPlayerToExit
-	applymovement POKECENTER2F_BATTLE_RECEPTIONIST, Pokecenter2FMovementData_ReceptionistStepsRightLooksDown_3
+	applymovement POKECENTER2F_BEAUTY2, Pokecenter2FMovementData_ReceptionistStepsRightLooksDown_3
 	applymovement PLAYER, Pokecenter2FMovementData_PlayerTakesThreeStepsDown
-	applymovement POKECENTER2F_BATTLE_RECEPTIONIST, Pokecenter2FMovementData_ReceptionistStepsRightAndDown
+	applymovement POKECENTER2F_BEAUTY2, Pokecenter2FMovementData_ReceptionistStepsRightAndDown
 	setscene SCENE_POKECENTER2F_CHECK_MYSTERY_GIFT
 	setmapscene COLOSSEUM, SCENE_COLOSSEUM_INITIALIZE
 	end
 
 Script_LeftTimeCapsule:
 	special WaitForOtherPlayerToExit
-	applymovement POKECENTER2F_TIME_CAPSULE_RECEPTIONIST, Pokecenter2FMovementData_ReceptionistStepsLeftLooksRight
+	applymovement POKECENTER2F_BEAUTY3, Pokecenter2FMovementData_ReceptionistStepsLeftLooksRight
 	applymovement PLAYER, Pokecenter2FMovementData_PlayerTakesTwoStepsDown
-	applymovement POKECENTER2F_TIME_CAPSULE_RECEPTIONIST, Pokecenter2FMovementData_ReceptionistStepsRightLooksDown_2
+	applymovement POKECENTER2F_BEAUTY3, Pokecenter2FMovementData_ReceptionistStepsRightLooksDown_2
 	setscene SCENE_POKECENTER2F_CHECK_MYSTERY_GIFT
 	setmapscene TIME_CAPSULE, SCENE_TIMECAPSULE_INITIALIZE
 	end
 
 Pokecenter2FLinkRecordSign:
-	reanchormap
+	reanchormap 0
 	special DisplayLinkRecord
 	closetext
 	end
@@ -313,31 +316,33 @@ Pokecenter2FLinkRecordSign:
 Pokecenter2FOfficerScript:
 	faceplayer
 	opentext
-	checkevent EVENT_MYSTERY_GIFT_DELIVERY_GUY
-	iftrue .AlreadyGotGift
+	special NameRater
+	waitbutton
+	closetext
+	end
+
 	writetext Text_MysteryGiftDeliveryGuy_Intro
 	yesorno
-	iffalse .RefusedGift
+	iffalse Pokecenter2FOfficerScript_RefusedGift
 	writetext Text_MysteryGiftDeliveryGuy_HereYouGo
 	promptbutton
 	waitsfx
 	special GetMysteryGiftItem
-	iffalse .BagIsFull
+	iffalse Pokecenter2FOfficerScript_BagIsFull
 	itemnotify
 	setevent EVENT_MYSTERY_GIFT_DELIVERY_GUY
-.AlreadyGotGift:
 	writetext Text_MysteryGiftDeliveryGuy_Outro
 	waitbutton
 	closetext
 	end
 
-.BagIsFull:
+Pokecenter2FOfficerScript_BagIsFull:
 	writetext Text_MysteryGiftDeliveryGuy_NoRoom
 	waitbutton
 	closetext
 	end
 
-.RefusedGift:
+Pokecenter2FOfficerScript_RefusedGift:
 	writetext Text_MysteryGiftDeliveryGuy_SaidNo
 	waitbutton
 	closetext
@@ -428,15 +433,17 @@ Text_TradeReceptionistIntro:
 	done
 
 Text_TimeCapsuleReceptionistIntro:
-	text "Welcome to CABLE"
-	line "CLUB TIME CAPSULE."
+	text "Welcome to the"
+	line "PAL PARK's TIME"
+	cont "MACHINE. "
 
-	para "You can travel to"
-	line "the past and trade"
-	cont "your #MON."
+	para "This machine lets"
+	line "you go back in"
+	cont "time to trade your"
+	cont "#MON."
 
-	para "Would you like to"
-	line "trade across time?"
+	para "Do you want to"
+	line "trade? "
 	done
 
 YourFriendIsNotReadyText:
@@ -523,7 +530,7 @@ Text_RejectMonWithMail:
 
 Text_TimeCapsuleClosed:
 	text "I'm sorry--the"
-	line "TIME CAPSULE is"
+	line "TIME MACHINE is"
 	cont "being adjusted."
 	done
 
@@ -558,13 +565,13 @@ Text_MysteryGiftDeliveryGuy_Outro:
 
 Text_MysteryGiftDeliveryGuy_NoRoom:
 	text "Oh, you have no"
-	line "space for this."
+	line "room for this."
 
-	para "Stop in at any"
-	line "#MON CENTER"
+	para "Stop by here any"
+	line "time to pick it up"
 
-	para "across the country"
-	line "to pick it up."
+	para "when its more"
+	line "convenient."
 	done
 
 Text_MysteryGiftDeliveryGuy_SaidNo:
@@ -576,18 +583,49 @@ Pokecenter2F_MapEvents:
 	db 0, 0 ; filler
 
 	def_warp_events
-	warp_event  0,  7, POKECENTER_2F, -1
+	warp_event 0, 7, POKECENTER_2F, 255
 	warp_event  5,  0, TRADE_CENTER, 1
 	warp_event  9,  0, COLOSSEUM, 1
-	warp_event 13,  2, TIME_CAPSULE, 1
+	warp_event 14, 0, TIME_CAPSULE, 1
+	warp_event 15, 0, SILVER_CAVE_ROOM_2, 2
 
 	def_coord_events
 
 	def_bg_events
-	bg_event  7,  3, BGEVENT_READ, Pokecenter2FLinkRecordSign
+	bg_event 0, 0, BGEVENT_READ, Pokecenter2FLinkRecordSign
 
 	def_object_events
-	object_event  5,  2, SPRITE_LINK_RECEPTIONIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, LinkReceptionistScript_Trade, -1
-	object_event  9,  2, SPRITE_LINK_RECEPTIONIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, LinkReceptionistScript_Battle, -1
-	object_event 13,  3, SPRITE_LINK_RECEPTIONIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, LinkReceptionistScript_TimeCapsule, -1
-	object_event  1,  1, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Pokecenter2FOfficerScript, EVENT_MYSTERY_GIFT_DELIVERY_GUY
+	object_event 5, 2, SPRITE_BEAUTY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, Script_TradeCenterClosed, -1
+	object_event 9, 2, SPRITE_BEAUTY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, Script_BattleRoomClosed, -1
+	object_event 15, 3, SPRITE_BEAUTY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, LinkReceptionistScript_TimeCapsule, EVENT_RIVAL_CHERRYGROVE_CITY
+	object_event 5, 5, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Pokecenter2FOfficerScript, -1
+	object_event 15, 2, SPRITE_RED, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_OW_BLUE, OBJECTTYPE_SCRIPT, 0, Pokecenter2FMateoGreetingScript, EVENT_RIVAL_CHERRYGROVE_CITY
+	object_event 8, 6, SPRITE_COOLTRAINER_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Pokecenter2FMoveDeleterScript, -1
+
+Pokecenter2FMateoGreetingText:
+	text "MATEO: What's up,"
+	line "<PLAYER>?"
+
+	para "I put this GLOBAL"
+	line "TERMINAL in so you"
+	cont "guys can trade if"
+	cont "you like."
+
+	para "Plus it gives us a"
+	line "place to hang out,"
+
+	para "since its too cold"
+	line "to really enjoy"
+	cont "the beach. "
+	done
+
+Pokecenter2FMoveDeleterScript:
+	faceplayer
+	opentext
+	special MoveDeletion
+	waitbutton
+	closetext
+	end
+
+Pokecenter2FMateoGreetingScript:
+	jumptextfaceplayer Pokecenter2FMateoGreetingText

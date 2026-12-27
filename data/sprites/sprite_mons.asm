@@ -6,7 +6,7 @@ SpriteMons:
 	db GROWLITHE
 	db WEEDLE
 	db SHELLDER
-	db ODDISH
+	db RALTS
 	db GENGAR
 	db ZUBAT
 	db MAGIKARP

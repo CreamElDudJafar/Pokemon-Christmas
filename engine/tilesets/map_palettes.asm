@@ -1,113 +1,80 @@
-_LoadOverworldAttrmapPals::
-; Load wAttrmap palette numbers based on the tileset palettes of current map.
-; This function is only used for the initial loading of the map; incremental
-; loads while moving happen through ScrollBGMapPalettes.
-	hlcoord 0, 0
-	decoord 0, 0, wAttrmap
+.LoadOverworldAttrmapPals::
+	ld hl, wTilemap
+	ld de, wAttrmap
 	ld b, SCREEN_HEIGHT
-.loop
+.row
 	ld c, SCREEN_WIDTH
-.innerloop
-	ld a, [hli]
+.load_tile
+	ld a, [hl]
 	push hl
 	srl a
-	jr c, .UpperNybble
+	jr c, .load_odd
 	ld hl, wTilesetPalettes
-	add [hl]
+	add a, [hl]
 	ld l, a
 	ld a, [wTilesetPalettes + 1]
-	adc 0
+	adc a, 0
 	ld h, a
 	ld a, [hl]
-	and $f
-	bit B_OAM_BANK1, a
-	jr z, .next
-	jr .by_map_group
+	and $0f
+	jr .load_store
 
-.UpperNybble:
+.load_odd
 	ld hl, wTilesetPalettes
-	add [hl]
+	add a, [hl]
 	ld l, a
 	ld a, [wTilesetPalettes + 1]
-	adc 0
+	adc a, 0
 	ld h, a
 	ld a, [hl]
 	swap a
-	and $f
-	bit B_OAM_BANK1, a
-	jr z, .next
-
-.by_map_group
-	ld a, [wMapGroup]
-	dec a
-	ld hl, MapGroupPalettes
-	add l
-	ld l, a
-	jr nc, .no_carry
-	inc h
-.no_carry
-	ld a, [hl]
-
-.next
+	and $0f
+.load_store
 	pop hl
 	ld [de], a
+	res 7, [hl]
+	inc hl
 	inc de
 	dec c
-	jr nz, .innerloop
+	jr nz, .load_tile
 	dec b
-	jr nz, .loop
+	jr nz, .row
 	ret
 
-_ScrollBGMapPalettes::
+.ScrollBGMapPalettes::
 	ld hl, wBGMapBuffer
 	ld de, wBGMapPalBuffer
-.loop
-	ld a, [hli]
+.scroll_tile
+	ld a, [hl]
 	push hl
 	srl a
-	jr c, .UpperNybble
-
-; .LowerNybble
+	jr c, .scroll_odd
 	ld hl, wTilesetPalettes
-	add [hl]
+	add a, [hl]
 	ld l, a
 	ld a, [wTilesetPalettes + 1]
-	adc 0
+	adc a, 0
 	ld h, a
 	ld a, [hl]
-	and $f
-	bit B_OAM_BANK1, a
-	jr z, .next
-	jr .by_map_group
+	and $0f
+	jr .scroll_store
 
-.UpperNybble:
+.scroll_odd
 	ld hl, wTilesetPalettes
-	add [hl]
+	add a, [hl]
 	ld l, a
 	ld a, [wTilesetPalettes + 1]
-	adc 0
+	adc a, 0
 	ld h, a
 	ld a, [hl]
 	swap a
-	and $f
-	bit B_OAM_BANK1, a
-	jr z, .next
-
-.by_map_group
-	ld a, [wMapGroup]
-	dec a
-	ld hl, MapGroupPalettes
-	add l
-	ld l, a
-	jr nc, .no_carry
-	inc h
-.no_carry
-	ld a, [hl]
-
-.next
+	and $0f
+.scroll_store
 	pop hl
 	ld [de], a
+	res 7, [hl]
+	inc hl
 	inc de
 	dec c
-	jr nz, .loop
+	jr nz, .scroll_tile
 	ret

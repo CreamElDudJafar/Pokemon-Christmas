@@ -14,13 +14,14 @@ RedsMom:
 	faceplayer
 	opentext
 	checkevent EVENT_MET_REDS_MOM
-	iftrue .MetAlready
+	iftrue RedsMom_MetAlready
 	writetext RedsMomText1
 	waitbutton
 	closetext
 	setevent EVENT_MET_REDS_MOM
 	end
-.MetAlready:
+
+RedsMom_MetAlready:
 	writetext RedsMomText2
 	waitbutton
 	closetext
@@ -33,43 +34,39 @@ RedsHouse1FBookshelf:
 	jumpstd PictureBookshelfScript
 
 RedsMomText1:
-	text "Hi!"
+	text "Hi! "
 
 	para "RED's been away"
-	line "for a long time."
+	line "for a long time. "
 
-	para "He hasn't called"
-	line "either, so I have"
+	para "Being the #MON"
+	line "LEAGUE CHAMPION is"
+	cont "hard work, I bet."
 
-	para "no idea where he"
-	line "is or what he's"
-	cont "been doing."
+	para "I wish he was able"
+	line "to come home more"
 
-	para "They say that no"
-	line "word is proof that"
-
-	para "he's doing fine,"
-	line "but I do worry"
-	cont "about him."
+	para "often, especially"
+	line "for Christmas."
 	done
 
 RedsMomText2:
-	text "I worry about RED"
-	line "getting hurt or"
+	text "I know RED is busy"
+	line "these days. "
 
-	para "sick, but he's a"
-	line "boy. I'm proud"
+	para "I wish he was able"
+	line "to come home more"
 
-	para "that he is doing"
-	line "what he wants to"
-
-	para "do."
+	para "often, especially"
+	line "for Christmas."
 	done
 
 RedsHouse1FTVText:
-	text "They have programs"
-	line "that aren't shown"
-	cont "in JOHTO…"
+	text "There's an ad on"
+	line "TV."
+
+	para "SLACK JACK's"
+	line "'Cuz it's fun!"
 	done
 
 RedsHouse1F_MapEvents:
@@ -83,9 +80,9 @@ RedsHouse1F_MapEvents:
 	def_coord_events
 
 	def_bg_events
-	bg_event  0,  1, BGEVENT_READ, RedsHouse1FBookshelf
-	bg_event  1,  1, BGEVENT_READ, RedsHouse1FBookshelf
-	bg_event  2,  1, BGEVENT_READ, RedsHouse1FTV
+	bg_event 0, 0, BGEVENT_READ, RedsHouse1FBookshelf
+	bg_event 1, 0, BGEVENT_READ, RedsHouse1FBookshelf
+	bg_event 5, 1, BGEVENT_READ, RedsHouse1FTV
 
 	def_object_events
 	object_event  5,  3, SPRITE_REDS_MOM, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, RedsMom, -1

@@ -1,10 +1,9 @@
-DEF GOLDENRODGAMECORNER_TM25_COINS      EQU 5500
-DEF GOLDENRODGAMECORNER_TM14_COINS      EQU 5500
-DEF GOLDENRODGAMECORNER_TM38_COINS      EQU 5500
-DEF GOLDENRODGAMECORNER_ABRA_COINS      EQU 200
-DEF GOLDENRODGAMECORNER_SANDSHREW_COINS EQU 700
-DEF GOLDENRODGAMECORNER_EKANS_COINS     EQU 700
-DEF GOLDENRODGAMECORNER_DRATINI_COINS   EQU 2100
+DEF GOLDENRODGAMECORNER_TM25_COINS    EQU 5500
+DEF GOLDENRODGAMECORNER_TM14_COINS    EQU 5500
+DEF GOLDENRODGAMECORNER_TM38_COINS    EQU 5500
+DEF GOLDENRODGAMECORNER_EEVEE_COINS   EQU 3333
+DEF GOLDENRODGAMECORNER_DRATINI_COINS EQU 6666
+DEF GOLDENRODGAMECORNER_PORYGON_COINS EQU 9999
 
 	object_const_def
 	const GOLDENRODGAMECORNER_CLERK
@@ -37,15 +36,15 @@ GoldenrodGameCornerTMVendorScript:
 	writetext GoldenrodGameCornerPrizeVendorWhichPrizeText
 GoldenrodGameCornerTMVendor_LoopScript:
 	special DisplayCoinCaseBalance
-	loadmenu GoldenrodGameCornerTMVendorMenuHeader
+	loadmenu GoldenrodGameCornerTMMenuHeader
 	verticalmenu
 	closewindow
-	ifequal 1, .Thunder
-	ifequal 2, .Blizzard
-	ifequal 3, .FireBlast
+	ifequal 1, GoldenrodGameCornerTMVendor_LoopScript_Thunder
+	ifequal 2, GoldenrodGameCornerTMVendor_LoopScript_Blizzard
+	ifequal 3, GoldenrodGameCornerTMVendor_LoopScript_FireBlast
 	sjump GoldenrodGameCornerPrizeVendor_CancelPurchaseScript
 
-.Thunder:
+GoldenrodGameCornerTMVendor_LoopScript_Thunder:
 	checkcoins GOLDENRODGAMECORNER_TM25_COINS
 	ifequal HAVE_LESS, GoldenrodGameCornerPrizeVendor_NotEnoughCoinsScript
 	getitemname STRING_BUFFER_3, TM_THUNDER
@@ -56,7 +55,7 @@ GoldenrodGameCornerTMVendor_LoopScript:
 	takecoins GOLDENRODGAMECORNER_TM25_COINS
 	sjump GoldenrodGameCornerTMVendor_FinishScript
 
-.Blizzard:
+GoldenrodGameCornerTMVendor_LoopScript_Blizzard:
 	checkcoins GOLDENRODGAMECORNER_TM14_COINS
 	ifequal HAVE_LESS, GoldenrodGameCornerPrizeVendor_NotEnoughCoinsScript
 	getitemname STRING_BUFFER_3, TM_BLIZZARD
@@ -67,7 +66,7 @@ GoldenrodGameCornerTMVendor_LoopScript:
 	takecoins GOLDENRODGAMECORNER_TM14_COINS
 	sjump GoldenrodGameCornerTMVendor_FinishScript
 
-.FireBlast:
+GoldenrodGameCornerTMVendor_LoopScript_FireBlast:
 	checkcoins GOLDENRODGAMECORNER_TM38_COINS
 	ifequal HAVE_LESS, GoldenrodGameCornerPrizeVendor_NotEnoughCoinsScript
 	getitemname STRING_BUFFER_3, TM_FIRE_BLAST
@@ -114,7 +113,7 @@ GoldenrodGameCornerPrizeVendor_NoCoinCaseScript:
 	closetext
 	end
 
-GoldenrodGameCornerTMVendorMenuHeader:
+GoldenrodGameCornerTMMenuHeader:
 	db MENU_BACKUP_TILES ; flags
 	menu_coords 0, 2, 15, TEXTBOX_Y - 1
 	dw .MenuData
@@ -136,56 +135,38 @@ GoldenrodGameCornerPrizeMonVendorScript:
 	checkitem COIN_CASE
 	iffalse GoldenrodGameCornerPrizeVendor_NoCoinCaseScript
 	checkver
-	iftrue .Silver_Loop
+	iftrue GoldenrodGameCornerPrizeMonVendorScript_Silver_Loop
 
-.Gold_Loop:
+GoldenrodGameCornerPrizeMonVendorScript_Gold_Loop:
 	writetext GoldenrodGameCornerPrizeVendorWhichPrizeText
 	special DisplayCoinCaseBalance
-	loadmenu .Gold_MenuHeader
+	loadmenu GoldenrodGameCornerPokemonMenuHeader
 	verticalmenu
 	closewindow
-	ifequal 1, .Gold_Abra
-	ifequal 2, .Gold_Ekans
-	ifequal 3, .Gold_Dratini
+	ifequal 1, GoldenrodGameCornerBuyEeveeScript
+	ifequal 2, GoldenrodGameCornerBuyDratiniScript
+	ifequal 3, GoldenrodGameCornerBuyPorygonScript
 	sjump GoldenrodGameCornerPrizeVendor_CancelPurchaseScript
 
-.Gold_Abra:
-	checkcoins GOLDENRODGAMECORNER_ABRA_COINS
+GoldenrodGameCornerBuyEeveeScript:
+	checkcoins GOLDENRODGAMECORNER_EEVEE_COINS
 	ifequal HAVE_LESS, GoldenrodGameCornerPrizeVendor_NotEnoughCoinsScript
 	readvar VAR_PARTYCOUNT
 	ifequal PARTY_LENGTH, GoldenrodGameCornerPrizeMonVendor_NoRoomForPrizeScript
-	getmonname STRING_BUFFER_3, ABRA
+	getmonname STRING_BUFFER_3, EEVEE
 	scall GoldenrodGameCornerPrizeVendor_ConfirmPurchaseScript
 	iffalse GoldenrodGameCornerPrizeVendor_CancelPurchaseScript
 	waitsfx
 	playsound SFX_TRANSACTION
 	writetext GoldenrodGameCornerPrizeVendorHereYouGoText
 	waitbutton
-	setval ABRA
+	setval EEVEE
 	special GameCornerPrizeMonCheckDex
-	givepoke ABRA, 10
-	takecoins GOLDENRODGAMECORNER_ABRA_COINS
-	sjump .Gold_Loop
+	givepoke EEVEE, 10
+	takecoins GOLDENRODGAMECORNER_EEVEE_COINS
+	sjump GoldenrodGameCornerPrizeMonVendorScript_Gold_Loop
 
-.Gold_Ekans:
-	checkcoins GOLDENRODGAMECORNER_EKANS_COINS
-	ifequal HAVE_LESS, GoldenrodGameCornerPrizeVendor_NotEnoughCoinsScript
-	readvar VAR_PARTYCOUNT
-	ifequal PARTY_LENGTH, GoldenrodGameCornerPrizeMonVendor_NoRoomForPrizeScript
-	getmonname STRING_BUFFER_3, EKANS
-	scall GoldenrodGameCornerPrizeVendor_ConfirmPurchaseScript
-	iffalse GoldenrodGameCornerPrizeVendor_CancelPurchaseScript
-	waitsfx
-	playsound SFX_TRANSACTION
-	writetext GoldenrodGameCornerPrizeVendorHereYouGoText
-	waitbutton
-	setval EKANS
-	special GameCornerPrizeMonCheckDex
-	givepoke EKANS, 10
-	takecoins GOLDENRODGAMECORNER_EKANS_COINS
-	sjump .Gold_Loop
-
-.Gold_Dratini:
+GoldenrodGameCornerBuyDratiniScript:
 	checkcoins GOLDENRODGAMECORNER_DRATINI_COINS
 	ifequal HAVE_LESS, GoldenrodGameCornerPrizeVendor_NotEnoughCoinsScript
 	readvar VAR_PARTYCOUNT
@@ -201,70 +182,70 @@ GoldenrodGameCornerPrizeMonVendorScript:
 	special GameCornerPrizeMonCheckDex
 	givepoke DRATINI, 10
 	takecoins GOLDENRODGAMECORNER_DRATINI_COINS
-	sjump .Gold_Loop
+	sjump GoldenrodGameCornerPrizeMonVendorScript_Gold_Loop
 
-.Gold_MenuHeader:
+GoldenrodGameCornerBuyPorygonScript:
+	checkcoins GOLDENRODGAMECORNER_PORYGON_COINS
+	ifequal HAVE_LESS, GoldenrodGameCornerPrizeVendor_NotEnoughCoinsScript
+	readvar VAR_PARTYCOUNT
+	ifequal PARTY_LENGTH, GoldenrodGameCornerPrizeMonVendor_NoRoomForPrizeScript
+	getmonname STRING_BUFFER_3, PORYGON
+	scall GoldenrodGameCornerPrizeVendor_ConfirmPurchaseScript
+	iffalse GoldenrodGameCornerPrizeVendor_CancelPurchaseScript
+	waitsfx
+	playsound SFX_TRANSACTION
+	writetext GoldenrodGameCornerPrizeVendorHereYouGoText
+	waitbutton
+	setval PORYGON
+	special GameCornerPrizeMonCheckDex
+	givepoke PORYGON, 10
+	takecoins GOLDENRODGAMECORNER_PORYGON_COINS
+	sjump GoldenrodGameCornerPrizeMonVendorScript_Gold_Loop
+
+GoldenrodGameCornerPokemonMenuHeader:
 	db MENU_BACKUP_TILES ; flags
 	menu_coords 0, 2, 17, TEXTBOX_Y - 1
-	dw .Gold_MenuData
+	dw .MenuData
 	db 1 ; default option
 
-.Gold_MenuData:
+.MenuData:
 	db STATICMENU_CURSOR ; flags
 	db 4 ; items
-	db "ABRA       {4d:GOLDENRODGAMECORNER_ABRA_COINS}@"
-	db "EKANS      {4d:GOLDENRODGAMECORNER_EKANS_COINS}@"
+	db "EEVEE      {4d:GOLDENRODGAMECORNER_EEVEE_COINS}@"
 	db "DRATINI    {4d:GOLDENRODGAMECORNER_DRATINI_COINS}@"
+	db "PORYGON    {4d:GOLDENRODGAMECORNER_PORYGON_COINS}@"
 	db "CANCEL@"
 
-.Silver_Loop:
+GoldenrodGameCornerPrizeMonVendorScript_Silver_Loop:
 	writetext GoldenrodGameCornerPrizeVendorWhichPrizeText
 	special DisplayCoinCaseBalance
-	loadmenu .Silver_MenuHeader
+	loadmenu GoldenrodGameCornerAlternatePokemonMenuHeader
 	verticalmenu
 	closewindow
-	ifequal 1, .Silver_Abra
-	ifequal 2, .Silver_Sandshrew
-	ifequal 3, .Silver_Dratini
+	ifequal 1, GoldenrodGameCornerAlternateBuyEeveeScript
+	ifequal 2, GoldenrodGameCornerAlternateBuyDratiniScript
+	ifequal 3, GoldenrodGameCornerAlternateBuyPorygonScript
 	sjump GoldenrodGameCornerPrizeVendor_CancelPurchaseScript
 
-.Silver_Abra:
-	checkcoins GOLDENRODGAMECORNER_ABRA_COINS
+GoldenrodGameCornerAlternateBuyEeveeScript:
+	checkcoins GOLDENRODGAMECORNER_EEVEE_COINS
 	ifequal HAVE_LESS, GoldenrodGameCornerPrizeVendor_NotEnoughCoinsScript
 	readvar VAR_PARTYCOUNT
 	ifequal PARTY_LENGTH, GoldenrodGameCornerPrizeMonVendor_NoRoomForPrizeScript
-	getmonname STRING_BUFFER_3, ABRA
+	getmonname STRING_BUFFER_3, EEVEE
 	scall GoldenrodGameCornerPrizeVendor_ConfirmPurchaseScript
 	iffalse GoldenrodGameCornerPrizeVendor_CancelPurchaseScript
 	waitsfx
 	playsound SFX_TRANSACTION
 	writetext GoldenrodGameCornerPrizeVendorHereYouGoText
 	waitbutton
-	setval ABRA
+	setval EEVEE
 	special GameCornerPrizeMonCheckDex
-	givepoke ABRA, 10
-	takecoins GOLDENRODGAMECORNER_ABRA_COINS
-	sjump .Silver_Loop
+	givepoke EEVEE, 10
+	takecoins GOLDENRODGAMECORNER_EEVEE_COINS
+	sjump GoldenrodGameCornerPrizeMonVendorScript_Silver_Loop
 
-.Silver_Sandshrew:
-	checkcoins GOLDENRODGAMECORNER_SANDSHREW_COINS
-	ifequal HAVE_LESS, GoldenrodGameCornerPrizeVendor_NotEnoughCoinsScript
-	readvar VAR_PARTYCOUNT
-	ifequal PARTY_LENGTH, GoldenrodGameCornerPrizeMonVendor_NoRoomForPrizeScript
-	getmonname STRING_BUFFER_3, SANDSHREW
-	scall GoldenrodGameCornerPrizeVendor_ConfirmPurchaseScript
-	iffalse GoldenrodGameCornerPrizeVendor_CancelPurchaseScript
-	waitsfx
-	playsound SFX_TRANSACTION
-	writetext GoldenrodGameCornerPrizeVendorHereYouGoText
-	waitbutton
-	setval SANDSHREW
-	special GameCornerPrizeMonCheckDex
-	givepoke SANDSHREW, 10
-	takecoins GOLDENRODGAMECORNER_SANDSHREW_COINS
-	sjump .Silver_Loop
-
-.Silver_Dratini:
+GoldenrodGameCornerAlternateBuyDratiniScript:
 	checkcoins GOLDENRODGAMECORNER_DRATINI_COINS
 	ifequal HAVE_LESS, GoldenrodGameCornerPrizeVendor_NotEnoughCoinsScript
 	readvar VAR_PARTYCOUNT
@@ -280,20 +261,38 @@ GoldenrodGameCornerPrizeMonVendorScript:
 	special GameCornerPrizeMonCheckDex
 	givepoke DRATINI, 10
 	takecoins GOLDENRODGAMECORNER_DRATINI_COINS
-	sjump .Silver_Loop
+	sjump GoldenrodGameCornerPrizeMonVendorScript_Silver_Loop
 
-.Silver_MenuHeader:
+GoldenrodGameCornerAlternateBuyPorygonScript:
+	checkcoins GOLDENRODGAMECORNER_PORYGON_COINS
+	ifequal HAVE_LESS, GoldenrodGameCornerPrizeVendor_NotEnoughCoinsScript
+	readvar VAR_PARTYCOUNT
+	ifequal PARTY_LENGTH, GoldenrodGameCornerPrizeMonVendor_NoRoomForPrizeScript
+	getmonname STRING_BUFFER_3, PORYGON
+	scall GoldenrodGameCornerPrizeVendor_ConfirmPurchaseScript
+	iffalse GoldenrodGameCornerPrizeVendor_CancelPurchaseScript
+	waitsfx
+	playsound SFX_TRANSACTION
+	writetext GoldenrodGameCornerPrizeVendorHereYouGoText
+	waitbutton
+	setval PORYGON
+	special GameCornerPrizeMonCheckDex
+	givepoke PORYGON, 10
+	takecoins GOLDENRODGAMECORNER_PORYGON_COINS
+	sjump GoldenrodGameCornerPrizeMonVendorScript_Silver_Loop
+
+GoldenrodGameCornerAlternatePokemonMenuHeader:
 	db MENU_BACKUP_TILES ; flags
 	menu_coords 0, 2, 17, TEXTBOX_Y - 1
-	dw .Silver_MenuData
+	dw .MenuData
 	db 1 ; default option
 
-.Silver_MenuData:
+.MenuData:
 	db STATICMENU_CURSOR ; flags
 	db 4 ; items
-	db "ABRA       {4d:GOLDENRODGAMECORNER_ABRA_COINS}@"
-	db "SANDSHREW  {4d:GOLDENRODGAMECORNER_SANDSHREW_COINS}@"
+	db "EEVEE      {4d:GOLDENRODGAMECORNER_EEVEE_COINS}@"
 	db "DRATINI    {4d:GOLDENRODGAMECORNER_DRATINI_COINS}@"
+	db "PORYGON    {4d:GOLDENRODGAMECORNER_PORYGON_COINS}@"
 	db "CANCEL@"
 
 GoldenrodGameCornerPharmacistScript:
@@ -350,21 +349,21 @@ GoldenrodGameCornerPokefanM2Script:
 GoldenrodGameCornerSlotsMachineScript:
 	random 6
 	ifequal 0, GoldenrodGameCornerLuckySlotsMachineScript
-	reanchormap
+	reanchormap 0
 	setval FALSE
 	special SlotMachine
 	closetext
 	end
 
 GoldenrodGameCornerLuckySlotsMachineScript:
-	reanchormap
+	reanchormap 0
 	setval TRUE
 	special SlotMachine
 	closetext
 	end
 
 GoldenrodGameCornerCardFlipMachineScript:
-	reanchormap
+	reanchormap 0
 	special CardFlip
 	closetext
 	end
@@ -384,6 +383,8 @@ GoldenrodGameCornerPrizeVendorWhichPrizeText:
 
 GoldenrodGameCornerPrizeVendorConfirmPrizeText:
 	text_ram wStringBuffer3
+
+GoldenrodGameCornerConfirmPrizeText:
 	text "."
 	line "Is that right?"
 	done
@@ -422,12 +423,12 @@ GoldenrodGameCornerPharmacistText:
 	done
 
 GoldenrodGameCornerPokefanM1Text:
-	text "I just love this"
-	line "new slot machine."
+	text "I heard someone"
+	line "bought the aband-"
+	cont "oned warehouse in"
+	cont "the UNDERGROUND."
 
-	para "It's more of a"
-	line "challenge than the"
-	cont "ones in CELADON."
+	para "I wonder who?  "
 	done
 
 GoldenrodGameCornerCooltrainerMText:
@@ -437,16 +438,15 @@ GoldenrodGameCornerCooltrainerMText:
 	done
 
 GoldenrodGameCornerPokefanFText:
-	text "Card flip…"
+	text "Slots are fun, but"
+	line "I wish someone"
+	cont "would build a"
 
-	para "I prefer it over"
-	line "the slots because"
+	para "battle simlator"
+	line "or something."
 
-	para "it's easier to"
-	line "figure the odds."
-
-	para "But the payout is"
-	line "much lower."
+	para "I'", "d leave here to"
+	line "play that!"
 	done
 
 GoldenrodGameCornerCooltrainerFText:
@@ -524,8 +524,8 @@ GoldenrodGameCorner_MapEvents:
 	object_event  3,  2, SPRITE_CLERK, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, GoldenrodGameCornerCoinVendorScript, -1
 	object_event 16,  2, SPRITE_RECEPTIONIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, GoldenrodGameCornerTMVendorScript, -1
 	object_event 18,  2, SPRITE_RECEPTIONIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, GoldenrodGameCornerPrizeMonVendorScript, -1
-	object_event  8,  7, SPRITE_PHARMACIST, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, DAY, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, GoldenrodGameCornerPharmacistScript, -1
-	object_event  8,  7, SPRITE_PHARMACIST, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, NITE, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, GoldenrodGameCornerPharmacistScript, -1
+	object_event 8, 7, SPRITE_PHARMACIST, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, DAY, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, GoldenrodGameCornerPharmacistScript, -1
+	object_event 8, 7, SPRITE_PHARMACIST, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, NITE, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, GoldenrodGameCornerPharmacistScript, -1
 	object_event 11, 10, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, GoldenrodGameCornerPokefanM1Script, -1
 	object_event 14,  8, SPRITE_COOLTRAINER_M, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, GoldenrodGameCornerCooltrainerMScript, -1
 	object_event 17,  6, SPRITE_POKEFAN_F, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, GoldenrodGameCornerPokefanFScript, -1

@@ -135,20 +135,22 @@ _AskHeadbuttText::
 _UseRockSmashText::
 	text_ram wStringBuffer2
 	text " used"
-	line "ROCK SMASH!"
+	line "FLAME BALL!"
 	prompt
 
 _MaySmashText::
 	text "A #MON may be"
-	line "able to break it."
+	line "able to melt it."
 	done
 
 _AskRockSmashText::
-	text "This rock looks"
-	line "breakable."
+	text "It'", "s a block of"
+	line "ice."
+	para "Want to use FLAME"
+	line "BALL?"
+	done
 
-	para "Want to use ROCK"
-	line "SMASH?"
+	text "ASH?"
 	done
 
 _RodBiteText::
@@ -1142,16 +1144,13 @@ _MainMenuTimeUnknownText::
 	done
 
 _OakText1::
-	text "Hello! Sorry to"
-	line "keep you waiting!"
-
-	para "Welcome to the"
-	line "world of #MON!"
-
-	para "My name is OAK."
-
-	para "People call me the"
-	line "#MON PROF."
+	text "Hello, I'm"
+	line "ROMHACKER MATEO."
+	para "Let me present: "
+	line "#MON CHRISTMAS!"
+	para "Don't be fooled,"
+	line "this isn't just a"
+	cont "holiday gimmick!"
 	prompt
 
 _OakText2::
@@ -1166,55 +1165,45 @@ _OakText3::
 	text_end
 
 _OakText4::
-	text "People and #MON"
-	line "live together by"
-
-	para "supporting each"
-	line "other."
-
-	para "Some people play"
-	line "with #MON, some"
-	cont "battle with them."
+	text "As you can see,"
+	line "I've added some"
+	para "new ones to the"
+	line "hack."
+	para "Some are from the"
+	line "third generation,"
+	cont "others are newer."
 	prompt
 
 _OakText5::
-	text "But we don't know"
-	line "everything about"
-	cont "#MON yet."
-
-	para "There are still"
-	line "many mysteries to"
-	cont "solve."
-
-	para "That's why I study"
-	line "#MON every day."
+	text "This game is a"
+	line "sequel to #MON"
+	cont "GOLD. "
+	para "It's part of what"
+	line "I'm calling the"
+	cont "JOHTO LEGACY. "
+	para "But enough talk,"
+	line "let's get started!"
 	prompt
 
 _OakText6::
-	text "Now, what did you"
-	line "say your name was?"
+	text "What name do you "
+	line "want to be called?"
 	prompt
 
 _OakText7::
-	text "<PLAYER>, are you"
-	line "ready?"
-
-	para "Your very own"
-	line "#MON story is"
-	cont "about to unfold."
-
-	para "You'll face fun"
-	line "times and tough"
-	cont "challenges."
-
-	para "A world of dreams"
-	line "and adventures"
-
-	para "with #MON"
-	line "awaits! Let's go!"
-
-	para "I'll be seeing you"
-	line "later!"
+	text "So it's <PLAYER>?"
+	line "Alrighty then."
+	para "Get ready for a"
+	line "new journey in"
+	cont "JOHTO and KANTO!"
+	para "There are new"
+	line "places to go and"
+	cont "things to do. "
+	para "I even threw in"
+	line "some cool new"
+	para "features just"
+	line "because I could."
+	para "Have fun! "
 	done
 
 _ClockTimeMayBeWrongText::

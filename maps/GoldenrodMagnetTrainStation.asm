@@ -14,19 +14,19 @@ GoldenrodMagnetTrainStationNoopScene:
 GoldenrodMagnetTrainStationOfficerScript:
 	faceplayer
 	opentext
-	checkevent EVENT_RESTORED_POWER_TO_KANTO
-	iftrue .MagnetTrainToSaffron
+	checkflag ENGINE_PHONE_CARD
+	iftrue GoldenrodMagnetTrainStationOfficerScript_MagnetTrainToSaffron
 	writetext GoldenrodMagnetTrainStationOfficerTheTrainHasntComeInText
 	waitbutton
 	closetext
 	end
 
-.MagnetTrainToSaffron:
+GoldenrodMagnetTrainStationOfficerScript_MagnetTrainToSaffron:
 	writetext GoldenrodMagnetTrainStationOfficerAreYouComingAboardText
 	yesorno
-	iffalse .DecidedNotToRide
+	iffalse GoldenrodMagnetTrainStationOfficerScript_DecidedNotToRide
 	checkitem PASS
-	iffalse .PassNotInBag
+	iffalse GoldenrodMagnetTrainStationOfficerScript_PassNotInBag
 	writetext GoldenrodMagnetTrainStationOfficerRightThisWayText
 	waitbutton
 	closetext
@@ -38,13 +38,13 @@ GoldenrodMagnetTrainStationOfficerScript:
 	newloadmap MAPSETUP_TRAIN
 	end
 
-.PassNotInBag:
+GoldenrodMagnetTrainStationOfficerScript_PassNotInBag:
 	writetext GoldenrodMagnetTrainStationOfficerYouDontHaveARailPassText
 	waitbutton
 	closetext
 	end
 
-.DecidedNotToRide:
+GoldenrodMagnetTrainStationOfficerScript_DecidedNotToRide:
 	writetext GoldenrodMagnetTrainStationOfficerHopeToSeeYouAgainText
 	waitbutton
 	closetext
@@ -121,7 +121,11 @@ GoldenrodMagnetTrainStationOfficerRightThisWayText:
 	line "rail PASS, please?"
 
 	para "OK. Right this"
-	line "way, sir."
+	line "way."
+	done
+
+GoldenrodMagnetTrainStationPassengerText:
+	text "ir."
 	done
 
 GoldenrodMagnetTrainStationOfficerYouDontHaveARailPassText:
@@ -143,17 +147,15 @@ GoldenrodMagnetTrainStationOfficerArrivedInGoldenrodText:
 	done
 
 GoldenrodMagnetTrainStationGentlemanText:
-	text "I'm the PRESIDENT."
+	text "Since this is only"
+	line "a demo you are"
+	cont "unable to use the"
+	cont "MAGNET TRAIN."
 
-	para "My dream was to"
-	line "build a train that"
-
-	para "is faster than any"
-	line "#MON."
-
-	para "It really brings"
-	line "JOHTO much closer"
-	cont "to KANTO."
+	para "I'll be moved out"
+	line "of the way in the"
+	cont "Full Version,"
+	cont "though."
 	done
 
 GoldenrodMagnetTrainStation_MapEvents:
@@ -172,4 +174,4 @@ GoldenrodMagnetTrainStation_MapEvents:
 
 	def_object_events
 	object_event  9,  9, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, GoldenrodMagnetTrainStationOfficerScript, -1
-	object_event 11, 14, SPRITE_GENTLEMAN, SPRITEMOVEDATA_WANDER, 2, 2, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, GoldenrodMagnetTrainStationGentlemanScript, EVENT_GOLDENROD_TRAIN_STATION_GENTLEMAN
+	object_event 9, 10, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, GoldenrodMagnetTrainStationGentlemanScript, -1

@@ -33,15 +33,14 @@ CeladonDeptStore1FReceptionistText:
 	done
 
 CeladonDeptStore1FGentlemanText:
-	text "This DEPT.STORE is"
-	line "part of the same"
+	text "Why do I always"
+	line "wait til the last"
+	cont "minute for my"
+	cont "holiday shopping? "
 
-	para "chain as the one"
-	line "in GOLDENROD CITY."
-
-	para "They were both"
-	line "renovated at the"
-	cont "same time."
+	para "Maybe they won't"
+	line "be sold out of "
+	cont "what I'm after! "
 	done
 
 CeladonDeptStore1FTeacherText:

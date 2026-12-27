@@ -44,10 +44,10 @@ TrainerCard:
 	call ClearTilemap
 	call DisableLCD
 
-	ld hl, ChrisPicAndTrainerCardGFX
+	call GetTrainerCardGFX
 	ld de, vTiles2
 	ld bc, (35 + 6) tiles
-	ld a, BANK(ChrisPicAndTrainerCardGFX)
+	ld a, BANK(GfxPlayerHiroCard)
 	call FarCopyBytes
 
 	ld hl, CardStatusGFX
@@ -620,13 +620,21 @@ TrainerCard_JohtoBadgesOAM:
 	db $1c,            $20, $24, $20 | (1 << 7)
 	db $1c | (1 << 7), $20, $24, $20 | (1 << 7)
 
-ChrisPicAndTrainerCardGFX:
-INCBIN "gfx/trainer_card/chris_card.2bpp"
-INCBIN "gfx/trainer_card/trainer_card.2bpp"
+GfxPlayerHiroCard:
+INCBIN "gfx/trainer_card/hiro_card.2bpp"
 
-CardStatusGFX: INCBIN "gfx/trainer_card/card_status.2bpp"
+CardStatusGFX:
+INCBIN "gfx/trainer_card/card_status.2bpp"
 
-LeaderGFX:  INCBIN "gfx/trainer_card/leaders.2bpp"
-LeaderGFX2: INCBIN "gfx/trainer_card/leaders.2bpp"
-BadgeGFX:   INCBIN "gfx/trainer_card/badges.2bpp"
-BadgeGFX2:  INCBIN "gfx/trainer_card/badges.2bpp"
+LeaderGFX:
+INCBIN "gfx/trainer_card/leaders.2bpp"
+
+GfxPlayerMeiCard:
+LeaderGFX2:
+INCBIN "gfx/trainer_card/mei_card.2bpp"
+INCBIN "gfx/trainer_card/leaders.2bpp", 41 tiles
+
+BadgeGFX:
+INCBIN "gfx/trainer_card/badges.2bpp"
+BadgeGFX2:
+INCBIN "gfx/trainer_card/badges.2bpp"

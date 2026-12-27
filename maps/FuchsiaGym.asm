@@ -13,7 +13,7 @@ FuchsiaGym_MapScripts:
 
 FuchsiaGymJanineScript:
 	checkflag ENGINE_SOULBADGE
-	iftrue .FightDone
+	iftrue FuchsiaGymJanineScript_FightDone
 	applymovement FUCHSIAGYM_JANINE, Movement_NinjaSpin
 	faceplayer
 	opentext
@@ -39,19 +39,22 @@ FuchsiaGymJanineScript:
 	playsound SFX_GET_BADGE
 	waitsfx
 	setflag ENGINE_SOULBADGE
-	sjump .AfterBattle
-.FightDone:
+	sjump FuchsiaGymJanineScript_AfterBattle
+
+FuchsiaGymJanineScript_FightDone:
 	faceplayer
 	opentext
-.AfterBattle:
+
+FuchsiaGymJanineScript_AfterBattle:
 	checkevent EVENT_GOT_TM06_TOXIC
-	iftrue .AfterTM
+	iftrue FuchsiaGymJanineScript_AfterTM
 	writetext JanineText_ToxicSpeech
 	promptbutton
 	verbosegiveitem TM_TOXIC
-	iffalse .AfterTM
+	iffalse FuchsiaGymJanineScript_AfterTM
 	setevent EVENT_GOT_TM06_TOXIC
-.AfterTM:
+
+FuchsiaGymJanineScript_AfterTM:
 	writetext JanineText_ApplyMyself
 	waitbutton
 	closetext
@@ -59,33 +62,34 @@ FuchsiaGymJanineScript:
 
 LassAliceScript:
 	checkevent EVENT_BEAT_LASS_ALICE
-	iftrue .AliceUnmasked
+	iftrue LassAliceScript_AliceUnmasked
 	applymovement FUCHSIAGYM_FUCHSIA_GYM_1, Movement_NinjaSpin
 	faceplayer
 	variablesprite SPRITE_FUCHSIA_GYM_1, SPRITE_LASS
 	special LoadUsedSpritesGFX
-.AliceUnmasked:
+
+LassAliceScript_AliceUnmasked:
 	faceplayer
 	opentext
 	checkevent EVENT_BEAT_LASS_ALICE
-	iftrue .AliceAfterScript
+	iftrue LassAliceScript_AliceAfterScript
 	writetext LassAliceBeforeText
 	waitbutton
 	closetext
 	winlosstext LassAliceBeatenText, 0
 	loadtrainer LASS, ALICE
 	startbattle
-	iftrue .AliceBecomesJanine
+	iftrue LassAliceScript_AliceBecomesJanine
 	reloadmapafterbattle
 	setevent EVENT_BEAT_LASS_ALICE
 	end
 
-.AliceBecomesJanine:
+LassAliceScript_AliceBecomesJanine:
 	variablesprite SPRITE_FUCHSIA_GYM_1, SPRITE_JANINE
 	reloadmapafterbattle
 	end
 
-.AliceAfterScript:
+LassAliceScript_AliceAfterScript:
 	writetext LassAliceAfterText
 	waitbutton
 	closetext
@@ -93,33 +97,34 @@ LassAliceScript:
 
 LassLindaScript:
 	checkevent EVENT_BEAT_LASS_LINDA
-	iftrue .LindaUnmasked
+	iftrue LassLindaScript_LindaUnmasked
 	applymovement FUCHSIAGYM_FUCHSIA_GYM_2, Movement_NinjaSpin
 	faceplayer
 	variablesprite SPRITE_FUCHSIA_GYM_2, SPRITE_LASS
 	special LoadUsedSpritesGFX
-.LindaUnmasked:
+
+LassLindaScript_LindaUnmasked:
 	faceplayer
 	opentext
 	checkevent EVENT_BEAT_LASS_LINDA
-	iftrue .LindaAfterScript
+	iftrue LassLindaScript_LindaAfterScript
 	writetext LassLindaBeforeText
 	waitbutton
 	closetext
 	winlosstext LassLindaBeatenText, 0
 	loadtrainer LASS, LINDA
 	startbattle
-	iftrue .LindaBecomesJanine
+	iftrue LassLindaScript_LindaBecomesJanine
 	reloadmapafterbattle
 	setevent EVENT_BEAT_LASS_LINDA
 	end
 
-.LindaBecomesJanine:
+LassLindaScript_LindaBecomesJanine:
 	variablesprite SPRITE_FUCHSIA_GYM_2, SPRITE_JANINE
 	reloadmapafterbattle
 	end
 
-.LindaAfterScript:
+LassLindaScript_LindaAfterScript:
 	writetext LassLindaAfterText
 	waitbutton
 	closetext
@@ -127,33 +132,34 @@ LassLindaScript:
 
 PicnickerCindyScript:
 	checkevent EVENT_BEAT_PICNICKER_CINDY
-	iftrue .CindyUnmasked
+	iftrue PicnickerCindyScript_CindyUnmasked
 	applymovement FUCHSIAGYM_FUCHSIA_GYM_3, Movement_NinjaSpin
 	faceplayer
 	variablesprite SPRITE_FUCHSIA_GYM_3, SPRITE_LASS
 	special LoadUsedSpritesGFX
-.CindyUnmasked:
+
+PicnickerCindyScript_CindyUnmasked:
 	faceplayer
 	opentext
 	checkevent EVENT_BEAT_PICNICKER_CINDY
-	iftrue .CindyAfterScript
+	iftrue PicnickerCindyScript_CindyAfterScript
 	writetext PicnickerCindyBeforeText
 	waitbutton
 	closetext
 	winlosstext PicnickerCindyBeatenText, 0
 	loadtrainer PICNICKER, CINDY
 	startbattle
-	iftrue .CindyBecomesJanine
+	iftrue PicnickerCindyScript_CindyBecomesJanine
 	reloadmapafterbattle
 	setevent EVENT_BEAT_PICNICKER_CINDY
 	end
 
-.CindyBecomesJanine:
+PicnickerCindyScript_CindyBecomesJanine:
 	variablesprite SPRITE_FUCHSIA_GYM_3, SPRITE_JANINE
 	reloadmapafterbattle
 	end
 
-.CindyAfterScript:
+PicnickerCindyScript_CindyAfterScript:
 	writetext PicnickerCindyAfterText
 	waitbutton
 	closetext
@@ -161,33 +167,34 @@ PicnickerCindyScript:
 
 CamperBarryScript:
 	checkevent EVENT_BEAT_CAMPER_BARRY
-	iftrue .BarryUnmasked
+	iftrue CamperBarryScript_BarryUnmasked
 	applymovement FUCHSIAGYM_FUCHSIA_GYM_4, Movement_NinjaSpin
 	faceplayer
 	variablesprite SPRITE_FUCHSIA_GYM_4, SPRITE_YOUNGSTER
 	special LoadUsedSpritesGFX
-.BarryUnmasked:
+
+CamperBarryScript_BarryUnmasked:
 	faceplayer
 	opentext
 	checkevent EVENT_BEAT_CAMPER_BARRY
-	iftrue .BarryAfterScript
+	iftrue CamperBarryScript_BarryAfterScript
 	writetext CamperBarryBeforeText
 	waitbutton
 	closetext
 	winlosstext CamperBarryBeatenText, 0
 	loadtrainer CAMPER, BARRY
 	startbattle
-	iftrue .BarryBecomesJanine
+	iftrue CamperBarryScript_BarryBecomesJanine
 	reloadmapafterbattle
 	setevent EVENT_BEAT_CAMPER_BARRY
 	end
 
-.BarryBecomesJanine:
+CamperBarryScript_BarryBecomesJanine:
 	variablesprite SPRITE_FUCHSIA_GYM_4, SPRITE_JANINE
 	reloadmapafterbattle
 	end
 
-.BarryAfterScript:
+CamperBarryScript_BarryAfterScript:
 	writetext CamperBarryAfterText
 	waitbutton
 	closetext
@@ -197,13 +204,13 @@ FuchsiaGymGuideScript:
 	faceplayer
 	opentext
 	checkevent EVENT_BEAT_JANINE
-	iftrue .FuchsiaGymGuideWinScript
+	iftrue FuchsiaGymGuideScript_FuchsiaGymGuideWinScript
 	writetext FuchsiaGymGuideText
 	waitbutton
 	closetext
 	end
 
-.FuchsiaGymGuideWinScript:
+FuchsiaGymGuideScript_FuchsiaGymGuideWinScript:
 	writetext FuchsiaGymGuideWinText
 	waitbutton
 	closetext
@@ -211,9 +218,10 @@ FuchsiaGymGuideScript:
 
 FuchsiaGymStatue:
 	checkflag ENGINE_SOULBADGE
-	iftrue .Beaten
+	iftrue FuchsiaGymStatue_Beaten
 	jumpstd GymStatue1Script
-.Beaten:
+
+FuchsiaGymStatue_Beaten:
 	gettrainername STRING_BUFFER_4, JANINE, JANINE1
 	jumpstd GymStatue2Script
 
@@ -342,7 +350,7 @@ PicnickerCindyAfterText:
 CamperBarryBeforeText:
 	text "Wahahaha!"
 
-	para "You betcha, dude."
+	para "You're dang right,"
 	line "I'm JANINE!"
 	done
 
@@ -352,9 +360,9 @@ CamperBarryBeatenText:
 	done
 
 CamperBarryAfterText:
-	text "Hey, dude. Was my"
-	line "disguise cute or"
-	cont "what, huh?"
+	text "Say what you want,"
+	line "my disguise is"
+	cont "super cute."
 	done
 
 FuchsiaGymGuideText:

@@ -13,21 +13,18 @@ CherrygroveGymSpeechHousePokefanMScript:
 CherrygroveGymSpeechHouseBugCatcherScript:
 	jumptextfaceplayer CherrygroveGymSpeechHouseBugCatcherText
 
-CherrygroveGymSpeechHouseBookshelf:
+CherrygroveGymSpeechHousePictureBookshelfScript:
 	jumpstd PictureBookshelfScript
 
 CherrygroveGymSpeechHousePokefanMText:
-	text "You're trying to"
-	line "see how good you"
+	text "I tried the whole"
+	line "No-Shave November,"
+	cont "and now my face  "
+	cont "feels funny with "
+	cont "no beard!   "
 
-	para "are as a #MON"
-	line "trainer?"
-
-	para "You better visit"
-	line "the #MON GYMS"
-
-	para "all over JOHTO and"
-	line "collect BADGES."
+	para "Not sure why I'm "
+	line "surprised though! "
 	done
 
 CherrygroveGymSpeechHouseBugCatcherText:
@@ -52,8 +49,8 @@ CherrygroveGymSpeechHouse_MapEvents:
 	def_coord_events
 
 	def_bg_events
-	bg_event  0,  1, BGEVENT_READ, CherrygroveGymSpeechHouseBookshelf
-	bg_event  1,  1, BGEVENT_READ, CherrygroveGymSpeechHouseBookshelf
+	bg_event 0, 1, BGEVENT_READ, CherrygroveGymSpeechHousePictureBookshelfScript
+	bg_event 1, 1, BGEVENT_READ, CherrygroveGymSpeechHousePictureBookshelfScript
 
 	def_object_events
 	object_event  2,  3, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CherrygroveGymSpeechHousePokefanMScript, -1

@@ -22,24 +22,23 @@ CherrygrovePokecenter1FTeacherScript:
 	faceplayer
 	opentext
 	checkevent EVENT_GAVE_MYSTERY_EGG_TO_ELM
-	iftrue .CommCenterOpen
+	iftrue CherrygrovePokecenter1FTeacherScript_CommCenterOpen
 	writetext CherrygrovePokecenter1FTeacherText
 	waitbutton
 	closetext
 	end
 
-.CommCenterOpen:
+CherrygrovePokecenter1FTeacherScript_CommCenterOpen:
 	writetext CherrygrovePokecenter1FTeacherText_CommCenterOpen
 	waitbutton
 	closetext
 	end
 
 CherrygrovePokecenter1FFisherText:
-	text "It's great. I can"
-	line "store any number"
-
-	para "of #MON, and"
-	line "it's all free."
+	text "I went to an "
+	line "APRICORN tree, but"
+	cont "it only had ORAN "
+	cont "BERRIES. "
 	done
 
 CherrygrovePokecenter1FGentlemanText:
@@ -49,29 +48,29 @@ CherrygrovePokecenter1FGentlemanText:
 	done
 
 CherrygrovePokecenter1FTeacherText:
-	text "The COMMUNICATION"
-	line "CENTER upstairs"
-	cont "was just built."
+	text "I stopped here to "
+	line "have my #MON "
+	cont "healed, and stayed"
+	cont "to warm up.  "
 
-	para "But they're still"
-	line "finishing it up."
+	para "It's so cold out! "
 	done
 
 CherrygrovePokecenter1FTeacherText_CommCenterOpen:
-	text "The COMMUNICATION"
-	line "CENTER upstairs"
-	cont "was just built."
+	text "My #MON are"
+	line "weak, so I'm in "
+	cont "here all the time."
 
-	para "I traded #MON"
-	line "there already!"
+	para "I think I need "
+	line "more training. "
 	done
 
 CherrygrovePokecenter1F_MapEvents:
 	db 0, 0 ; filler
 
 	def_warp_events
-	warp_event  3,  7, CHERRYGROVE_CITY, 2
-	warp_event  4,  7, CHERRYGROVE_CITY, 2
+	warp_event 5, 7, CHERRYGROVE_CITY, 2
+	warp_event 6, 7, CHERRYGROVE_CITY, 2
 	warp_event  0,  7, POKECENTER_2F, 1
 
 	def_coord_events
@@ -79,7 +78,7 @@ CherrygrovePokecenter1F_MapEvents:
 	def_bg_events
 
 	def_object_events
-	object_event  3,  1, SPRITE_NURSE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CherrygrovePokecenter1FNurseScript, -1
-	object_event  2,  3, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CherrygrovePokecenter1FFisherScript, -1
-	object_event  8,  6, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CherrygrovePokecenter1FGentlemanScript, -1
-	object_event  1,  6, SPRITE_TEACHER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, CherrygrovePokecenter1FTeacherScript, -1
+	object_event 5, 1, SPRITE_NURSE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CherrygrovePokecenter1FNurseScript, -1
+	object_event 3, 3, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CherrygrovePokecenter1FFisherScript, -1
+	object_event 11, 5, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CherrygrovePokecenter1FGentlemanScript, -1
+	object_event 1, 5, SPRITE_TEACHER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, CherrygrovePokecenter1FTeacherScript, -1

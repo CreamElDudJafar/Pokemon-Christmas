@@ -1,9 +1,9 @@
 	object_const_def
-	const CELADONCAFE_SUPER_NERD
+	const CELADONCAFE_PHARMACIST
 	const CELADONCAFE_FISHER1
-	const CELADONCAFE_FISHER2
-	const CELADONCAFE_FISHER3
-	const CELADONCAFE_TEACHER
+	const CELADONCAFE_SUPER_NERD
+	const CELADONCAFE_LASS
+	const CELADONCAFE_CLERK
 
 CeladonCafe_MapScripts:
 	def_scene_scripts
@@ -41,7 +41,7 @@ CeladonCafeFisher2:
 	writetext Fisher2Text_Quantity
 	waitbutton
 	closetext
-	turnobject CELADONCAFE_FISHER2, RIGHT
+	turnobject CELADONCAFE_SUPER_NERD, RIGHT
 	end
 
 CeladonCafeFisher3:
@@ -54,12 +54,12 @@ CeladonCafeFisher3:
 	writetext Fisher3Text_GoldenrodIsBest
 	waitbutton
 	closetext
-	turnobject CELADONCAFE_FISHER3, RIGHT
+	turnobject CELADONCAFE_LASS, RIGHT
 	end
 
 CeladonCafeTeacher:
 	checkitem COIN_CASE
-	iftrue .HasCoinCase
+	iftrue CeladonCafeTeacher_HasCoinCase
 	opentext
 	writetext TeacherText_CrunchCrunch
 	waitbutton
@@ -69,20 +69,20 @@ CeladonCafeTeacher:
 	writetext TeacherText_NoCoinCase
 	waitbutton
 	closetext
-	turnobject CELADONCAFE_TEACHER, LEFT
+	turnobject CELADONCAFE_CLERK, LEFT
 	end
 
-.HasCoinCase:
+CeladonCafeTeacher_HasCoinCase:
 	opentext
 	writetext TeacherText_KeepEating
 	waitbutton
 	closetext
-	turnobject CELADONCAFE_TEACHER, RIGHT
+	turnobject CELADONCAFE_CLERK, RIGHT
 	opentext
 	writetext TeacherText_MoreChef
 	waitbutton
 	closetext
-	turnobject CELADONCAFE_TEACHER, LEFT
+	turnobject CELADONCAFE_CLERK, LEFT
 	end
 
 EatathonContestPoster:
@@ -90,9 +90,9 @@ EatathonContestPoster:
 
 CeladonCafeTrashcan:
 	checkevent EVENT_FOUND_LEFTOVERS_IN_CELADON_CAFE
-	iftrue .TrashEmpty
-	giveitem LEFTOVERS
-	iffalse .PackFull
+	iftrue CeladonCafeTrashcan_TrashEmpty
+	giveitem LEFTOVERS, 1
+	iffalse CeladonCafeTrashcan_PackFull
 	opentext
 	getitemname STRING_BUFFER_3, LEFTOVERS
 	writetext FoundLeftoversText
@@ -103,7 +103,7 @@ CeladonCafeTrashcan:
 	setevent EVENT_FOUND_LEFTOVERS_IN_CELADON_CAFE
 	end
 
-.PackFull:
+CeladonCafeTrashcan_PackFull:
 	opentext
 	getitemname STRING_BUFFER_3, LEFTOVERS
 	writetext FoundLeftoversText
@@ -113,17 +113,16 @@ CeladonCafeTrashcan:
 	closetext
 	end
 
-.TrashEmpty:
+CeladonCafeTrashcan_TrashEmpty:
 	jumpstd TrashCanScript
 
 ChefText_Eatathon:
-	text "Hi!"
+	text "Hi! Welcome to"
+	line "SLACK JACK's!"
 
-	para "We're holding an"
-	line "eatathon contest."
-
-	para "We can't serve you"
-	line "right now. Sorry."
+	para "When you wanna eat"
+	line "great no matter"
+	cont "what time!"
 	done
 
 Fisher1Text_Snarfle:
@@ -131,10 +130,9 @@ Fisher1Text_Snarfle:
 	done
 
 Fisher1Text_Concentration:
-	text "Don't talk to me!"
-
-	para "You'll break my"
-	line "concentration!"
+	text "Friggin' PANCAKES!"
+	line "WAFFLE HOUSE can't"
+	cont "do that! "
 	done
 
 Fisher2Text_GulpChew:
@@ -142,8 +140,8 @@ Fisher2Text_GulpChew:
 	done
 
 Fisher2Text_Quantity:
-	text "I take quantity"
-	line "over quality!"
+	text "Great food at"
+	line "good prices!   "
 
 	para "I'm happy when I'm"
 	line "full!"
@@ -154,10 +152,12 @@ Fisher3Text_MunchMunch:
 	done
 
 Fisher3Text_GoldenrodIsBest:
-	text "The food is good"
-	line "here, but GOLDEN-"
-	cont "ROD has the best"
-	cont "food anywhere."
+	text "This place is the"
+	line "best!"
+
+	para "Where else can you"
+	line "get nachos even at"
+	cont "3AM?"
 	done
 
 TeacherText_CrunchCrunch:
@@ -165,11 +165,12 @@ TeacherText_CrunchCrunch:
 	done
 
 TeacherText_NoCoinCase:
-	text "Nobody here will"
-	line "give you a COIN"
+	text "I got the 'Better-"
+	line "Than-Your-Momma's'"
+	cont "Nachos. "
 
-	para "CASE. You should"
-	line "look in JOHTO."
+	para "I can't get"
+	line "enough!"
 	done
 
 TeacherText_KeepEating:
@@ -183,14 +184,15 @@ TeacherText_MoreChef:
 	done
 
 EatathonContestPosterText:
-	text "Eatathon Contest!"
-	line "No time limit!"
+	text "SLACK JACK's"
+	line "JUKEBOX"
 
-	para "A battle without"
-	line "end! The biggest"
+	para "Proudly powered by"
+	line "SPOTIFY running on"
+	cont "PIPLUP OS."
 
-	para "muncher gets it"
-	line "all for free!"
+	para "SLACK JACK's   "
+	line "'Cuz it's fun"
 	done
 
 FoundLeftoversText:
@@ -215,12 +217,12 @@ CeladonCafe_MapEvents:
 	def_coord_events
 
 	def_bg_events
-	bg_event  5,  0, BGEVENT_READ, EatathonContestPoster
-	bg_event  7,  1, BGEVENT_READ, CeladonCafeTrashcan
+	bg_event 10, 1, BGEVENT_READ, EatathonContestPoster
+	bg_event 11, 1, BGEVENT_READ, CeladonCafeTrashcan
 
 	def_object_events
-	object_event  9,  3, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, CeladonCafeChef, -1
-	object_event  4,  6, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CeladonCafeFisher1, -1
-	object_event  1,  7, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, CeladonCafeFisher2, -1
-	object_event  1,  2, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CeladonCafeFisher3, -1
-	object_event  4,  3, SPRITE_TEACHER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CeladonCafeTeacher, -1
+	object_event 9, 3, SPRITE_PHARMACIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, CeladonCafeChef, -1
+	object_event 2, 6, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CeladonCafeFisher1, -1
+	object_event 0, 5, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, CeladonCafeFisher2, -1
+	object_event 1, 1, SPRITE_LASS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CeladonCafeFisher3, -1
+	object_event 2, 2, SPRITE_CLERK, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CeladonCafeTeacher, -1

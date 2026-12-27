@@ -21,27 +21,26 @@ BlackthornMartBlackBeltScript:
 	jumptextfaceplayer BlackthornMartBlackBeltText
 
 BlackthornMartCooltrainerMText:
-	text "You can't buy MAX"
-	line "REVIVE, but it"
+	text "Some people like"
+	line "complaining about"
 
-	para "fully restores a"
-	line "fainted #MON."
+	para "the cold, but I"
+	line "love it. "
 
-	para "Beware--it won't"
-	line "restore PP, the"
+	para "That's why I moved"
+	line "out here to the"
+	cont "mountains. "
 
-	para "POWER POINTS"
-	line "needed for moves."
+	para "That, and dragons."
 	done
 
 BlackthornMartBlackBeltText:
-	text "MAX REPEL keeps"
-	line "weak #MON away"
-	cont "from you."
+	text "It's tough work"
+	line "being a trainer."
 
-	para "It's the longest"
-	line "lasting of the"
-	cont "REPEL sprays."
+	para "I use a REPEL to "
+	line "avoid unnecessary"
+	cont "battles in grass."
 	done
 
 BlackthornMart_MapEvents:

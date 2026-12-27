@@ -1,34 +1,28 @@
-	object_const_def
-	const OAKSLAB_OAK
-	const OAKSLAB_SCIENTIST1
-	const OAKSLAB_SCIENTIST2
-	const OAKSLAB_SCIENTIST3
-
 OaksLab_MapScripts:
 	def_scene_scripts
 
 	def_callbacks
 
-OaksLabNoopScene: ; unreferenced
 	end
 
 Oak:
 	faceplayer
 	opentext
 	checkevent EVENT_OPENED_MT_SILVER
-	iftrue .CheckPokedex
+	iftrue Oak_CheckPokedex
 	checkevent EVENT_TALKED_TO_OAK_IN_KANTO
-	iftrue .CheckBadges
+	iftrue Oak_CheckBadges
 	writetext OakWelcomeKantoText
 	promptbutton
 	setevent EVENT_TALKED_TO_OAK_IN_KANTO
-.CheckBadges:
-	readvar VAR_BADGES
-	ifequal NUM_BADGES, .OpenMtSilver
-	ifequal NUM_JOHTO_BADGES, .Complain
-	sjump .AhGood
 
-.CheckPokedex:
+Oak_CheckBadges:
+	readvar VAR_BADGES
+	ifequal NUM_BADGES, Oak_OpenMtSilver
+	ifequal NUM_JOHTO_BADGES, Oak_Complain
+	sjump Oak_AhGood
+
+Oak_CheckPokedex:
 	writetext OakLabDexCheckText
 	waitbutton
 	special ProfOaksPCBoot
@@ -37,21 +31,21 @@ Oak:
 	closetext
 	end
 
-.OpenMtSilver:
+Oak_OpenMtSilver:
 	writetext OakOpenMtSilverText
 	promptbutton
 	setevent EVENT_OPENED_MT_SILVER
-	sjump .CheckPokedex
+	sjump Oak_CheckPokedex
 
-.Complain:
+Oak_Complain:
 	writetext OakNoKantoBadgesText
 	promptbutton
-	sjump .CheckPokedex
+	sjump Oak_CheckPokedex
 
-.AhGood:
+Oak_AhGood:
 	writetext OakYesKantoBadgesText
 	promptbutton
-	sjump .CheckPokedex
+	sjump Oak_CheckPokedex
 
 OaksAssistant1Script:
 	jumptextfaceplayer OaksAssistant1Text
@@ -120,29 +114,25 @@ OakOpenMtSilverText:
 
 	para "arrangements so"
 	line "that you can go to"
-	cont "MT.SILVER."
+	cont "CERULEAN CAVE."
 
-	para "MT.SILVER is a big"
-	line "mountain that is"
+	para "Remember the cave"
+	line "in CERULEAN CITY?"
 
-	para "home to many wild"
-	line "#MON."
+	para "Inside you'll find"
+	line "rare #MON at"
+	cont "high levels, so"
+	cont "not just anyone is"
+	cont "allowed inside."
 
-	para "It's too dangerous"
-	line "for your average"
+	para "I'm sure you'll be"
+	line "alright though, as"
+	cont "you have proven "
+	cont "yourself so far. "
 
-	para "trainer, so it's"
-	line "off limits. But"
-
-	para "we can make an"
-	line "exception in your"
-	cont "case, <PLAYER>."
-
-	para "Go up to INDIGO"
-	line "PLATEAU. You can"
-
-	para "reach MT.SILVER"
-	line "from there."
+	para "Get out there and"
+	line "catch 'em all, "
+	cont "<PLAYER>!"
 	done
 
 OakNoKantoBadgesText:
@@ -278,11 +268,11 @@ OaksLab_MapEvents:
 	bg_event  9,  7, BGEVENT_READ, OaksLabBookshelf
 	bg_event  4,  0, BGEVENT_READ, OaksLabPoster1
 	bg_event  5,  0, BGEVENT_READ, OaksLabPoster2
-	bg_event  9,  3, BGEVENT_READ, OaksLabTrashcan
-	bg_event  0,  1, BGEVENT_READ, OaksLabPC
+	bg_event 9, 0, BGEVENT_READ, OaksLabTrashcan
+	bg_event 2, 1, BGEVENT_READ, OaksLabPC
 
 	def_object_events
 	object_event  4,  2, SPRITE_OAK, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Oak, -1
-	object_event  1,  8, SPRITE_SCIENTIST, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, OaksAssistant1Script, -1
+	object_event 1, 8, SPRITE_TEACHER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, OaksAssistant1Script, -1
 	object_event  8,  9, SPRITE_SCIENTIST, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 1, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, OaksAssistant2Script, -1
 	object_event  1,  4, SPRITE_SCIENTIST, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, OaksAssistant3Script, -1

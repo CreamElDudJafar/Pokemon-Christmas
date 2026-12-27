@@ -40,11 +40,11 @@ PalletTownTeacherText:
 
 PalletTownFisherText:
 	text "Technology is"
-	line "incredible!"
+	line "incredible! "
 
-	para "You can now trade"
-	line "#MON across"
-	cont "time like e-mail."
+	para "Your #MON can"
+	line "take a stroll in"
+	cont "the real world!"
 	done
 
 PalletTownSignText:

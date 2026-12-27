@@ -10,9 +10,9 @@ FastShipCabins_SW_SSW_NW_MapScripts:
 	def_callbacks
 
 TrainerFirebreatherLyle:
-	trainer FIREBREATHER, LYLE, EVENT_BEAT_FIREBREATHER_LYLE, FirebreatherLyleSeenText, FirebreatherLyleBeatenText, 0, .Script
+	trainer CUE_BALL, LYLE, EVENT_BEAT_FIREBREATHER_LYLE, FirebreatherLyleSeenText, FirebreatherLyleBeatenText, 0, TrainerFirebreatherLyleScript
 
-.Script:
+TrainerFirebreatherLyleScript:
 	endifjustbattled
 	opentext
 	writetext FirebreatherLyleAfterBattleText
@@ -21,9 +21,9 @@ TrainerFirebreatherLyle:
 	end
 
 TrainerBugCatcherKen:
-	trainer BUG_CATCHER, KEN, EVENT_BEAT_BUG_CATCHER_KEN, BugCatcherKenSeenText, BugCatcherKenBeatenText, 0, .Script
+	trainer BUG_CATCHER, KEN, EVENT_BEAT_BUG_CATCHER_KEN, BugCatcherKenSeenText, BugCatcherKenBeatenText, 0, TrainerBugCatcherKenScript
 
-.Script:
+TrainerBugCatcherKenScript:
 	endifjustbattled
 	opentext
 	writetext BugCatcherKenAfterBattleText
@@ -32,9 +32,9 @@ TrainerBugCatcherKen:
 	end
 
 TrainerBeautyCassie:
-	trainer BEAUTY, CASSIE, EVENT_BEAT_BEAUTY_CASSIE, BeautyCassieSeenText, BeautyCassieBeatenText, 0, .Script
+	trainer BEAUTY, CASSIE, EVENT_BEAT_BEAUTY_CASSIE, BeautyCassieSeenText, BeautyCassieBeatenText, 0, TrainerBeautyCassieScript
 
-.Script:
+TrainerBeautyCassieScript:
 	endifjustbattled
 	opentext
 	writetext BeautyCassieAfterBattleText
@@ -43,9 +43,9 @@ TrainerBeautyCassie:
 	end
 
 TrainerGuitaristClyde:
-	trainer GUITARIST, CLYDE, EVENT_BEAT_GUITARIST_CLYDE, GuitaristClydeSeenText, GuitaristClydeBeatenText, 0, .Script
+	trainer GUITARIST, CLYDE, EVENT_BEAT_GUITARIST_CLYDE, GuitaristClydeSeenText, GuitaristClydeBeatenText, 0, TrainerGuitaristClydeScript
 
-.Script:
+TrainerGuitaristClydeScript:
 	endifjustbattled
 	opentext
 	writetext GuitaristClydeAfterBattleText
@@ -70,19 +70,20 @@ FastShipBed:
 	waitbutton
 	closetext
 	checkevent EVENT_FAST_SHIP_HAS_ARRIVED
-	iftrue .AlreadyArrived
+	iftrue FastShipBed_AlreadyArrived
 	checkevent EVENT_FAST_SHIP_FOUND_GIRL
-	iftrue .CanArrive
+	iftrue FastShipBed_CanArrive
 	checkevent EVENT_FAST_SHIP_FIRST_TIME
-	iftrue .CanArrive
-.AlreadyArrived:
+	iftrue FastShipBed_CanArrive
+
+FastShipBed_AlreadyArrived:
 	end
 
-.CanArrive:
+FastShipBed_CanArrive:
 	playsound SFX_ELEVATOR_END
 	pause 30
 	checkevent EVENT_FAST_SHIP_DESTINATION_OLIVINE
-	iftrue .ArrivedOlivine
+	iftrue FastShipBed_ArrivedOlivine
 	opentext
 	writetext FastShipArrivedVermilionText
 	waitbutton
@@ -90,7 +91,7 @@ FastShipBed:
 	setevent EVENT_FAST_SHIP_HAS_ARRIVED
 	end
 
-.ArrivedOlivine:
+FastShipBed_ArrivedOlivine:
 	opentext
 	writetext FastShipArrivedOlivineText
 	waitbutton
@@ -98,26 +99,25 @@ FastShipBed:
 	setevent EVENT_FAST_SHIP_HAS_ARRIVED
 	end
 
-FastShipCabinsNorthwestCabinTrashcan:
+FastShipCabins_SW_SSW_NWTrashCanScript:
 	jumpstd TrashCanScript
 
 FirebreatherLyleSeenText:
-	text "I'm going to KANTO"
-	line "to put on fire-"
-	cont "breathing shows!"
+	text "Who me? No, I'm "
+	line "not stirring up"
+	cont "trouble for once! "
 	done
 
 FirebreatherLyleBeatenText:
-	text "Fizzle… The"
-	line "flame's tiny…"
+	text "Well, maybe I"
+	line "should be!"
 	done
 
 FirebreatherLyleAfterBattleText:
-	text "I guess fire is"
-	line "weak on the sea."
-
-	para "It doesn't matter?"
-	line "Really?"
+	text "I used to be a "
+	line "thug, then I took"
+	cont "a SPEAROW to the"
+	cont "knee.  "
 	done
 
 BugCatcherKenSeenText:
@@ -215,7 +215,7 @@ FastShipCabins_SW_SSW_NW_MapEvents:
 	def_bg_events
 	bg_event  7,  1, BGEVENT_READ, FastShipBed
 	bg_event  7,  2, BGEVENT_READ, FastShipBed
-	bg_event  7,  7, BGEVENT_READ, FastShipCabinsNorthwestCabinTrashcan
+	bg_event 7, 7, BGEVENT_READ, FastShipCabins_SW_SSW_NWTrashCanScript
 
 	def_object_events
 	object_event  1, 15, SPRITE_FISHER, SPRITEMOVEDATA_SPINCOUNTERCLOCKWISE, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 2, TrainerFirebreatherLyle, EVENT_FAST_SHIP_PASSENGERS_FIRST_TRIP

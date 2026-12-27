@@ -14,18 +14,19 @@ Route29Route46GateYoungsterScript:
 	jumptextfaceplayer Route29Route46GateYoungsterText
 
 Route29Route46GateOfficerText:
-	text "You can't climb"
-	line "ledges."
+	text "You can't get to"
+	line "BLACKTHORN this"
+	cont "way! "
 
-	para "But you can jump"
-	line "down from them to"
-	cont "take a shortcut."
+	para "You can't climb"
+	line "the ledges up"
+	cont "there. "
 	done
 
 Route29Route46GateYoungsterText:
 	text "Different kinds of"
 	line "#MON appear"
-	cont "past here."
+	cont "in winter."
 
 	para "If you want to"
 	line "catch them all,"

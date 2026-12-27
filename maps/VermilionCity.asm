@@ -1,10 +1,27 @@
-	object_const_def
-	const VERMILIONCITY_TEACHER
-	const VERMILIONCITY_GRAMPS
-	const VERMILIONCITY_MACHOP
-	const VERMILIONCITY_SUPER_NERD
-	const VERMILIONCITY_BIG_SNORLAX
-	const VERMILIONCITY_POKEFAN_M
+Route11Sign:
+	jumptext Route11SignText
+
+	fruittree FRUITTREE_ROUTE_11
+
+Route11HiddenRevive:
+	hiddenitem REVIVE, EVENT_ROUTE_11_HIDDEN_REVIVE
+
+YoungsterOwenSeenText:
+	text "There's no cheat-"
+	line "ing in #MON."
+
+	para "Let's keep it fair"
+	line "and square!"
+	done
+
+YoungsterOwenBeatenText:
+	text "Huh? How did this"
+	line "happen?"
+	done
+
+Route11SignText:
+	text "ROUTE 11"
+	done
 
 VermilionCity_MapScripts:
 	def_scene_scripts
@@ -17,7 +34,7 @@ VermilionCityFlypointCallback:
 	endcallback
 
 VermilionCityTeacherScript:
-	jumptextfaceplayer VermilionCityTeacherText
+	jumptextfaceplayer VermilionCityGymLeaderFromUnovaText
 
 VermilionMachopOwner:
 	jumptextfaceplayer VermilionMachopOwnerText
@@ -28,6 +45,8 @@ VermilionMachop:
 	cry MACHOP
 	waitbutton
 	closetext
+	end
+
 	earthquake 30
 	opentext
 	writetext VermilionMachopText2
@@ -38,64 +57,52 @@ VermilionMachop:
 VermilionCitySuperNerdScript:
 	jumptextfaceplayer VermilionCitySuperNerdText
 
-VermilionSnorlax:
 	opentext
 	special SnorlaxAwake
-	iftrue .Awake
+	iftrue Route11RadioScript
 	writetext VermilionCitySnorlaxSleepingText
 	waitbutton
 	closetext
-	end
-
-.Awake:
-	writetext VermilionCityRadioNearSnorlaxText
-	pause 15
-	cry SNORLAX
-	closetext
-	loadvar VAR_BATTLETYPE, BATTLETYPE_FORCEITEM
-	loadwildmon SNORLAX, 50
-	startbattle
-	disappear VERMILIONCITY_BIG_SNORLAX
-	setevent EVENT_FOUGHT_SNORLAX
-	reloadmapafterbattle
 	end
 
 VermilionGymBadgeGuy:
 	faceplayer
 	opentext
 	checkevent EVENT_GOT_HP_UP_FROM_VERMILION_GUY
-	iftrue .AlreadyGotItem
+	iftrue VermilionGymBadgeGuy_AlreadyGotItem
 	readvar VAR_BADGES
-	ifequal NUM_BADGES, .AllBadges
-	ifgreater 13, .MostBadges
-	ifgreater 9, .SomeBadges
+	ifequal NUM_BADGES, VermilionGymBadgeGuy_AllBadges
+	ifgreater 13, VermilionGymBadgeGuy_MostBadges
+	ifgreater 9, VermilionGymBadgeGuy_SomeBadges
 	writetext VermilionCityBadgeGuyTrainerText
 	waitbutton
 	closetext
 	end
 
-.SomeBadges:
+VermilionGymBadgeGuy_SomeBadges:
 	writetext VermilionCityBadgeGuySomeBadgesText
 	waitbutton
 	closetext
 	end
 
-.MostBadges:
+VermilionGymBadgeGuy_MostBadges:
 	writetext VermilionCityBadgeGuyMostBadgesText
 	waitbutton
 	closetext
 	end
 
-.AllBadges:
+VermilionGymBadgeGuy_AllBadges:
 	writetext VermilionCityBadgeGuyAllBadgesText
 	promptbutton
-	verbosegiveitem HP_UP
-	iffalse .Done
+	verbosegiveitem HP_UP, 1
+	iffalse VermilionGymBadgeGuy_Done
 	setevent EVENT_GOT_HP_UP_FROM_VERMILION_GUY
-.AlreadyGotItem:
+
+VermilionGymBadgeGuy_AlreadyGotItem:
 	writetext VermilionCityBadgeGuyBattleEdgeText
 	waitbutton
-.Done:
+
+VermilionGymBadgeGuy_Done:
 	closetext
 	end
 
@@ -107,9 +114,6 @@ VermilionGymSign:
 
 PokemonFanClubSign:
 	jumptext PokemonFanClubSignText
-
-VermilionCityDiglettsCaveSign:
-	jumptext VermilionCityDiglettsCaveSignText
 
 VermilionCityPortSign:
 	jumptext VermilionCityPortSignText
@@ -123,24 +127,26 @@ VermilionCityMartSign:
 VermilionCityHiddenFullHeal:
 	hiddenitem FULL_HEAL, EVENT_VERMILION_CITY_HIDDEN_FULL_HEAL
 
-VermilionCityTeacherText:
-	text "VERMILION PORT is"
-	line "KANTO's seaside"
-	cont "gateway."
+VermilionCityGymLeaderFromUnovaText:
+	text "The GYM LEADER"
+	line "here is a from"
+	cont "UNOVA."
 
-	para "Luxury liners from"
-	line "around the world"
-	cont "dock here."
+	para "Well he calls it"
+	line "America, but the"
+	cont "country is UNOVA…"
 	done
 
 VermilionMachopOwnerText:
-	text "My #MON is"
-	line "preparing the land"
-	cont "for construction."
+	text "FR. BROWN: Merry"
+	line "Christmas to you,"
+	cont "young man!"
 
-	para "But I have no"
-	line "money to start the"
-	cont "project…"
+	para "The LORD be with"
+	line "you!"
+
+	para "<PLAYER>: And also"
+	line "with you."
 	done
 
 VermilionMachopText1:
@@ -256,10 +262,6 @@ PokemonFanClubSignText:
 	line "Welcome!"
 	done
 
-VermilionCityDiglettsCaveSignText:
-	text "DIGLETT'S CAVE"
-	done
-
 VermilionCityPortSignText:
 	text "VERMILION PORT"
 	line "ENTRANCE"
@@ -269,33 +271,33 @@ VermilionCity_MapEvents:
 	db 0, 0 ; filler
 
 	def_warp_events
-	warp_event  5,  5, VERMILION_FISHING_SPEECH_HOUSE, 1
+	warp_event 5, 4, VERMILION_FISHING_SPEECH_HOUSE, 1
 	warp_event  9,  5, VERMILION_POKECENTER_1F, 1
-	warp_event  7, 13, POKEMON_FAN_CLUB, 1
-	warp_event 13, 13, VERMILION_MAGNET_TRAIN_SPEECH_HOUSE, 1
-	warp_event 21, 13, VERMILION_MART, 2
-	warp_event 21, 17, VERMILION_DIGLETTS_CAVE_SPEECH_HOUSE, 1
-	warp_event 10, 19, VERMILION_GYM, 1
-	warp_event 19, 31, VERMILION_PORT_PASSAGE, 1
-	warp_event 20, 31, VERMILION_PORT_PASSAGE, 2
-	warp_event 34,  7, DIGLETTS_CAVE, 1
+	warp_event 7, 12, POKEMON_FAN_CLUB, 1
+	warp_event 13, 12, VERMILION_MAGNET_TRAIN_SPEECH_HOUSE, 1
+	warp_event 21, 11, VERMILION_MART, 2
+	warp_event 21, 18, VERMILION_DIGLETTS_CAVE_SPEECH_HOUSE, 1
+	warp_event 8, 20, VERMILION_GYM, 1
+	warp_event 19, 29, VERMILION_PORT_PASSAGE, 1
+	warp_event 20, 29, VERMILION_PORT_PASSAGE, 2
+	warp_event 27, 6, DIGLETTS_CAVE, 1
 
 	def_coord_events
 
 	def_bg_events
-	bg_event 25,  3, BGEVENT_READ, VermilionCitySign
-	bg_event  5, 19, BGEVENT_READ, VermilionGymSign
+	bg_event 21, 7, BGEVENT_READ, VermilionCitySign
+	bg_event 6, 20, BGEVENT_READ, VermilionGymSign
 	bg_event  5, 13, BGEVENT_READ, PokemonFanClubSign
-	bg_event 33,  9, BGEVENT_READ, VermilionCityDiglettsCaveSign
+	bg_event 36, 8, BGEVENT_READ, Route11Sign
 	bg_event 27, 15, BGEVENT_READ, VermilionCityPortSign
 	bg_event 10,  5, BGEVENT_READ, VermilionCityPokecenterSign
-	bg_event 22, 13, BGEVENT_READ, VermilionCityMartSign
-	bg_event 12, 19, BGEVENT_ITEM, VermilionCityHiddenFullHeal
+	bg_event 22, 11, BGEVENT_READ, VermilionCityMartSign
+	bg_event 13, 19, BGEVENT_ITEM, VermilionCityHiddenFullHeal
 
 	def_object_events
 	object_event 18,  9, SPRITE_TEACHER, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, VermilionCityTeacherScript, -1
-	object_event 23,  6, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, VermilionMachopOwner, -1
-	object_event 26,  7, SPRITE_MACHOP, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, VermilionMachop, -1
+	object_event 27, 7, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, VermilionMachopOwner, -1
+	object_event 24, 4, SPRITE_MACHOP, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, VermilionMachop, -1
 	object_event 14, 16, SPRITE_SUPER_NERD, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, VermilionCitySuperNerdScript, -1
-	object_event 34,  8, SPRITE_BIG_SNORLAX, SPRITEMOVEDATA_BIGDOLLSYM, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, VermilionSnorlax, EVENT_VERMILION_CITY_SNORLAX
+	object_event 12, 6, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, -1
 	object_event 31, 12, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, VermilionGymBadgeGuy, -1

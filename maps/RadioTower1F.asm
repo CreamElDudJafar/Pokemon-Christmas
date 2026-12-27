@@ -2,7 +2,7 @@
 	const RADIOTOWER1F_RECEPTIONIST
 	const RADIOTOWER1F_LASS
 	const RADIOTOWER1F_YOUNGSTER
-	const RADIOTOWER1F_ROCKET
+	const RADIOTOWER1F_OFFICER
 	const RADIOTOWER1F_LUCKYNUMBERMAN
 	const RADIOTOWER1F_CARD_WOMAN
 
@@ -15,13 +15,13 @@ RadioTower1FReceptionistScript:
 	faceplayer
 	opentext
 	checkflag ENGINE_ROCKETS_IN_RADIO_TOWER
-	iftrue .Rockets
+	iftrue RadioTower1FReceptionistScript_Rockets
 	writetext RadioTower1FReceptionistWelcomeText
 	waitbutton
 	closetext
 	end
 
-.Rockets:
+RadioTower1FReceptionistScript_Rockets:
 	writetext RadioTower1FReceptionistNoToursText
 	waitbutton
 	closetext
@@ -33,12 +33,13 @@ RadioTower1FLuckyNumberManScript:
 	writetext RadioTower1FLuckyNumberManAskToPlayText
 	promptbutton
 	special CheckLuckyNumberShowFlag
-	iffalse .skip
+	iffalse RadioTower1FLuckyNumberManScript_skip
 	special ResetLuckyNumberShowFlag
-.skip
+
+RadioTower1FLuckyNumberManScript_skip:
 	special PrintTodaysLuckyNumber
 	checkflag ENGINE_LUCKY_NUMBER_SHOW
-	iftrue .GameOver
+	iftrue RadioTower1FLuckyNumberManScript_GameOver
 	writetext RadioTower1FLuckyNumberManThisWeeksIdIsText
 	promptbutton
 	closetext
@@ -55,57 +56,57 @@ RadioTower1FLuckyNumberManScript:
 	closetext
 	applymovement RADIOTOWER1F_LUCKYNUMBERMAN, RadioTower1FLuckyNumberManReturnToPlayerMovement
 	opentext
-	ifequal 1, .FirstPlace
-	ifequal 2, .SecondPlace
-	ifequal 3, .ThirdPlace
-	sjump .NoPrize
+	ifequal 1, RadioTower1FLuckyNumberManScript_FirstPlace
+	ifequal 2, RadioTower1FLuckyNumberManScript_SecondPlace
+	ifequal 3, RadioTower1FLuckyNumberManScript_ThirdPlace
+	sjump RadioTower1FLuckyNumberManScript_NoPrize
 
-.GameOver:
+RadioTower1FLuckyNumberManScript_GameOver:
 	writetext RadioTower1FLuckyNumberManComeAgainText
 	waitbutton
 	closetext
 	end
 
-.FirstPlace:
+RadioTower1FLuckyNumberManScript_FirstPlace:
 	writetext RadioTower1FLuckyNumberManPerfectMatchText
 	playsound SFX_1ST_PLACE
 	waitsfx
 	promptbutton
-	giveitem MASTER_BALL
-	iffalse .BagFull
+	giveitem MASTER_BALL, 1
+	iffalse RadioTower1FLuckyNumberManScript_BagFull
 	itemnotify
 	setflag ENGINE_LUCKY_NUMBER_SHOW
-	sjump .GameOver
+	sjump RadioTower1FLuckyNumberManScript_GameOver
 
-.SecondPlace:
+RadioTower1FLuckyNumberManScript_SecondPlace:
 	writetext RadioTower1FLuckyNumberManOkayMatchText
 	playsound SFX_2ND_PLACE
 	waitsfx
 	promptbutton
-	giveitem EXP_SHARE
-	iffalse .BagFull
+	giveitem EXP_SHARE, 1
+	iffalse RadioTower1FLuckyNumberManScript_BagFull
 	itemnotify
 	setflag ENGINE_LUCKY_NUMBER_SHOW
-	sjump .GameOver
+	sjump RadioTower1FLuckyNumberManScript_GameOver
 
-.ThirdPlace:
+RadioTower1FLuckyNumberManScript_ThirdPlace:
 	writetext RadioTower1FLuckyNumberManWeakMatchText
 	playsound SFX_3RD_PLACE
 	waitsfx
 	promptbutton
-	giveitem PP_UP
-	iffalse .BagFull
+	giveitem PP_UP, 1
+	iffalse RadioTower1FLuckyNumberManScript_BagFull
 	itemnotify
 	setflag ENGINE_LUCKY_NUMBER_SHOW
-	sjump .GameOver
+	sjump RadioTower1FLuckyNumberManScript_GameOver
 
-.NoPrize:
+RadioTower1FLuckyNumberManScript_NoPrize:
 	writetext RadioTower1FLuckyNumberManNoneOfYourIDNumbersMatchText
 	waitbutton
 	closetext
 	end
 
-.BagFull:
+RadioTower1FLuckyNumberManScript_BagFull:
 	writetext RadioTower1FLuckyNumberManNoRoomForYourPrizeText
 	waitbutton
 	closetext
@@ -115,63 +116,65 @@ RadioTower1FRadioCardWomanScript:
 	faceplayer
 	opentext
 	checkflag ENGINE_RADIO_CARD
-	iftrue .GotCard
+	iftrue RadioTower1FRadioCardWomanScript_GotCard
 	writetext RadioTower1FRadioCardWomanOfferQuizText
 	yesorno
-	iffalse .NoQuiz
+	iffalse RadioTower1FRadioCardWomanScript_NoQuiz
 	writetext RadioTower1FRadioCardWomanQuestion1Text
 	yesorno
-	iffalse .WrongAnswer
+	iffalse RadioTower1FRadioCardWomanScript_WrongAnswer
 	playsound SFX_ELEVATOR_END
 	waitsfx
 	writetext RadioTower1FRadioCardWomanQuestion2Text
 	yesorno
-	iffalse .WrongAnswer
+	iffalse RadioTower1FRadioCardWomanScript_WrongAnswer
 	playsound SFX_ELEVATOR_END
 	waitsfx
 	writetext RadioTower1FRadioCardWomanQuestion3Text
 	yesorno
-	iftrue .WrongAnswer
+	iftrue RadioTower1FRadioCardWomanScript_WrongAnswer
 	playsound SFX_ELEVATOR_END
 	waitsfx
 	writetext RadioTower1FRadioCardWomanQuestion4Text
 	yesorno
-	iffalse .WrongAnswer
+	iffalse RadioTower1FRadioCardWomanScript_WrongAnswer
 	playsound SFX_ELEVATOR_END
 	waitsfx
 	writetext RadioTower1FRadioCardWomanQuestion5Text
 	yesorno
-	iftrue .WrongAnswer
+	iftrue RadioTower1FRadioCardWomanScript_WrongAnswer
 	playsound SFX_ELEVATOR_END
 	waitsfx
 	writetext RadioTower1FRadioCardWomanYouWinText
 	promptbutton
-	getstring STRING_BUFFER_4, .RadioCardText
-	scall .ReceiveItem
+	getstring STRING_BUFFER_4, RadioTower1FRadioCardString
+	scall RadioTower1FRadioCardWomanScript_ReceiveItem
 	writetext RadioTower1FPokegearIsARadioText
 	promptbutton
 	setflag ENGINE_RADIO_CARD
-.GotCard:
+
+RadioTower1FRadioCardWomanScript_GotCard:
 	writetext RadioTower1FRadioCardWomanTuneInText
 	waitbutton
 	closetext
 	end
 
-.RadioCardText:
+RadioTower1FRadioCardString:
 	db "RADIO CARD@"
 
-.ReceiveItem:
+RadioTower1FRadioCardWomanScript_ReceiveItem:
 	jumpstd ReceiveItemScript
+
 	end
 
-.WrongAnswer:
+RadioTower1FRadioCardWomanScript_WrongAnswer:
 	playsound SFX_WRONG
 	writetext RadioTower1FRadioCardWomanWrongAnswerText
 	waitbutton
 	closetext
 	end
 
-.NoQuiz:
+RadioTower1FRadioCardWomanScript_NoQuiz:
 	writetext RadioTower1FRadioCardWomanNotTakingQuizText
 	waitbutton
 	closetext
@@ -183,7 +186,10 @@ RadioTower1FLassScript:
 RadioTower1FYoungsterScript:
 	jumptextfaceplayer RadioTower1FYoungsterText
 
-TrainerGruntM3:
+GruntM3SeenScript:
+	jumptextfaceplayer GruntM3SeenText
+
+RadioTower1FGruntM3:
 	trainer GRUNTM, GRUNTM_3, EVENT_BEAT_ROCKET_GRUNTM_3, GruntM3SeenText, GruntM3BeatenText, 0, .Script
 
 .Script:
@@ -321,49 +327,50 @@ RadioTower1FRadioCardWomanOfferQuizText:
 	done
 
 RadioTower1FRadioCardWomanQuestion1Text:
-	text "Question 1:"
+	text "Question 1: "
 
-	para "Can the TOWN MAP"
-	line "be displayed on a"
-	cont "#GEAR?"
+	para "Is MATEO the"
+	line "creator of this"
+	cont "#MON Hack? "
 	done
 
 RadioTower1FRadioCardWomanQuestion2Text:
-	text "Correct!"
+	text "Right!"
 	line "Question 2:"
 
-	para "Can NIDORINA be"
-	line "female only?"
+	para "Do ZIGZAGOON live"
+	line "on ROUTE 29?"
 	done
 
 RadioTower1FRadioCardWomanQuestion3Text:
-	text "Bull's-eye!"
-	line "Question 3:"
+	text "Bull's-eye!   "
+	line "Question 3:  "
 
-	para "Does KURT, the"
-	line "# BALL crafts-"
-	cont "man, use APRIKORN?"
+	para "Are GLACEON native"
+	line "to the KANTO  "
+	cont "region?  "
 	done
 
 RadioTower1FRadioCardWomanQuestion4Text:
-	text "So far so good!"
+	text "Nicely!"
 	line "Question 4:"
 
-	para "MAGIKARP won't"
-	line "learn any TM move?"
+	para "Was #MON RED"
+	line "released in the"
+	cont "US in 1998?"
 	done
 
 RadioTower1FRadioCardWomanQuestion5Text:
-	text "Wow! Right again!"
+	text "Right again!"
 	line "Here's the final"
 	cont "question:"
 
-	para "PROF.OAK'S #MON"
-	line "TALK is a very"
-	cont "popular program."
+	para "FLANNERY is a very"
+	line "popular GYM LEADER"
+	cont "these days. "
 
-	para "Is MARIE the co-"
-	line "host of the show?"
+	para "Is her GYM found "
+	line "in GOLDENROD CITY?"
 	done
 
 RadioTower1FRadioCardWomanYouWinText:
@@ -400,35 +407,32 @@ RadioTower1FRadioCardWomanNotTakingQuizText:
 	done
 
 RadioTower1FLassText:
-	text "BEN is a fabulous"
-	line "DJ."
+	text "I can't believe"
+	line "he gave his PONYTA"
+	cont "a cutie mark."
 
-	para "His sweet voice"
-	line "makes me melt!"
+	para "Wow."
 	done
 
 RadioTower1FYoungsterText:
-	text "I love MARY, from"
-	line "#MON TALK."
-
-	para "I only know what"
-	line "she sounds like,"
-	cont "though."
+	text "Someone called me"
+	line "a BRONYTA the"
+	cont "other day, just"
+	cont "because I like"
+	cont "PONYTA!"
 	done
 
 GruntM3SeenText:
-	text "We've finally"
-	line "taken over the"
-	cont "RADIO TOWER!"
+	text "Sorry, visitors "
+	line "are only allowed "
+	cont "on the first floor"
+	cont "now. "
 
-	para "Now everyone will"
-	line "get to experience"
-
-	para "the true terror of"
-	line "TEAM ROCKET!"
-
-	para "We'll show you"
-	line "how scary we are!"
+	para "After TEAM ROCKET's"
+	line "take over this "
+	cont "summer, we've had"
+	cont "to tighten up our"
+	cont "security. "
 	done
 
 GruntM3BeatenText:
@@ -451,7 +455,7 @@ RadioTower1FDirectoryText:
 	para "3F PERSONNEL"
 	line "4F PRODUCTION"
 
-	para "5F DIRECTOR'S"
+	para "5F CHAIRMAN'S"
 	line "   OFFICE"
 	done
 
@@ -472,18 +476,18 @@ RadioTower1F_MapEvents:
 	def_warp_events
 	warp_event  2,  7, GOLDENROD_CITY, 12
 	warp_event  3,  7, GOLDENROD_CITY, 12
-	warp_event 15,  0, RADIO_TOWER_2F, 2
+	warp_event 16, 0, BATTLE_TOWER_2F, 2
 
 	def_coord_events
 
 	def_bg_events
-	bg_event  3,  0, BGEVENT_READ, RadioTower1FDirectory
-	bg_event 13,  0, BGEVENT_READ, RadioTower1FLuckyChannelSign
+	bg_event 9, 0, BGEVENT_READ, RadioTower1FDirectory
+	bg_event 11, 0, BGEVENT_READ, RadioTower1FLuckyChannelSign
 
 	def_object_events
 	object_event  5,  6, SPRITE_RECEPTIONIST, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, RadioTower1FReceptionistScript, -1
-	object_event 16,  4, SPRITE_LASS, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, RadioTower1FLassScript, EVENT_GOLDENROD_CITY_CIVILIANS
-	object_event 15,  4, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, RadioTower1FYoungsterScript, EVENT_GOLDENROD_CITY_CIVILIANS
-	object_event 14,  1, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 3, TrainerGruntM3, EVENT_RADIO_TOWER_ROCKET_TAKEOVER
-	object_event  8,  6, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, RadioTower1FLuckyNumberManScript, EVENT_GOLDENROD_CITY_CIVILIANS
-	object_event 12,  6, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, RadioTower1FRadioCardWomanScript, EVENT_GOLDENROD_CITY_CIVILIANS
+	object_event 17, 5, SPRITE_LASS, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, RadioTower1FLassScript, -1
+	object_event 14, 5, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, RadioTower1FYoungsterScript, -1
+	object_event 15, 1, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_OW_GREEN, OBJECTTYPE_SCRIPT, 0, GruntM3SeenScript, -1
+	object_event 7, 6, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, RadioTower1FLuckyNumberManScript, -1
+	object_event 11, 6, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, RadioTower1FRadioCardWomanScript, -1

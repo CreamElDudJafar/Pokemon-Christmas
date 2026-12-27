@@ -1,12 +1,12 @@
 	object_const_def
 	const SLOWPOKEWELLB1F_ROCKET1
-	const SLOWPOKEWELLB1F_ROCKET2
-	const SLOWPOKEWELLB1F_ROCKET3
 	const SLOWPOKEWELLB1F_ROCKET_GIRL
-	const SLOWPOKEWELLB1F_SLOWPOKE1
-	const SLOWPOKEWELLB1F_SLOWPOKE2
+	const SLOWPOKEWELLB1F_ROCKET3
+	const SLOWPOKEWELLB1F_ROCKET_GIRL2
+	const SLOWPOKEWELLB1F_BIRD
+	const SLOWPOKEWELLB1F_BIRD2
 	const SLOWPOKEWELLB1F_KURT
-	const SLOWPOKEWELLB1F_BOULDER
+	const SLOWPOKEWELLB1F_BIRD3
 	const SLOWPOKEWELLB1F_POKE_BALL
 
 SlowpokeWellB1F_MapScripts:
@@ -18,9 +18,9 @@ SlowpokeWellB1FKurtScript:
 	jumptextfaceplayer SlowpokeWellB1FKurtText
 
 TrainerGruntM29:
-	trainer GRUNTM, GRUNTM_29, EVENT_BEAT_ROCKET_GRUNTM_29, GruntM29SeenText, GruntM29BeatenText, 0, .Script
+	trainer GRUNTM, GRUNTM_29, EVENT_BEAT_ROCKET_GRUNTM_29, GruntM29SeenText, GruntM29BeatenText, 0, TrainerGruntM29Script
 
-.Script:
+TrainerGruntM29Script:
 	endifjustbattled
 	opentext
 	writetext GruntM29AfterBattleText
@@ -28,10 +28,10 @@ TrainerGruntM29:
 	closetext
 	end
 
-TrainerGruntM1:
-	trainer GRUNTM, GRUNTM_1, EVENT_BEAT_ROCKET_GRUNTM_1, GruntM1SeenText, GruntM1BeatenText, 0, .Script
+TrainerExecutiveFAdmin:
+	trainer EXECUTIVEF, EXECUTIVEF_ADMIN, EVENT_BEAT_ROCKET_GRUNTM_1, GruntM1SeenText, GruntM1BeatenText, 0, TrainerExecutiveFAdminScript
 
-.Script:
+TrainerExecutiveFAdminScript:
 	opentext
 	writetext TrainerGruntM1WhenTalkText
 	waitbutton
@@ -39,16 +39,16 @@ TrainerGruntM1:
 	special FadeOutToBlack
 	special ReloadSpritesNoPalettes
 	disappear SLOWPOKEWELLB1F_ROCKET1
-	disappear SLOWPOKEWELLB1F_ROCKET2
-	disappear SLOWPOKEWELLB1F_ROCKET3
 	disappear SLOWPOKEWELLB1F_ROCKET_GIRL
+	disappear SLOWPOKEWELLB1F_ROCKET3
+	disappear SLOWPOKEWELLB1F_ROCKET_GIRL2
 	pause 15
 	special FadeInFromBlack
 	disappear SLOWPOKEWELLB1F_KURT
-	moveobject SLOWPOKEWELLB1F_KURT, 11, 6
+	moveobject SLOWPOKEWELLB1F_KURT, 10, 4
 	appear SLOWPOKEWELLB1F_KURT
-	applymovement SLOWPOKEWELLB1F_KURT, KurtSlowpokeWellVictoryMovementData
-	turnobject PLAYER, RIGHT
+	applymovement SLOWPOKEWELLB1F_KURT, SlowpokeWellB1FKurtWalksSoutheastMovement
+	turnobject PLAYER, UP
 	opentext
 	writetext KurtLeaveSlowpokeWellText
 	waitbutton
@@ -72,9 +72,9 @@ TrainerGruntM1:
 	end
 
 TrainerGruntM2:
-	trainer GRUNTM, GRUNTM_2, EVENT_BEAT_ROCKET_GRUNTM_2, GruntM2SeenText, GruntM2BeatenText, 0, .Script
+	trainer GRUNTM, GRUNTM_2, EVENT_BEAT_ROCKET_GRUNTM_2, GruntM2SeenText, GruntM2BeatenText, 0, TrainerGruntM2Script
 
-.Script:
+TrainerGruntM2Script:
 	endifjustbattled
 	opentext
 	writetext GruntM2AfterBattleText
@@ -83,9 +83,9 @@ TrainerGruntM2:
 	end
 
 TrainerGruntF1:
-	trainer GRUNTF, GRUNTF_1, EVENT_BEAT_ROCKET_GRUNTF_1, GruntF1SeenText, GruntF1BeatenText, 0, .Script
+	trainer GRUNTF, GRUNTF_1, EVENT_BEAT_ROCKET_GRUNTF_1, GruntF1SeenText, GruntF1BeatenText, 0, TrainerGruntF1Script
 
-.Script:
+TrainerGruntF1Script:
 	endifjustbattled
 	opentext
 	writetext GruntF1AfterBattleText
@@ -96,14 +96,14 @@ TrainerGruntF1:
 SlowpokeWellB1FSlowpokeWithMailScript:
 	faceplayer
 	opentext
-	cry SLOWPOKE
+	cry DELIBIRD
 	writetext SlowpokeWellB1FSlowpokeWithMailText
 	yesorno
-	iftrue .ReadMail
+	iftrue SlowpokeWellB1FSlowpokeWithMailScript_ReadMail
 	closetext
 	end
 
-.ReadMail:
+SlowpokeWellB1FSlowpokeWithMailScript_ReadMail:
 	writetext SlowpokeWellB1FSlowpokeMailText
 	waitbutton
 	closetext
@@ -112,29 +112,26 @@ SlowpokeWellB1FSlowpokeWithMailScript:
 SlowpokeWellB1FTaillessSlowpokeScript:
 	faceplayer
 	opentext
+	cry DELIBIRD
 	writetext SlowpokeWellB1FTaillessSlowpokeText
-	cry SLOWPOKE
 	waitbutton
 	closetext
 	end
 
-SlowpokeWellB1FBoulder:
-	jumpstd StrengthBoulderScript
-
 SlowpokeWellB1FSuperPotion:
 	itemball SUPER_POTION
 
-KurtSlowpokeWellVictoryMovementData:
-	step LEFT
-	step LEFT
-	step LEFT
-	step LEFT
-	step UP
-	step_sleep 8
-	step_sleep 8
-	step_sleep 8
-	step LEFT
-	step UP
+SlowpokeWellB1FKurtWalksSoutheastMovement:
+	step RIGHT
+	step RIGHT
+	step RIGHT
+	step RIGHT
+	step DOWN
+	step DOWN
+	step DOWN
+	step DOWN
+	step_end
+	step_end
 	step UP
 	step_sleep 8
 	step_sleep 8
@@ -146,70 +143,68 @@ SlowpokeWellB1FKurtText:
 	text "KURT: Hey there,"
 	line "<PLAYER>!"
 
-	para "The guards up top"
-	line "took off when I"
-	cont "shouted at them."
+	para "The guards out"
+	line "there took off"
+	cont "when I shouted at"
+	cont "them."
 
-	para "But then I took a"
-	line "tumble down the"
-	cont "WELL."
+	para "But my #MON"
+	line "are old, like me."
 
-	para "I slammed down"
-	line "hard on my back,"
-	cont "so I can't move."
+	para "They're not strong"
+	line "enough to take on"
+	cont "TEAM ROCKET these"
+	cont "days. "
 
-	para "Rats! If I were"
-	line "fit, my #MON"
+	para "<PLAYER>, I know"
+	line "you can teach them"
+	cont "a thing or two in"
+	cont "my place. "
 
-	para "would've punished"
-	line "them…"
-
-	para "Ah, it can't be"
-	line "helped."
-
-	para "<PLAYER>, show them"
-	line "how gutsy you are"
-	cont "in my place!"
+	para "I need you to save"
+	line "those DELIBIRD and"
+	cont "save Christmas! "
 	done
 
 KurtLeaveSlowpokeWellText:
 	text "KURT: Way to go,"
-	line "<PLAYER>!"
+	line "<PLAYER>! "
 
 	para "TEAM ROCKET has"
-	line "taken off."
+	line "taken off, and the"
+	cont "DELIBIRD are safe!"
 
-	para "My back's better"
-	line "too. Let's get out"
-	cont "of here."
+	para "Let's go back! "
 	done
 
 GruntM29SeenText:
-	text "Darn! I was stand-"
-	line "ing guard up top"
+	text "What, surprised to"
+	line "see TEAM ROCKET?"
 
-	para "when some old coot"
-	line "yelled at me."
+	para "That's funny,"
+	line "thinking we all"
 
-	para "He startled me so"
-	line "much that I fell"
-	cont "down here."
+	para "disbanded over the"
+	line "summer."
 
-	para "I think I'll vent"
-	line "my anger by taking"
-	cont "it out on you!"
+	para "This is just the"
+	line "start of our come"
+	cont "back tour."
+
+	para "I'll show you what"
+	line "we've got!"
 	done
 
 GruntM29BeatenText:
-	text "Arrgh! This is NOT"
-	line "my day!"
+	text "Don't think you're"
+	line "so tough."
 	done
 
 GruntM29AfterBattleText:
 	text "Sure, we've been"
-	line "hacking the tails"
+	line "stealing presents"
 
-	para "off SLOWPOKE and"
+	para "off DELIBIRD and"
 	line "selling them."
 
 	para "Everything we do"
@@ -232,31 +227,35 @@ GruntM1SeenText:
 
 GruntM1BeatenText:
 	text "You did OK today,"
-	line "brat, but wait"
+	line "punk, but wait"
 	cont "'til next time!"
 	done
 
 TrainerGruntM1WhenTalkText:
-	text "Yeah, TEAM ROCKET"
-	line "was broken up"
-	cont "three years ago."
+	text "This is bigger"
+	line "than you think,"
+	cont "kid."
 
-	para "But we continued"
-	line "our activities"
-	cont "underground."
+	para "Sure, we're taking"
+	line "presents, but that"
+	cont "isn't all."
 
-	para "Now you can have"
-	line "fun watching us"
-	cont "stir up trouble!"
+	para "It's all part of"
+	line "the BOSS's plan."
+
+	para "You'll find out"
+	line "soon enough! "
 	done
 
 GruntM2SeenText:
-	text "Quit taking SLOW-"
-	line "POKETAILS?"
+	text "Oh, you're gonna"
+	line "stop us from"
+	cont "stealing presents?"
 
-	para "If we obeyed you,"
-	line "TEAM ROCKET's rep"
-	cont "would be ruined!"
+	para "Don't make me"
+	line "laugh kid."
+
+	para "Let's go!"
 	done
 
 GruntM2BeatenText:
@@ -265,16 +264,16 @@ GruntM2BeatenText:
 	done
 
 GruntM2AfterBattleText:
-	text "We need the money,"
-	line "but selling SLOW-"
-	cont "POKETAILS?"
+	text "We weren't warned"
+	line "about punks like "
+	cont "you when I joined."
 
-	para "It's tough being a"
-	line "ROCKET GRUNT!"
+	para "This is so"
+	line "embarrassing. "
 	done
 
 GruntF1SeenText:
-	text "Stop taking TAILS?"
+	text "Stop taking gifts?"
 
 	para "Yeah, just try to"
 	line "defeat all of us!"
@@ -285,16 +284,16 @@ GruntF1BeatenText:
 	done
 
 GruntF1AfterBattleText:
-	text "SLOWPOKETAILS"
-	line "grow back fast!"
+	text "The BOSS wants us"
+	line "to steal gifts,"
+	cont "we do it."
 
-	para "What's wrong with"
-	line "selling them?"
+	para "That's how it is."
 	done
 
 SlowpokeWellB1FSlowpokeWithMailText:
-	text "A SLOWPOKE with"
-	line "its TAIL cut off…"
+	text "A DELIBIRD without"
+	line "any presents… "
 
 	para "Huh? It has MAIL."
 	line "Read it?"
@@ -302,40 +301,40 @@ SlowpokeWellB1FSlowpokeWithMailText:
 
 SlowpokeWellB1FSlowpokeMailText:
 	text "<PLAYER> read the"
-	line "MAIL."
+	line "MAIL. "
 
-	para "Be good and look"
-	line "after the house"
+	para "Dear SANTA,"
 
-	para "with Grandpa and"
-	line "SLOWPOKE."
+	para "I want a PONYTA,"
+	line "and a BICYCLE,"
+	cont "and a 3DS! "
 
-	para "Love, Dad"
+	para "Love, Cindy "
 	done
 
 SlowpokeWellB1FTaillessSlowpokeText:
-	text "A SLOWPOKE with"
-	line "its TAIL cut off…"
+	text "A DELIBIRD without"
+	line "any presents… "
 	done
 
 SlowpokeWellB1F_MapEvents:
 	db 0, 0 ; filler
 
 	def_warp_events
-	warp_event 17, 15, AZALEA_TOWN, 6
-	warp_event  7, 11, SLOWPOKE_WELL_B2F, 1
+	warp_event 4, 15, AZALEA_TOWN, 6
+	warp_event 17, 3, SLOWPOKE_WELL_B2F, 1
 
 	def_coord_events
 
 	def_bg_events
 
 	def_object_events
-	object_event 14,  8, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 1, TrainerGruntM29, EVENT_SLOWPOKE_WELL_ROCKETS
-	object_event  5,  2, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 1, TrainerGruntM1, EVENT_SLOWPOKE_WELL_ROCKETS
-	object_event  5,  6, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 2, TrainerGruntM2, EVENT_SLOWPOKE_WELL_ROCKETS
-	object_event 13,  2, SPRITE_ROCKET_GIRL, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 2, TrainerGruntF1, EVENT_SLOWPOKE_WELL_ROCKETS
-	object_event  7,  4, SPRITE_SLOWPOKE, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, SlowpokeWellB1FSlowpokeWithMailScript, EVENT_SLOWPOKE_WELL_SLOWPOKES
-	object_event  6,  2, SPRITE_SLOWPOKE, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, SlowpokeWellB1FTaillessSlowpokeScript, EVENT_SLOWPOKE_WELL_SLOWPOKES
-	object_event 16, 14, SPRITE_KURT, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, SlowpokeWellB1FKurtScript, EVENT_SLOWPOKE_WELL_KURT
-	object_event  3,  2, SPRITE_BOULDER, SPRITEMOVEDATA_STRENGTH_BOULDER, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, SlowpokeWellB1FBoulder, -1
-	object_event 10,  3, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, SlowpokeWellB1FSuperPotion, EVENT_SLOWPOKE_WELL_B1F_SUPER_POTION
+	object_event 4, 8, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 1, TrainerGruntM29, EVENT_SLOWPOKE_WELL_ROCKETS
+	object_event 15, 9, SPRITE_ROCKET_GIRL, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 1, TrainerExecutiveFAdmin, EVENT_SLOWPOKE_WELL_ROCKETS
+	object_event 13, 6, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 2, TrainerGruntM2, EVENT_SLOWPOKE_WELL_ROCKETS
+	object_event 6, 2, SPRITE_ROCKET_GIRL, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 2, TrainerGruntF1, EVENT_SLOWPOKE_WELL_ROCKETS
+	object_event 15, 8, SPRITE_BIRD, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, SlowpokeWellB1FSlowpokeWithMailScript, EVENT_SLOWPOKE_WELL_SLOWPOKES
+	object_event 13, 9, SPRITE_BIRD, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, SlowpokeWellB1FTaillessSlowpokeScript, EVENT_SLOWPOKE_WELL_SLOWPOKES
+	object_event 3, 14, SPRITE_KURT, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, SlowpokeWellB1FKurtScript, EVENT_SLOWPOKE_WELL_KURT
+	object_event 9, 6, SPRITE_BIRD, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, SlowpokeWellB1FTaillessSlowpokeScript, EVENT_SLOWPOKE_WELL_SLOWPOKES
+	object_event 16, 13, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, SlowpokeWellB1FSuperPotion, EVENT_SLOWPOKE_WELL_B1F_SUPER_POTION

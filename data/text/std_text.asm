@@ -118,8 +118,8 @@ LookTownMapText:
 	done
 
 WindowText:
-	text "My reflection!"
-	line "Lookin' good!"
+	text "The glass has "
+	line "frosted over."
 	done
 
 TVText:

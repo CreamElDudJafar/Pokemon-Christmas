@@ -95,7 +95,7 @@ LoadBattleTransitionGFX:
 	ld hl, vTiles0 tile BATTLETRANSITION_SQUARE
 	ld b, BANK(BattleTransitionTiles)
 	ld c, 2
-	call Request2bpp
+	call LoadBattleTransitionTiles
 	ret
 
 BattleTransitionTiles:
@@ -601,8 +601,7 @@ StartTrainerBattle_LoadPokeBallGraphics:
 
 	hlcoord 0, 0, wAttrmap
 	ld bc, SCREEN_AREA
-	ld a, PAL_BG_TEXT
-	call ByteFill
+	call SetBattleTransitionPalette
 
 	ld a, TRUE
 	ldh [hCGBPalUpdate], a

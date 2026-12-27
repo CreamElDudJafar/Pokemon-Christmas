@@ -1,17 +1,12 @@
-	object_const_def
-	const ROUTE21_SWIMMER_GIRL
-	const ROUTE21_SWIMMER_GUY
-	const ROUTE21_FISHER
-
 Route21_MapScripts:
 	def_scene_scripts
 
 	def_callbacks
 
 TrainerSwimmermSeth:
-	trainer SWIMMERM, SETH, EVENT_BEAT_SWIMMERM_SETH, SwimmermSethSeenText, SwimmermSethBeatenText, 0, .Script
+	trainer SWIMMERM, SETH, EVENT_BEAT_SWIMMERM_SETH, SwimmermSethSeenText, SwimmermSethBeatenText, 0, TrainerSwimmermSethScript
 
-.Script:
+TrainerSwimmermSethScript:
 	endifjustbattled
 	opentext
 	writetext SwimmermSethAfterBattleText
@@ -20,9 +15,9 @@ TrainerSwimmermSeth:
 	end
 
 TrainerSwimmerfNikki:
-	trainer SWIMMERF, NIKKI, EVENT_BEAT_SWIMMERF_NIKKI, SwimmerfNikkiSeenText, SwimmerfNikkiBeatenText, 0, .Script
+	trainer SWIMMERF, NIKKI, EVENT_BEAT_SWIMMERF_NIKKI, SwimmerfNikkiSeenText, SwimmerfNikkiBeatenText, 0, TrainerSwimmerfNikkiScript
 
-.Script:
+TrainerSwimmerfNikkiScript:
 	endifjustbattled
 	opentext
 	writetext SwimmerfNikkiAfterBattleText
@@ -31,9 +26,9 @@ TrainerSwimmerfNikki:
 	end
 
 TrainerFisherArnold:
-	trainer FISHER, ARNOLD, EVENT_BEAT_FISHER_ARNOLD, FisherArnoldSeenText, FisherArnoldBeatenText, 0, .Script
+	trainer FISHER, ARNOLD, EVENT_BEAT_FISHER_ARNOLD, FisherArnoldSeenText, FisherArnoldBeatenText, 0, TrainerFisherArnoldScript
 
-.Script:
+TrainerFisherArnoldScript:
 	endifjustbattled
 	opentext
 	writetext FisherArnoldAfterBattleText
@@ -51,28 +46,29 @@ SwimmermSethBeatenText:
 	done
 
 SwimmermSethAfterBattleText:
-	text "This arrogant guy"
-	line "was at CINNABAR's"
-	cont "volcano."
+	text "Did you hear about"
+	line "Pluto? "
+
+	para "That's messed up!"
 	done
 
 SwimmerfNikkiSeenText:
-	text "Hi!"
+	text "Ride #MON?"
+	line "Why? I can swim!"
 
-	para "I was just going"
-	line "to put some sun"
-	cont "block on."
+	para "It's not THAT"
+	line "cold!"
 	done
 
 SwimmerfNikkiBeatenText:
-	text "I'm worried about"
-	line "sunburn…"
+	text "That battle heated"
+	line "it up!"
 	done
 
 SwimmerfNikkiAfterBattleText:
-	text "I have to watch"
-	line "out for blemishes"
-	cont "caused by the sun."
+	text "It's always cold "
+	line "in SNOWPOINT CITY,"
+	cont "where I'm from.  "
 	done
 
 FisherArnoldSeenText:
@@ -99,6 +95,6 @@ Route21_MapEvents:
 	def_bg_events
 
 	def_object_events
-	object_event 11, 16, SPRITE_SWIMMER_GIRL, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 3, TrainerSwimmerfNikki, -1
-	object_event  2, 30, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 4, TrainerSwimmermSeth, -1
-	object_event 14, 22, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 1, TrainerFisherArnold, -1
+	object_event 5, 14, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 2, TrainerSwimmerfNikki, -1
+	object_event 16, 23, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerSwimmermSeth, -1
+	object_event 8, 3, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 1, TrainerFisherArnold, -1

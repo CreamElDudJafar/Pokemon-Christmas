@@ -143,7 +143,7 @@ TrainerLassShannon:
 	end
 
 TrainerSupernerdPat:
-	trainer SUPER_NERD, PAT, EVENT_BEAT_SUPER_NERD_PAT, SupernerdPatSeenText, SupernerdPatBeatenText, 0, .Script
+	trainer OTAKU, PAT, EVENT_BEAT_SUPER_NERD_PAT, SupernerdPatSeenText, SupernerdPatBeatenText, 0, .Script
 
 .Script:
 	endifjustbattled
@@ -431,7 +431,7 @@ Route25_MapEvents:
 	db 0, 0 ; filler
 
 	def_warp_events
-	warp_event 47,  5, BILLS_HOUSE, 1
+	warp_event 47, 4, BILLS_HOUSE, 1
 
 	def_coord_events
 	coord_event 42,  6, SCENE_ROUTE25_MISTYS_DATE, Route25MistyDate1Script

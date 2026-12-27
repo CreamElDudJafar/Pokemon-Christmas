@@ -1,9 +1,9 @@
 	object_const_def
 	const ECRUTEAKPOKECENTER1F_NURSE
 	const ECRUTEAKPOKECENTER1F_POKEFAN_M
-	const ECRUTEAKPOKECENTER1F_COOLTRAINER_F
-	const ECRUTEAKPOKECENTER1F_GYM_GUIDE
-	const ECRUTEAKPOKECENTER1F_BILL
+	const ECRUTEAKPOKECENTER1F_COOLTRAINER_M
+	const ECRUTEAKPOKECENTER1F_ROCKER
+	const ECRUTEAKPOKECENTER1F_NEIGHBOR
 
 EcruteakPokecenter1F_MapScripts:
 	def_scene_scripts
@@ -13,18 +13,16 @@ EcruteakPokecenter1F_MapScripts:
 	def_callbacks
 
 EcruteakPokecenter1FMeetBillScene:
-	sdefer EcruteakPokcenter1FBillActivatesTimeCapsuleScript
+	sdefer EcruteakPokecenter1FBillArrivesScript
 	end
 
 EcruteakPokecenter1FNoopScene:
 	end
 
-EcruteakPokcenter1FBillActivatesTimeCapsuleScript:
-	pause 30
-	playsound SFX_EXIT_BUILDING
-	appear ECRUTEAKPOKECENTER1F_BILL
+EcruteakPokecenter1FBillArrivesScript:
+	appear ECRUTEAKPOKECENTER1F_NEIGHBOR
 	waitsfx
-	applymovement ECRUTEAKPOKECENTER1F_BILL, EcruteakPokecenter1FBillMovement1
+	applymovement ECRUTEAKPOKECENTER1F_NEIGHBOR, EcruteakPokecenter1FBillMovement1
 	applymovement PLAYER, EcruteakPokecenter1FPlayerMovement1
 	turnobject ECRUTEAKPOKECENTER1F_NURSE, UP
 	pause 10
@@ -34,21 +32,18 @@ EcruteakPokcenter1FBillActivatesTimeCapsuleScript:
 	pause 10
 	turnobject ECRUTEAKPOKECENTER1F_NURSE, DOWN
 	pause 20
-	turnobject ECRUTEAKPOKECENTER1F_BILL, DOWN
+	turnobject ECRUTEAKPOKECENTER1F_NEIGHBOR, DOWN
 	pause 10
 	opentext
 	writetext EcruteakPokecenter1F_BillText1
 	promptbutton
-	sjump .PointlessJump
-
-.PointlessJump:
 	writetext EcruteakPokecenter1F_BillText2
 	waitbutton
 	closetext
 	turnobject PLAYER, DOWN
-	applymovement ECRUTEAKPOKECENTER1F_BILL, EcruteakPokecenter1FBillMovement2
+	applymovement ECRUTEAKPOKECENTER1F_NEIGHBOR, EcruteakPokecenter1FBillMovement2
 	playsound SFX_EXIT_BUILDING
-	disappear ECRUTEAKPOKECENTER1F_BILL
+	disappear ECRUTEAKPOKECENTER1F_NEIGHBOR
 	clearevent EVENT_MET_BILL
 	setflag ENGINE_TIME_CAPSULE
 	setscene SCENE_ECRUTEAKPOKECENTER1F_NOOP
@@ -60,9 +55,6 @@ EcruteakPokecenter1FNurseScript:
 
 EcruteakPokecenter1FPokefanMScript:
 	jumptextfaceplayer EcruteakPokecenter1FPokefanMText
-
-EcruteakPokecenter1FCooltrainerFScript:
-	jumptextfaceplayer EcruteakPokecenter1FCooltrainerFText
 
 EcruteakPokecenter1FGymGuideScript:
 	jumptextfaceplayer EcruteakPokecenter1FGymGuideText
@@ -93,66 +85,53 @@ EcruteakPokecenter1FPlayerMovement1:
 	step_end
 
 EcruteakPokecenter1F_BillText1:
-	text "Hi, I'm BILL. And"
-	line "who are you?"
+	text "Hi, <PLAYER>!"
 
-	para "Hmm, <PLAYER>, huh?"
-	line "You've come at the"
-	cont "right time."
+	para "I figured I could"
+	line "find you in here."
+
+	para "I have something"
+	line "for you!"
+	done
+
+	text "! "
 	done
 
 EcruteakPokecenter1F_BillText2:
-	text "I just finished"
-	line "adjustments on my"
-	cont "TIME CAPSULE."
+	text "That came from "
+	line "SINNOH. "
 
-	para "You know that"
-	line "#MON can be"
-	cont "traded, right?"
+	para "You can use it to"
+	line "evolve an EEVEE"
+	cont "into a GLACEON. "
 
-	para "My TIME CAPSULE"
-	line "was developed to"
+	para "It will say NOT"
+	line "ABLE, but use it"
+	cont "anyway! "
+	done
 
-	para "enable trades with"
-	line "the past."
+EcruteakPokecenter1FBillFarewellScript:
+	writetext EcruteakPokecenter1FGoodLuckText
+	waitbutton
+	closetext
+	end
 
-	para "But you can't send"
-	line "anything that"
+EcruteakPokecenter1FGoodLuckText:
+	text "Good luck on your"
+	line "journey, <PLAYER>!"
+	done
 
-	para "didn't exist in"
-	line "the past."
+EcruteakPokecenter1FPhoneCallScript:
+	jumptextfaceplayer EcruteakPokecenter1FPhoneCallText
 
-	para "If you did, the PC"
-	line "in the past would"
-	cont "have a breakdown."
+EcruteakPokecenter1FPhoneCallText:
+	text "I just got a call"
+	line "from my girlfriend"
+	cont "on ROUTE 30."
 
-	para "So you have to"
-	line "remove anything"
-
-	para "that wasn't around"
-	line "in the past."
-
-	para "Put simply, no"
-	line "sending new moves"
-
-	para "or new #MON in"
-	line "the TIME CAPSULE."
-
-	para "Don't you worry."
-	line "I'm done with the"
-	cont "adjustments."
-
-	para "Tomorrow, TIME"
-	line "CAPSULES will be"
-
-	para "running at all"
-	line "#MON CENTERS."
-
-	para "I have to hurry on"
-	line "back to GOLDENROD"
-	cont "and see my folks."
-
-	para "Buh-bye!"
+	para "Some 'JOEY' guy"
+	line "keeps trying to"
+	cont "flirt with her!"
 	done
 
 EcruteakPokecenter1FPokefanMText:
@@ -174,12 +153,15 @@ EcruteakPokecenter1FCooltrainerFText:
 	done
 
 EcruteakPokecenter1FGymGuideText:
-	text "LAKE OF RAGE…"
+	text "I just installed"
+	line "the latest build"
 
-	para "The appearance of"
-	line "a GYARADOS swarm…"
+	para "of PIPLUP OS on my"
+	line "laptop!"
+	done
 
-	para "I smell a conspir-"
+EcruteakPokecenter1FConspiracyText:
+	text "nspir-"
 	line "acy. I know it!"
 	done
 
@@ -187,8 +169,8 @@ EcruteakPokecenter1F_MapEvents:
 	db 0, 0 ; filler
 
 	def_warp_events
-	warp_event  3,  7, ECRUTEAK_CITY, 6
-	warp_event  4,  7, ECRUTEAK_CITY, 6
+	warp_event 5, 7, ECRUTEAK_CITY, 11
+	warp_event 6, 7, ECRUTEAK_CITY, 11
 	warp_event  0,  7, POKECENTER_2F, 1
 
 	def_coord_events
@@ -196,8 +178,54 @@ EcruteakPokecenter1F_MapEvents:
 	def_bg_events
 
 	def_object_events
-	object_event  3,  1, SPRITE_NURSE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, EcruteakPokecenter1FNurseScript, -1
-	object_event  7,  6, SPRITE_POKEFAN_M, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, EcruteakPokecenter1FPokefanMScript, -1
-	object_event  1,  4, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, EcruteakPokecenter1FCooltrainerFScript, -1
-	object_event  7,  1, SPRITE_GYM_GUIDE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, EcruteakPokecenter1FGymGuideScript, -1
-	object_event  0,  7, SPRITE_BILL, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_ECRUTEAK_POKE_CENTER_BILL
+	object_event 5, 1, SPRITE_NURSE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, EcruteakPokecenter1FNurseScript, -1
+	object_event 0, 2, SPRITE_POKEFAN_M, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, EcruteakPokecenter1FPokefanMScript, -1
+	object_event 2, 6, SPRITE_COOLTRAINER_M, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, EcruteakPokecenter1FPhoneCallScript, -1
+	object_event 11, 5, SPRITE_ROCKER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_OW_BROWN, OBJECTTYPE_SCRIPT, 0, EcruteakPokecenter1FGymGuideScript, -1
+	object_event 8, 4, SPRITE_NEIGHBOR, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, EcruteakPokecenter1FBillConversationScript, EVENT_BEAT_SWIMMERF_KARA
+
+EcruteakPokecenter1FBillConversationScript:
+	faceplayer
+	opentext
+	checkevent EVENT_BEAT_SWIMMERF_KARA
+	iftrue EcruteakPokecenter1FBillFarewellScript
+	writetext EcruteakPokecenter1F_BillText1
+	promptbutton
+	verbosegiveitem HEART_SCALE, 1
+	iffalse EcruteakPokecenter1FMissingPokemonScript
+	writetext EcruteakPokecenter1FHaveYouSeenText
+	waitbutton
+	setevent EVENT_BEAT_SWIMMERF_KARA
+	closetext
+	end
+
+EcruteakPokecenter1FMissingPokemonScript:
+	writetext EcruteakPokecenter1FMissingPokemonText
+	waitbutton
+	closetext
+	end
+
+EcruteakPokecenter1FHaveYouSeenText:
+	text "Not sure if you've"
+	line "seen one of those"
+
+	para "before, but that's"
+	line "a HEART SCALE!"
+
+	para "MOVE TUTORS will"
+	line "teach one of your"
+
+	para "#MON a new move"
+	line "in exchange for"
+	cont "one of those."
+
+	para "Pretty handy, huh?"
+	done
+
+EcruteakPokecenter1FMissingPokemonText:
+	text "Oh, I guess you"
+	line "don't have any"
+	cont "room for this."
+
+	para "I'll wait here!"
+	done

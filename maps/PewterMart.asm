@@ -32,15 +32,15 @@ PewterMartYoungsterText:
 	done
 
 PewterMartSuperNerdText:
-	text "There once was a"
+	text "There once was a "
 	line "weird old man who"
-	cont "sold MAGIKARP."
+	cont "sold MAGIKARP. "
 
-	para "He was saying the"
-	line "MAGIKARP from the"
+	para "He was saying they"
+	line "could evolve into "
+	cont "MEW. "
 
-	para "LAKE OF RAGE were"
-	line "excellent."
+	para "How crazy is that!"
 	done
 
 PewterMart_MapEvents:

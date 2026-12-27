@@ -20,13 +20,13 @@ CeruleanCityCooltrainerMScript:
 	faceplayer
 	opentext
 	checkevent EVENT_RETURNED_MACHINE_PART
-	iftrue .ReturnedMachinePart
+	iftrue CeruleanCityCooltrainerMScript_ReturnedMachinePart
 	writetext CeruleanCityCooltrainerMText1
 	waitbutton
 	closetext
 	end
 
-.ReturnedMachinePart:
+CeruleanCityCooltrainerMScript_ReturnedMachinePart:
 	writetext CeruleanCityCooltrainerMText2
 	waitbutton
 	closetext
@@ -69,16 +69,17 @@ CeruleanCityFisherScript:
 	faceplayer
 	opentext
 	checkevent EVENT_RETURNED_MACHINE_PART
-	iftrue .ReturnedMachinePart
+	iftrue CeruleanCityFisherScript_ReturnedMachinePart
 	checkevent EVENT_MET_ROCKET_GRUNT_AT_CERULEAN_GYM
-	iftrue .MetCeruleanRocket
-.ReturnedMachinePart:
+	iftrue CeruleanCityFisherScript_MetCeruleanRocket
+
+CeruleanCityFisherScript_ReturnedMachinePart:
 	writetext CeruleanCityFisherText
 	waitbutton
 	closetext
 	end
 
-.MetCeruleanRocket:
+CeruleanCityFisherScript_MetCeruleanRocket:
 	writetext CeruleanCityFisherRocketTipText
 	waitbutton
 	closetext
@@ -90,11 +91,13 @@ CeruleanCityYoungsterScript:
 	writetext CeruleanCityYoungsterText1
 	waitbutton
 	closetext
-	checkevent EVENT_FOUND_BERSERK_GENE_IN_CERULEAN_CITY
-	iffalse .BerserkGenePingsItemfinder
 	end
 
-.BerserkGenePingsItemfinder:
+	checkevent EVENT_FOUND_BERSERK_GENE_IN_CERULEAN_CITY
+	iffalse CeruleanCityYoungsterScript_BerserkGenePingsItemfinder
+	end
+
+CeruleanCityYoungsterScript_BerserkGenePingsItemfinder:
 	waitsfx
 	playsound SFX_SECOND_PART_OF_ITEMFINDER
 	waitsfx
@@ -208,11 +211,12 @@ CeruleanCityFisherRocketTipText:
 	done
 
 CeruleanCityYoungsterText1:
-	text "There used to be a"
-	line "cave here that had"
+	text "Not just anyone is"
+	line "allowed inside. "
 
-	para "horribly powerful"
-	line "#MON in it."
+	para "Scary strong"
+	line "#MON live in"
+	cont "here!"
 	done
 
 CeruleanCityYoungsterText2:
@@ -273,30 +277,30 @@ CeruleanCity_MapEvents:
 	db 0, 0 ; filler
 
 	def_warp_events
-	warp_event  7, 15, CERULEAN_GYM_BADGE_SPEECH_HOUSE, 1
-	warp_event 28, 17, CERULEAN_POLICE_STATION, 1
-	warp_event 13, 19, CERULEAN_TRADE_SPEECH_HOUSE, 1
+	warp_event 9, 15, CERULEAN_GYM_BADGE_SPEECH_HOUSE, 1
+	warp_event 1, 11, SILVER_CAVE_ROOM_3, 1
+	warp_event 13, 20, CERULEAN_TRADE_SPEECH_HOUSE, 1
 	warp_event 19, 21, CERULEAN_POKECENTER_1F, 1
-	warp_event 30, 23, CERULEAN_GYM, 1
+	warp_event 28, 22, CERULEAN_GYM, 1
 	warp_event 25, 29, CERULEAN_MART, 2
 
 	def_coord_events
 
 	def_bg_events
-	bg_event 23, 23, BGEVENT_READ, CeruleanCitySign
-	bg_event 27, 25, BGEVENT_READ, CeruleanGymSign
+	bg_event 21, 25, BGEVENT_READ, CeruleanCitySign
+	bg_event 26, 22, BGEVENT_READ, CeruleanGymSign
 	bg_event 11, 29, BGEVENT_READ, CeruleanBikeShopSign
-	bg_event 25, 17, BGEVENT_READ, CeruleanPoliceSign
-	bg_event 23,  7, BGEVENT_READ, CeruleanCapeSign
-	bg_event 14, 29, BGEVENT_READ, CeruleanLockedDoor
+	bg_event 21, 15, BGEVENT_READ, CeruleanPoliceSign
+	bg_event 24, 7, BGEVENT_READ, CeruleanCapeSign
+	bg_event 13, 29, BGEVENT_READ, CeruleanLockedDoor
 	bg_event 20, 21, BGEVENT_READ, CeruleanCityPokecenterSign
 	bg_event 26, 29, BGEVENT_READ, CeruleanCityMartSign
-	bg_event  2, 12, BGEVENT_ITEM, CeruleanCityHiddenBerserkGene
+	bg_event 8, 8, BGEVENT_ITEM, CeruleanCityHiddenBerserkGene
 
 	def_object_events
-	object_event 15, 23, SPRITE_COOLTRAINER_M, SPRITEMOVEDATA_WANDER, 2, 2, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, CeruleanCityCooltrainerMScript, -1
+	object_event 12, 24, SPRITE_COOLTRAINER_M, SPRITEMOVEDATA_WANDER, 2, 2, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, CeruleanCityCooltrainerMScript, -1
 	object_event 23, 15, SPRITE_SUPER_NERD, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, CeruleanCitySuperNerdScript, -1
-	object_event 20, 24, SPRITE_SLOWPOKE, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CeruleanCitySlowbro, -1
-	object_event 21, 24, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, CeruleanCityCooltrainerFScript, -1
-	object_event 30, 26, SPRITE_FISHER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CeruleanCityFisherScript, -1
-	object_event  6, 12, SPRITE_YOUNGSTER, SPRITEMOVEDATA_SPINRANDOM_SLOW, 1, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CeruleanCityYoungsterScript, -1
+	object_event 16, 21, SPRITE_SLOWPOKE, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CeruleanCitySlowbro, -1
+	object_event 17, 21, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, CeruleanCityCooltrainerFScript, -1
+	object_event 13, 10, SPRITE_FISHER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CeruleanCityFisherScript, -1
+	object_event 1, 12, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CeruleanCityYoungsterScript, EVENT_OPENED_MT_SILVER

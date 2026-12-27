@@ -12,16 +12,18 @@ Route34IlexForestGateTeacherScript:
 	faceplayer
 	opentext
 	checkevent EVENT_GOT_TM12_SWEET_SCENT
-	iftrue .GotSweetScent
+	iftrue Route34IlexForestGateTeacherScript_GotSweetScent
 	writetext Route34IlexForestGateTeacherText
 	promptbutton
 	verbosegiveitem TM_SWEET_SCENT
-	iffalse .NoRoom
+	iffalse Route34IlexForestGateTeacherScript_NoRoom
 	setevent EVENT_GOT_TM12_SWEET_SCENT
-.GotSweetScent:
+
+Route34IlexForestGateTeacherScript_GotSweetScent:
 	writetext Route34IlexForestGateTeacher_GotSweetScent
 	waitbutton
-.NoRoom:
+
+Route34IlexForestGateTeacherScript_NoRoom:
 	closetext
 	end
 
@@ -62,17 +64,15 @@ Route34IlexForestGateButterfreeText:
 	done
 
 Route34IlexForestGateLassText:
-	text "Did you see the"
-	line "shrine honoring"
-	cont "the protector?"
+	text "Are you going to"
+	line "GOLDENROD CITY to"
+	cont "check out the new"
+	cont "GLOBAL TERMINAL? "
 
-	para "It watches over"
-	line "the FOREST from"
-	cont "across time."
-
-	para "I think that it"
-	line "must be a grass-"
-	cont "type #MON."
+	para "It's pretty cool,"
+	line "you should check"
+	cont "it out if you"
+	cont "weren't already. "
 	done
 
 Route34IlexForestGate_MapEvents:

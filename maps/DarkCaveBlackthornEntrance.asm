@@ -9,39 +9,42 @@ DarkCaveBlackthornEntrance_MapScripts:
 	def_callbacks
 
 DarkCaveBlackthornEntrancePharmacistScript:
-	faceplayer
-	opentext
+	jumptextfaceplayer DarkCaveBlackthornEntrancePharmacistText1
+
 	checkevent EVENT_GOT_BLACKGLASSES_IN_DARK_CAVE
-	iftrue .GotBlackglasses
+	iftrue DarkCaveBlackthornEntrancePharmacistScript_GotBlackglasses
 	writetext DarkCaveBlackthornEntrancePharmacistText1
 	promptbutton
 	verbosegiveitem BLACKGLASSES
-	iffalse .PackFull
+	iffalse DarkCaveBlackthornEntrancePharmacistScript_PackFull
 	setevent EVENT_GOT_BLACKGLASSES_IN_DARK_CAVE
-.GotBlackglasses:
+
+DarkCaveBlackthornEntrancePharmacistScript_GotBlackglasses:
 	writetext DarkCaveBlackthornEntrancePharmacistText2
 	waitbutton
-.PackFull:
+
+DarkCaveBlackthornEntrancePharmacistScript_PackFull:
 	closetext
 	end
 
-DarkCaveBlackthornEntranceRevive:
-	itemball REVIVE
+DarkCaveBlackthornEntranceBlackglasses:
+	itemball BLACKGLASSES
 
 DarkCaveBlackthornEntranceTMSnore:
 	itemball TM_SNORE
 
 DarkCaveBlackthornEntrancePharmacistText1:
-	text "Whoa! You startled"
-	line "me there!"
+	text "It's easy to get"
+	line "lost inside DARK"
+	cont "CAVE like this!"
 
-	para "I had my BLACK-"
-	line "GLASSES on, so I"
+	para "I really should"
+	line "be more careful"
+	cont "here."
+	done
 
-	para "didn't notice you"
-	line "at all."
-
-	para "What am I doing"
+DarkCaveBlackthornEntranceVisitorText:
+	text "hat am I doing"
 	line "here?"
 
 	para "Hey, don't you"
@@ -71,6 +74,6 @@ DarkCaveBlackthornEntrance_MapEvents:
 	def_bg_events
 
 	def_object_events
-	object_event  7,  3, SPRITE_PHARMACIST, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, DarkCaveBlackthornEntrancePharmacistScript, -1
-	object_event 21, 24, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, DarkCaveBlackthornEntranceRevive, EVENT_DARK_CAVE_BLACKTHORN_ENTRANCE_REVIVE
-	object_event  7, 22, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, DarkCaveBlackthornEntranceTMSnore, EVENT_DARK_CAVE_BLACKTHORN_ENTRANCE_TM_SNORE
+	object_event 2, 22, SPRITE_PHARMACIST, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, DarkCaveBlackthornEntrancePharmacistScript, -1
+	object_event 7, 3, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, DarkCaveBlackthornEntranceBlackglasses, EVENT_DARK_CAVE_BLACKTHORN_ENTRANCE_REVIVE
+	object_event 9, 20, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, DarkCaveBlackthornEntranceTMSnore, EVENT_DARK_CAVE_BLACKTHORN_ENTRANCE_TM_SNORE

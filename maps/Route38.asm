@@ -4,7 +4,7 @@
 	const ROUTE38_STANDING_YOUNGSTER2
 	const ROUTE38_BEAUTY
 	const ROUTE38_SAILOR
-	const ROUTE38_FRUIT_TREE
+	const ROUTE38_STAR_PIECE
 
 Route38_MapScripts:
 	def_scene_scripts
@@ -346,6 +346,9 @@ Route38TrainerTipsText:
 	cont "its evolution."
 	done
 
+Route38StarPiece:
+	itemball STAR_PIECE
+
 Route38_MapEvents:
 	db 0, 0 ; filler
 
@@ -357,7 +360,7 @@ Route38_MapEvents:
 
 	def_bg_events
 	bg_event 33,  7, BGEVENT_READ, Route38Sign
-	bg_event  5, 13, BGEVENT_READ, Route38TrainerTips
+	bg_event 5, 11, BGEVENT_READ, Route38TrainerTips
 
 	def_object_events
 	object_event  4,  1, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerSchoolboyChad1, -1
@@ -365,4 +368,4 @@ Route38_MapEvents:
 	object_event 15, 10, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 2, TrainerBirdKeeperToby, -1
 	object_event  9,  6, SPRITE_BEAUTY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 2, TrainerBeautyValerie, -1
 	object_event 25,  5, SPRITE_SAILOR, SPRITEMOVEDATA_SPINCLOCKWISE, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 2, TrainerSailorHarry, -1
-	object_event 12, 10, SPRITE_FRUIT_TREE, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route38FruitTree, -1
+	object_event 11, 17, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Route38StarPiece, EVENT_ROUTE_39_HIDDEN_NUGGET

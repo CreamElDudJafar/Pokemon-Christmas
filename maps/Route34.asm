@@ -20,33 +20,33 @@ Route34_MapScripts:
 
 Route34EggCheckCallback:
 	checkflag ENGINE_DAY_CARE_MAN_HAS_EGG
-	iftrue .PutDayCareManOutside
+	iftrue Route34EggCheckCallback_PutDayCareManOutside
 	clearevent EVENT_DAY_CARE_MAN_IN_DAY_CARE
 	setevent EVENT_DAY_CARE_MAN_ON_ROUTE_34
-	sjump .CheckMon1
+	sjump Route34EggCheckCallback_CheckMon1
 
-.PutDayCareManOutside:
+Route34EggCheckCallback_PutDayCareManOutside:
 	setevent EVENT_DAY_CARE_MAN_IN_DAY_CARE
 	clearevent EVENT_DAY_CARE_MAN_ON_ROUTE_34
-	sjump .CheckMon1
+	sjump Route34EggCheckCallback_CheckMon1
 
-.CheckMon1:
+Route34EggCheckCallback_CheckMon1:
 	checkflag ENGINE_DAY_CARE_MAN_HAS_MON
-	iffalse .HideMon1
+	iffalse Route34EggCheckCallback_HideMon1
 	clearevent EVENT_DAY_CARE_MON_1
-	sjump .CheckMon2
+	sjump Route34EggCheckCallback_CheckMon2
 
-.HideMon1:
+Route34EggCheckCallback_HideMon1:
 	setevent EVENT_DAY_CARE_MON_1
-	sjump .CheckMon2
+	sjump Route34EggCheckCallback_CheckMon2
 
-.CheckMon2:
+Route34EggCheckCallback_CheckMon2:
 	checkflag ENGINE_DAY_CARE_LADY_HAS_MON
-	iffalse .HideMon2
+	iffalse Route34EggCheckCallback_HideMon2
 	clearevent EVENT_DAY_CARE_MON_2
 	endcallback
 
-.HideMon2:
+Route34EggCheckCallback_HideMon2:
 	setevent EVENT_DAY_CARE_MON_2
 	endcallback
 
@@ -56,17 +56,18 @@ DayCareManScript_Outside:
 	special DayCareManOutside
 	waitbutton
 	closetext
-	ifequal TRUE, .end_fail
+	ifequal TRUE, DayCareManScript_Outside_end_fail
 	clearflag ENGINE_DAY_CARE_MAN_HAS_EGG
 	readvar VAR_FACING
-	ifequal RIGHT, .walk_around_player
+	ifequal RIGHT, DayCareManScript_Outside_walk_around_player
 	applymovement ROUTE34_GRAMPS, Route34MovementData_DayCareManWalksBackInside
 	playsound SFX_ENTER_DOOR
 	disappear ROUTE34_GRAMPS
-.end_fail
+
+DayCareManScript_Outside_end_fail:
 	end
 
-.walk_around_player
+DayCareManScript_Outside_walk_around_player:
 	applymovement ROUTE34_GRAMPS, Route34MovementData_DayCareManWalksBackInside_WalkAroundPlayer
 	playsound SFX_ENTER_DOOR
 	disappear ROUTE34_GRAMPS
@@ -85,206 +86,223 @@ DayCareMon2Script:
 	end
 
 TrainerCamperTodd1:
-	trainer CAMPER, TODD1, EVENT_BEAT_CAMPER_TODD, CamperTodd1SeenText, CamperTodd1BeatenText, 0, .Script
+	trainer CAMPER, TODD1, EVENT_BEAT_CAMPER_TODD, CamperTodd1SeenText, CamperTodd1BeatenText, 0, TrainerCamperTodd1Script
 
-.Script:
+TrainerCamperTodd1Script:
 	endifjustbattled
 	opentext
 	checkevent EVENT_TODD_READY_FOR_REMATCH
-	iftrue .Rematch
+	iftrue TrainerCamperTodd1_Rematch
 	checkcellnum PHONE_CAMPER_TODD
-	iftrue .NumberAccepted
+	iftrue TrainerCamperTodd1_NumberAccepted
 	checkevent EVENT_TODD_ASKED_FOR_PHONE_NUMBER
-	iftrue .AskAgain
+	iftrue TrainerCamperTodd1_AskAgain
 	writetext CamperTodd1AfterText
 	promptbutton
 	setevent EVENT_TODD_ASKED_FOR_PHONE_NUMBER
-	scall .AskNumber
-	sjump .FinishAsk
+	scall TrainerCamperTodd1_AskNumber
+	sjump TrainerCamperTodd1_FinishAsk
 
-.AskAgain:
-	scall .AskNumber2
-.FinishAsk:
+TrainerCamperTodd1_AskAgain:
+	scall TrainerCamperTodd1_AskNumber2
+
+TrainerCamperTodd1_FinishAsk:
 	askforphonenumber PHONE_CAMPER_TODD
-	ifequal PHONE_CONTACTS_FULL, .PhoneFull
-	ifequal PHONE_CONTACT_REFUSED, .NumberDeclined
+	ifequal PHONE_CONTACTS_FULL, TrainerCamperTodd1_PhoneFull
+	ifequal PHONE_CONTACT_REFUSED, TrainerCamperTodd1_NumberDeclined
 	gettrainername STRING_BUFFER_3, CAMPER, TODD1
-	scall .RegisteredNumber
-	sjump .NumberAccepted
+	scall TrainerCamperTodd1_RegisteredNumber
+	sjump TrainerCamperTodd1_NumberAccepted
 
-.Rematch:
-	scall .RematchStd
+TrainerCamperTodd1_Rematch:
+	scall TrainerCamperTodd1_RematchStd
 	winlosstext CamperTodd1BeatenText, 0
 	checkflag ENGINE_FLYPOINT_BLACKTHORN
-	iftrue .LoadFight2
+	iftrue TrainerCamperTodd1_LoadFight2
 	checkflag ENGINE_FLYPOINT_CIANWOOD
-	iftrue .LoadFight1
+	iftrue TrainerCamperTodd1_LoadFight1
 	loadtrainer CAMPER, TODD1
 	startbattle
 	reloadmapafterbattle
 	clearevent EVENT_TODD_READY_FOR_REMATCH
 	end
 
-.LoadFight1:
+TrainerCamperTodd1_LoadFight1:
 	loadtrainer CAMPER, TODD2
 	startbattle
 	reloadmapafterbattle
 	clearevent EVENT_TODD_READY_FOR_REMATCH
 	end
 
-.LoadFight2:
+TrainerCamperTodd1_LoadFight2:
 	loadtrainer CAMPER, TODD3
 	startbattle
 	reloadmapafterbattle
 	clearevent EVENT_TODD_READY_FOR_REMATCH
 	end
 
-.AskNumber:
+TrainerCamperTodd1_AskNumber:
 	jumpstd AskNumber1MScript
+
 	end
 
-.AskNumber2:
+TrainerCamperTodd1_AskNumber2:
 	jumpstd AskNumber2MScript
+
 	end
 
-.RegisteredNumber:
+TrainerCamperTodd1_RegisteredNumber:
 	jumpstd RegisteredNumberMScript
+
 	end
 
-.NumberAccepted:
+TrainerCamperTodd1_NumberAccepted:
 	jumpstd NumberAcceptedMScript
+
 	end
 
-.NumberDeclined:
+TrainerCamperTodd1_NumberDeclined:
 	jumpstd NumberDeclinedMScript
+
 	end
 
-.PhoneFull:
+TrainerCamperTodd1_PhoneFull:
 	jumpstd PhoneFullMScript
+
 	end
 
-.RematchStd:
+TrainerCamperTodd1_RematchStd:
 	jumpstd RematchMScript
+
 	end
 
 TrainerPicnickerGina1:
-	trainer PICNICKER, GINA1, EVENT_BEAT_PICNICKER_GINA, PicnickerGina1SeenText, PicnickerGina1BeatenText, 0, .Script
+	trainer PICNICKER, GINA1, EVENT_BEAT_PICNICKER_GINA, PicnickerGina1SeenText, PicnickerGina1BeatenText, 0, TrainerPicnickerGina1Script
 
-.Script:
+TrainerPicnickerGina1Script:
 	endifjustbattled
 	opentext
 	checkevent EVENT_GINA_READY_FOR_REMATCH
-	iftrue .Rematch
+	iftrue TrainerPicnickerGina1_Rematch
 	checkcellnum PHONE_PICNICKER_GINA
-	iftrue .NumberAccepted
+	iftrue TrainerPicnickerGina1_NumberAccepted
 	checkevent EVENT_GINA_ASKED_FOR_PHONE_NUMBER
-	iftrue .AskAgain
+	iftrue TrainerPicnickerGina1_AskAgain
 	writetext PicnickerGina1AfterText
 	promptbutton
 	setevent EVENT_GINA_ASKED_FOR_PHONE_NUMBER
-	scall .AskNumber1
-	sjump .FinishAsk
+	scall TrainerPicnickerGina1_AskNumber1
+	sjump TrainerPicnickerGina1_FinishAsk
 
-.AskAgain:
-	scall .AskNumber2
-.FinishAsk:
+TrainerPicnickerGina1_AskAgain:
+	scall TrainerPicnickerGina1_AskNumber2
+
+TrainerPicnickerGina1_FinishAsk:
 	askforphonenumber PHONE_PICNICKER_GINA
-	ifequal PHONE_CONTACTS_FULL, .PhoneFull
-	ifequal PHONE_CONTACT_REFUSED, .NumberDeclined
+	ifequal PHONE_CONTACTS_FULL, TrainerPicnickerGina1_PhoneFull
+	ifequal PHONE_CONTACT_REFUSED, TrainerPicnickerGina1_NumberDeclined
 	gettrainername STRING_BUFFER_3, PICNICKER, GINA1
-	scall .RegisteredNumber
-	sjump .NumberAccepted
+	scall TrainerPicnickerGina1_RegisteredNumber
+	sjump TrainerPicnickerGina1_NumberAccepted
 
-.Rematch:
-	scall .RematchStd
+TrainerPicnickerGina1_Rematch:
+	scall TrainerPicnickerGina1_RematchStd
 	winlosstext PicnickerGina1BeatenText, 0
 	checkevent EVENT_CLEARED_RADIO_TOWER
-	iftrue .LoadFight2
+	iftrue TrainerPicnickerGina1_LoadFight2
 	checkflag ENGINE_FLYPOINT_MAHOGANY
-	iftrue .LoadFight1
+	iftrue TrainerPicnickerGina1_LoadFight1
 	loadtrainer PICNICKER, GINA1
 	startbattle
 	reloadmapafterbattle
 	clearevent EVENT_GINA_READY_FOR_REMATCH
 	end
 
-.LoadFight1:
+TrainerPicnickerGina1_LoadFight1:
 	loadtrainer PICNICKER, GINA2
 	startbattle
 	reloadmapafterbattle
 	clearevent EVENT_GINA_READY_FOR_REMATCH
 	end
 
-.LoadFight2:
+TrainerPicnickerGina1_LoadFight2:
 	loadtrainer PICNICKER, GINA3
 	startbattle
 	reloadmapafterbattle
 	clearevent EVENT_GINA_READY_FOR_REMATCH
 	end
 
-.AskNumber1:
+TrainerPicnickerGina1_AskNumber1:
 	jumpstd AskNumber1FScript
+
 	end
 
-.AskNumber2:
+TrainerPicnickerGina1_AskNumber2:
 	jumpstd AskNumber2FScript
+
 	end
 
-.RegisteredNumber:
+TrainerPicnickerGina1_RegisteredNumber:
 	jumpstd RegisteredNumberFScript
+
 	end
 
-.NumberAccepted:
+TrainerPicnickerGina1_NumberAccepted:
 	jumpstd NumberAcceptedFScript
+
 	end
 
-.NumberDeclined:
+TrainerPicnickerGina1_NumberDeclined:
 	jumpstd NumberDeclinedFScript
+
 	end
 
-.PhoneFull:
+TrainerPicnickerGina1_PhoneFull:
 	jumpstd PhoneFullFScript
+
 	end
 
-.RematchStd:
+TrainerPicnickerGina1_RematchStd:
 	jumpstd RematchFScript
+
 	end
 
-OfficerKeithScript:
+Route34FlanneryAfterBattleScript:
 	faceplayer
 	opentext
-	checktime NITE
-	iffalse .NoFight
-	checkevent EVENT_BEAT_OFFICER_KEITH
-	iftrue .AfterScript
-	playmusic MUSIC_OFFICER_ENCOUNTER
-	writetext OfficerKeithSeenText
-	waitbutton
-	closetext
-	winlosstext OfficerKeithWinText, 0
-	loadtrainer OFFICER, KEITH
-	startbattle
-	reloadmapafterbattle
-	setevent EVENT_BEAT_OFFICER_KEITH
-	closetext
-	end
-
-.AfterScript:
 	writetext OfficerKeithAfterText
 	waitbutton
 	closetext
 	end
 
-.NoFight:
+	checkevent EVENT_BEAT_FLANNERY1
+	iftrue OfficerKeithScript_AfterScript
+	playmusic MUSIC_OFFICER_ENCOUNTER
+	writetext OfficerKeithSeenText
+	waitbutton
+	closetext
+	winlosstext OfficerKeithWinText, 0
+	loadtrainer FLANNERY, FLANNERY1
+	startbattle
+	reloadmapafterbattle
+	setevent EVENT_BEAT_FLANNERY1
+	closetext
+	end
+
+OfficerKeithScript_AfterScript:
+	writetext OfficerKeithAfterText
+	waitbutton
+	closetext
+	end
 	writetext OfficerKeithDaytimeText
 	waitbutton
 	closetext
 	end
 
 TrainerYoungsterSamuel:
-	trainer YOUNGSTER, SAMUEL, EVENT_BEAT_YOUNGSTER_SAMUEL, YoungsterSamuelSeenText, YoungsterSamuelBeatenText, 0, .Script
+	trainer YOUNGSTER, SAMUEL, EVENT_BEAT_YOUNGSTER_SAMUEL, YoungsterSamuelSeenText, YoungsterSamuelBeatenText, 0, TrainerYoungsterSamuelScript
 
-.Script:
+TrainerYoungsterSamuelScript:
 	endifjustbattled
 	opentext
 	writetext YoungsterSamuelAfterText
@@ -293,9 +311,9 @@ TrainerYoungsterSamuel:
 	end
 
 TrainerYoungsterIan:
-	trainer YOUNGSTER, IAN, EVENT_BEAT_YOUNGSTER_IAN, YoungsterIanSeenText, YoungsterIanBeatenText, 0, .Script
+	trainer YOUNGSTER, IAN, EVENT_BEAT_YOUNGSTER_IAN, YoungsterIanSeenText, YoungsterIanBeatenText, 0, TrainerYoungsterIanScript
 
-.Script:
+TrainerYoungsterIanScript:
 	endifjustbattled
 	opentext
 	writetext YoungsterIanAfterText
@@ -304,9 +322,9 @@ TrainerYoungsterIan:
 	end
 
 TrainerPokefanmBrandon:
-	trainer POKEFANM, BRANDON, EVENT_BEAT_POKEFANM_BRANDON, PokefanmBrandonSeenText, PokefanmBrandonBeatenText, 0, .Script
+	trainer POKEFANM, BRANDON, EVENT_BEAT_POKEFANM_BRANDON, PokefanmBrandonSeenText, PokefanmBrandonBeatenText, 0, TrainerPokefanmBrandonScript
 
-.Script:
+TrainerPokefanmBrandonScript:
 	endifjustbattled
 	opentext
 	writetext PokefanmBrandonAfterText
@@ -315,60 +333,62 @@ TrainerPokefanmBrandon:
 	end
 
 TrainerCooltrainerfIrene:
-	trainer COOLTRAINERF, IRENE, EVENT_BEAT_COOLTRAINERF_IRENE, CooltrainerfIreneSeenText, CooltrainerfIreneBeatenText, 0, .Script
+	trainer COOLTRAINERF, IRENE, EVENT_BEAT_COOLTRAINERF_IRENE, CooltrainerfIreneSeenText, CooltrainerfIreneBeatenText, 0, TrainerCooltrainerfIreneScript
 
-.Script:
+TrainerCooltrainerfIreneScript:
 	endifjustbattled
 	opentext
 	checkevent EVENT_GOT_SOFT_SAND_FROM_KATE
-	iftrue .GotSoftSand
+	iftrue TrainerCooltrainerfIrene_GotSoftSand
 	writetext CooltrainerfIreneAfterText1
 	waitbutton
 	closetext
 	end
 
-.GotSoftSand:
+TrainerCooltrainerfIrene_GotSoftSand:
 	writetext CooltrainerfIreneAfterText2
 	waitbutton
 	closetext
 	end
 
 TrainerCooltrainerfJenn:
-	trainer COOLTRAINERF, JENN, EVENT_BEAT_COOLTRAINERF_JENN, CooltrainerfJennSeenText, CooltrainerfJennBeatenText, 0, .Script
+	trainer COOLTRAINERF, JENN, EVENT_BEAT_COOLTRAINERF_JENN, CooltrainerfJennSeenText, CooltrainerfJennBeatenText, 0, TrainerCooltrainerfJennScript
 
-.Script:
+TrainerCooltrainerfJennScript:
 	endifjustbattled
 	opentext
 	checkevent EVENT_GOT_SOFT_SAND_FROM_KATE
-	iftrue .GotSoftSand
+	iftrue TrainerCooltrainerfJenn_GotSoftSand
 	writetext CooltrainerfJennAfterText1
 	waitbutton
 	closetext
 	end
 
-.GotSoftSand:
+TrainerCooltrainerfJenn_GotSoftSand:
 	writetext CooltrainerfJennAfterText2
 	waitbutton
 	closetext
 	end
 
 TrainerCooltrainerfKate:
-	trainer COOLTRAINERF, KATE, EVENT_BEAT_COOLTRAINERF_KATE, CooltrainerfKateSeenText, CooltrainerfKateBeatenText, 0, .Script
+	trainer COOLTRAINERF, KATE, EVENT_BEAT_COOLTRAINERF_KATE, CooltrainerfKateSeenText, CooltrainerfKateBeatenText, 0, TrainerCooltrainerfKateScript
 
-.Script:
+TrainerCooltrainerfKateScript:
 	endifjustbattled
 	opentext
 	checkevent EVENT_GOT_SOFT_SAND_FROM_KATE
-	iftrue .GotSoftSand
+	iftrue TrainerCooltrainerfKate_GotSoftSand
 	writetext CooltrainerfKateOfferSoftSandText
 	promptbutton
-	verbosegiveitem SOFT_SAND
-	iffalse .BagFull
+	verbosegiveitem SOFT_SAND, 1
+	iffalse TrainerCooltrainerfKate_BagFull
 	setevent EVENT_GOT_SOFT_SAND_FROM_KATE
-.GotSoftSand:
+
+TrainerCooltrainerfKate_GotSoftSand:
 	writetext CooltrainerfKateAfterText
 	waitbutton
-.BagFull:
+
+TrainerCooltrainerfKate_BagFull:
 	closetext
 	end
 
@@ -483,8 +503,8 @@ OfficerKeithSeenText:
 	done
 
 OfficerKeithWinText:
-	text "You're a tough"
-	line "little guy."
+	text "You're good at"
+	line "this, kid. "
 	done
 
 OfficerKeithAfterText:
@@ -525,13 +545,15 @@ PokefanmBrandonAfterText:
 	done
 
 CooltrainerfIreneSeenText:
-	text "IRENE: Kyaaah!"
-	line "A boy found us!"
+	text "IRENE: Kyah!"
+	line "Someone found us!"
 	done
 
 CooltrainerfIreneBeatenText:
-	text "IRENE: Ohhhh!"
-	line "He's too strong!"
+	text "IRENE: Ah!"
+
+	para "They're too"
+	line "strong!"
 	done
 
 CooltrainerfIreneAfterText1:
@@ -651,17 +673,17 @@ Route34_MapEvents:
 	def_bg_events
 	bg_event 12,  6, BGEVENT_READ, Route34Sign
 	bg_event 13, 33, BGEVENT_READ, Route34TrainerTips
-	bg_event 10, 13, BGEVENT_READ, DayCareSign
+	bg_event 11, 13, BGEVENT_READ, DayCareSign
 	bg_event  8, 32, BGEVENT_ITEM, Route34HiddenRareCandy
 	bg_event 17, 19, BGEVENT_ITEM, Route34HiddenSuperPotion
 
 	def_object_events
 	object_event 13,  7, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 5, TrainerCamperTodd1, -1
-	object_event 15, 33, SPRITE_YOUNGSTER, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 2, TrainerYoungsterSamuel, -1
+	object_event 15, 31, SPRITE_YOUNGSTER, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 5, TrainerYoungsterSamuel, -1
 	object_event 17, 22, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerYoungsterIan, -1
-	object_event 10, 26, SPRITE_LASS, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 3, TrainerPicnickerGina1, -1
-	object_event  9, 11, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, OfficerKeithScript, -1
-	object_event 19, 28, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 2, TrainerPokefanmBrandon, -1
+	object_event 11, 20, SPRITE_LASS, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 3, TrainerPicnickerGina1, -1
+	object_event 9, 11, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, Route34FlanneryAfterBattleScript, -1
+	object_event 17, 27, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 2, TrainerPokefanmBrandon, -1
 	object_event 15, 16, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, DayCareManScript_Outside, EVENT_DAY_CARE_MAN_ON_ROUTE_34
 	object_event 14, 18, SPRITE_DAY_CARE_MON_1, SPRITEMOVEDATA_POKEMON, 2, 2, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, DayCareMon1Script, EVENT_DAY_CARE_MON_1
 	object_event 17, 19, SPRITE_DAY_CARE_MON_2, SPRITEMOVEDATA_POKEMON, 2, 2, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, DayCareMon2Script, EVENT_DAY_CARE_MON_2

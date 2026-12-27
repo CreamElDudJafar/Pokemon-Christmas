@@ -131,8 +131,8 @@ KogasRoom_MapEvents:
 	db 0, 0 ; filler
 
 	def_warp_events
-	warp_event  4, 17, WILLS_ROOM, 2
-	warp_event  5, 17, WILLS_ROOM, 3
+	warp_event  4, 17, LORELEIS_ROOM, 2
+	warp_event  5, 17, LORELEIS_ROOM, 3
 	warp_event  4,  2, BRUNOS_ROOM, 1
 	warp_event  5,  2, BRUNOS_ROOM, 2
 

@@ -46,21 +46,21 @@ PowerPlantOfficerScript:
 	faceplayer
 	opentext
 	checkevent EVENT_RETURNED_MACHINE_PART
-	iftrue .ReturnedMachinePart
+	iftrue PowerPlantOfficerScript_ReturnedMachinePart
 	checkevent EVENT_MET_MANAGER_AT_POWER_PLANT
-	iftrue .MetManager
+	iftrue PowerPlantOfficerScript_MetManager
 	writetext PowerPlantOfficer1AThiefBrokeInText
 	waitbutton
 	closetext
 	end
 
-.MetManager:
+PowerPlantOfficerScript_MetManager:
 	writetext PowerPlantOfficer1CouldIAskForYourCooperationText
 	waitbutton
 	closetext
 	end
 
-.ReturnedMachinePart:
+PowerPlantOfficerScript_ReturnedMachinePart:
 	writetext PowerPlantOfficer1HaveToBeefUpSecurityText
 	waitbutton
 	closetext
@@ -70,13 +70,13 @@ PowerPlantGymGuide1Script:
 	faceplayer
 	opentext
 	checkevent EVENT_RETURNED_MACHINE_PART
-	iftrue .ReturnedMachinePart
+	iftrue PowerPlantGymGuide1Script_ReturnedMachinePart
 	writetext PowerPlantGymGuide1SomeoneStoleAPartText
 	waitbutton
 	closetext
 	end
 
-.ReturnedMachinePart:
+PowerPlantGymGuide1Script_ReturnedMachinePart:
 	writetext PowerPlantGymGuide1GeneratorUpAndRunningText
 	waitbutton
 	closetext
@@ -86,13 +86,13 @@ PowerPlantGymGuide2Script:
 	faceplayer
 	opentext
 	checkevent EVENT_RETURNED_MACHINE_PART
-	iftrue .ReturnedMachinePart
+	iftrue PowerPlantGymGuide2Script_ReturnedMachinePart
 	writetext PowerPlantGymGuide2PowerPlantUpAndRunningText
 	waitbutton
 	closetext
 	end
 
-.ReturnedMachinePart:
+PowerPlantGymGuide2Script_ReturnedMachinePart:
 	writetext PowerPlantGymGuide2GeneratorIsRunningAgainText
 	waitbutton
 	closetext
@@ -102,13 +102,13 @@ PowerPlantOfficer2Script:
 	faceplayer
 	opentext
 	checkevent EVENT_RETURNED_MACHINE_PART
-	iftrue .ReturnedMachinePart
+	iftrue PowerPlantOfficer2Script_ReturnedMachinePart
 	writetext PowerPlantOfficer2ManagerHasBeenSadAndFuriousText
 	waitbutton
 	closetext
 	end
 
-.ReturnedMachinePart:
+PowerPlantOfficer2Script_ReturnedMachinePart:
 	writetext PowerPlantOfficer2ManagerHasBeenCheerfulText
 	waitbutton
 	closetext
@@ -118,13 +118,13 @@ PowerPlantGymGuide4Script:
 	faceplayer
 	opentext
 	checkevent EVENT_RETURNED_MACHINE_PART
-	iftrue .ReturnedMachinePart
+	iftrue PowerPlantGymGuide4Script_ReturnedMachinePart
 	writetext PowerPlantGymGuide4MagnetTrainConsumesElectricityText
 	waitbutton
 	closetext
 	end
 
-.ReturnedMachinePart:
+PowerPlantGymGuide4Script_ReturnedMachinePart:
 	writetext PowerPlantGymGuide4WeCanGetMagnetTrainRunningText
 	waitbutton
 	closetext
@@ -134,11 +134,11 @@ PowerPlantManager:
 	faceplayer
 	opentext
 	checkevent EVENT_RETURNED_MACHINE_PART
-	iftrue .ReturnedMachinePart
-	checkitem MACHINE_PART
-	iftrue .FoundMachinePart
+	iftrue PowerPlantManager_ReturnedMachinePart
+	checkitem BOX_OF_FUSES
+	iftrue PowerPlantManager_FoundMachinePart
 	checkevent EVENT_MET_MANAGER_AT_POWER_PLANT
-	iftrue .MetManager
+	iftrue PowerPlantManager_MetManager
 	writetext PowerPlantManagerWhoWouldRuinMyGeneratorText
 	waitbutton
 	closetext
@@ -149,37 +149,39 @@ PowerPlantManager:
 	setscene SCENE_POWERPLANT_GUARD_GETS_PHONE_CALL
 	end
 
-.MetManager:
+PowerPlantManager_MetManager:
 	writetext PowerPlantManagerIWontForgiveCulpritText
 	waitbutton
 	closetext
 	end
 
-.FoundMachinePart:
+PowerPlantManager_FoundMachinePart:
 	writetext PowerPlantManagerThatsThePartText
 	promptbutton
-	takeitem MACHINE_PART
+	takeitem BOX_OF_FUSES, 1
 	setevent EVENT_RETURNED_MACHINE_PART
 	clearevent EVENT_SAFFRON_TRAIN_STATION_POPULATION
 	setevent EVENT_ROUTE_5_6_POKEFAN_M_BLOCKS_UNDERGROUND_PATH
 	setevent EVENT_ROUTE_24_ROCKET
 	setevent EVENT_RESTORED_POWER_TO_KANTO
 	clearevent EVENT_GOLDENROD_TRAIN_STATION_GENTLEMAN
-.ReturnedMachinePart:
+
+PowerPlantManager_ReturnedMachinePart:
 	checkevent EVENT_GOT_TM07_ZAP_CANNON
-	iftrue .GotZapCannon
+	iftrue PowerPlantManager_GotZapCannon
 	writetext PowerPlantManagerTakeThisTMText
 	promptbutton
 	verbosegiveitem TM_ZAP_CANNON
-	iffalse .NoRoom
+	iffalse PowerPlantManager_NoRoom
 	setevent EVENT_GOT_TM07_ZAP_CANNON
 	writetext PowerPlantManagerTM07IsZapCannonText
 	waitbutton
-.NoRoom:
+
+PowerPlantManager_NoRoom:
 	closetext
 	end
 
-.GotZapCannon:
+PowerPlantManager_GotZapCannon:
 	writetext PowerPlantManagerMyBelovedGeneratorText
 	waitbutton
 	closetext
@@ -234,15 +236,13 @@ PowerPlantOfficer1HaveToBeefUpSecurityText:
 	done
 
 PowerPlantGymGuide1SomeoneStoleAPartText:
-	text "Someone made off"
-	line "with a part that's"
+	text "Someone stole the"
+	line "fuses that went in"
+	cont "this breaker box. "
 
-	para "essential for the"
-	line "generator."
-
-	para "Without it, the"
-	line "new generator's"
-	cont "useless!"
+	para "Without them, part"
+	line "of KANTO doesn't"
+	cont "have power! "
 	done
 
 PowerPlantGymGuide1GeneratorUpAndRunningText:
@@ -266,86 +266,85 @@ PowerPlantGymGuide2PowerPlantUpAndRunningText:
 	done
 
 PowerPlantGymGuide2GeneratorIsRunningAgainText:
-	text "The generator's"
-	line "running again!"
+	text "All of the grid is"
+	line "back on!  "
 	done
 
 PowerPlantOfficer2ManagerHasBeenSadAndFuriousText:
-	text "The POWER PLANT's"
-	line "MANAGER is up"
-	cont "ahead."
+	text "MR. FLIBBLE, the"
+	line "plant MANAGER, is"
+	cont "up ahead."
 
 	para "But since someone"
-	line "wrecked the gener-"
-	cont "ator, he's been"
-	cont "both sad and"
-	cont "furious…"
+	line "made off with"
+
+	para "those fuses, he's"
+	line "been very cross. "
 	done
 
 PowerPlantOfficer2ManagerHasBeenCheerfulText:
-	text "Since the gener-"
-	line "ator's been fixed,"
+	text "Now that the grid"
+	line "is back online,"
 
-	para "the MANAGER has"
-	line "been cheerful."
+	para "MR. FLIBBLE isn't"
+	line "cross anymore!"
 	done
 
 PowerPlantGymGuide4MagnetTrainConsumesElectricityText:
 	text "The MAGNET TRAIN"
-	line "consumes a lot of"
-	cont "electricity."
+	line "is still running,"
 
-	para "It can't move if"
-	line "the new generator"
-	cont "isn't operating."
+	para "but the new RADIO"
+	line "TOWER isn't able"
+	cont "to broadcast."
+
+	para "It's very sad. "
 	done
 
 PowerPlantGymGuide4WeCanGetMagnetTrainRunningText:
-	text "All right! We can"
-	line "finally get the"
+	text "All right! "
 
-	para "MAGNET TRAIN"
-	line "running again."
+	para "Now everyone has"
+	line "power, and every-"
+	cont "one is happy! "
 	done
 
 PowerPlantManagerWhoWouldRuinMyGeneratorText:
-	text "MANAGER: I, I, I'm"
-	line "ready to blast"
-	cont "someone!"
+	text "MR. FLIBBLE: Who"
+	line "would do this!? "
 
-	para "Who would dare"
-	line "ruin my generator?"
+	para "First they shut"
+	line "down my generator,"
+	cont "now this! "
 
-	para "I spent so much"
-	line "time on it!"
+	para "I'll be sacked for"
+	line "sure if this keeps"
+	cont "up! "
 
-	para "If I catch him,"
-	line "he's going to get"
-
-	para "a taste of my ZAP"
-	line "CANNON!"
+	para "If I catch the"
+	line "guy, I'm gonna"
+	cont "blast him! "
 	done
 
 PowerPlantManagerIWontForgiveCulpritText:
-	text "MANAGER: I won't"
-	line "forgive him!"
+	text "MR. FLIBBLE: I "
+	line "won't forgive him!"
 
 	para "The culprit can"
 	line "cry and apologize,"
 
 	para "but I'll still"
-	line "hammer him!"
-
-	para "Gahahahah!"
+	line "hammer him good! "
 	done
 
 PowerPlantManagerThatsThePartText:
-	text "MANAGER: Ah! Yeah!"
+	text "MR. FLIBBLE: Yeah!"
 
-	para "That's the missing"
-	line "PART from my be-"
-	cont "loved generator!"
-	cont "You found it?"
+	para "Those are the"
+	line "fuses he stole! "
+
+	para "You went looking"
+	line "for them for us? "
 	done
 
 PowerPlantManagerTakeThisTMText:
@@ -356,8 +355,8 @@ PowerPlantManagerTakeThisTMText:
 	done
 
 PowerPlantManagerTM07IsZapCannonText:
-	text "MANAGER: TM07 is"
-	line "my ZAP CANNON."
+	text "MR. FLIBBLE: TM07"
+	line "is ZAP CANNON."
 
 	para "It's a powerful"
 	line "technique!"
@@ -366,15 +365,15 @@ PowerPlantManagerTM07IsZapCannonText:
 	line "one would consider"
 
 	para "accurate, but it"
-	line "packs a wallop!"
+	line "gets it done! "
 	done
 
 PowerPlantManagerMyBelovedGeneratorText:
-	text "MANAGER: My be-"
-	line "loved generator!"
+	text "MR. FLIBBLE: My  "
+	line "beloved generator!"
 
-	para "Keep pumping the"
-	line "electricity out!"
+	para "You'll never go "
+	line "down again!  "
 	done
 
 PowerPlant_MapEvents:

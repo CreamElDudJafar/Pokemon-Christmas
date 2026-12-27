@@ -288,9 +288,9 @@ ReloadSpritesNoPalettes::
 	ret
 
 LoadOverworldAttrmapPals::
-	homecall _LoadOverworldAttrmapPals
+	homecall OverworldTilePalettes.LoadOverworldAttrmapPals
 	ret
 
 ScrollBGMapPalettes::
-	homecall _ScrollBGMapPalettes
+	homecall OverworldTilePalettes.ScrollBGMapPalettes
 	ret

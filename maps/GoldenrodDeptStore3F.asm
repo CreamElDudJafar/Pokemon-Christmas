@@ -24,34 +24,35 @@ GoldenrodDeptStore3FRockerScript:
 GoldenrodDeptStore3FDirectory:
 	jumptext GoldenrodDeptStore3FDirectoryText
 
-GoldenrodDeptStore3FElevatorButton:
+GoldenrodDeptStore3FElevatorButtonScript:
 	jumpstd ElevatorButtonScript
 
 GoldenrodDeptStore3FSuperNerdText:
-	text "I, I, I'm really"
-	line "impatient!"
+	text "I wish the"
+	line "#ATHLON DOME"
+	cont "would open up"
+	cont "again. "
 
-	para "I use X SPEED in"
-	line "battle to speed up"
-	cont "my #MON."
+	para "It was open this"
+	line "summer! "
 	done
 
 GoldenrodDeptStore3FRockerText:
-	text "Hey! When you bat-"
-	line "tle, do you use X"
-	cont "SPECIAL?"
+	text "I need to stock up"
+	line "on these so I can"
+	cont "take on WHITNEY."
 
-	para "It's awesome. It"
-	line "really jacks up"
-	cont "the SPECIAL stats!"
+	para "Gah, that stupid"
+	line "MILTANK and her"
+	cont "ROLLOUT! "
 	done
 
 GoldenrodDeptStore3FDirectoryText:
-	text "For Victory"
-	line "Seekers"
+	text "For #MON"
+	line "BREEDERS"
 
-	para "3F BATTLE"
-	line "   COLLECTION"
+	para "3F  BATTLE"
+	line "    COLLECTION"
 	done
 
 GoldenrodDeptStore3F_MapEvents:
@@ -66,9 +67,9 @@ GoldenrodDeptStore3F_MapEvents:
 
 	def_bg_events
 	bg_event 14,  0, BGEVENT_READ, GoldenrodDeptStore3FDirectory
-	bg_event  3,  0, BGEVENT_READ, GoldenrodDeptStore3FElevatorButton
+	bg_event 3, 0, BGEVENT_READ, GoldenrodDeptStore3FElevatorButtonScript
 
 	def_object_events
 	object_event  6,  1, SPRITE_CLERK, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, GoldenrodDeptStore3FClerkScript, -1
-	object_event 12,  5, SPRITE_SUPER_NERD, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 1, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, GoldenrodDeptStore3FSuperNerdScript, -1
+	object_event 13, 6, SPRITE_SUPER_NERD, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 1, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, GoldenrodDeptStore3FSuperNerdScript, -1
 	object_event  2,  5, SPRITE_ROCKER, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, GoldenrodDeptStore3FRockerScript, -1

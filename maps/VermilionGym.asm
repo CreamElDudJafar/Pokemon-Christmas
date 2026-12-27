@@ -1,10 +1,3 @@
-	object_const_def
-	const VERMILIONGYM_SURGE
-	const VERMILIONGYM_GENTLEMAN
-	const VERMILIONGYM_ROCKER
-	const VERMILIONGYM_SUPER_NERD
-	const VERMILIONGYM_GYM_GUIDE
-
 VermilionGym_MapScripts:
 	def_scene_scripts
 
@@ -14,7 +7,7 @@ VermilionGymSurgeScript:
 	faceplayer
 	opentext
 	checkflag ENGINE_THUNDERBADGE
-	iftrue .FightDone
+	iftrue VermilionGymSurgeScript_FightDone
 	writetext LtSurgeIntroText
 	waitbutton
 	closetext
@@ -36,16 +29,16 @@ VermilionGymSurgeScript:
 	closetext
 	end
 
-.FightDone:
+VermilionGymSurgeScript_FightDone:
 	writetext LtSurgeFightDoneText
 	waitbutton
 	closetext
 	end
 
 TrainerGentlemanGregory:
-	trainer GENTLEMAN, GREGORY, EVENT_BEAT_GENTLEMAN_GREGORY, GentlemanGregorySeenText, GentlemanGregoryBeatenText, 0, .Script
+	trainer GENTLEMAN, GREGORY, EVENT_BEAT_GENTLEMAN_GREGORY, GentlemanGregorySeenText, GentlemanGregoryBeatenText, 0, TrainerGentlemanGregoryScript
 
-.Script:
+TrainerGentlemanGregoryScript:
 	endifjustbattled
 	opentext
 	writetext GentlemanGregoryAfterBattleText
@@ -53,10 +46,10 @@ TrainerGentlemanGregory:
 	closetext
 	end
 
-TrainerGuitaristVincent:
-	trainer GUITARIST, VINCENT, EVENT_BEAT_GUITARIST_VINCENT, GuitaristVincentSeenText, GuitaristVincentBeatenText, 0, .Script
+TrainerLassDebbie:
+	trainer LASS, LASS_DEBBIE, EVENT_BEAT_GUITARIST_VINCENT, GuitaristVincentSeenText, GuitaristVincentBeatenText, 0, TrainerLassDebbieScript
 
-.Script:
+TrainerLassDebbieScript:
 	endifjustbattled
 	opentext
 	writetext GuitaristVincentAfterBattleText
@@ -65,9 +58,9 @@ TrainerGuitaristVincent:
 	end
 
 TrainerJugglerHorton:
-	trainer JUGGLER, HORTON, EVENT_BEAT_JUGGLER_HORTON, JugglerHortonSeenText, JugglerHortonBeatenText, 0, .Script
+	trainer JUGGLER, HORTON, EVENT_BEAT_JUGGLER_HORTON, JugglerHortonSeenText, JugglerHortonBeatenText, 0, TrainerJugglerHortonScript
 
-.Script:
+TrainerJugglerHortonScript:
 	endifjustbattled
 	opentext
 	writetext JugglerHortonAfterBattleText
@@ -79,13 +72,13 @@ VermilionGymGuideScript:
 	faceplayer
 	opentext
 	checkevent EVENT_BEAT_LTSURGE
-	iftrue .VermilionGymGuideWinScript
+	iftrue VermilionGymGuideScript_VermilionGymGuideWinScript
 	writetext VermilionGymGuideText
 	waitbutton
 	closetext
 	end
 
-.VermilionGymGuideWinScript:
+VermilionGymGuideScript_VermilionGymGuideWinScript:
 	writetext VermilionGymGuideWinText
 	waitbutton
 	closetext
@@ -96,15 +89,16 @@ VermilionGymTrashCan:
 
 VermilionGymStatue:
 	checkflag ENGINE_THUNDERBADGE
-	iftrue .Beaten
+	iftrue VermilionGymStatue_Beaten
 	jumpstd GymStatue1Script
-.Beaten:
+
+VermilionGymStatue_Beaten:
 	gettrainername STRING_BUFFER_4, LT_SURGE, LT_SURGE1
 	jumpstd GymStatue2Script
 
 LtSurgeIntroText:
 	text "SURGE: Hey, little"
-	line "boy!"
+	line "kid!"
 
 	para "I have to hand it"
 	line "to you. It may not"
@@ -129,7 +123,7 @@ LtSurgeWinLossText:
 	text "SURGE: Arrrgh!"
 	line "You are strong!"
 
-	para "OK, boy. You get"
+	para "OK, kid. You get"
 	line "THUNDERBADGE!"
 	done
 
@@ -151,7 +145,7 @@ LtSurgeThunderBadgeText:
 	done
 
 LtSurgeFightDoneText:
-	text "SURGE: Hey, boy!"
+	text "SURGE: Hey, kid!"
 	line "Still slugging and"
 	cont "chugging away?"
 
@@ -182,18 +176,13 @@ GentlemanGregoryAfterBattleText:
 	done
 
 GuitaristVincentSeenText:
-	text "LT.SURGE recog-"
-	line "nized my potential"
-
-	para "with electric"
-	line "#MON."
-
-	para "Think you can beat"
-	line "me?"
+	text "Electric Youth!"
+	line "Feel the power,"
+	cont "feel the energy."
 	done
 
 GuitaristVincentBeatenText:
-	text "Ooh, how shocking!"
+	text "It's electrifying!<WBR>"
 	done
 
 GuitaristVincentAfterBattleText:
@@ -289,6 +278,6 @@ VermilionGym_MapEvents:
 	def_object_events
 	object_event  5,  2, SPRITE_SURGE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, VermilionGymSurgeScript, -1
 	object_event  8,  8, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 4, TrainerGentlemanGregory, -1
-	object_event  4,  7, SPRITE_ROCKER, SPRITEMOVEDATA_STANDING_DOWN, 3, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerGuitaristVincent, -1
+	object_event 4, 7, SPRITE_LASS, SPRITEMOVEDATA_STANDING_DOWN, 3, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerLassDebbie, -1
 	object_event  0, 10, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 4, TrainerJugglerHorton, -1
 	object_event  7, 15, SPRITE_GYM_GUIDE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 1, VermilionGymGuideScript, -1

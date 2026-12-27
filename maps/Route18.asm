@@ -8,9 +8,9 @@ Route18_MapScripts:
 	def_callbacks
 
 TrainerBirdKeeperBoris:
-	trainer BIRD_KEEPER, BORIS, EVENT_BEAT_BIRD_KEEPER_BORIS, BirdKeeperBorisSeenText, BirdKeeperBorisBeatenText, 0, .Script
+	trainer BIRD_KEEPER, BORIS, EVENT_BEAT_BIRD_KEEPER_BORIS, BirdKeeperBorisSeenText, BirdKeeperBorisBeatenText, 0, TrainerBirdKeeperBorisScript
 
-.Script:
+TrainerBirdKeeperBorisScript:
 	endifjustbattled
 	opentext
 	writetext BirdKeeperBorisAfterBattleText
@@ -19,9 +19,9 @@ TrainerBirdKeeperBoris:
 	end
 
 TrainerBirdKeeperBob:
-	trainer BIRD_KEEPER, BOB, EVENT_BEAT_BIRD_KEEPER_BOB, BirdKeeperBobSeenText, BirdKeeperBobBeatenText, 0, .Script
+	trainer BIRD_KEEPER, BOB, EVENT_BEAT_BIRD_KEEPER_BOB, BirdKeeperBobSeenText, BirdKeeperBobBeatenText, 0, TrainerBirdKeeperBobScript
 
-.Script:
+TrainerBirdKeeperBobScript:
 	endifjustbattled
 	opentext
 	writetext BirdKeeperBobAfterBattleText
@@ -33,11 +33,13 @@ Route18Sign:
 	jumptext Route18SignText
 
 BirdKeeperBorisSeenText:
-	text "If you're looking"
-	line "for #MON, you"
+	text "I just caught my"
+	line "#MON, and I'm"
 
-	para "have to look in"
-	line "the tall grass."
+	para "ready to try them"
+	line "out!"
+
+	para "Let's go! "
 	done
 
 BirdKeeperBorisBeatenText:
@@ -45,27 +47,27 @@ BirdKeeperBorisBeatenText:
 	done
 
 BirdKeeperBorisAfterBattleText:
-	text "Since you're so"
-	line "strong, it must be"
-	cont "fun to battle."
+	text "Looks like my new"
+	line "#MON need a bit"
+	cont "more training."
 	done
 
 BirdKeeperBobSeenText:
-	text "CYCLING ROAD is a"
-	line "quick shortcut to"
-	cont "CELADON."
+	text "I feel like nobody"
+	line "cares what I have"
+	cont "to say."
 	done
 
 BirdKeeperBobBeatenText:
-	text "…Whew!"
+	text "…Well!"
 	done
 
 BirdKeeperBobAfterBattleText:
-	text "If you don't have"
-	line "a BICYCLE, you're"
+	text "Sorry, I just hate"
+	line "being ignored. "
 
-	para "not allowed to use"
-	line "the shortcut."
+	para "I shouldn't take"
+	line "it out on you. "
 	done
 
 Route18SignText:

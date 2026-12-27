@@ -56,3 +56,21 @@ SubtractAbsolute:: ; unreferenced
 	add 1
 	scf
 	ret
+
+PUSHS
+SECTION "Double Index", ROM0
+
+DoubleIndex:
+	ld hl, NULL
+	push bc
+	ld b, 0
+	bit 7, a
+	jr z, .low
+	inc b
+.low
+	add a, a
+	ld c, a
+	add hl, bc
+	pop bc
+	ret
+POPS

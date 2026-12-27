@@ -553,7 +553,7 @@ HOF_AnimatePlayerPic:
 	ld bc, SCREEN_AREA
 	ld a, ' '
 	call ByteFill
-	ld a, CAL
+	ld a, HIRO
 	ld [wTrainerClass], a
 	ld de, vTiles2
 	farcall GetTrainerPic

@@ -66,7 +66,7 @@ Gen2ToGen1LinkComms:
 	ld de, MUSIC_NONE
 	call PlayMusic
 	vc_patch Wireless_net_delay_5
-if DEF(_GOLD_VC) || DEF(_SILVER_VC)
+if DEF(_GOLD_VC)
 	ld c, 26
 else
 	ld c, 3
@@ -233,7 +233,7 @@ Gen2ToGen2LinkComms:
 	ld de, MUSIC_NONE
 	call PlayMusic
 	vc_patch Wireless_net_delay_8
-if DEF(_GOLD_VC) || DEF(_SILVER_VC)
+if DEF(_GOLD_VC)
 	ld c, 26
 else
 	ld c, 3
@@ -444,7 +444,7 @@ endc
 	ld a, [wLinkMode]
 	cp LINK_COLOSSEUM
 	jr nz, .ready_to_trade
-	ld a, CAL
+	ld a, HIRO
 	ld [wOtherTrainerClass], a
 	call ClearTilemap
 	call WaitBGMap
@@ -2070,7 +2070,7 @@ GetIncompatibleMonName:
 
 EnterTimeCapsule:
 	vc_patch Wireless_net_delay_6
-if DEF(_GOLD_VC) || DEF(_SILVER_VC)
+if DEF(_GOLD_VC)
 	ld c, 26
 	call DelayFrames
 	ld a, $4
@@ -2293,7 +2293,7 @@ CheckLinkTimeout_Gen2:
 	ld [wPlayerLinkAction], a
 	ld hl, wLinkTimeoutFrames
 	vc_patch Wireless_net_delay_9
-if DEF(_GOLD_VC) || DEF(_SILVER_VC)
+if DEF(_GOLD_VC)
 	ld a, 3
 else
 	ld a, 1
@@ -2332,7 +2332,7 @@ Link_CheckCommunicationError:
 	jr nz, .load_true
 
 	vc_patch Wireless_net_delay_7
-if DEF(_GOLD_VC) || DEF(_SILVER_VC)
+if DEF(_GOLD_VC)
 	ld b, 26
 else
 	ld b, 10

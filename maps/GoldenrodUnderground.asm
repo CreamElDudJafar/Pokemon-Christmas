@@ -42,79 +42,78 @@ GoldenrodUndergroundResetSwitchesCallback:
 
 GoldenrodUndergroundCheckBasementKeyCallback:
 	checkevent EVENT_USED_BASEMENT_KEY
-	iffalse .LockBasementDoor
+	iffalse GoldenrodUndergroundCheckBasementKeyCallback_LockBasementDoor
 	endcallback
 
-.LockBasementDoor:
-	changeblock 18, 6, $3d ; locked door
+GoldenrodUndergroundCheckBasementKeyCallback_LockBasementDoor:
+	changeblock 18, 6, 61
 	endcallback
 
 GoldenrodUndergroundCheckDayOfWeekCallback:
 	readvar VAR_WEEKDAY
-	ifequal MONDAY, .Monday
-	ifequal TUESDAY, .Tuesday
-	ifequal WEDNESDAY, .Wednesday
-	ifequal THURSDAY, .Thursday
-	ifequal FRIDAY, .Friday
-	ifequal SATURDAY, .Saturday
-
-; Sunday
+	ifequal MONDAY, GoldenrodUndergroundCheckDayOfWeekCallback_Monday
+	ifequal TUESDAY, GoldenrodUndergroundCheckDayOfWeekCallback_Tuesday
+	ifequal WEDNESDAY, GoldenrodUndergroundCheckDayOfWeekCallback_Wednesday
+	ifequal THURSDAY, GoldenrodUndergroundCheckDayOfWeekCallback_Thursday
+	ifequal FRIDAY, GoldenrodUndergroundCheckDayOfWeekCallback_Friday
+	ifequal SATURDAY, GoldenrodUndergroundCheckDayOfWeekCallback_Saturday
 	disappear GOLDENRODUNDERGROUND_GRAMPS
 	disappear GOLDENRODUNDERGROUND_OLDER_HAIRCUT_BROTHER
 	appear GOLDENRODUNDERGROUND_YOUNGER_HAIRCUT_BROTHER
 	appear GOLDENRODUNDERGROUND_GRANNY
 	endcallback
 
-.Monday:
+GoldenrodUndergroundCheckDayOfWeekCallback_Monday:
 	disappear GOLDENRODUNDERGROUND_GRAMPS
-	checktime MORN
-	iffalse .NotMondayMorning
+	checktime 1
+	iffalse GoldenrodUndergroundCheckDayOfWeekCallback_NotMondayMorning
 	appear GOLDENRODUNDERGROUND_GRAMPS
-.NotMondayMorning:
+
+GoldenrodUndergroundCheckDayOfWeekCallback_NotMondayMorning:
 	disappear GOLDENRODUNDERGROUND_OLDER_HAIRCUT_BROTHER
 	disappear GOLDENRODUNDERGROUND_YOUNGER_HAIRCUT_BROTHER
 	disappear GOLDENRODUNDERGROUND_GRANNY
 	endcallback
 
-.Tuesday:
+GoldenrodUndergroundCheckDayOfWeekCallback_Tuesday:
 	disappear GOLDENRODUNDERGROUND_GRAMPS
 	appear GOLDENRODUNDERGROUND_OLDER_HAIRCUT_BROTHER
 	disappear GOLDENRODUNDERGROUND_YOUNGER_HAIRCUT_BROTHER
 	disappear GOLDENRODUNDERGROUND_GRANNY
 	endcallback
 
-.Wednesday:
+GoldenrodUndergroundCheckDayOfWeekCallback_Wednesday:
 	disappear GOLDENRODUNDERGROUND_GRAMPS
 	disappear GOLDENRODUNDERGROUND_OLDER_HAIRCUT_BROTHER
 	appear GOLDENRODUNDERGROUND_YOUNGER_HAIRCUT_BROTHER
 	disappear GOLDENRODUNDERGROUND_GRANNY
 	endcallback
 
-.Thursday:
+GoldenrodUndergroundCheckDayOfWeekCallback_Thursday:
 	disappear GOLDENRODUNDERGROUND_GRAMPS
 	appear GOLDENRODUNDERGROUND_OLDER_HAIRCUT_BROTHER
 	disappear GOLDENRODUNDERGROUND_YOUNGER_HAIRCUT_BROTHER
 	disappear GOLDENRODUNDERGROUND_GRANNY
 	endcallback
 
-.Friday:
+GoldenrodUndergroundCheckDayOfWeekCallback_Friday:
 	disappear GOLDENRODUNDERGROUND_GRAMPS
 	disappear GOLDENRODUNDERGROUND_OLDER_HAIRCUT_BROTHER
 	appear GOLDENRODUNDERGROUND_YOUNGER_HAIRCUT_BROTHER
 	disappear GOLDENRODUNDERGROUND_GRANNY
 	endcallback
 
-.Saturday:
+GoldenrodUndergroundCheckDayOfWeekCallback_Saturday:
 	disappear GOLDENRODUNDERGROUND_GRAMPS
 	appear GOLDENRODUNDERGROUND_OLDER_HAIRCUT_BROTHER
 	disappear GOLDENRODUNDERGROUND_YOUNGER_HAIRCUT_BROTHER
 	appear GOLDENRODUNDERGROUND_GRANNY
 	endcallback
 
-TrainerSupernerdEric:
-	trainer SUPER_NERD, ERIC, EVENT_BEAT_SUPER_NERD_ERIC, SupernerdEricSeenText, SupernerdEricBeatenText, 0, .Script
+TrainerSuperNerdEric:
+	trainer OTAKU, ERIC, EVENT_BEAT_SUPER_NERD_ERIC, SupernerdEricSeenText, SupernerdEricBeatenText, 0, TrainerSuperNerdEricScript
 
-.Script:
+TrainerSuperNerdEricScript:
 	endifjustbattled
 	opentext
 	writetext SupernerdEricAfterBattleText
@@ -122,10 +121,10 @@ TrainerSupernerdEric:
 	closetext
 	end
 
-TrainerSupernerdTeru:
-	trainer SUPER_NERD, TERU, EVENT_BEAT_SUPER_NERD_TERU, SupernerdTeruSeenText, SupernerdTeruBeatenText, 0, .Script
+TrainerSuperNerdTeru:
+	trainer OTAKU, TERU, EVENT_BEAT_SUPER_NERD_TERU, SupernerdTeruSeenText, SupernerdTeruBeatenText, 0, TrainerSuperNerdTeruScript
 
-.Script:
+TrainerSuperNerdTeruScript:
 	endifjustbattled
 	opentext
 	writetext SupernerdTeruAfterBattleText
@@ -134,9 +133,9 @@ TrainerSupernerdTeru:
 	end
 
 TrainerPokemaniacIssac:
-	trainer POKEMANIAC, ISSAC, EVENT_BEAT_POKEMANIAC_ISSAC, PokemaniacIssacSeenText, PokemaniacIssacBeatenText, 0, .Script
+	trainer POKEMANIAC, ISSAC, EVENT_BEAT_POKEMANIAC_ISSAC, PokemaniacIssacSeenText, PokemaniacIssacBeatenText, 0, TrainerPokemaniacIssacScript
 
-.Script:
+TrainerPokemaniacIssacScript:
 	endifjustbattled
 	opentext
 	writetext PokemaniacIssacAfterBattleText
@@ -145,9 +144,9 @@ TrainerPokemaniacIssac:
 	end
 
 TrainerPokemaniacDonald:
-	trainer POKEMANIAC, DONALD, EVENT_BEAT_POKEMANIAC_DONALD, PokemaniacDonaldSeenText, PokemaniacDonaldBeatenText, 0, .Script
+	trainer POKEMANIAC, DONALD, EVENT_BEAT_POKEMANIAC_DONALD, PokemaniacDonaldSeenText, PokemaniacDonaldBeatenText, 0, TrainerPokemaniacDonaldScript
 
-.Script:
+TrainerPokemaniacDonaldScript:
 	endifjustbattled
 	opentext
 	writetext PokemaniacDonaldAfterBattleText
@@ -158,11 +157,11 @@ TrainerPokemaniacDonald:
 BitterMerchantScript:
 	opentext
 	readvar VAR_WEEKDAY
-	ifequal SUNDAY, .Open
-	ifequal SATURDAY, .Open
+	ifequal SUNDAY, BitterMerchantScript_Open
+	ifequal SATURDAY, BitterMerchantScript_Open
 	sjump GoldenrodUndergroundScript_ShopClosed
 
-.Open:
+BitterMerchantScript_Open:
 	pokemart MARTTYPE_BITTER, MART_UNDERGROUND
 	closetext
 	end
@@ -172,11 +171,11 @@ BargainMerchantScript:
 	checkflag ENGINE_GOLDENROD_UNDERGROUND_MERCHANT_CLOSED
 	iftrue GoldenrodUndergroundScript_ShopClosed
 	readvar VAR_WEEKDAY
-	ifequal MONDAY, .CheckMorn
+	ifequal MONDAY, BargainMerchantScript_CheckMorn
 	sjump GoldenrodUndergroundScript_ShopClosed
 
-.CheckMorn:
-	checktime MORN
+BargainMerchantScript_CheckMorn:
+	checktime 1
 	iffalse GoldenrodUndergroundScript_ShopClosed
 	pokemart MARTTYPE_BARGAIN, 0
 	closetext
@@ -185,58 +184,58 @@ BargainMerchantScript:
 OlderHaircutBrotherScript:
 	opentext
 	readvar VAR_WEEKDAY
-	ifequal TUESDAY, .DoHaircut
-	ifequal THURSDAY, .DoHaircut
-	ifequal SATURDAY, .DoHaircut
+	ifequal TUESDAY, OlderHaircutBrotherScript_DoHaircut
+	ifequal THURSDAY, OlderHaircutBrotherScript_DoHaircut
+	ifequal SATURDAY, OlderHaircutBrotherScript_DoHaircut
 	sjump GoldenrodUndergroundScript_ShopClosed
 
-.DoHaircut:
+OlderHaircutBrotherScript_DoHaircut:
 	checkflag ENGINE_GOLDENROD_UNDERGROUND_GOT_HAIRCUT
-	iftrue .AlreadyGotHaircut
+	iftrue OlderHaircutBrotherScript_AlreadyGotHaircut
 	special PlaceMoneyTopRight
 	writetext GoldenrodUndergroundOlderHaircutBrotherOfferHaircutText
 	yesorno
-	iffalse .Refused
+	iffalse OlderHaircutBrotherScript_Refused
 	checkmoney YOUR_MONEY, GOLDENRODUNDERGROUND_OLDER_HAIRCUT_PRICE
-	ifequal HAVE_LESS, .NotEnoughMoney
+	ifequal HAVE_LESS, OlderHaircutBrotherScript_NotEnoughMoney
 	writetext GoldenrodUndergroundOlderHaircutBrotherAskWhichMonText
 	promptbutton
 	special OlderHaircutBrother
-	ifequal $0, .Refused
-	ifequal $1, .Refused
+	ifequal 0, OlderHaircutBrotherScript_Refused
+	ifequal 1, OlderHaircutBrotherScript_Refused
 	setflag ENGINE_GOLDENROD_UNDERGROUND_GOT_HAIRCUT
-	ifequal $2, .two
-	ifequal $3, .three
-	sjump .else
+	ifequal 2, OlderHaircutBrotherScript_two
+	ifequal 3, OlderHaircutBrotherScript_three
+	sjump OlderHaircutBrotherScript_else
 
-.two
+OlderHaircutBrotherScript_two:
 	setevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1
 	clearevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_2
 	clearevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_3
-	sjump .then
+	sjump OlderHaircutBrotherScript_then
 
-.three
+OlderHaircutBrotherScript_three:
 	clearevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1
 	setevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_2
 	clearevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_3
-	sjump .then
+	sjump OlderHaircutBrotherScript_then
 
-.else
+OlderHaircutBrotherScript_else:
 	clearevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1
 	clearevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_2
 	setevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_3
-	sjump .then
+	sjump OlderHaircutBrotherScript_then
 
-.then
+OlderHaircutBrotherScript_then:
 	takemoney YOUR_MONEY, GOLDENRODUNDERGROUND_OLDER_HAIRCUT_PRICE
 	special PlaceMoneyTopRight
 	writetext GoldenrodUndergroundOlderHaircutBrotherWatchItBecomeBeautifulText
 	waitbutton
 	closetext
-	special FadeOutToWhite
+	special ReloadSpritesNoPalettes
 	playmusic MUSIC_HEAL
 	pause 60
-	special FadeInFromWhite
+	special FadeInFromBlack
 	special RestartMapMusic
 	opentext
 	writetext GoldenrodUndergroundOlderHaircutBrotherAllDoneText
@@ -247,19 +246,19 @@ OlderHaircutBrotherScript:
 	iftrue EitherHaircutBrotherScript_Happier
 	sjump EitherHaircutBrotherScript_MuchHappier
 
-.Refused:
+OlderHaircutBrotherScript_Refused:
 	writetext GoldenrodUndergroundOlderHaircutBrotherThatsAShameText
 	waitbutton
 	closetext
 	end
 
-.NotEnoughMoney:
+OlderHaircutBrotherScript_NotEnoughMoney:
 	writetext GoldenrodUndergroundOlderHaircutBrotherYoullNeedMoreMoneyText
 	waitbutton
 	closetext
 	end
 
-.AlreadyGotHaircut:
+OlderHaircutBrotherScript_AlreadyGotHaircut:
 	writetext GoldenrodUndergroundOlderHaircutBrotherOneHaircutADayText
 	waitbutton
 	closetext
@@ -268,58 +267,58 @@ OlderHaircutBrotherScript:
 YoungerHaircutBrotherScript:
 	opentext
 	readvar VAR_WEEKDAY
-	ifequal SUNDAY, .DoHaircut
-	ifequal WEDNESDAY, .DoHaircut
-	ifequal FRIDAY, .DoHaircut
+	ifequal SUNDAY, YoungerHaircutBrotherScript_DoHaircut
+	ifequal WEDNESDAY, YoungerHaircutBrotherScript_DoHaircut
+	ifequal FRIDAY, YoungerHaircutBrotherScript_DoHaircut
 	sjump GoldenrodUndergroundScript_ShopClosed
 
-.DoHaircut:
+YoungerHaircutBrotherScript_DoHaircut:
 	checkflag ENGINE_GOLDENROD_UNDERGROUND_GOT_HAIRCUT
-	iftrue .AlreadyGotHaircut
+	iftrue YoungerHaircutBrotherScript_AlreadyGotHaircut
 	special PlaceMoneyTopRight
 	writetext GoldenrodUndergroundYoungerHaircutBrotherOfferHaircutText
 	yesorno
-	iffalse .Refused
+	iffalse YoungerHaircutBrotherScript_Refused
 	checkmoney YOUR_MONEY, GOLDENRODUNDERGROUND_YOUNGER_HAIRCUT_PRICE
-	ifequal HAVE_LESS, .NotEnoughMoney
+	ifequal HAVE_LESS, YoungerHaircutBrotherScript_NotEnoughMoney
 	writetext GoldenrodUndergroundYoungerHaircutBrotherAskWhichMonText
 	promptbutton
 	special YoungerHaircutBrother
-	ifequal $0, .Refused
-	ifequal $1, .Refused
+	ifequal 0, YoungerHaircutBrotherScript_Refused
+	ifequal 1, YoungerHaircutBrotherScript_Refused
 	setflag ENGINE_GOLDENROD_UNDERGROUND_GOT_HAIRCUT
-	ifequal $2, .two
-	ifequal $3, .three
-	sjump .else
+	ifequal 2, YoungerHaircutBrotherScript_two
+	ifequal 3, YoungerHaircutBrotherScript_three
+	sjump YoungerHaircutBrotherScript_else
 
-.two
+YoungerHaircutBrotherScript_two:
 	setevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1
 	clearevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_2
 	clearevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_3
-	sjump .then
+	sjump YoungerHaircutBrotherScript_then
 
-.three
+YoungerHaircutBrotherScript_three:
 	clearevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1
 	setevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_2
 	clearevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_3
-	sjump .then
+	sjump YoungerHaircutBrotherScript_then
 
-.else
+YoungerHaircutBrotherScript_else:
 	clearevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1
 	clearevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_2
 	setevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_3
-	sjump .then
+	sjump YoungerHaircutBrotherScript_then
 
-.then
+YoungerHaircutBrotherScript_then:
 	takemoney YOUR_MONEY, GOLDENRODUNDERGROUND_YOUNGER_HAIRCUT_PRICE
 	special PlaceMoneyTopRight
 	writetext GoldenrodUndergroundYoungerHaircutBrotherIllMakeItLookCoolText
 	waitbutton
 	closetext
-	special FadeOutToWhite
+	special ReloadSpritesNoPalettes
 	playmusic MUSIC_HEAL
 	pause 60
-	special FadeInFromWhite
+	special FadeInFromBlack
 	special RestartMapMusic
 	opentext
 	writetext GoldenrodUndergroundYoungerHaircutBrotherAllDoneText
@@ -330,19 +329,19 @@ YoungerHaircutBrotherScript:
 	iftrue EitherHaircutBrotherScript_Happier
 	sjump EitherHaircutBrotherScript_MuchHappier
 
-.Refused:
+YoungerHaircutBrotherScript_Refused:
 	writetext GoldenrodUndergroundYoungerHaircutBrotherHowDisappointingText
 	waitbutton
 	closetext
 	end
 
-.NotEnoughMoney:
+YoungerHaircutBrotherScript_NotEnoughMoney:
 	writetext GoldenrodUndergroundYoungerHaircutBrotherShortOnFundsText
 	waitbutton
 	closetext
 	end
 
-.AlreadyGotHaircut:
+YoungerHaircutBrotherScript_AlreadyGotHaircut:
 	writetext GoldenrodUndergroundYoungerHaircutBrotherOneHaircutADayText
 	waitbutton
 	closetext
@@ -369,29 +368,29 @@ EitherHaircutBrotherScript_MuchHappier:
 	closetext
 	end
 
-BasementDoorScript::
+BasementDoorScript:
 	opentext
 	checkevent EVENT_USED_BASEMENT_KEY
-	iftrue .Open
+	iftrue BasementDoorScript_Open
 	checkitem BASEMENT_KEY
-	iftrue .Unlock
+	iftrue BasementDoorScript_Unlock
 	writetext GoldenrodUndergroundTheDoorsLockedText
 	waitbutton
 	closetext
 	end
 
-.Unlock:
+BasementDoorScript_Unlock:
 	playsound SFX_TRANSACTION
 	writetext GoldenrodUndergroundBasementKeyOpenedDoorText
 	waitbutton
 	closetext
-	changeblock 18, 6, $2e ; unlocked door
+	changeblock 18, 6, 46
 	refreshmap
 	closetext
 	setevent EVENT_USED_BASEMENT_KEY
 	end
 
-.Open:
+BasementDoorScript_Open:
 	writetext GoldenrodUndergroundTheDoorIsOpenText
 	waitbutton
 	closetext
@@ -464,10 +463,10 @@ SupernerdTeruAfterBattleText:
 
 PokemaniacIssacSeenText:
 	text "My #MON just"
-	line "got haircuts!"
+	line "got a haircut! "
 
 	para "I'll show you how"
-	line "strong they are!"
+	line "strong it is! "
 	done
 
 PokemaniacIssacBeatenText:
@@ -621,18 +620,24 @@ GoldenrodUndergroundYoungerHaircutBrotherOneHaircutADayText:
 
 HaircutBrosText_SlightlyHappier:
 	text_ram wStringBuffer3
+
+GoldenrodUndergroundHaircutLittleHappierText:
 	text " looks a"
 	line "little happier."
 	done
 
 HaircutBrosText_Happier:
 	text_ram wStringBuffer3
+
+GoldenrodUndergroundHaircutHappyText:
 	text " looks"
 	line "happy."
 	done
 
 HaircutBrosText_MuchHappier:
 	text_ram wStringBuffer3
+
+GoldenrodUndergroundHaircutDelightedText:
 	text " looks"
 	line "delighted!"
 	done
@@ -643,33 +648,32 @@ GoldenrodUndergroundWeAreNotOpenTodayText:
 	done
 
 GoldenrodUndergroundNoEntryText:
-	text "NO ENTRY BEYOND"
-	line "THIS POINT"
+	text "NO BIKING ALLOWED"
 	done
 
 GoldenrodUnderground_MapEvents:
 	db 0, 0 ; filler
 
 	def_warp_events
-	warp_event  3,  2, GOLDENROD_UNDERGROUND_SWITCH_ROOM_ENTRANCES, 7
-	warp_event  3, 34, GOLDENROD_UNDERGROUND_SWITCH_ROOM_ENTRANCES, 4
-	warp_event 18,  6, GOLDENROD_UNDERGROUND, 4
+	warp_event 5, 2, GOLDENROD_UNDERGROUND_SWITCH_ROOM_ENTRANCES, 7
+	warp_event 5, 34, GOLDENROD_UNDERGROUND_SWITCH_ROOM_ENTRANCES, 4
+	warp_event 28, 0, GOLDENROD_UNDERGROUND, 4
+	warp_event 20, 31, GOLDENROD_UNDERGROUND, 3
 	warp_event 21, 31, GOLDENROD_UNDERGROUND, 3
-	warp_event 22, 31, GOLDENROD_UNDERGROUND, 3
-	warp_event 22, 27, GOLDENROD_UNDERGROUND_SWITCH_ROOM_ENTRANCES, 1
+	warp_event 21, 28, GOLDENROD_UNDERGROUND_SWITCH_ROOM_ENTRANCES, 1
 
 	def_coord_events
 
 	def_bg_events
-	bg_event 18,  6, BGEVENT_READ, BasementDoorScript
-	bg_event 19,  6, BGEVENT_READ, GoldenrodUndergroundNoEntrySign
-	bg_event  6, 13, BGEVENT_ITEM, GoldenrodUndergroundHiddenParlyzHeal
-	bg_event  4, 18, BGEVENT_ITEM, GoldenrodUndergroundHiddenSuperPotion
-	bg_event 17,  8, BGEVENT_ITEM, GoldenrodUndergroundHiddenAntidote
+	bg_event 27, 1, BGEVENT_READ, BasementDoorScript
+	bg_event 4, 0, BGEVENT_READ, GoldenrodUndergroundNoEntrySign
+	bg_event 7, 13, BGEVENT_ITEM, GoldenrodUndergroundHiddenParlyzHeal
+	bg_event 2, 19, BGEVENT_ITEM, GoldenrodUndergroundHiddenSuperPotion
+	bg_event 28, 1, BGEVENT_ITEM, GoldenrodUndergroundHiddenAntidote
 
 	def_object_events
-	object_event  5, 31, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 3, TrainerSupernerdEric, -1
-	object_event  6,  9, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 2, TrainerSupernerdTeru, -1
+	object_event 5, 31, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 3, TrainerSuperNerdEric, -1
+	object_event 6, 8, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 2, TrainerSuperNerdTeru, -1
 	object_event  3, 27, SPRITE_SUPER_NERD, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 2, TrainerPokemaniacIssac, -1
 	object_event  2,  6, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerPokemaniacDonald, -1
 	object_event  7, 25, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, GoldenrodUndergroundCoinCase, EVENT_GOLDENROD_UNDERGROUND_COIN_CASE

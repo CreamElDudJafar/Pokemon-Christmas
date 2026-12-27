@@ -436,17 +436,17 @@ Route35NationalParkGate_MapEvents:
 	db 0, 0 ; filler
 
 	def_warp_events
-	warp_event  3,  0, NATIONAL_PARK, 3
-	warp_event  4,  0, NATIONAL_PARK, 4
-	warp_event  3,  7, ROUTE_35, 3
+	warp_event 4, 0, NATIONAL_PARK, 3
+	warp_event 5, 0, NATIONAL_PARK, 4
 	warp_event  4,  7, ROUTE_35, 3
+	warp_event 5, 7, ROUTE_35, 3
 
 	def_coord_events
 
 	def_bg_events
-	bg_event  5,  0, BGEVENT_READ, BugCatchingContestExplanationSign
+	bg_event 6, 0, BGEVENT_READ, BugCatchingContestExplanationSign
 
 	def_object_events
-	object_event  2,  1, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, Route35OfficerScriptContest, EVENT_ROUTE_35_NATIONAL_PARK_GATE_OFFICER_CONTEST_DAY
+	object_event 3, 1, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, Route35OfficerScriptContest, EVENT_ROUTE_35_NATIONAL_PARK_GATE_OFFICER_CONTEST_DAY
 	object_event  6,  5, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, Route35NationalParkGateYoungsterScript, EVENT_ROUTE_35_NATIONAL_PARK_GATE_YOUNGSTER
 	object_event  0,  3, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, Route35NationalParkGateOfficerScript, EVENT_ROUTE_35_NATIONAL_PARK_GATE_OFFICER_NOT_CONTEST_DAY

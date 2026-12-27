@@ -10,32 +10,30 @@ MrPsychic:
 	faceplayer
 	opentext
 	checkevent EVENT_GOT_TM29_PSYCHIC
-	iftrue .AlreadyGotItem
-	writetext MrPsychicText1
+	iftrue MrPsychic_AlreadyGotItem
+	writetext MrPsychicText
 	promptbutton
 	verbosegiveitem TM_PSYCHIC_M
-	iffalse .Done
+	iffalse MrPsychic_Done
 	setevent EVENT_GOT_TM29_PSYCHIC
-.AlreadyGotItem:
+
+MrPsychic_AlreadyGotItem:
 	writetext MrPsychicText2
 	waitbutton
-.Done:
+
+MrPsychic_Done:
 	closetext
 	end
 
-MrPsychicsHouseBookshelf:
+MrPsychicsHouseDifficultBookshelfScript:
 	jumpstd DifficultBookshelfScript
 
-MrPsychicText1:
-	text "…"
+MrPsychicText:
+	text "Don't say a word!"
 
 	para "…"
 
-	para "…"
-
-	para "…I got it!"
-
-	para "You wanted this!"
+	para "You want this!"
 	done
 
 MrPsychicText2:
@@ -56,8 +54,8 @@ MrPsychicsHouse_MapEvents:
 	def_coord_events
 
 	def_bg_events
-	bg_event  0,  1, BGEVENT_READ, MrPsychicsHouseBookshelf
-	bg_event  1,  1, BGEVENT_READ, MrPsychicsHouseBookshelf
+	bg_event 0, 1, BGEVENT_READ, MrPsychicsHouseDifficultBookshelfScript
+	bg_event 1, 1, BGEVENT_READ, MrPsychicsHouseDifficultBookshelfScript
 
 	def_object_events
 	object_event  5,  3, SPRITE_FISHING_GURU, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, MrPsychic, -1

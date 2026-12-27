@@ -87,13 +87,13 @@ MoveGrammar:
 	db POISON_GAS
 	db BUBBLE
 	db SLASH
-	db SPIDER_WEB
+	db DRACO_METEOR
 	db NIGHTMARE
 	db CURSE
 	db FORESIGHT
 	db CHARM
 	db ATTRACT
-	db ROCK_SMASH
+	db FLAME_BALL
 	db 0 ; end set
 
 ; 4: originally "[mon]の<LINE>[move]!" ("[mon]'s<LINE>[move]!")
